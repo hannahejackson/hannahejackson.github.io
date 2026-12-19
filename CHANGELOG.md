@@ -7,6 +7,8 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Updated About: GPA 3.86, full tools list, certifications, languages, interests (from updated resume).
 - Journey timeline: added Runway (Growth Intern), SMU Style Digital Media Coordinator, Hoops and High-Fives dates.
 - Why: Day 2 of the build plan, plus facts from the new resume.
+- Replaced all drafted copy with [LABELS] that describe what goes in each spot. Kept only real facts (resume, project names, dates).
+- Why: Hannah wants to write her own copy instead of editing guesses.
 
 ## 2026-12-18
 - Added version 1 starter kit: Home, Work, About, Journey, 3 case-study pages, and a case-study template.
