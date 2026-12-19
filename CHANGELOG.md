@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-19 (canva-site: Hannah's chosen sounds)
+- Added 6 sound files in assets/sounds/ and hooked them in: About intro = strings + harp; paper sculpture unfold = harp glissando; "See my work" (arriving at iceberg) = swell to light; opening a bottom portfolio = shimmering tremolo; coming back up = building pulse; Let's connect page = pulsing strings (fades after 3.5s).
+- Step-between-areas and dive sounds unchanged (still the original code sounds) until Hannah picks.
+- All sounds respect the sound on/off button. Sound player is the first <script> in index.html (HJS).
+
 ## 2026-12-19 (branch canva-site: Hannah's Canva site)
 - index.html is now Hannah's own site built in Canva Code (home, About animation with sound, iceberg, gallery, contact), copied from her published Canva site.
 - Removed Canva-only scripts; images moved to assets/canva/; Resume, LinkedIn and email links now point to the real ones. Project links are still placeholders.
