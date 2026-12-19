@@ -21,7 +21,7 @@
   // personal content / social media branding, certifications & achievements.
   const TOPS = [
     { id: 't1', x: 29.2, y: 13.0, name: 'Work Experience',
-      text: '[TEXT: 1–2 sentences on your marketing work and its results. Options: Runway Growth Intern, SMU Style Digital Media Coordinator, Lele Sadoughi]',
+      text: '[TEXT: 1–2 sentences on your marketing work and its results. Options: Runway Growth Intern, SMU Style Digital Media Coordinator, Lele Sadoughi] [CERTIFICATIONS + ACHIEVEMENTS: list them here]',
       lows: [
         { x: 24.0, y: 31.0, name: '[BELOW 1A: background strength]', text: '[TEXT: how this gives you a unique perspective on your work experience]' },
         { x: 31.3, y: 39.6, name: '[BELOW 1B: background strength]', text: '[TEXT: how this gives you a unique perspective on your work experience]' },
@@ -41,6 +41,7 @@
         { x: 68.2, y: 40.6, name: '[BELOW 3B: background strength]', text: '[TEXT: how this gives you a unique perspective on your content]' }
       ] }
   ];
+  // BOTTOM OF THE ICEBERG: still TBD (Hannah, 2026-12-19). Current 3 are placeholders.
   // Bottom portfolios: content lives in the <dialog> elements in iceberg.html
   const BOTTOMS = [
     { x: 39.8, y: 69.9, name: 'Psychology', dialog: 'pf-psych' },

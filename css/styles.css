@@ -256,13 +256,14 @@ a.filter-btn { text-decoration: none; }
 .hero h1 { max-width: 18ch; }
 .hero .lead { margin-top: var(--space-s); }
 /* Intro animation: each piece fades up, one after another */
-.hero .eyebrow, .hero h1, .hero .lead, .hero .btn-row {
+.hero .eyebrow, .hero h1, .hero .lead, .hero .btn-row, .hero .landing-links {
   opacity: 0;
   animation: fadeUp 0.9s ease forwards;
 }
 .hero h1 { animation-delay: 0.15s; }
 .hero .lead { animation-delay: 0.35s; }
 .hero .btn-row { animation-delay: 0.55s; }
+.hero .landing-links { animation-delay: 0.7s; }
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -753,3 +754,18 @@ main { flex: 1; }
 @media (prefers-reduced-motion: reduce) {
   .ice-caustics, .ice-dot::before, .ice-card, .pf-dialog[open] { animation: none !important; }
 }
+
+/* =========================================================
+   13. LANDING LINKS + GALLERY + CONNECT PAGES
+   ========================================================= */
+.landing-links { display: flex; gap: 28px; margin-top: 22px; }
+.landing-links a { color: var(--color-text); text-decoration: underline; text-underline-offset: 4px; font-weight: 500; }
+.landing-links a:hover { color: var(--color-accent); }
+a.ice-chip { text-decoration: none; display: inline-block; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; margin-top: 28px; }
+.gallery-item { border: 1px dashed var(--color-border); border-radius: 12px; padding: 18px; background: var(--color-surface); }
+.gallery-thumb { aspect-ratio: 4 / 3; border-radius: 8px; background: var(--pale-pink); display: grid; place-items: center;
+  color: var(--color-text-soft); font-size: 0.85rem; margin-bottom: 12px; text-align: center; padding: 10px; }
+.gallery-item h3 { font-size: 1.15rem; margin: 0 0 6px; }
+.gallery-item p { font-size: 0.88rem; margin: 0; }
+.connect-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }

@@ -2,6 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-19 (Hannah's site overview)
+- Landing: headline "Hannah Jackson Marketing Portfolio 2027", subhead "Business, Psychology, Artificial Intelligence, and French. How do they converge?", CTA "Learn about me", Resume + LinkedIn as underlined text links on one line below.
+- About animation order: Business, Psychology, Artificial Intelligence, Cultural Fluency, Creativity/Curiosity/Innovation & Strategic Thinking. Intro now swirls into the first area (Business chart). Area 5 line is a [LABEL].
+- Iceberg: certifications + achievements go inside Work Experience; bottom of iceberg marked TBD; Gallery + Let's connect buttons in the corner.
+- New gallery.html (placeholder grid) and connect.html (final page: Let's connect + View more of my work).
+
 ## 2026-12-19 (Iceberg page, round 1)
 - Iceberg page rebuilt as a full-screen interactive scene. Above the water = marketing: 3 peaks (Work Experience, Marketing Projects, Personal Brand & Content; general picks from the Cox portfolio slides).
 - Each peak connects to 2-3 lower points at different depths (labels for now). "Dive below the surface" zooms the camera down into the water; "Go deeper" continues; "Back to the surface" returns.

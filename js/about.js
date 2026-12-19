@@ -105,7 +105,7 @@
     };
   }
 
-  /* ---------- Intro: everything spirals into the brain ---------- */
+  /* ---------- Intro: everything spirals into the FIRST area's object (Business chart, per Hannah's new order) ---------- */
   const seeds = [...objs, ...icons.flat()].map((_, i) => ({ a0: i * 2.399, rf: 0.75 + (i % 5) * 0.08 }));
   function introFrame(p) {  // p = seconds since intro start
     const c = center(), all = [...objs, ...icons.flat()];
@@ -122,7 +122,7 @@
       st.o = Math.min(1, p * 2) * (1 - Math.max(0, (e - 0.8) / 0.2));
       st.r = e * 200;
     });
-    // the brain grows out of the swirl
+    // the first area's object grows out of the swirl
     const g = Math.min(Math.max((p - A * 0.55) / (Bt - A * 0.55), 0), 1);
     objs[0].x = c.x; objs[0].y = c.y;
     objs[0].s = ease(g) * (1 + Math.sin(g * Math.PI) * 0.08);
