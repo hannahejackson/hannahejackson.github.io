@@ -2,11 +2,6 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
-## 2026-12-19 (fit-and-hop)
-- Home: iceberg image and headline sized to fit a normal laptop screen.
-- About: animation centered lower on the page (was top-heavy).
-- Iceberg surface: camera no longer zooms up/down per tip. All 4 tips stay still as a softened backdrop; little me hops from tip to tip in an arc; the details card is the focus, below the tips.
-
 ## 2026-12-19 (canva-site: Poppins)
 - All fonts changed to Poppins (was DM Serif Display headings + Inter body). Sounds unlock on first click for Safari/iPhone.
 
