@@ -453,6 +453,16 @@ window.HJS=(()=>{
   const p=a.play();if(p&&p.catch)p.catch(()=>{});
   if(maxSec)a._t=setTimeout(()=>stop(k),maxSec*1000);
  }
+ // Safari (and iPhone) only lets a sound play later if it was first started during a click/tap.
+ // So on the visitor's first click, quietly start and stop every sound once to "unlock" them.
+ let unlocked=false;
+ function unlock(){
+  if(unlocked)return;unlocked=true;
+  Object.keys(FILES).forEach(k=>{const a=get(k);a.muted=true;const p=a.play();
+   const done=()=>{a.pause();try{a.currentTime=0}catch(e){}a.muted=false};
+   if(p&&p.then)p.then(done).catch(()=>{a.muted=false;unlocked=false});else done()});
+ }
+ ['pointerdown','touchend','keydown','click'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
  return {play,stop,muted};
 })();
 </script>
