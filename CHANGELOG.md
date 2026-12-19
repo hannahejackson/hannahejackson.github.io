@@ -2,6 +2,15 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-19 (About animation, round 1)
+- About page is now an interactive animation: 5 areas (Psychology, Business/Marketing/Analytics, Technology, Cultural Fluency, Creative Strategy) with center objects, floating icons, and the other 4 orbiting behind.
+- 5-second intro on first visit only (everything swirls into the brain, with a code-made whoosh). Replay with about.html?intro=1.
+- Click right side = next, left side = back; arrow buttons, swipe on phones, keyboard arrows. "See my work" appears 1s after the last area.
+- Area 5 center is a code-drawn origami sculpture that folds from a flat sheet into a star.
+- Blurbs are [BLURB] labels. Sound on/off button. New sound-test.html (not in nav) to compare 4 whoosh options.
+- Settings (intro length, sound, speeds) are at the top of js/about.js.
+- Why: Hannah's About-me animation spec; first round for her feedback.
+
 ## 2026-12-19 (new layout)
 - Homepage is now a focused landing page: headline, subhead, "CTA button" (goes to About), Resume, LinkedIn.
 - New iceberg.html (Work in the nav): Hannah's iceberg image with clickable points, outline panels with [LABELS], and the animation directions in code comments. Old homepage sections are in Git history if needed.

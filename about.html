@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="about-page">
 
   <!-- ===== NAV (same on every page; aria-current marks the page you're on) ===== -->
   <header class="site-header">
@@ -31,68 +31,196 @@
   </header>
 
   <main>
-    <section class="hero" style="padding-bottom:0">
-      <div class="container">
-        <p class="eyebrow">About me</p>
-        <h1>[Headline about what makes you different]</h1>
-        <p class="lead">[INTRO: 2–3 sentences on what makes you different as a marketer. Let your personality show.]</p>
+    <!-- ===== ABOUT-ME ANIMATION =====
+         HOW IT WORKS
+         - First visit only: a 5-second intro. Every element swirls into the brain, with a whoosh.
+           (To replay it while testing, open about.html?intro=1)
+         - Click anywhere on the RIGHT half to go to the next area, LEFT half to go back.
+           Phones: swipe. Keyboard: arrow keys.
+         - The selected area sits in the center; the other 4 circle slowly behind it;
+           its small icons float around it like music notes.
+         - Click the italic line under the name to open a short blurb.
+         - "See my work" appears 1 second after the last area is reached.
+         EDIT TEXT: the names, lines, and blurbs are in the <template> blocks below.
+         EDIT ART: each center object is an SVG <symbol> in the <defs> below. -->
+    <section class="about-stage-wrap" aria-label="About me: five areas that make up my perspective">
+      <div class="about-stage" id="aboutStage">
+
+        <!-- Shared art: watercolor filter + every drawing -->
+        <svg class="about-defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <!-- Watercolor wash: soft blurred blobs with ragged, paint-like edges -->
+            <filter id="wc" x="-30%" y="-30%" width="160%" height="160%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="28" xChannelSelector="R" yChannelSelector="G"/>
+              <feGaussianBlur stdDeviation="5"/>
+            </filter>
+            <!-- Slightly hand-drawn line wobble for the navy outlines -->
+            <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/>
+            </filter>
+
+            <!-- Watercolor washes (iceberg colors: mauve, sage, sand) -->
+            <symbol id="wash-a" viewBox="0 0 200 200"><g filter="url(#wc)" opacity=".55"><circle cx="80" cy="90" r="58" fill="#B98A97"/><circle cx="125" cy="115" r="50" fill="#8FA59D"/><circle cx="110" cy="70" r="36" fill="#D2B48F"/></g></symbol>
+            <symbol id="wash-b" viewBox="0 0 200 200"><g filter="url(#wc)" opacity=".55"><circle cx="120" cy="85" r="56" fill="#8FA59D"/><circle cx="80" cy="120" r="52" fill="#D2B48F"/><circle cx="95" cy="70" r="34" fill="#B98A97"/></g></symbol>
+
+            <!-- 1. BRAIN -->
+            <symbol id="obj-brain" viewBox="0 0 200 200">
+              <use href="#wash-a"/>
+              <g fill="#F6F1EA" stroke="#0B1734" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink)">
+                <path d="M60,140 C35,140 25,118 32,100 C20,88 26,62 46,58 C48,40 68,30 84,38 C92,26 116,26 124,38 C142,30 162,42 160,60 C178,66 182,90 170,102 C178,120 166,142 146,140 C140,154 120,160 108,150 L100,150 C90,162 66,158 60,140 Z"/>
+                <g fill="none" stroke-width="1.8">
+                  <path d="M100,40 C96,70 104,100 100,150"/>
+                  <path d="M52,78 C62,72 72,80 70,92"/><path d="M44,108 C56,100 70,108 66,122"/>
+                  <path d="M78,56 C86,62 84,74 92,76"/><path d="M130,56 C122,64 124,76 112,78"/>
+                  <path d="M150,80 C140,74 130,84 134,96"/><path d="M156,110 C146,104 132,112 136,126"/>
+                  <path d="M80,100 C90,96 92,110 84,116"/><path d="M120,100 C110,96 108,110 116,116"/>
+                  <path d="M66,134 C74,128 84,134 82,142"/><path d="M134,134 C126,128 116,134 118,142"/>
+                  <path d="M108,150 C110,162 112,170 118,178"/>
+                </g>
+              </g>
+            </symbol>
+
+            <!-- 2. BUSINESS, MARKETING & ANALYTICS: rising chart + coin -->
+            <symbol id="obj-chart" viewBox="0 0 200 200">
+              <use href="#wash-b"/>
+              <g fill="#F6F1EA" stroke="#0B1734" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink)">
+                <path d="M36,154 H168" fill="none"/>
+                <rect x="48" y="112" width="22" height="42" rx="3"/>
+                <rect x="80" y="92" width="22" height="62" rx="3"/>
+                <rect x="112" y="72" width="22" height="82" rx="3"/>
+                <path d="M42,124 L78,96 L104,106 L150,56" fill="none"/>
+                <path d="M136,56 H150 V70" fill="none"/>
+                <circle cx="152" cy="126" r="18"/>
+                <path d="M152,116 V136 M146,121 C146,117 158,117 158,121 C158,126 146,125 146,130 C146,134 158,134 158,131" fill="none" stroke-width="1.8"/>
+              </g>
+            </symbol>
+
+            <!-- 3. TECHNOLOGY: laptop with an AI sparkle -->
+            <symbol id="obj-laptop" viewBox="0 0 200 200">
+              <use href="#wash-a"/>
+              <g fill="#F6F1EA" stroke="#0B1734" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink)">
+                <rect x="46" y="62" width="108" height="72" rx="6"/>
+                <path d="M30,140 H170 L160,152 H40 Z"/>
+                <path d="M82,86 L70,98 L82,110 M118,86 L130,98 L118,110 M106,82 L94,114" fill="none" stroke-width="2"/>
+                <path d="M160,30 C162,42 166,46 178,48 C166,50 162,54 160,66 C158,54 154,50 142,48 C154,46 158,42 160,30 Z"/>
+              </g>
+            </symbol>
+
+            <!-- 4. CULTURAL FLUENCY: globe with connecting arcs -->
+            <symbol id="obj-globe" viewBox="0 0 200 200">
+              <use href="#wash-b"/>
+              <g fill="#F6F1EA" stroke="#0B1734" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink)">
+                <circle cx="100" cy="104" r="56"/>
+                <g fill="none" stroke-width="1.6">
+                  <ellipse cx="100" cy="104" rx="24" ry="56"/>
+                  <ellipse cx="100" cy="104" rx="44" ry="56"/>
+                  <path d="M44,104 H156 M50,78 C80,86 120,86 150,78 M50,130 C80,122 120,122 150,130"/>
+                </g>
+                <path d="M62,70 Q100,20 146,74" fill="none" stroke-dasharray="4 5" stroke-width="2"/>
+                <path d="M70,140 Q120,170 150,112" fill="none" stroke-dasharray="4 5" stroke-width="2"/>
+                <circle cx="62" cy="70" r="4.5"/><circle cx="146" cy="74" r="4.5"/><circle cx="70" cy="140" r="4.5"/><circle cx="150" cy="112" r="4.5"/>
+              </g>
+            </symbol>
+
+            <!-- SMALL FLOATING ICONS (40x40) -->
+            <!-- Psychology: critical thinking, behavioral analysis, research, pattern recognition, data interpretation -->
+            <symbol id="i-magnifier" viewBox="0 0 40 40"><g fill="none" stroke="#0B1734" stroke-width="2.4" stroke-linecap="round"><circle cx="17" cy="17" r="9"/><path d="M24 24 L33 33"/></g></symbol>
+            <symbol id="i-eye" viewBox="0 0 40 40"><g fill="none" stroke="#0B1734" stroke-width="2.4"><path d="M4 20 C12 9 28 9 36 20 C28 31 12 31 4 20 Z"/><circle cx="20" cy="20" r="5" fill="#B98A97"/></g></symbol>
+            <symbol id="i-pattern" viewBox="0 0 40 40"><g fill="#0B1734"><circle cx="10" cy="10" r="3"/><circle cx="20" cy="10" r="3"/><circle cx="30" cy="10" r="3"/><circle cx="10" cy="20" r="3"/><circle cx="20" cy="20" r="4" fill="#B98A97"/><circle cx="30" cy="20" r="3"/><circle cx="10" cy="30" r="3"/><circle cx="20" cy="30" r="3"/><circle cx="30" cy="30" r="3"/></g></symbol>
+            <symbol id="i-nodes" viewBox="0 0 40 40"><g stroke="#0B1734" stroke-width="2" fill="#F6F1EA"><path d="M10 28 L20 10 L31 26 Z" fill="none"/><circle cx="10" cy="28" r="4"/><circle cx="20" cy="10" r="4"/><circle cx="31" cy="26" r="4"/></g></symbol>
+            <symbol id="i-bulb" viewBox="0 0 40 40"><g fill="none" stroke="#0B1734" stroke-width="2.2" stroke-linecap="round"><path d="M14 24 C9 20 10 8 20 8 C30 8 31 20 26 24 V28 H14 Z" fill="#F6F1EA"/><path d="M15 32 H25 M17 35 H23"/></g></symbol>
+            <symbol id="i-bars" viewBox="0 0 40 40"><g fill="#8FA59D" stroke="#0B1734" stroke-width="2"><rect x="7" y="20" width="6" height="13"/><rect x="17" y="13" width="6" height="20"/><rect x="27" y="7" width="6" height="26"/></g></symbol>
+            <!-- Business: financial analysis, economics, market dynamics, competition, strategy, cost, accounting -->
+            <symbol id="i-coin" viewBox="0 0 40 40"><g fill="#D2B48F" stroke="#0B1734" stroke-width="2.2"><circle cx="20" cy="20" r="13"/><path d="M20 12 V28 M16 16 C16 13 24 13 24 16 C24 20 16 19 16 24 C16 27 24 27 24 24" fill="none" stroke-width="1.8"/></g></symbol>
+            <symbol id="i-pie" viewBox="0 0 40 40"><g stroke="#0B1734" stroke-width="2.2"><circle cx="20" cy="20" r="13" fill="#F6F1EA"/><path d="M20 20 V7 A13 13 0 0 1 32 24 Z" fill="#B98A97"/></g></symbol>
+            <symbol id="i-trend" viewBox="0 0 40 40"><g fill="none" stroke="#0B1734" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 30 L15 20 L22 25 L34 10"/><path d="M26 10 H34 V18"/></g></symbol>
+            <symbol id="i-scale" viewBox="0 0 40 40"><g fill="none" stroke="#0B1734" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 V34 M12 34 H28 M8 12 H32"/><path d="M8 12 L4 22 H12 Z M32 12 L28 22 H36 Z" fill="#8FA59D"/></g></symbol>
+            <symbol id="i-knight" viewBox="0 0 40 40"><g fill="#F6F1EA" stroke="#0B1734" stroke-width="2.2" stroke-linejoin="round"><path d="M12 34 H29 V30 C29 24 26 22 26 18 L30 15 L26 7 C18 7 12 13 12 22 C14 21 17 20 19 21 C15 25 12 28 12 34 Z"/></g></symbol>
+            <symbol id="i-calc" viewBox="0 0 40 40"><g fill="#F6F1EA" stroke="#0B1734" stroke-width="2.2"><rect x="9" y="5" width="22" height="30" rx="3"/><rect x="13" y="9" width="14" height="6" fill="#8FA59D"/><path d="M14 21 H16 M19 21 H21 M24 21 H26 M14 27 H16 M19 27 H21 M24 27 H26" stroke-linecap="round"/></g></symbol>
+            <!-- Technology: AI, prompts, content, social analytics, visual design, web building -->
+            <symbol id="i-sparkle" viewBox="0 0 40 40"><path d="M20 4 C21 14 26 19 36 20 C26 21 21 26 20 36 C19 26 14 21 4 20 C14 19 19 14 20 4 Z" fill="#D2B48F" stroke="#0B1734" stroke-width="2"/></symbol>
+            <symbol id="i-code" viewBox="0 0 40 40"><g fill="none" stroke="#0B1734" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 12 L6 20 L14 28 M26 12 L34 20 L26 28 M23 9 L17 31"/></g></symbol>
+            <symbol id="i-cursor" viewBox="0 0 40 40"><path d="M10 6 L30 22 L21 23 L26 33 L22 35 L17 25 L10 31 Z" fill="#F6F1EA" stroke="#0B1734" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+            <symbol id="i-play" viewBox="0 0 40 40"><g stroke="#0B1734" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="9" width="30" height="22" rx="5" fill="#B98A97"/><path d="M17 15 L25 20 L17 25 Z" fill="#F6F1EA"/></g></symbol>
+            <symbol id="i-heart" viewBox="0 0 40 40"><path d="M20 33 C8 24 5 18 8 12 C11 7 18 8 20 13 C22 8 29 7 32 12 C35 18 32 24 20 33 Z" fill="#B98A97" stroke="#0B1734" stroke-width="2.2"/></symbol>
+            <symbol id="i-layout" viewBox="0 0 40 40"><g fill="#F6F1EA" stroke="#0B1734" stroke-width="2.2"><rect x="6" y="7" width="28" height="26" rx="3"/><path d="M6 14 H34 M16 14 V33" fill="none"/></g></symbol>
+            <!-- Cultural fluency: bilingual + cross-cultural communication, global perspective, listening -->
+            <symbol id="i-bubbles" viewBox="0 0 40 40"><g stroke="#0B1734" stroke-width="2"><path d="M4 8 H24 V22 H12 L7 27 V22 H4 Z" fill="#F6F1EA"/><path d="M15 16 H36 V30 H33 V35 L28 30 H15 Z" fill="#8FA59D"/></g></symbol>
+            <symbol id="i-bonjour" viewBox="0 0 60 40"><text x="30" y="26" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="17" fill="#0B1734">Bonjour</text></symbol>
+            <symbol id="i-hello" viewBox="0 0 60 40"><text x="30" y="26" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="17" fill="#0B1734">Hello</text></symbol>
+            <symbol id="i-pin" viewBox="0 0 40 40"><g stroke="#0B1734" stroke-width="2.2"><path d="M20 35 C12 24 9 19 9 15 A11 11 0 0 1 31 15 C31 19 28 24 20 35 Z" fill="#B98A97"/><circle cx="20" cy="15" r="4" fill="#F6F1EA"/></g></symbol>
+            <symbol id="i-plane" viewBox="0 0 40 40"><path d="M4 22 L36 8 L30 34 L21 26 L16 32 L15 24 Z" fill="#F6F1EA" stroke="#0B1734" stroke-width="2" stroke-linejoin="round"/></symbol>
+            <symbol id="i-venn" viewBox="0 0 40 40"><g stroke="#0B1734" stroke-width="2.2" fill-opacity=".7"><circle cx="15" cy="20" r="10" fill="#D2B48F"/><circle cx="25" cy="20" r="10" fill="#8FA59D"/></g></symbol>
+            <!-- Creativity: small paper pieces that peel off the sculpture -->
+            <symbol id="i-tri" viewBox="0 0 40 40"><path d="M20 6 L34 32 H6 Z" fill="#F6F1EA" stroke="#0B1734" stroke-width="2" stroke-linejoin="round"/></symbol>
+            <symbol id="i-diamond" viewBox="0 0 40 40"><path d="M20 4 L32 20 L20 36 L8 20 Z M8 20 H32" fill="#E7D9CB" stroke="#0B1734" stroke-width="2" stroke-linejoin="round"/></symbol>
+            <symbol id="i-fold" viewBox="0 0 40 40"><path d="M8 8 H26 L32 14 V32 H8 Z M26 8 V14 H32" fill="#F6F1EA" stroke="#0B1734" stroke-width="2" stroke-linejoin="round"/></symbol>
+            <symbol id="i-star" viewBox="0 0 40 40"><path d="M20 5 L24 16 L35 16 L26 23 L30 34 L20 27 L10 34 L14 23 L5 16 L16 16 Z" fill="#D2B48F" stroke="#0B1734" stroke-width="2" stroke-linejoin="round"/></symbol>
+            <symbol id="i-kite" viewBox="0 0 40 40"><path d="M20 4 L30 16 L20 36 L10 16 Z M20 4 V36" fill="#B98A97" fill-opacity=".8" stroke="#0B1734" stroke-width="2" stroke-linejoin="round"/></symbol>
+          </defs>
+        </svg>
+
+        <!-- Sound + replay controls -->
+        <div class="about-controls">
+          <button class="about-ctl" id="soundBtn" type="button" aria-pressed="true">Sound: on</button>
+        </div>
+
+        <!-- The 5 center objects (JS places and animates them) -->
+        <div class="about-obj" data-i="0"><svg viewBox="0 0 200 200"><use href="#obj-brain"/></svg></div>
+        <div class="about-obj" data-i="1"><svg viewBox="0 0 200 200"><use href="#obj-chart"/></svg></div>
+        <div class="about-obj" data-i="2"><svg viewBox="0 0 200 200"><use href="#obj-laptop"/></svg></div>
+        <div class="about-obj" data-i="3"><svg viewBox="0 0 200 200"><use href="#obj-globe"/></svg></div>
+        <!-- 5th: the origami paper sculpture (drawn and folded by about.js) -->
+        <div class="about-obj" data-i="4"><svg viewBox="0 0 200 200" id="origami"><use href="#wash-a"/><g id="origamiFacets" stroke="#0B1734" stroke-width="1.8" stroke-linejoin="round"></g></svg></div>
+
+        <!-- Name + line under the center object -->
+        <div class="about-label" id="aboutLabel" aria-live="polite">
+          <h1 class="about-name" id="aboutName"></h1>
+          <button class="about-line" id="aboutLine" type="button" aria-expanded="false" aria-controls="aboutBlurb"></button>
+          <p class="about-blurb" id="aboutBlurb" hidden></p>
+        </div>
+
+        <!-- Visible arrows (also: click either half, swipe, or arrow keys) -->
+        <button class="about-arrow about-prev" id="aboutPrev" type="button" aria-label="Previous area">‹</button>
+        <button class="about-arrow about-next" id="aboutNext" type="button" aria-label="Next area">›</button>
+        <ol class="about-dots" id="aboutDots" aria-hidden="true"></ol>
+
+        <a class="btn btn-primary about-cta" id="aboutCta" href="iceberg.html" hidden>See my work</a>
       </div>
+
+      <!-- ===== AREA TEXT: edit here =====
+           data-icons = which small icons float around that area (ids from the <defs> above) -->
+      <template id="aboutAreas">
+        <div data-name="Psychology"
+             data-line="critical thinking · behavioral analysis · pattern recognition"
+             data-icons="i-magnifier i-eye i-pattern i-nodes i-bulb i-bars">[BLURB: 1–2 sentences on how psychology makes you a better marketer or researcher]</div>
+        <div data-name="Business, Marketing &amp; Analytics"
+             data-line="financial analysis · market dynamics · business strategy"
+             data-icons="i-coin i-pie i-trend i-scale i-knight i-calc">[BLURB: 1–2 sentences on how business and analytics make you a better marketer or researcher]</div>
+        <div data-name="Technology"
+             data-line="AI fluency · building with AI · content creation"
+             data-icons="i-sparkle i-code i-cursor i-play i-heart i-layout">[BLURB: 1–2 sentences on how technology makes you a better marketer or researcher]</div>
+        <div data-name="Cultural Fluency"
+             data-line="bilingual · cross-cultural communication · global perspective"
+             data-icons="i-bubbles i-bonjour i-hello i-pin i-plane i-venn">[BLURB: 1–2 sentences on how cultural fluency makes you a better marketer or researcher]</div>
+        <div data-name="Creative Strategy"
+             data-line="creativity · curiosity · innovation · problem solving"
+             data-icons="i-tri i-diamond i-fold i-star i-kite i-tri">[BLURB: 1–2 sentences on how creativity and strategic thinking make you a better marketer or researcher]</div>
+      </template>
     </section>
 
-    <!-- ===== THE ANIMATION (simple version) =====
-         Click an area to open its panel. V2 SLOT: richer illustrated version. -->
-    <section>
-      <div class="container">
-        <p class="eyebrow" style="text-align:center">Click an area to explore</p>
-        <div class="mind-map">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <line x1="50" y1="50" x2="50" y2="14"/>
-            <line x1="50" y1="50" x2="86" y2="50"/>
-            <line x1="50" y1="50" x2="50" y2="86"/>
-            <line x1="50" y1="50" x2="14" y2="50"/>
-          </svg>
-          <div class="mind-center">[CENTER WORD]</div>
-          <button class="mind-node node-psych" data-panel="psych" aria-expanded="false">Psychology</button>
-          <button class="mind-node node-culture" data-panel="culture" aria-expanded="false">Culture &amp; French</button>
-          <button class="mind-node node-business" data-panel="business" aria-expanded="false">Business &amp; Analytics</button>
-          <button class="mind-node node-creative" data-panel="creative" aria-expanded="false">Intuition &amp; Creativity</button>
-        </div>
-
-        <div class="mind-panel" id="psych" hidden>
-          <h3>Psychology: the brain, statistics, and people</h3>
-          <p>[BETTER MARKETER: 1–2 sentences on how psychology makes you a better marketer or researcher]</p>
-          <p><strong>See it in:</strong> [PROJECTS: 2–4 projects that show this] <a href="work.html">Explore my work →</a></p>
-        </div>
-        <div class="mind-panel" id="culture" hidden>
-          <h3>Culture &amp; French: the globe and its people</h3>
-          <p>[BETTER MARKETER: 1–2 sentences on how culture and French make you a better marketer or researcher]</p>
-          <p><strong>See it in:</strong> [PROJECTS: 2–4 projects that show this] <a href="work.html">Explore my work →</a></p>
-        </div>
-        <div class="mind-panel" id="business" hidden>
-          <h3>Business &amp; Analytics: finance, accounting, statistics, research, data</h3>
-          <p>[BETTER MARKETER: 1–2 sentences on how business and analytics make you a better marketer or researcher]</p>
-          <p><strong>See it in:</strong> [PROJECTS: 2–4 projects that show this] <a href="work.html">Explore my work →</a></p>
-        </div>
-        <div class="mind-panel" id="creative" hidden>
-          <h3>Intuition, curiosity &amp; creativity</h3>
-          <p>[BETTER MARKETER: 1–2 sentences on how intuition and creativity make you a better marketer or researcher]</p>
-          <p><strong>See it in:</strong> [PROJECTS: 2–4 projects that show this] <a href="work.html">Explore my work →</a></p>
-        </div>
-      </div>
-    </section>
-
-    <hr class="waterline">
-
-    <!-- ===== SKILLS & PERSPECTIVES ===== -->
+    <!-- ===== SKILLS & PERSPECTIVES (kept from before; layout TBD) ===== -->
     <section class="below-surface">
       <div class="container">
         <h2 class="reveal">Skills and perspectives</h2>
         <p class="lead reveal">[SECTION INTRO (optional)]</p>
         <div class="bring-grid">
           <div class="bring-item reveal"><h3>[SKILL]</h3><p>[REAL EXAMPLE: one line]</p></div>
-          <div class="bring-item reveal"><h3>[Skill]</h3><p>[REAL EXAMPLE: one line]</p></div>
-          <div class="bring-item reveal"><h3>[Skill]</h3><p>[REAL EXAMPLE: one line]</p></div>
-          <div class="bring-item reveal"><h3>[Skill]</h3><p>[REAL EXAMPLE: one line]</p></div>
+          <div class="bring-item reveal"><h3>[SKILL]</h3><p>[REAL EXAMPLE: one line]</p></div>
+          <div class="bring-item reveal"><h3>[SKILL]</h3><p>[REAL EXAMPLE: one line]</p></div>
+          <div class="bring-item reveal"><h3>[SKILL]</h3><p>[REAL EXAMPLE: one line]</p></div>
         </div>
       </div>
     </section>
@@ -122,5 +250,7 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/about.js"></script>
 </body>
 </html>

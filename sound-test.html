@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sound test | Hannah Jackson</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="About Hannah Jackson: psychology, culture and French, business and analytics, intuition and creativity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body >
+
+  <!-- ===== NAV (same on every page; aria-current marks the page you're on) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-logo" href="index.html">Hannah Jackson</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="iceberg.html">Work</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="journey.html">Journey</a></li>
+        <li><a href="assets/resume/Hannah-Jackson-Resume.pdf" download>Resume</a></li>
+        <li><a href="mailto:hannahejacksons@gmail.com">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SOUND TEST (private helper page, not in the nav).
+         Click each button to hear the intro whoosh options.
+         To pick one: open js/about.js and set introSound to soft, silk, swirl or shimmer. -->
+    <section class="section">
+      <div class="container" style="max-width:640px">
+        <h1>Whoosh options</h1>
+        <p>Click to listen. Use headphones to hear the left-to-right sweep.</p>
+        <div id="soundList" style="display:grid;gap:12px;margin-top:24px"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Hannah Jackson</span>
+      <span><a href="mailto:hannahejacksons@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/hannah-jackson325" target="_blank" rel="noopener">LinkedIn</a> · <a href="assets/resume/Hannah-Jackson-Resume.pdf" download>Resume</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/sound.js"></script>
+  <script>
+    // Builds one button per preset in js/sound.js
+    const list = document.getElementById('soundList');
+    Object.entries(Whoosh.presets).forEach(([key, p]) => {
+      const b = document.createElement('button');
+      b.className = 'btn btn-secondary';
+      b.textContent = '\u25B6 ' + p.name + '  (' + key + ', ' + p.dur + 's)';
+      b.addEventListener('click', () => Whoosh.play(key));
+      list.appendChild(b);
+    });
+  </script>
+</body>
+</html>
