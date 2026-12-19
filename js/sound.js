@@ -32,7 +32,9 @@ const Whoosh = (() => {
     soft:    { name: 'Soft air',     dur: 1.4, from: 300,  to: 2400, vol: 0.5,  q: 0.9, pan: 0.8 },
     silk:    { name: 'Silk breeze',  dur: 1.8, from: 1200, to: 5000, vol: 0.3,  q: 0.6, pan: 0.5 },
     swirl:   { name: 'Deep swirl',   dur: 2.4, from: 140,  to: 900,  vol: 0.65, q: 1.4, pan: 1.0, wobble: true },
-    shimmer: { name: 'Shimmer',      dur: 1.6, from: 400,  to: 3200, vol: 0.45, q: 1.0, pan: 0.7, chime: true }
+    shimmer: { name: 'Shimmer',      dur: 1.6, from: 400,  to: 3200, vol: 0.45, q: 1.0, pan: 0.7, chime: true },
+    // Iceberg dive (placeholder until Hannah picks a dive sound): a soft downward whoosh
+    dive:    { name: 'Dive (placeholder)', dur: 1.6, from: 1800, to: 600, end: 160, vol: 0.4, q: 1.1, pan: 0.2 }
   };
 
   function play(key = 'soft') {
@@ -49,7 +51,7 @@ const Whoosh = (() => {
     filter.Q.value = p.q;
     filter.frequency.setValueAtTime(p.from, t);
     filter.frequency.exponentialRampToValueAtTime(p.to, t + p.dur * 0.55);
-    filter.frequency.exponentialRampToValueAtTime(p.from * 0.8, t + p.dur);
+    filter.frequency.exponentialRampToValueAtTime(p.end || p.from * 0.8, t + p.dur);
     if (p.wobble) {  // slow swirl movement
       const lfo = c.createOscillator(), lfoGain = c.createGain();
       lfo.frequency.value = 3; lfoGain.gain.value = 120;

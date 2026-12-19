@@ -2,6 +2,13 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-19 (Iceberg page, round 1)
+- Iceberg page rebuilt as a full-screen interactive scene. Above the water = marketing: 3 peaks (Work Experience, Marketing Projects, Personal Brand & Content; general picks from the Cox portfolio slides).
+- Each peak connects to 2-3 lower points at different depths (labels for now). "Dive below the surface" zooms the camera down into the water; "Go deeper" continues; "Back to the surface" returns.
+- 3 bottom points (Psychology, French, AI & Technology) open pop-up portfolios: summary, resume-style columns, project cards with links that open in a new tab (all fillers).
+- Gentle moving water (waving waterline, soft light ripples, drifting particles). Same animation on phones (info card becomes a bottom sheet; swipe moves between peaks).
+- Placeholder dive sound until Hannah picks one. Text and positions live in js/iceberg.js.
+
 ## 2026-12-19 (About animation, round 1)
 - About page is now an interactive animation: 5 areas (Psychology, Business/Marketing/Analytics, Technology, Cultural Fluency, Creative Strategy) with center objects, floating icons, and the other 4 orbiting behind.
 - 5-second intro on first visit only (everything swirls into the brain, with a code-made whoosh). Replay with about.html?intro=1.

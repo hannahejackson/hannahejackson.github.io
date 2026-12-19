@@ -648,3 +648,108 @@ main { flex: 1; }
   .about-arrow { width: 40px; height: 40px; font-size: 1.5rem; top: auto; bottom: 1rem; transform: none; }
   .about-cta { bottom: 4rem; }
 }
+
+/* =========================================================
+   12. ICEBERG PAGE (round 1): zoom camera, moving water, pop-up portfolios
+   ========================================================= */
+.ice-stage { position: relative; height: calc(100vh - 72px); height: calc(100svh - 72px); min-height: 520px;
+  overflow: hidden; background: #0C1830; touch-action: pan-y; }
+.ice-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.ice-cam img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.ice-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ice-wave { fill: none; stroke: rgba(250, 240, 220, 0.55); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.ice-branch { fill: none; stroke: rgba(250, 240, 220, 0.35); stroke-width: 1.2; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 4 5; transition: stroke 0.6s, opacity 0.6s; }
+.ice-branch.is-on { stroke: rgba(250, 240, 220, 0.9); stroke-dasharray: none; }
+
+/* gentle moving water: soft light ripples + drifting particles, below the waterline */
+.ice-water { position: absolute; left: -50%; right: -50%; top: 24.25%; bottom: -20%; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); }
+.ice-caustics { position: absolute; inset: -20%; opacity: 0.16; mix-blend-mode: screen;
+  background:
+    radial-gradient(ellipse 30% 6% at 20% 10%, rgba(220, 235, 255, 0.9), transparent 70%),
+    radial-gradient(ellipse 25% 5% at 70% 18%, rgba(220, 235, 255, 0.8), transparent 70%),
+    radial-gradient(ellipse 35% 7% at 45% 30%, rgba(220, 235, 255, 0.6), transparent 70%),
+    linear-gradient(180deg, rgba(120, 160, 210, 0.35), transparent 40%);
+  animation: iceRipple 14s ease-in-out infinite alternate; }
+@keyframes iceRipple { 0% { transform: translate(-3%, 0) scaleY(1); } 50% { transform: translate(2%, 1%) scaleY(1.06); } 100% { transform: translate(4%, -1%) scaleY(0.97); } }
+.ice-snow i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: rgba(250, 240, 220, 0.35);
+  animation: iceSnow linear infinite; }
+@keyframes iceSnow { from { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translate(20px, -160px); opacity: 0; } }
+
+/* points */
+.ice-dot { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; }
+.ice-dot::before { content: ""; position: absolute; left: 13px; top: 13px; width: 18px; height: 18px; border-radius: 50%;
+  background: #FAF0DC; box-shadow: 0 0 0 0 rgba(250, 240, 220, 0.6); animation: icePulse 2.6s ease-out infinite; }
+.ice-dot-low::before { width: 12px; height: 12px; left: 16px; top: 16px; opacity: 0.6; animation: none; }
+.ice-dot-low { opacity: 0.35; transition: opacity 0.5s; }
+.ice-dot-low.is-family, .ice-dot-low.is-active { opacity: 1; }
+.ice-dot-low.is-family::before { opacity: 1; animation: icePulse 2.6s ease-out infinite; }
+.ice-dot.is-active::before { background: #C9A5A0; box-shadow: 0 0 0 6px rgba(250, 240, 220, 0.25); }
+@keyframes icePulse { 0% { box-shadow: 0 0 0 0 rgba(250, 240, 220, 0.55); } 100% { box-shadow: 0 0 0 16px rgba(250, 240, 220, 0); } }
+.ice-dot-label { position: absolute; left: 38px; top: 12px; white-space: nowrap; color: #FAF0DC; font: 500 0.8rem/1.2 var(--font-body, sans-serif);
+  letter-spacing: 0.04em; text-shadow: 0 1px 6px #0C1830; pointer-events: none; transition: opacity 0.4s; }
+.ice-dot-top .ice-dot-label { font-family: var(--font-heading, serif); font-size: 1.05rem; font-style: italic; }
+.ice-dot-low .ice-dot-label { opacity: 0; max-width: 220px; white-space: normal; width: 200px; }
+.ice-dot-low.is-family .ice-dot-label { opacity: 0.9; }
+.ice-dot-bottom .ice-dot-label { font-family: var(--font-heading, serif); font-size: 1.05rem; }
+
+/* page heading + controls overlay */
+.ice-intro { position: absolute; left: 28px; top: 24px; max-width: 320px; color: #FAF0DC; z-index: 3; pointer-events: none; }
+.ice-intro h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); color: #FAF0DC; margin: 0.2em 0; }
+.ice-intro .eyebrow { color: #C9A5A0; }
+.ice-intro p { font-size: 0.9rem; opacity: 0.85; }
+.ice-intro { transition: opacity 0.5s; }
+.ice-stage.is-exploring .ice-intro { opacity: 0; }
+.ice-dot.label-left .ice-dot-label { left: auto; right: 38px; text-align: right; }
+.ice-dot-top .ice-dot-label, .ice-dot-top.label-left .ice-dot-label { left: 50%; right: auto; top: -10px; transform: translateX(-50%); text-align: center; }
+.ice-controls { position: absolute; right: 20px; top: 20px; display: flex; gap: 8px; z-index: 3; }
+.ice-chip { background: rgba(12, 24, 48, 0.6); color: #FAF0DC; border: 1px solid rgba(250, 240, 220, 0.4); border-radius: 999px;
+  padding: 7px 14px; font: 500 0.8rem var(--font-body, sans-serif); cursor: pointer; }
+.ice-chip:hover { background: rgba(250, 240, 220, 0.15); }
+
+/* info card */
+.ice-card { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); width: min(380px, 36vw); z-index: 4;
+  background: var(--color-bg, #FAF6EE); color: var(--color-text, #3B2A24); border-radius: 14px; padding: 28px 26px 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); animation: iceCardIn 0.5s ease; }
+.ice-card[hidden] { display: none; }
+@keyframes iceCardIn { from { opacity: 0; transform: translateY(-46%); } }
+.ice-card-kicker { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent, #6E1F2E); margin: 0 0 6px; }
+.ice-card-title { font-size: 1.6rem; margin: 0 0 10px; }
+.ice-card-text { font-size: 0.95rem; margin: 0 0 18px; }
+.ice-card-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.ice-card-btns .btn { padding: 10px 16px; font-size: 0.85rem; }
+.ice-card-close, .pf-close { position: absolute; right: 12px; top: 8px; border: 0; background: none; font-size: 1.6rem; line-height: 1;
+  color: inherit; cursor: pointer; padding: 6px; }
+
+/* pop-up portfolios */
+.pf-dialog { width: min(860px, 92vw); max-height: 86vh; border: 0; border-radius: 16px; padding: 36px 34px;
+  background: var(--color-bg, #FAF6EE); color: var(--color-text, #3B2A24); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+.pf-dialog::backdrop { background: rgba(8, 16, 34, 0.7); backdrop-filter: blur(3px); }
+.pf-dialog[open] { animation: pfIn 0.45s ease; }
+@keyframes pfIn { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+.pf-dialog h2 { margin: 0.2em 0 0.4em; }
+.pf-resume { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 22px 0; padding: 18px 0;
+  border-top: 1px solid var(--color-border, #CBBBAA); border-bottom: 1px solid var(--color-border, #CBBBAA); }
+.pf-resume h4, .pf-card h4 { margin: 0 0 6px; font-size: 1rem; }
+.pf-resume p { font-size: 0.88rem; margin: 0; }
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.pf-card { border: 1px solid var(--color-border, #CBBBAA); border-radius: 12px; padding: 16px; background: rgba(255, 255, 255, 0.5); }
+.pf-card p { font-size: 0.86rem; }
+.pf-card a { font-size: 0.85rem; font-weight: 600; }
+
+@media (max-width: 759px) {
+  .ice-intro { left: 18px; top: 16px; max-width: 60vw; }
+  .ice-intro p { display: none; }
+  .ice-controls { right: 12px; top: 14px; flex-direction: column; align-items: flex-end; }
+  .ice-card { left: 10px; right: 10px; top: auto; bottom: 10px; transform: none; width: auto; max-height: 52%; overflow: auto; padding: 22px 18px 18px; }
+  @keyframes iceCardIn { from { opacity: 0; transform: translateY(20px); } }
+  .ice-card-title { font-size: 1.3rem; }
+  .ice-dot-label { font-size: 0.72rem; }
+  .ice-dot-low .ice-dot-label { width: 140px; }
+  .pf-dialog { padding: 28px 20px; }
+  .pf-resume { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ice-caustics, .ice-dot::before, .ice-card, .pf-dialog[open] { animation: none !important; }
+}
