@@ -2,6 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-19 (branch canva-site: Hannah's Canva site)
+- index.html is now Hannah's own site built in Canva Code (home, About animation with sound, iceberg, gallery, contact), copied from her published Canva site.
+- Removed Canva-only scripts; images moved to assets/canva/; Resume, LinkedIn and email links now point to the real ones. Project links are still placeholders.
+- Old pages (about.html, iceberg.html, etc.) are still in the repo but not linked. The Claude-built version lives on branch new-layout.
+- Removed canva-test.html (Canva blocks embedding).
+
 ## 2026-12-19 (Hannah's site overview)
 - Landing: headline "Hannah Jackson Marketing Portfolio 2027", subhead "Business, Psychology, Artificial Intelligence, and French. How do they converge?", CTA "Learn about me", Resume + LinkedIn as underlined text links on one line below.
 - About animation order: Business, Psychology, Artificial Intelligence, Cultural Fluency, Creativity/Curiosity/Innovation & Strategic Thinking. Intro now swirls into the first area (Business chart). Area 5 line is a [LABEL].
