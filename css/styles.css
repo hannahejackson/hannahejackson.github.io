@@ -256,13 +256,14 @@ a.filter-btn { text-decoration: none; }
 .hero h1 { max-width: 18ch; }
 .hero .lead { margin-top: var(--space-s); }
 /* Intro animation: each piece fades up, one after another */
-.hero .eyebrow, .hero h1, .hero .lead, .hero .btn-row {
+.hero .eyebrow, .hero h1, .hero .lead, .hero .btn-row, .hero .landing-links {
   opacity: 0;
   animation: fadeUp 0.9s ease forwards;
 }
 .hero h1 { animation-delay: 0.15s; }
 .hero .lead { animation-delay: 0.35s; }
 .hero .btn-row { animation-delay: 0.55s; }
+.hero .landing-links { animation-delay: 0.7s; }
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -476,3 +477,295 @@ a.filter-btn { text-decoration: none; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* ---------- 10. ICEBERG PAGE ----------
+   Dark navy page; the image sits in a box and the dots are placed on top
+   using percentages, so they stay in the right spot at any screen size. */
+.iceberg-page { background: #0B1734; }          /* matches the image background */
+.iceberg-page .site-header { background: rgba(11, 23, 52, 0.92); border-color: rgba(246, 241, 234, 0.15); }
+.iceberg-page .nav-logo, .iceberg-page .nav-links a { color: var(--cream); }
+.iceberg-page .nav-toggle span { background: var(--cream); }
+.iceberg-wrap { padding-bottom: var(--space-l); color: var(--cream); }
+.ice-eyebrow { color: var(--dusty-rose); }
+.ice-lead { color: rgba(246, 241, 234, 0.8); }
+.iceberg { position: relative; width: min(700px, 100%); margin: var(--space-m) auto 0; }
+.iceberg img { width: 100%; height: auto; }
+.ice-point {
+  position: absolute;
+  width: 26px; height: 26px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid var(--cream);
+  background: rgba(246, 241, 234, 0.15);
+  cursor: pointer;
+  padding: 0;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+.ice-point:hover, .ice-point.is-active { background: var(--dusty-rose); }
+.ice-extra { border-style: dashed; }   /* the placeholder 3rd bottom point */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(246, 241, 234, 0.35); }
+  50%      { box-shadow: 0 0 0 10px rgba(246, 241, 234, 0); }
+}
+.ice-panel {
+  position: fixed;
+  left: 50%; bottom: 1.5rem;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 2rem));
+  background: var(--cream);
+  color: var(--espresso);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  padding: var(--space-m);
+  z-index: 50;
+}
+.ice-panel[hidden] { display: none; }
+.ice-panel .btn-row { margin-top: var(--space-s); }
+.ice-close { position: absolute; top: 0.8rem; right: 1rem; background: none; border: 0; font: inherit; color: var(--color-text-soft); cursor: pointer; }
+.iceberg-page .site-footer { background: #070F24; }
+
+/* Keep the footer at the bottom on short pages */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+
+
+/* ---------- 11. ABOUT-ME ANIMATION ---------- */
+.about-stage-wrap { padding: 0; }
+.about-stage {
+  position: relative;
+  height: calc(100vh - 72px);
+  min-height: 560px;
+  max-height: 900px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, #FFFDF9 0%, var(--cream) 55%, #EFE6DB 100%);
+  cursor: w-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.about-stage.hover-right { cursor: e-resize; }
+.about-defs { position: absolute; }
+.about-obj, .about-icon {
+  position: absolute;
+  left: 0; top: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.about-obj svg, .about-icon svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.about-icon { filter: drop-shadow(0 2px 3px rgba(11, 23, 52, 0.12)); }
+
+.about-label {
+  position: absolute;
+  left: 50%; top: 70%;
+  transform: translateX(-50%);
+  width: min(560px, 90%);
+  text-align: center;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.about-label.is-in { opacity: 1; }
+.about-label.is-in.is-changing { opacity: 0; transition-duration: 0.2s; }
+.about-name {
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  color: var(--navy);
+  margin-bottom: 0.3rem;
+}
+.about-line {
+  font: inherit;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  color: var(--color-text-soft);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--dusty-rose);
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+}
+.about-line:hover { color: var(--burgundy); }
+.about-blurb {
+  margin: 0.8rem auto 0;
+  max-width: 34rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(163, 151, 140, 0.4);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.2rem;
+  font-size: 0.95rem;
+  cursor: auto;
+}
+.about-controls { position: absolute; top: 1rem; right: 1rem; z-index: 12; }
+.about-ctl {
+  font: inherit; font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(163, 151, 140, 0.5);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  color: var(--navy);
+  cursor: pointer;
+}
+.about-arrow {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  z-index: 12;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(11, 23, 52, 0.35);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--navy);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--speed), opacity var(--speed);
+}
+.about-arrow:hover { background: #fff; }
+.about-arrow:disabled { opacity: 0.2; cursor: default; }
+.about-prev { left: 1.2rem; }
+.about-next { right: 1.2rem; }
+.about-dots {
+  position: absolute; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
+  display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; z-index: 10;
+}
+.about-dots li { width: 8px; height: 8px; border-radius: 50%; background: rgba(11, 23, 52, 0.2); transition: background var(--speed), transform var(--speed); }
+.about-dots li.is-active { background: var(--navy); transform: scale(1.3); }
+.about-cta {
+  position: absolute;
+  left: 50%; bottom: 3rem;
+  transform: translate(-50%, 12px);
+  z-index: 12;
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.about-cta.is-in { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 760px) {
+  .about-stage { height: calc(100svh - 72px); min-height: 520px; }
+  .about-label { top: 66%; }
+  .about-arrow { width: 40px; height: 40px; font-size: 1.5rem; top: auto; bottom: 1rem; transform: none; }
+  .about-cta { bottom: 4rem; }
+}
+
+/* =========================================================
+   12. ICEBERG PAGE (round 1): zoom camera, moving water, pop-up portfolios
+   ========================================================= */
+.ice-stage { position: relative; height: calc(100vh - 72px); height: calc(100svh - 72px); min-height: 520px;
+  overflow: hidden; background: #0C1830; touch-action: pan-y; }
+.ice-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.ice-cam img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.ice-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ice-wave { fill: none; stroke: rgba(250, 240, 220, 0.55); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.ice-branch { fill: none; stroke: rgba(250, 240, 220, 0.35); stroke-width: 1.2; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 4 5; transition: stroke 0.6s, opacity 0.6s; }
+.ice-branch.is-on { stroke: rgba(250, 240, 220, 0.9); stroke-dasharray: none; }
+
+/* gentle moving water: soft light ripples + drifting particles, below the waterline */
+.ice-water { position: absolute; left: -50%; right: -50%; top: 24.25%; bottom: -20%; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); }
+.ice-caustics { position: absolute; inset: -20%; opacity: 0.16; mix-blend-mode: screen;
+  background:
+    radial-gradient(ellipse 30% 6% at 20% 10%, rgba(220, 235, 255, 0.9), transparent 70%),
+    radial-gradient(ellipse 25% 5% at 70% 18%, rgba(220, 235, 255, 0.8), transparent 70%),
+    radial-gradient(ellipse 35% 7% at 45% 30%, rgba(220, 235, 255, 0.6), transparent 70%),
+    linear-gradient(180deg, rgba(120, 160, 210, 0.35), transparent 40%);
+  animation: iceRipple 14s ease-in-out infinite alternate; }
+@keyframes iceRipple { 0% { transform: translate(-3%, 0) scaleY(1); } 50% { transform: translate(2%, 1%) scaleY(1.06); } 100% { transform: translate(4%, -1%) scaleY(0.97); } }
+.ice-snow i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: rgba(250, 240, 220, 0.35);
+  animation: iceSnow linear infinite; }
+@keyframes iceSnow { from { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translate(20px, -160px); opacity: 0; } }
+
+/* points */
+.ice-dot { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; }
+.ice-dot::before { content: ""; position: absolute; left: 13px; top: 13px; width: 18px; height: 18px; border-radius: 50%;
+  background: #FAF0DC; box-shadow: 0 0 0 0 rgba(250, 240, 220, 0.6); animation: icePulse 2.6s ease-out infinite; }
+.ice-dot-low::before { width: 12px; height: 12px; left: 16px; top: 16px; opacity: 0.6; animation: none; }
+.ice-dot-low { opacity: 0.35; transition: opacity 0.5s; }
+.ice-dot-low.is-family, .ice-dot-low.is-active { opacity: 1; }
+.ice-dot-low.is-family::before { opacity: 1; animation: icePulse 2.6s ease-out infinite; }
+.ice-dot.is-active::before { background: #C9A5A0; box-shadow: 0 0 0 6px rgba(250, 240, 220, 0.25); }
+@keyframes icePulse { 0% { box-shadow: 0 0 0 0 rgba(250, 240, 220, 0.55); } 100% { box-shadow: 0 0 0 16px rgba(250, 240, 220, 0); } }
+.ice-dot-label { position: absolute; left: 38px; top: 12px; white-space: nowrap; color: #FAF0DC; font: 500 0.8rem/1.2 var(--font-body, sans-serif);
+  letter-spacing: 0.04em; text-shadow: 0 1px 6px #0C1830; pointer-events: none; transition: opacity 0.4s; }
+.ice-dot-top .ice-dot-label { font-family: var(--font-heading, serif); font-size: 1.05rem; font-style: italic; }
+.ice-dot-low .ice-dot-label { opacity: 0; max-width: 220px; white-space: normal; width: 200px; }
+.ice-dot-low.is-family .ice-dot-label { opacity: 0.9; }
+.ice-dot-bottom .ice-dot-label { font-family: var(--font-heading, serif); font-size: 1.05rem; }
+
+/* page heading + controls overlay */
+.ice-intro { position: absolute; left: 28px; top: 24px; max-width: 320px; color: #FAF0DC; z-index: 3; pointer-events: none; }
+.ice-intro h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); color: #FAF0DC; margin: 0.2em 0; }
+.ice-intro .eyebrow { color: #C9A5A0; }
+.ice-intro p { font-size: 0.9rem; opacity: 0.85; }
+.ice-intro { transition: opacity 0.5s; }
+.ice-stage.is-exploring .ice-intro { opacity: 0; }
+.ice-dot.label-left .ice-dot-label { left: auto; right: 38px; text-align: right; }
+.ice-dot-top .ice-dot-label, .ice-dot-top.label-left .ice-dot-label { left: 50%; right: auto; top: -10px; transform: translateX(-50%); text-align: center; }
+.ice-controls { position: absolute; right: 20px; top: 20px; display: flex; gap: 8px; z-index: 3; }
+.ice-chip { background: rgba(12, 24, 48, 0.6); color: #FAF0DC; border: 1px solid rgba(250, 240, 220, 0.4); border-radius: 999px;
+  padding: 7px 14px; font: 500 0.8rem var(--font-body, sans-serif); cursor: pointer; }
+.ice-chip:hover { background: rgba(250, 240, 220, 0.15); }
+
+/* info card */
+.ice-card { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); width: min(380px, 36vw); z-index: 4;
+  background: var(--color-bg, #FAF6EE); color: var(--color-text, #3B2A24); border-radius: 14px; padding: 28px 26px 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); animation: iceCardIn 0.5s ease; }
+.ice-card[hidden] { display: none; }
+@keyframes iceCardIn { from { opacity: 0; transform: translateY(-46%); } }
+.ice-card-kicker { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent, #6E1F2E); margin: 0 0 6px; }
+.ice-card-title { font-size: 1.6rem; margin: 0 0 10px; }
+.ice-card-text { font-size: 0.95rem; margin: 0 0 18px; }
+.ice-card-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.ice-card-btns .btn { padding: 10px 16px; font-size: 0.85rem; }
+.ice-card-close, .pf-close { position: absolute; right: 12px; top: 8px; border: 0; background: none; font-size: 1.6rem; line-height: 1;
+  color: inherit; cursor: pointer; padding: 6px; }
+
+/* pop-up portfolios */
+.pf-dialog { width: min(860px, 92vw); max-height: 86vh; border: 0; border-radius: 16px; padding: 36px 34px;
+  background: var(--color-bg, #FAF6EE); color: var(--color-text, #3B2A24); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+.pf-dialog::backdrop { background: rgba(8, 16, 34, 0.7); backdrop-filter: blur(3px); }
+.pf-dialog[open] { animation: pfIn 0.45s ease; }
+@keyframes pfIn { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+.pf-dialog h2 { margin: 0.2em 0 0.4em; }
+.pf-resume { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 22px 0; padding: 18px 0;
+  border-top: 1px solid var(--color-border, #CBBBAA); border-bottom: 1px solid var(--color-border, #CBBBAA); }
+.pf-resume h4, .pf-card h4 { margin: 0 0 6px; font-size: 1rem; }
+.pf-resume p { font-size: 0.88rem; margin: 0; }
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.pf-card { border: 1px solid var(--color-border, #CBBBAA); border-radius: 12px; padding: 16px; background: rgba(255, 255, 255, 0.5); }
+.pf-card p { font-size: 0.86rem; }
+.pf-card a { font-size: 0.85rem; font-weight: 600; }
+
+@media (max-width: 759px) {
+  .ice-intro { left: 18px; top: 16px; max-width: 60vw; }
+  .ice-intro p { display: none; }
+  .ice-controls { right: 12px; top: 14px; flex-direction: column; align-items: flex-end; }
+  .ice-card { left: 10px; right: 10px; top: auto; bottom: 10px; transform: none; width: auto; max-height: 52%; overflow: auto; padding: 22px 18px 18px; }
+  @keyframes iceCardIn { from { opacity: 0; transform: translateY(20px); } }
+  .ice-card-title { font-size: 1.3rem; }
+  .ice-dot-label { font-size: 0.72rem; }
+  .ice-dot-low .ice-dot-label { width: 140px; }
+  .pf-dialog { padding: 28px 20px; }
+  .pf-resume { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ice-caustics, .ice-dot::before, .ice-card, .pf-dialog[open] { animation: none !important; }
+}
+
+/* =========================================================
+   13. LANDING LINKS + GALLERY + CONNECT PAGES
+   ========================================================= */
+.landing-links { display: flex; gap: 28px; margin-top: 22px; }
+.landing-links a { color: var(--color-text); text-decoration: underline; text-underline-offset: 4px; font-weight: 500; }
+.landing-links a:hover { color: var(--color-accent); }
+a.ice-chip { text-decoration: none; display: inline-block; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; margin-top: 28px; }
+.gallery-item { border: 1px dashed var(--color-border); border-radius: 12px; padding: 18px; background: var(--color-surface); }
+.gallery-thumb { aspect-ratio: 4 / 3; border-radius: 8px; background: var(--pale-pink); display: grid; place-items: center;
+  color: var(--color-text-soft); font-size: 0.85rem; margin-bottom: 12px; text-align: center; padding: 10px; }
+.gallery-item h3 { font-size: 1.15rem; margin: 0 0 6px; }
+.gallery-item p { font-size: 0.88rem; margin: 0; }
+.connect-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }

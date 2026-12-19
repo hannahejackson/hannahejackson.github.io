@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Work | Hannah Jackson</title>
+  <meta name="description" content="Hannah Jackson's work, shown as an iceberg: marketing work above the surface, the background behind it below.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="iceberg-page">
+
+  <!-- ===== NAV (same on every page; aria-current marks the page you're on) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-logo" href="index.html">Hannah Jackson</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="iceberg.html" aria-current="page">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="journey.html">Journey</a></li>
+        <li><a href="assets/resume/Hannah-Jackson-Resume.pdf" download>Resume</a></li>
+        <li><a href="mailto:hannahejacksons@gmail.com">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="ice-main">
+    <!-- ===== ICEBERG PAGE (round 1) =====
+         Above the water = marketing. Each top point dives to 2-3 lower points
+         (how Hannah's background shapes her marketing). 3 bottom points open
+         pop-up portfolios. Text and positions are set in js/iceberg.js. -->
+    <section class="ice-stage" id="iceStage" aria-label="Interactive iceberg">
+      <div class="ice-cam" id="iceCam">
+        <img src="assets/images/iceberg.jpg" alt="Iceberg illustration: three peaks above the waterline and a much larger mass below" width="1400" height="2000">
+        <div class="ice-water" aria-hidden="true"><div class="ice-caustics"></div><div class="ice-snow" id="iceSnow"></div></div>
+        <svg class="ice-lines" id="iceLines" viewBox="0 0 1400 2000" preserveAspectRatio="none" aria-hidden="true">
+          <path id="iceWave" class="ice-wave" d=""/>
+        </svg>
+      </div>
+      <div class="ice-intro">
+        <p class="eyebrow">[EYEBROW]</p>
+        <h1>[PAGE HEADING]</h1>
+        <p>[ONE LINE: tell visitors to click a peak, then dive below]</p>
+      </div>
+      <div class="ice-controls">
+        <button class="ice-chip" id="iceSurfaceBtn" type="button">Surface</button>
+        <button class="ice-chip" id="iceWholeBtn" type="button">Whole iceberg</button>
+        <!-- Gallery: real examples, mock-ups, client-facing materials -->
+        <a class="ice-chip" href="gallery.html">Gallery</a>
+        <a class="ice-chip" href="connect.html">Let's connect →</a>
+      </div>
+      <aside class="ice-card" id="icePanel" hidden aria-live="polite">
+        <button class="ice-card-close" id="icePanelClose" type="button" aria-label="Close">×</button>
+        <p class="ice-card-kicker" id="icePanelKicker"></p>
+        <h2 class="ice-card-title" id="icePanelTitle"></h2>
+        <p class="ice-card-text" id="icePanelText"></p>
+        <div class="ice-card-btns" id="icePanelBtns"></div>
+      </aside>
+    </section>
+
+    <dialog class="pf-dialog" id="pf-psych" aria-labelledby="pf-psych-t">
+      <button class="pf-close" type="button" aria-label="Close">×</button>
+      <p class="eyebrow">Below the surface · Portfolio</p>
+      <h2 id="pf-psych-t">Psychology</h2>
+      <p class="pf-summary">[SUMMARY: 2–3 sentences on this part of your background and how it shapes the way you approach marketing and research]</p>
+      <div class="pf-resume">
+        <div><h4>[HEADING: e.g. Coursework]</h4><p>[LIST: relevant classes]</p></div>
+        <div><h4>[HEADING: e.g. Skills]</h4><p>[LIST: skills from this area]</p></div>
+        <div><h4>[HEADING: e.g. Experience]</h4><p>[LIST: related roles or activities]</p></div>
+      </div>
+      <h3 class="pf-projects-h">Projects</h3>
+      <div class="pf-grid">
+          <article class="pf-card">
+            <h4>[PROJECT 1 TITLE, e.g. Stress &amp; sleep study]</h4>
+            <p>[SUMMARY: 1–2 sentences: the question, what you did, the result, and how it makes you a better marketer/researcher]</p>
+            <a href="#" target="_blank" rel="noopener">[LINK] Open project ↗</a>
+          </article>
+          <article class="pf-card">
+            <h4>[PROJECT 2 TITLE, e.g. Personality type &amp; language learning paper]</h4>
+            <p>[SUMMARY: 1–2 sentences: the question, what you did, the result, and how it makes you a better marketer/researcher]</p>
+            <a href="#" target="_blank" rel="noopener">[LINK] Open project ↗</a>
+          </article>
+          <article class="pf-card">
+            <h4>[PROJECT 3 TITLE]</h4>
+            <p>[SUMMARY: 1–2 sentences: the question, what you did, the result, and how it makes you a better marketer/researcher]</p>
+            <a href="#" target="_blank" rel="noopener">[LINK] Open project ↗</a>
+          </article>
+      </div>
+    </dialog>
+
+    <dialog class="pf-dialog" id="pf-french" aria-labelledby="pf-french-t">
+      <button class="pf-close" type="button" aria-label="Close">×</button>
+      <p class="eyebrow">Below the surface · Portfolio</p>
+      <h2 id="pf-french-t">French</h2>
+      <p class="pf-summary">[SUMMARY: 2–3 sentences on this part of your background and how it shapes the way you approach marketing and research]</p>
+      <div class="pf-resume">
+        <div><h4>[HEADING: e.g. Coursework]</h4><p>[LIST: relevant classes]</p></div>
+        <div><h4>[HEADING: e.g. Skills]</h4><p>[LIST: skills from this area]</p></div>
+        <div><h4>[HEADING: e.g. Experience]</h4><p>[LIST: related roles or activities]</p></div>
+      </div>
+      <h3 class="pf-projects-h">Projects</h3>
+      <div class="pf-grid">
+          <article class="pf-card">
+            <h4>[PROJECT 1 TITLE, e.g. French localisation]</h4>
+            <p>[SUMMARY: 1–2 sentences: the question, what you did, the result, and how it makes you a better marketer/researcher]</p>
+            <a href="#" target="_blank" rel="noopener">[LINK] Open project ↗</a>
+          </article>
+          <article class="pf-card">
+            <h4>[PROJECT 2 TITLE, e.g. Terre Ugo bilingual telephone guide]</h4>
+            <p>[SUMMARY: 1–2 sentences: the question, what you did, the result, and how it makes you a better marketer/researcher]</p>
+            <a href="#" target="_blank" rel="noopener">[LINK] Open project ↗</a>
+          </article>
+          <article class="pf-card">
+            <h4>[PROJECT 3 TITLE]</h4>
+            <p>[SUMMARY: 1–2 sentences: the question, what you did, the result, and how it makes you a better marketer/researcher]</p>
+            <a href="#" target="_blank" rel="noopener">[LINK] Open project ↗</a>
+          </article>
+      </div>
+    </dialog>
+
+    <dialog class="pf-dialog" id="pf-ai" aria-labelledby="pf-ai-t">
+      <button class="pf-close" type="button" aria-label="Close">×</button>
+      <p class="eyebrow">Below the surface · Portfolio</p>
+      <h2 id="pf-ai-t">AI &amp; Technology</h2>
+      <p class="pf-summary">[SUMMARY: 2–3 sentences on this part of your background and how it shapes the way you approach marketing and research]</p>
+      <div class="pf-resume">
+        <div><h4>[HEADING: e.g. Coursework]</h4><p>[LIST: relevant classes]</p></div>
+        <div><h4>[HEADING: e.g. Skills]</h4><p>[LIST: skills from this area]</p></div>
+        <div><h4>[HEADING: e.g. Experience]</h4><p>[LIST: related roles or activities]</p></div>
+      </div>
+      <h3 class="pf-projects-h">Projects</h3>
+      <div class="pf-grid">
+          <article class="pf-card">
+            <h4>[PROJECT 1 TITLE, e.g. Piano tutor (Gemini notebook)]</h4>
+            <p>[SUMMARY: 1–2 sentences: the question, what you did, the result, and how it makes you a better marketer/researcher]</p>
+            <a href="#" target="_blank" rel="noopener">[LINK] Open project ↗</a>
+          </article>
+          <article class="pf-card">
+            <h4>[PROJECT 2 TITLE, e.g. This website]</h4>
+            <p>[SUMMARY: 1–2 sentences: the question, what you did, the result, and how it makes you a better marketer/researcher]</p>
+            <a href="#" target="_blank" rel="noopener">[LINK] Open project ↗</a>
+          </article>
+          <article class="pf-card">
+            <h4>[PROJECT 3 TITLE]</h4>
+            <p>[SUMMARY: 1–2 sentences: the question, what you did, the result, and how it makes you a better marketer/researcher]</p>
+            <a href="#" target="_blank" rel="noopener">[LINK] Open project ↗</a>
+          </article>
+      </div>
+    </dialog>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Hannah Jackson</span>
+      <span><a href="mailto:hannahejacksons@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/hannah-jackson325" target="_blank" rel="noopener">LinkedIn</a> · <a href="assets/resume/Hannah-Jackson-Resume.pdf" download>Resume</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/iceberg.js"></script>
+</body>
+</html>

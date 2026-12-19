@@ -2,6 +2,56 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-19 (canva-site: Poppins)
+- All fonts changed to Poppins (was DM Serif Display headings + Inter body). Sounds unlock on first click for Safari/iPhone.
+
+## 2026-12-19 (canva-site: Hannah's chosen sounds)
+- Added 6 sound files in assets/sounds/ and hooked them in: About intro = strings + harp; paper sculpture unfold = harp glissando; "See my work" (arriving at iceberg) = swell to light; opening a bottom portfolio = shimmering tremolo; coming back up = building pulse; Let's connect page = pulsing strings (fades after 3.5s).
+- Step-between-areas and dive sounds unchanged (still the original code sounds) until Hannah picks.
+- All sounds respect the sound on/off button. Sound player is the first <script> in index.html (HJS).
+
+## 2026-12-19 (branch canva-site: Hannah's Canva site)
+- index.html is now Hannah's own site built in Canva Code (home, About animation with sound, iceberg, gallery, contact), copied from her published Canva site.
+- Removed Canva-only scripts; images moved to assets/canva/; Resume, LinkedIn and email links now point to the real ones. Project links are still placeholders.
+- Old pages (about.html, iceberg.html, etc.) are still in the repo but not linked. The Claude-built version lives on branch new-layout.
+- Removed canva-test.html (Canva blocks embedding).
+
+## 2026-12-19 (Hannah's site overview)
+- Landing: headline "Hannah Jackson Marketing Portfolio 2027", subhead "Business, Psychology, Artificial Intelligence, and French. How do they converge?", CTA "Learn about me", Resume + LinkedIn as underlined text links on one line below.
+- About animation order: Business, Psychology, Artificial Intelligence, Cultural Fluency, Creativity/Curiosity/Innovation & Strategic Thinking. Intro now swirls into the first area (Business chart). Area 5 line is a [LABEL].
+- Iceberg: certifications + achievements go inside Work Experience; bottom of iceberg marked TBD; Gallery + Let's connect buttons in the corner.
+- New gallery.html (placeholder grid) and connect.html (final page: Let's connect + View more of my work).
+
+## 2026-12-19 (Iceberg page, round 1)
+- Iceberg page rebuilt as a full-screen interactive scene. Above the water = marketing: 3 peaks (Work Experience, Marketing Projects, Personal Brand & Content; general picks from the Cox portfolio slides).
+- Each peak connects to 2-3 lower points at different depths (labels for now). "Dive below the surface" zooms the camera down into the water; "Go deeper" continues; "Back to the surface" returns.
+- 3 bottom points (Psychology, French, AI & Technology) open pop-up portfolios: summary, resume-style columns, project cards with links that open in a new tab (all fillers).
+- Gentle moving water (waving waterline, soft light ripples, drifting particles). Same animation on phones (info card becomes a bottom sheet; swipe moves between peaks).
+- Placeholder dive sound until Hannah picks one. Text and positions live in js/iceberg.js.
+
+## 2026-12-19 (About animation, round 1)
+- About page is now an interactive animation: 5 areas (Psychology, Business/Marketing/Analytics, Technology, Cultural Fluency, Creative Strategy) with center objects, floating icons, and the other 4 orbiting behind.
+- 5-second intro on first visit only (everything swirls into the brain, with a code-made whoosh). Replay with about.html?intro=1.
+- Click right side = next, left side = back; arrow buttons, swipe on phones, keyboard arrows. "See my work" appears 1s after the last area.
+- Area 5 center is a code-drawn origami sculpture that folds from a flat sheet into a star.
+- Blurbs are [BLURB] labels. Sound on/off button. New sound-test.html (not in nav) to compare 4 whoosh options.
+- Settings (intro length, sound, speeds) are at the top of js/about.js.
+- Why: Hannah's About-me animation spec; first round for her feedback.
+
+## 2026-12-19 (new layout)
+- Homepage is now a focused landing page: headline, subhead, "CTA button" (goes to About), Resume, LinkedIn.
+- New iceberg.html (Work in the nav): Hannah's iceberg image with clickable points, outline panels with [LABELS], and the animation directions in code comments. Old homepage sections are in Git history if needed.
+- Contact in the nav now opens an email. Added footer-at-bottom fix.
+- Why: Hannah's new site layout (landing -> About animation -> iceberg).
+
+## 2026-12-19
+- Added resume PDF (no phone number) and real email + LinkedIn links on every page.
+- Updated About: GPA 3.86, full tools list, certifications, languages, interests (from updated resume).
+- Journey timeline: added Runway (Growth Intern), SMU Style Digital Media Coordinator, Hoops and High-Fives dates.
+- Why: Day 2 of the build plan, plus facts from the new resume.
+- Replaced all drafted copy with [LABELS] that describe what goes in each spot. Kept only real facts (resume, project names, dates).
+- Why: Hannah wants to write her own copy instead of editing guesses.
+
 ## 2026-12-18
 - Added version 1 starter kit: Home, Work, About, Journey, 3 case-study pages, and a case-study template.
 - Why: get a working skeleton live fast, then fill in content and customize.
