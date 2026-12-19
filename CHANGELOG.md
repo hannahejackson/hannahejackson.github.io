@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-19 (canva-site: Poppins)
+- All fonts changed to Poppins (was DM Serif Display headings + Inter body). Sounds unlock on first click for Safari/iPhone.
+
 ## 2026-12-19 (canva-site: Hannah's chosen sounds)
 - Added 6 sound files in assets/sounds/ and hooked them in: About intro = strings + harp; paper sculpture unfold = harp glissando; "See my work" (arriving at iceberg) = swell to light; opening a bottom portfolio = shimmering tremolo; coming back up = building pulse; Let's connect page = pulsing strings (fades after 3.5s).
 - Step-between-areas and dive sounds unchanged (still the original code sounds) until Hannah picks.
