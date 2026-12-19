@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Work | Hannah Jackson</title>
+  <meta name="description" content="Hannah Jackson's work, shown as an iceberg: marketing work above the surface, the background behind it below.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="iceberg-page">
+
+  <!-- ===== NAV (same on every page; aria-current marks the page you're on) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-logo" href="index.html">Hannah Jackson</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="iceberg.html" aria-current="page">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="journey.html">Journey</a></li>
+        <li><a href="assets/resume/Hannah-Jackson-Resume.pdf" download>Resume</a></li>
+        <li><a href="mailto:hannahejacksons@gmail.com">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== ICEBERG PAGE: OUTLINE =====
+         ANIMATION DIRECTIONS (from Hannah):
+         - Points ABOVE the surface work like a timeline/journey moving LEFT to RIGHT.
+           Clicking a top point (or "Next") moves you to the next one.
+         - Each top point has an option to DIVE: the animation moves you down to its
+           connected lower point to show how your background gives a unique perspective.
+         - 3 separate points at the BOTTOM open individual portfolios:
+           Psychology, French, AI/Technology.
+         STILL TO DECIDE: which 3 top points (and their order), the 3rd bottom dot,
+         the camera movement (glide/zoom), phone layout, any water effects. -->
+    <section class="iceberg-wrap">
+      <div class="container">
+        <p class="eyebrow ice-eyebrow">[EYEBROW]</p>
+        <h1 class="ice-title">[PAGE HEADING]</h1>
+        <p class="lead ice-lead">[PAGE INTRO: one line telling visitors to click the points]</p>
+      </div>
+      <div class="iceberg">
+        <img src="assets/images/iceberg.jpg" alt="Iceberg illustration: three peaks above the waterline and a much larger mass below" width="1400" height="2000">
+        <!-- TOP POINT 1 (above the surface) -->
+        <button class="ice-point ice-top" style="left:29.2%;top:13.0%" data-panel="top1" aria-label="[TOP POINT 1 TITLE]"></button>
+        <button class="ice-point ice-low" style="left:31.3%;top:39.6%" data-panel="low1" aria-label="[LOWER POINT 1 TITLE]"></button>
+        <!-- TOP POINT 2 (above the surface) -->
+        <button class="ice-point ice-top" style="left:48.2%;top:8.8%" data-panel="top2" aria-label="[TOP POINT 2 TITLE]"></button>
+        <button class="ice-point ice-low" style="left:48.2%;top:49.15%" data-panel="low2" aria-label="[LOWER POINT 2 TITLE]"></button>
+        <!-- TOP POINT 3 (above the surface) -->
+        <button class="ice-point ice-top" style="left:67.9%;top:14.65%" data-panel="top3" aria-label="[TOP POINT 3 TITLE]"></button>
+        <button class="ice-point ice-low" style="left:68.2%;top:40.6%" data-panel="low3" aria-label="[LOWER POINT 3 TITLE]"></button>
+        <!-- BOTTOM POINTS (not connected): individual portfolios -->
+        <a class="ice-point ice-bottom" style="left:39.8%;top:69.9%" href="#" aria-label="Psychology portfolio"></a>
+        <a class="ice-point ice-bottom" style="left:57.2%;top:75.7%" href="#" aria-label="French portfolio"></a>
+        <!-- 3rd bottom point is NOT in the image (it has 2). Position is a placeholder: confirm with Hannah. -->
+        <a class="ice-point ice-bottom ice-extra" style="left:48.5%;top:86%" href="#" aria-label="AI and technology portfolio"></a>
+      </div>
+      <div class="ice-panel" id="top1" hidden>
+        <h3>[TOP POINT 1: title of a marketing project or experience]</h3>
+        <p>[TEXT: 1–2 sentences on what you did and the result. Link to the full case study.]</p>
+        <div class="btn-row">
+          <button class="btn btn-primary ice-go" data-panel="low1" type="button">Go below the surface ↓</button>
+          <button class="btn btn-secondary ice-go" data-panel="top2" type="button">Next →</button>
+        </div>
+        <button class="ice-close" type="button">Close</button>
+      </div>
+      <div class="ice-panel" id="low1" hidden>
+        <h3>[LOWER POINT 1: the background behind top point 1]</h3>
+        <p>[TEXT: 1–2 sentences on how this part of your background gave you a unique perspective on top point {n}.]</p>
+        <div class="btn-row"><button class="btn btn-secondary ice-go" data-panel="top1" type="button">↑ Back to the surface</button></div>
+        <button class="ice-close" type="button">Close</button>
+      </div>
+      <div class="ice-panel" id="top2" hidden>
+        <h3>[TOP POINT 2: title of a marketing project or experience]</h3>
+        <p>[TEXT: 1–2 sentences on what you did and the result. Link to the full case study.]</p>
+        <div class="btn-row">
+          <button class="btn btn-primary ice-go" data-panel="low2" type="button">Go below the surface ↓</button>
+          <button class="btn btn-secondary ice-go" data-panel="top3" type="button">Next →</button>
+        </div>
+        <button class="ice-close" type="button">Close</button>
+      </div>
+      <div class="ice-panel" id="low2" hidden>
+        <h3>[LOWER POINT 2: the background behind top point 2]</h3>
+        <p>[TEXT: 1–2 sentences on how this part of your background gave you a unique perspective on top point {n}.]</p>
+        <div class="btn-row"><button class="btn btn-secondary ice-go" data-panel="top2" type="button">↑ Back to the surface</button></div>
+        <button class="ice-close" type="button">Close</button>
+      </div>
+      <div class="ice-panel" id="top3" hidden>
+        <h3>[TOP POINT 3: title of a marketing project or experience]</h3>
+        <p>[TEXT: 1–2 sentences on what you did and the result. Link to the full case study.]</p>
+        <div class="btn-row">
+          <button class="btn btn-primary ice-go" data-panel="low3" type="button">Go below the surface ↓</button>
+          
+        </div>
+        <button class="ice-close" type="button">Close</button>
+      </div>
+      <div class="ice-panel" id="low3" hidden>
+        <h3>[LOWER POINT 3: the background behind top point 3]</h3>
+        <p>[TEXT: 1–2 sentences on how this part of your background gave you a unique perspective on top point {n}.]</p>
+        <div class="btn-row"><button class="btn btn-secondary ice-go" data-panel="top3" type="button">↑ Back to the surface</button></div>
+        <button class="ice-close" type="button">Close</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Hannah Jackson</span>
+      <span><a href="mailto:hannahejacksons@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/hannah-jackson325" target="_blank" rel="noopener">LinkedIn</a> · <a href="assets/resume/Hannah-Jackson-Resume.pdf" download>Resume</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

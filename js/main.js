@@ -71,3 +71,20 @@ if (nodes.length && location.hash) {
   const id = location.hash.slice(1);
   if (document.getElementById(id)?.classList.contains('mind-panel')) openPanel(id);
 }
+
+/* ---------- 5. ICEBERG PAGE (outline version) ----------
+   Clicking a point opens its panel. "Go below the surface" scrolls down to the
+   connected lower point and opens its panel. The final glide/dive animation
+   will replace this once the design is decided. */
+const icePanels = document.querySelectorAll('.ice-panel');
+function openIce(id) {
+  icePanels.forEach(p => { p.hidden = p.id !== id; });
+  document.querySelectorAll('.ice-point[data-panel]').forEach(pt => {
+    pt.classList.toggle('is-active', pt.dataset.panel === id);
+    if (pt.dataset.panel === id) pt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+document.querySelectorAll('.ice-point[data-panel], .ice-go').forEach(el =>
+  el.addEventListener('click', () => openIce(el.dataset.panel)));
+document.querySelectorAll('.ice-close').forEach(b =>
+  b.addEventListener('click', () => openIce(null)));

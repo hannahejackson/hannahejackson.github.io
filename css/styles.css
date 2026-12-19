@@ -476,3 +476,54 @@ a.filter-btn { text-decoration: none; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* ---------- 10. ICEBERG PAGE ----------
+   Dark navy page; the image sits in a box and the dots are placed on top
+   using percentages, so they stay in the right spot at any screen size. */
+.iceberg-page { background: #0B1734; }          /* matches the image background */
+.iceberg-page .site-header { background: rgba(11, 23, 52, 0.92); border-color: rgba(246, 241, 234, 0.15); }
+.iceberg-page .nav-logo, .iceberg-page .nav-links a { color: var(--cream); }
+.iceberg-page .nav-toggle span { background: var(--cream); }
+.iceberg-wrap { padding-bottom: var(--space-l); color: var(--cream); }
+.ice-eyebrow { color: var(--dusty-rose); }
+.ice-lead { color: rgba(246, 241, 234, 0.8); }
+.iceberg { position: relative; width: min(700px, 100%); margin: var(--space-m) auto 0; }
+.iceberg img { width: 100%; height: auto; }
+.ice-point {
+  position: absolute;
+  width: 26px; height: 26px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid var(--cream);
+  background: rgba(246, 241, 234, 0.15);
+  cursor: pointer;
+  padding: 0;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+.ice-point:hover, .ice-point.is-active { background: var(--dusty-rose); }
+.ice-extra { border-style: dashed; }   /* the placeholder 3rd bottom point */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(246, 241, 234, 0.35); }
+  50%      { box-shadow: 0 0 0 10px rgba(246, 241, 234, 0); }
+}
+.ice-panel {
+  position: fixed;
+  left: 50%; bottom: 1.5rem;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 2rem));
+  background: var(--cream);
+  color: var(--espresso);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  padding: var(--space-m);
+  z-index: 50;
+}
+.ice-panel[hidden] { display: none; }
+.ice-panel .btn-row { margin-top: var(--space-s); }
+.ice-close { position: absolute; top: 0.8rem; right: 1rem; background: none; border: 0; font: inherit; color: var(--color-text-soft); cursor: pointer; }
+.iceberg-page .site-footer { background: #070F24; }
+
+/* Keep the footer at the bottom on short pages */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
