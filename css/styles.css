@@ -1,0 +1,478 @@
+/* =========================================================
+   styles.css — every page uses this one file.
+   HOW IT'S ORGANIZED (top to bottom):
+   1. Colors + fonts (CSS variables)  <- change your look here
+   2. Base styles (the whole page)
+   3. Nav bar
+   4. Buttons, tags, cards (reused pieces)
+   5. Page sections (hero, featured work, timeline, etc.)
+   6. About animation
+   7. Scroll fade-in animations
+   8. Mobile (small screens)
+   9. Reduced motion (people who turn animations off)
+   ========================================================= */
+
+
+/* ---------- 1. COLORS + FONTS ----------
+   A "CSS variable" is a named value. Set it once here, use it everywhere
+   with var(--name). To swap a color, change ONE line below.
+   All 10 of your colors are saved, even the ones not in use yet. */
+:root {
+  /* Your full color library */
+  --cream:       #F6F1EA;
+  --white:       #FFFFFF;
+  --pale-pink:   #F3E3E1;
+  --dusty-rose:  #C99A9A;
+  --rose:        #B5707A;
+  --burgundy:    #6E1F2F;
+  --taupe:       #A3978C;
+  --espresso:    #3B2A24;
+  --navy:        #1F2A44;
+  --forest:      #2F4A3A;
+
+  /* JOBS each color does. To restyle the site, point a job at a different color.
+     Options we discussed:
+     background: cream / white / pale-pink
+     text:       espresso / navy
+     accent:     burgundy / forest / navy
+     highlight:  dusty-rose / rose / pale-pink
+     border:     taupe */
+  --color-bg:        var(--cream);
+  --color-surface:   var(--white);      /* cards */
+  --color-bg-deep:   var(--pale-pink);  /* "below the surface" sections */
+  --color-text:      var(--espresso);
+  --color-text-soft: #6B5B53;           /* quieter text (a lighter espresso) */
+  --color-accent:    var(--burgundy);   /* buttons, links */
+  --color-highlight: var(--dusty-rose); /* hovers, active filters */
+  --color-border:    var(--taupe);
+
+  /* Fonts (free, from Google Fonts; loaded in each page's <head>) */
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Spacing + shape, so everything feels consistent */
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 2rem;
+  --space-l: 4rem;
+  --space-xl: 7rem;
+  --radius: 12px;
+  --max-width: 1100px;
+  --shadow: 0 6px 24px rgba(59, 42, 36, 0.08);
+  --speed: 0.3s;  /* how fast hover effects happen */
+}
+
+
+/* ---------- 2. BASE STYLES ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 var(--space-s);
+}
+h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); }  /* clamp = grows with screen size */
+h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+h3 { font-size: 1.5rem; }
+
+p { margin: 0 0 var(--space-s); }
+a { color: var(--color-accent); }
+img { max-width: 100%; display: block; }
+
+/* Keeps content from stretching too wide on big screens */
+.container {
+  width: min(var(--max-width), 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+section { padding: var(--space-xl) 0; }
+
+.eyebrow {  /* small label above a heading */
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.lead { font-size: 1.2rem; color: var(--color-text-soft); max-width: 40rem; }
+
+/* Visible outline when someone uses the keyboard (Tab key) */
+:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 3px; }
+
+
+/* ---------- 3. NAV BAR ---------- */
+.site-header {
+  position: sticky;   /* stays at the top while scrolling */
+  top: 0;
+  z-index: 100;
+  background: rgba(246, 241, 234, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(163, 151, 140, 0.3);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.nav-logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: var(--space-m);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--speed);
+}
+.nav-links a:hover { border-color: var(--color-highlight); }
+/* The page you're on gets underlined (set with aria-current="page" in the HTML) */
+.nav-links a[aria-current="page"] { border-color: var(--color-accent); font-weight: 600; }
+
+.nav-toggle {  /* the menu icon, hidden on big screens */
+  display: none;
+  background: none;
+  border: 0;
+  padding: var(--space-xs);
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin: 5px 0;
+  background: var(--color-text);
+  transition: transform var(--speed), opacity var(--speed);
+}
+
+
+/* ---------- 4. BUTTONS, TAGS, CARDS ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 2px solid var(--color-accent);
+  transition: background var(--speed), color var(--speed), transform var(--speed);
+}
+.btn-primary { background: var(--color-accent); color: var(--white); }
+.btn-primary:hover { background: transparent; color: var(--color-accent); }
+.btn-secondary { background: transparent; color: var(--color-accent); }
+.btn-secondary:hover { background: var(--color-accent); color: var(--white); }
+.btn:hover { transform: translateY(-2px); }
+.btn-row { display: flex; gap: var(--space-s); flex-wrap: wrap; margin-top: var(--space-m); }
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--pale-pink);
+  color: var(--burgundy);
+  margin: 0 0.3rem 0.3rem 0;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-m);
+  margin-top: var(--space-m);
+}
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--speed), box-shadow var(--speed);
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 14px 34px rgba(59, 42, 36, 0.14); }
+.card-image {
+  aspect-ratio: 16 / 10;
+  background: var(--pale-pink);   /* shows until you add a real image */
+  object-fit: cover;
+  width: 100%;
+}
+.card-body { padding: var(--space-m); }
+.card-body h3 { margin-bottom: var(--space-xs); }
+.card-link { font-weight: 600; color: var(--color-accent); font-size: 0.9rem; }
+
+/* Filter buttons (Work page) */
+.filters { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-m); }
+.filter-btn {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background var(--speed), border-color var(--speed);
+}
+.filter-btn:hover { border-color: var(--color-highlight); }
+a.filter-btn { text-decoration: none; }
+.filter-btn.is-active { background: var(--color-accent); border-color: var(--color-accent); color: var(--white); }
+.card.is-hidden { display: none; }
+
+
+/* ---------- 5. PAGE SECTIONS ---------- */
+
+/* Hero (top of homepage) */
+.hero { padding: var(--space-xl) 0 var(--space-l); }
+.hero h1 { max-width: 18ch; }
+.hero .lead { margin-top: var(--space-s); }
+/* Intro animation: each piece fades up, one after another */
+.hero .eyebrow, .hero h1, .hero .lead, .hero .btn-row {
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards;
+}
+.hero h1 { animation-delay: 0.15s; }
+.hero .lead { animation-delay: 0.35s; }
+.hero .btn-row { animation-delay: 0.55s; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* "How to read this site" note */
+.surface-note {
+  border-left: 3px solid var(--color-highlight);
+  padding-left: var(--space-s);
+  color: var(--color-text-soft);
+  max-width: 42rem;
+}
+
+/* The waterline: divider between "surface" and "below the surface" */
+.waterline {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-highlight), transparent);
+  border: 0;
+  margin: 0;
+}
+.below-surface { background: var(--color-bg-deep); }
+
+/* "What I bring" strip */
+.bring-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-m);
+  margin-top: var(--space-m);
+}
+.bring-item h3 { font-size: 1.3rem; color: var(--color-accent); }
+
+/* Timeline (Journey page) */
+.timeline {
+  list-style: none;
+  margin: var(--space-l) 0 0;
+  padding: 0 0 0 var(--space-m);
+  border-left: 2px solid var(--color-highlight);
+}
+.timeline-item { position: relative; margin-bottom: var(--space-m); }
+.timeline-item::before {  /* the dot on the line */
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-m) - 8px);
+  top: 0.45rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  transition: background var(--speed);
+}
+.timeline-item:hover::before, .timeline-item[open]::before { background: var(--color-accent); }
+.timeline-date { font-size: 0.85rem; font-weight: 600; color: var(--color-accent); }
+.timeline-item summary { cursor: pointer; list-style: none; }
+.timeline-item summary::-webkit-details-marker { display: none; }
+.timeline-item summary h3 { margin: 0.2rem 0 0; display: inline; }
+.timeline-item summary::after { content: "  +"; color: var(--color-accent); font-weight: 600; }
+.timeline-item[open] summary::after { content: "  –"; }
+.timeline-item .timeline-detail { padding-top: var(--space-xs); color: var(--color-text-soft); max-width: 40rem; }
+
+/* Case study pages */
+.case-hero { padding-bottom: var(--space-m); }
+.case-section { padding: var(--space-l) 0; border-top: 1px solid rgba(163, 151, 140, 0.3); }
+.case-section h2 { font-size: 2rem; }
+.case-nav {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-l) 0;
+  border-top: 1px solid rgba(163, 151, 140, 0.3);
+  font-weight: 600;
+}
+.role-line { font-style: italic; color: var(--color-accent); }
+
+/* Placeholder boxes: delete each one once you add real content */
+.placeholder {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-m);
+  color: var(--color-text-soft);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+.site-footer {
+  padding: var(--space-l) 0;
+  background: var(--espresso);
+  color: var(--cream);
+  font-size: 0.9rem;
+}
+.site-footer a { color: var(--pale-pink); }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-s); }
+
+
+/* ---------- 6. ABOUT ANIMATION (simple version) ----------
+   Four areas sit around a center. Lines "draw" in, the areas pop in
+   one by one. Clicking an area shows its panel below. */
+.mind-map {
+  position: relative;
+  width: min(560px, 100%);
+  aspect-ratio: 1 / 1;
+  margin: var(--space-m) auto;
+}
+.mind-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mind-map line {
+  stroke: var(--color-highlight);
+  stroke-width: 0.6;
+  stroke-dasharray: 60;      /* these two lines make the "drawing" effect */
+  stroke-dashoffset: 60;
+  animation: draw 1.2s ease forwards 0.3s;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.mind-center, .mind-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.mind-center {
+  left: 50%; top: 50%;
+  width: 34%; aspect-ratio: 1;
+  background: var(--color-accent);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  font-weight: 600;
+}
+.mind-node {
+  width: 30%; aspect-ratio: 1;
+  background: var(--color-surface);
+  border: 2px solid var(--color-highlight);
+  font: inherit;
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  padding: 0.5rem;
+  opacity: 0;
+  animation: popIn 0.6s ease forwards;
+  transition: border-color var(--speed), box-shadow var(--speed);
+}
+.mind-node:hover, .mind-node[aria-expanded="true"] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 6px rgba(201, 154, 154, 0.25);
+}
+/* Positions + the order they appear */
+.node-psych   { left: 50%; top: 14%; animation-delay: 0.9s; }
+.node-culture { left: 86%; top: 50%; animation-delay: 1.1s; }
+.node-business{ left: 50%; top: 86%; animation-delay: 1.3s; }
+.node-creative{ left: 14%; top: 50%; animation-delay: 1.5s; }
+@keyframes popIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.mind-panel {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-m);
+  max-width: 44rem;
+  margin: 0 auto;
+}
+.mind-panel[hidden] { display: none; }
+
+
+/* ---------- 7. SCROLL FADE-IN ----------
+   Add class="reveal" to anything. JavaScript adds "is-visible"
+   when it scrolls into view, and it fades + slides up. */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+
+/* ---------- 8. MOBILE (screens narrower than 760px) ---------- */
+@media (max-width: 760px) {
+  section { padding: var(--space-l) 0; }
+  .nav-toggle { display: block; }
+  .nav-links {
+    position: absolute;
+    top: 72px; left: 0; right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--color-bg);
+    border-bottom: 1px solid rgba(163, 151, 140, 0.3);
+    display: none;               /* hidden until the menu icon is tapped */
+  }
+  .nav-links.is-open { display: flex; }
+  .nav-links a { display: block; padding: var(--space-s) 1.25rem; border: 0; }
+  /* Menu icon turns into an X when open */
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+
+
+/* ---------- 9. REDUCED MOTION ----------
+   If someone has "reduce motion" turned on in their device settings,
+   everything shows instantly with no movement. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

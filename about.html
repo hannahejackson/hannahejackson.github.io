@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Hannah Jackson</title>
+  <meta name="description" content="About Hannah Jackson: psychology, culture and French, business and analytics, intuition and creativity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== NAV (same on every page; aria-current marks the page you're on) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-logo" href="index.html">Hannah Jackson</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="journey.html">Journey</a></li>
+        <li><a href="assets/resume/Hannah-Jackson-Resume.pdf" download>Resume</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:0">
+      <div class="container">
+        <p class="eyebrow">About me</p>
+        <h1>[Headline about what makes you different]</h1>
+        <p class="lead">[2-3 sentences: psychology gives you a sharper read on consumers; you combine data with intuition, culture, and creativity. Let your personality show.]</p>
+      </div>
+    </section>
+
+    <!-- ===== THE ANIMATION (simple version) =====
+         Click an area to open its panel. V2 SLOT: richer illustrated version. -->
+    <section>
+      <div class="container">
+        <p class="eyebrow" style="text-align:center">Click an area to explore</p>
+        <div class="mind-map">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <line x1="50" y1="50" x2="50" y2="14"/>
+            <line x1="50" y1="50" x2="86" y2="50"/>
+            <line x1="50" y1="50" x2="50" y2="86"/>
+            <line x1="50" y1="50" x2="14" y2="50"/>
+          </svg>
+          <div class="mind-center">Human insight</div>
+          <button class="mind-node node-psych" data-panel="psych" aria-expanded="false">Psychology</button>
+          <button class="mind-node node-culture" data-panel="culture" aria-expanded="false">Culture &amp; French</button>
+          <button class="mind-node node-business" data-panel="business" aria-expanded="false">Business &amp; Analytics</button>
+          <button class="mind-node node-creative" data-panel="creative" aria-expanded="false">Intuition &amp; Creativity</button>
+        </div>
+
+        <div class="mind-panel" id="psych" hidden>
+          <h3>Psychology: the brain, statistics, and people</h3>
+          <p>[Why this matters for consumer insights.]</p>
+          <p><strong>See it in:</strong> stress and sleep study, emotional intelligence project, research methods portfolio, relationships guidebook. <a href="work.html">Explore my work →</a></p>
+        </div>
+        <div class="mind-panel" id="culture" hidden>
+          <h3>Culture &amp; French: the globe and its people</h3>
+          <p>[Interning in Aix-en-Provence, business French, adapting to every guest.]</p>
+          <p><strong>See it in:</strong> Belle Table localisation, Terre Ugo telephone guide, oral presentations, bilingualism essays. <a href="work.html">Explore my work →</a></p>
+        </div>
+        <div class="mind-panel" id="business" hidden>
+          <h3>Business &amp; Analytics: finance, accounting, statistics, research, data</h3>
+          <p>[Your understanding of economics, finance, and accounting, and how you use data.]</p>
+          <p><strong>See it in:</strong> marketing research (wine, Uber), Global Career Accelerator, Lele Sadoughi, finance projects. <a href="work.html">Explore my work →</a></p>
+        </div>
+        <div class="mind-panel" id="creative" hidden>
+          <h3>Intuition, curiosity &amp; creativity</h3>
+          <p>[Trend-spotting, idea generation, storytelling.]</p>
+          <p><strong>See it in:</strong> spec campaign, Runway content, Theta and SMU Style, AI tools. <a href="work.html">Explore my work →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="waterline">
+
+    <!-- ===== SKILLS & PERSPECTIVES ===== -->
+    <section class="below-surface">
+      <div class="container">
+        <h2 class="reveal">Skills and perspectives</h2>
+        <p class="lead reveal">Each skill comes with one real example.</p>
+        <div class="bring-grid">
+          <div class="bring-item reveal"><h3>Adaptability</h3><p>Adjusted my service approach in real time for international guests at Terre Ugo.</p></div>
+          <div class="bring-item reveal"><h3>[Skill]</h3><p>[One-line real example.]</p></div>
+          <div class="bring-item reveal"><h3>[Skill]</h3><p>[One-line real example.]</p></div>
+          <div class="bring-item reveal"><h3>[Skill]</h3><p>[One-line real example.]</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TOOLS, LANGUAGES, CERTIFICATIONS ===== -->
+    <section>
+      <div class="container reveal">
+        <h2>Tools, languages, and certifications</h2>
+        <p><strong>Languages:</strong> English, French</p>
+        <p><strong>Research and marketing tools:</strong> SEMrush, Google Trends, Shopify, Meta Ads, NuORDER [edit this list]</p>
+        <p><strong>AI tools:</strong> Claude, ChatGPT, Gemini, Perplexity [edit this list]</p>
+        <p><strong>Certifications:</strong> [AI certification name, issuer, year]</p>
+        <p><strong>Honors:</strong> GPA 3.84, National Society of Collegiate Scholars</p>
+        <p><strong>Interests:</strong> economics, finance, accounting [add more]</p>
+      </div>
+    </section>
+
+    <!-- V2 SLOT: POSTS: short opinion pieces (e.g. how views on AI shifted from "replace everything" to "supplement"). -->
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Hannah Jackson</span>
+      <span><a href="mailto:[your-email]">Email</a> · <a href="[your-linkedin-url]" target="_blank" rel="noopener">LinkedIn</a> · <a href="assets/resume/Hannah-Jackson-Resume.pdf" download>Resume</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

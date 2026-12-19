@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Work | Hannah Jackson</title>
+  <meta name="description" content="All of Hannah Jackson’s work: case studies, psychology research, French, marketing, and AI projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== NAV (same on every page; aria-current marks the page you're on) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav-logo" href="index.html">Hannah Jackson</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html" aria-current="page">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="journey.html">Journey</a></li>
+        <li><a href="assets/resume/Hannah-Jackson-Resume.pdf" download>Resume</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:0">
+      <div class="container">
+        <p class="eyebrow">My work</p>
+        <h1>Everything I've made, in one place</h1>
+        <p class="lead">Case studies first, then psychology, French, marketing, and AI work. Use the filters to focus on one area.</p>
+        <!-- FILTERS: data-filter must match the words in each card's data-tags -->
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" data-filter="psychology" aria-pressed="false">Psychology</button>
+          <button class="filter-btn" data-filter="marketing" aria-pressed="false">Marketing</button>
+          <button class="filter-btn" data-filter="french" aria-pressed="false">French</button>
+          <button class="filter-btn" data-filter="ai" aria-pressed="false">AI</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CASE STUDIES (most recent first) ===== -->
+    <section>
+      <div class="container">
+        <h2 class="reveal">Case studies</h2>
+        <div class="card-grid">
+          <a class="card reveal" href="projects/marketing-research.html" data-tags="marketing">
+            <div class="card-image" role="img" aria-label="Project image coming soon"></div>
+            <div class="card-body">
+              <span class="tag">Marketing</span><span class="tag">Research</span>
+              <h3>Marketing research: wine and ride-share</h3>
+              <p>[One-line hook.]</p>
+              <span class="card-link">View case study →</span>
+            </div>
+          </a>
+          <a class="card reveal" href="projects/stress-and-sleep.html" data-tags="psychology">
+            <div class="card-image" role="img" aria-label="Project image coming soon"></div>
+            <div class="card-body">
+              <span class="tag">Psychology</span><span class="tag">Data</span>
+              <h3>Stress and sleep study</h3>
+              <p>[One-line hook.]</p>
+              <span class="card-link">View case study →</span>
+            </div>
+          </a>
+          <a class="card reveal" href="projects/lele-sadoughi.html" data-tags="marketing">
+            <div class="card-image" role="img" aria-label="Project image coming soon"></div>
+            <div class="card-body">
+              <span class="tag">Marketing</span><span class="tag">Insight</span>
+              <h3>Lele Sadoughi buyer research</h3>
+              <p>[One-line hook.]</p>
+              <span class="card-link">View case study →</span>
+            </div>
+          </a>
+          <!-- V2 SLOT: case studies 4-6 (e.g. SMU Career Edit, Terre Ugo, Global Career Accelerator, Belle Table, spec campaign).
+               Copy projects/_case-study-template.html, then add a card here. -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MORE WORK ===== -->
+    <section style="padding-top:0">
+      <div class="container">
+        <h2 class="reveal">More work</h2>
+        <p class="lead reveal">[Cards link to "#" until they have a page, PDF, or image.]</p>
+        <div class="card-grid">
+          <a class="card reveal" href="#" data-tags="psychology french">
+            <div class="card-image" role="img" aria-label="Project image coming soon"></div>
+            <div class="card-body">
+              <span class="tag">Psychology</span><span class="tag">French</span>
+              <h3>Personality type and language learning</h3>
+              <p>[One-line summary.]</p>
+              <span class="card-link">View project →</span>
+            </div>
+          </a>
+          <a class="card reveal" href="#" data-tags="psychology">
+            <div class="card-image" role="img" aria-label="Project image coming soon"></div>
+            <div class="card-body">
+              <span class="tag">Psychology</span>
+              <h3>Emotional intelligence in the workplace</h3>
+              <p>[One-line summary. Organizational psychology project.]</p>
+              <span class="card-link">View project →</span>
+            </div>
+          </a>
+          <a class="card reveal" href="#" data-tags="psychology">
+            <div class="card-image" role="img" aria-label="Project image coming soon"></div>
+            <div class="card-body">
+              <span class="tag">Psychology</span>
+              <h3>Research methods portfolio</h3>
+              <p>[One-line summary.]</p>
+              <span class="card-link">View project →</span>
+            </div>
+          </a>
+          <a class="card reveal" href="#" data-tags="french marketing">
+            <div class="card-image" role="img" aria-label="Project image coming soon"></div>
+            <div class="card-body">
+              <span class="tag">French</span><span class="tag">Marketing</span>
+              <h3>Belle Table: website localisation</h3>
+              <p>[How culture affects international business.]</p>
+              <span class="card-link">View project →</span>
+            </div>
+          </a>
+          <a class="card reveal" href="#" data-tags="french">
+            <div class="card-image" role="img" aria-label="Project image coming soon"></div>
+            <div class="card-body">
+              <span class="tag">French</span>
+              <h3>Business French: dossier and presentations</h3>
+              <p>[Dossier professionnel, group presentations, role play, pitch.]</p>
+              <span class="card-link">View project →</span>
+            </div>
+          </a>
+          <a class="card reveal" href="#" data-tags="french marketing">
+            <div class="card-image" role="img" aria-label="Project image coming soon"></div>
+            <div class="card-body">
+              <span class="tag">French</span><span class="tag">Marketing</span>
+              <h3>Terre Ugo bilingual telephone guide</h3>
+              <p>[Standardized bilingual communication for future interns.]</p>
+              <span class="card-link">View project →</span>
+            </div>
+          </a>
+          <a class="card reveal" href="#" data-tags="marketing">
+            <div class="card-image" role="img" aria-label="Project image coming soon"></div>
+            <div class="card-body">
+              <span class="tag">Marketing</span>
+              <h3>Global Career Accelerator digital strategy</h3>
+              <p>[SEMrush and Google Trends research, Meta ad metrics.]</p>
+              <span class="card-link">View project →</span>
+            </div>
+          </a>
+          <a class="card reveal" href="#" data-tags="ai psychology">
+            <div class="card-image" role="img" aria-label="Project image coming soon"></div>
+            <div class="card-body">
+              <span class="tag">AI</span><span class="tag">Psychology</span>
+              <h3>AI piano tutor</h3>
+              <p>[What it does, how you built it, what your survey found.]</p>
+              <span class="card-link">View project →</span>
+            </div>
+          </a>
+          <a class="card reveal" href="#" data-tags="ai">
+            <div class="card-image" role="img" aria-label="Project image coming soon"></div>
+            <div class="card-body">
+              <span class="tag">AI</span>
+              <h3>Claude-built tools</h3>
+              <p>[Feed planner, French oral practice tool, color corrector, and more. Say what you directed vs. what AI generated.]</p>
+              <span class="card-link">View project →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- V2 SLOT: RANGE ROW, "One strategist, many voices": 4 image tiles, each in a different brand voice. -->
+    <!-- V2 SLOT: GALLERY: Theta, SMU Style, Runway, Hoops & High-Fives, AI images. -->
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Hannah Jackson</span>
+      <span><a href="mailto:[your-email]">Email</a> · <a href="[your-linkedin-url]" target="_blank" rel="noopener">LinkedIn</a> · <a href="assets/resume/Hannah-Jackson-Resume.pdf" download>Resume</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

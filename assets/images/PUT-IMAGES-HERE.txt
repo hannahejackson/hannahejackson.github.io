@@ -1,0 +1,2 @@
+Save project images here. Use short lowercase names with dashes, e.g. stress-sleep-chart.jpg
+Keep each image under about 500 KB so the site loads fast. Delete this note once you add images.
