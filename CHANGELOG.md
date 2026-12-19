@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-19 (undo PR #4)
+- Undid PR #4 (laptop fit, About centering, iceberg tip-hopping) at Hannah's request; site is back to the PR #3 version. The undone work stays on branch fit-and-hop.
+
 ## 2026-12-19 (canva-site: Poppins)
 - All fonts changed to Poppins (was DM Serif Display headings + Inter body). Sounds unlock on first click for Safari/iPhone.
 
