@@ -208,11 +208,11 @@ body.dark .dots button{border-color:#efe6d2}
 .ctas{flex-direction:column;align-items:flex-start}
 #home{position:fixed;inset:0;z-index:90;background:#1d3a73;color:#efe6d2;overflow:hidden;opacity:1;transition:opacity .6s}
 #home.gone{opacity:0;pointer-events:none;visibility:hidden}
-#home .hb{position:absolute;right:1vw;top:56%;height:112vh;transform:translateY(-50%);opacity:.95}
+#home .hb{position:absolute;right:3vw;top:54%;height:min(88vh,calc(100vh - 70px));transform:translateY(-50%);opacity:.95}
 #home .wash{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none}
 #home .hin{position:relative;z-index:2;max-width:660px;padding:calc(46px + 14vh) 28px 40px 7vw}
 #home .eb{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#e4bfc0}
-#home h1{font-family:'Poppins',sans-serif;font-weight:600;font-weight:400;font-size:clamp(40px,5.8vw,86px);line-height:.98;margin-top:16px;letter-spacing:-.01em}
+#home h1{font-family:'Poppins',sans-serif;font-weight:600;font-weight:400;font-size:clamp(36px,4.6vw,68px);line-height:1.05;margin-top:16px;letter-spacing:-.01em}
 #home .sub{font-family:'Poppins',sans-serif;font-weight:600;font-style:italic;font-size:clamp(19px,2.2vw,27px);line-height:1.3;margin-top:22px;opacity:.88;max-width:520px}
 #home .go{margin-top:34px;padding:17px 30px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;background:#efe6d2;color:#1f3a72;display:inline-block}
 #home .go:hover{background:#e4bfc0}
@@ -263,7 +263,8 @@ body.dark .dots button{border-color:#efe6d2}
 #bDet:hover{background:rgba(239,230,210,.16)}
 #bDet[hidden]{display:none}
 @media(min-width:800px){#berg.dopen #seldesc{display:none}}
-@media(max-width:799px){#det{left:5%;width:90%;top:30%;height:60%}#berg.dopen #hud{display:none}}
+#det{top:41%;height:51%} #hl{top:calc(41% - 48px)!important;font-size:24px!important} #cCon{top:calc(41% - 60px)!important}
+@media(max-width:799px){#det{left:5%;width:90%;top:41%;height:51%}#berg.dopen #hud{display:none}}
 #berg.dopen #seaDepth{display:none}
 #nbg{display:none!important}
 #next{background:linear-gradient(rgba(24,46,102,.5),rgba(24,46,102,.84))!important}
@@ -594,7 +595,7 @@ function unfoldSound(){
 function resize(){
  dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
  cv.width=W*dpr;cv.height=H*dpr;
- S=Math.min(W*.78,H*.44,520);cx=W/2;cy=Math.max(S*.5+58,H*.37);
+ S=Math.min(W*.78,H*.44,520);cx=W/2;cy=Math.max(S*.5+70,H*.43);
  rx=Math.min(W*.46,S*1.2);ry=S*.3;
  placeLabel();
  buildBG();
@@ -1259,9 +1260,11 @@ const sound=(()=>{
 
 /* ---- camera ---- */
 let detOpen=false;
+/* Surface: the camera stays still and frames all four tips as a backdrop (no zooming up and down).
+   Little me hops from tip to tip; the details card is the focus. */
 function tipView(){
- const p=TOP[sel],z=Math.min(W/420,H/500)*p.zm;let x=p.x,y=p.y+(.5-p.fr)*H/z;
- return{x,y,s:z};
+ const s=Math.min(W*.8/1017,H*.18/335),wl=H*.38;   // waterline sits 38% down the screen
+ return{x:508,y:WL+(H/2-wl)/s,s};
 }
 function overview(){const s=Math.min(W/1060,H/1400);return{x:508,y:WL+.12*H/s,s}}
 function views(){
@@ -1283,16 +1286,25 @@ function splash(k){for(let i=0;i<22*k;i++)bubbles.push({x:Math.random()*W,y:H+Ma
 const mc=document.createElement('canvas');mc.id='meC';root.appendChild(mc);
 const ch={open:false,ph:0,sung:false,sp:-1,dirty:false},HLE=$('#hl'),CCE=$('#cCon');
 function drawChar(dt,SX,SY,sc,bob){
-const show=state==='surface'&&isOpen&&detOpen&&(sel===0||sel===3);
+ const show=state==='surface'&&isOpen;
  const hl=HLE,cc=CCE;
  if(!show){if(ch.open||ch.dirty){ch.open=false;hl.classList.remove('on');cc.classList.remove('on');const g0=mc.getContext('2d');g0.setTransform(1,0,0,1,0,0);g0.clearRect(0,0,mc.width,mc.height);ch.dirty=false}return}
  const g2=mc.getContext('2d');if(mc.width!==Math.round(W*dpr)){mc.width=Math.round(W*dpr);mc.height=Math.round(H*dpr)}
  g2.setTransform(dpr,0,0,dpr,0,0);g2.clearRect(0,0,W,H);ch.dirty=true;
- if(!ch.open||ch.sp!==sel){ch.open=true;ch.sp=sel;ch.ph=0;ch.sung=false}
- ch.ph+=dt;
- const h=Math.max(110,Math.min(230,(W>=800?H*.28:H*.3)-62)),popL=W>=800?W*2/7:W*.05,popT=W>=800?H*.28:H*.3;
- if(!ch.sung&&ch.ph>=.9){ch.sung=true;if(window.__voila)window.__voila();(sel===0?hl:cc).classList.add('on')}
- window.__drawMe(g2,popL+h*.26,popT-h/2+4,h,t,{m:'seq',ph:ch.ph});
+ const h=Math.max(64,Math.min(120,H*.13));
+ const tip=i=>({x:SX(TOP[i].x),y:SY(TOP[i].y+bob)-h/2+6});   // feet on the tip
+ if(!ch.open){ch.open=true;ch.sp=sel;ch.from=sel;ch.hop=1;ch.ph=0;ch.sung=false}
+ if(ch.sp!==sel){ch.from=ch.sp;ch.sp=sel;ch.hop=0;ch.ph=0;ch.sung=false;hl.classList.remove('on');cc.classList.remove('on')}
+ let x,y,pose;
+ if(ch.hop<1){                                   // mid-hop: arc from the old tip to the new one
+  ch.hop=Math.min(1,ch.hop+dt/.75);const e=ch.hop<.5?2*ch.hop*ch.hop:1-Math.pow(-2*ch.hop+2,2)/2;
+  const A=tip(ch.from),B=tip(sel);x=A.x+(B.x-A.x)*e;y=A.y+(B.y-A.y)*e-Math.sin(Math.PI*ch.hop)*Math.min(90,H*.07);
+  pose={m:'idle'};
+ }else{
+  ch.ph+=dt;const B=tip(sel);x=B.x;y=B.y;pose={m:'seq',ph:ch.ph};
+  if(!ch.sung&&ch.ph>=.9){ch.sung=true;if(window.__voila)window.__voila();if(detOpen&&sel===0)hl.classList.add('on');if(detOpen&&sel===3)cc.classList.add('on')}
+ }
+ window.__drawMe(g2,x,y,h,t,pose);
 }
 function draw(dt){
  t+=dt;
@@ -1344,6 +1356,8 @@ function draw(dt){
   const vg=g.createLinearGradient(0,oy+WL*sc,0,oy+IH*sc);vg.addColorStop(0,'rgba(30,58,120,0)');vg.addColorStop(1,'rgba(90,140,205,.08)');
   g.save();g.beginPath();g.rect(ox-20,oy+WL*sc,IW*sc+40,(IH-WL)*sc);g.clip();g.fillStyle=vg;g.fillRect(0,0,W,H);g.restore();
  }
+ // on the surface the tips are a backdrop: soften them under a light veil
+ if(state==='surface'){g.fillStyle='rgba(23,48,106,.32)';g.fillRect(0,0,W,H)}
  // motes
  g.fillStyle='rgba(239,230,210,.3)';
  for(const m of motes){
