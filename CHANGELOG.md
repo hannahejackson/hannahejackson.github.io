@@ -2,6 +2,15 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-20 — Sound swap (branch sound-swap)
+- Removed added sounds 2–5 (harp glissando unfold, swell to light, shimmering tremolo, building pulse) and their mp3 files.
+- Restored the Canva site's original unfold (area 5) and rise sounds.
+- Kept the strings + harp intro file and added back Canva's foot-pop sound before About me.
+- "Let's connect" now plays the same foot-pop sound (replaces pulsing strings).
+- About me: soft choir hum when you click between sections (Hannah's pick, about-5). Replaces the old click sounds, so the "Sound:" picker no longer changes anything.
+- Iceberg: glass bell when you switch between tips, a different pitch per tip (Hannah's pick, iceberg-2).
+- Pulled in Hannah's latest Canva edits (republished 2026-12-20): home page centered and sized to the screen, About centered, iceberg tips lined up evenly with a new iceberg image, tip pop-up bigger with little me beside it, a soft vignette when a tip is open, and updated little-me images. Poppins font and the chosen sounds are kept.
+
 ## 2026-12-19 (undo PR #4)
 - Undid PR #4 (laptop fit, About centering, iceberg tip-hopping) at Hannah's request; site is back to the PR #3 version. The undone work stays on branch fit-and-hop.
 
