@@ -441,8 +441,7 @@ button,input{font-family:'Poppins',system-ui,sans-serif}
    Files live in assets/sounds/. To swap a sound, replace the file or change the name here.
    Respects the site's sound on/off button. */
 window.HJS=(()=>{
- const FILES={intro:'intro-strings-harp',unfold:'unfold-harp-glissando',reveal:'reveal-swell-to-light',
-  portfolio:'portfolio-shimmering-tremolo',rise:'rise-building-pulse',connect:'connect-pulsing-strings'};
+ const FILES={intro:'intro-strings-harp'};
  const cache={};
  const muted=()=>!!(window.__aboutAudio&&window.__aboutAudio.muted());
  function get(k){return cache[k]||(cache[k]=Object.assign(new Audio('assets/sounds/'+FILES[k]+'.mp3'),{preload:'auto'}))}
@@ -555,7 +554,7 @@ let ig=null;
 function voila(at=0){tone(at,523.25,.13,.05,'triangle');tone(at+.1,659.25,.13,.05,'triangle');tone(at+.2,880,.4,.06,'triangle');tone(at+.2,1318.5,.5,.025,'sine');tone(at+.32,1760,.45,.02,'sine');whoosh(at+.18,.5,2000,7000,.05,2)}
 window.__voila=()=>{if(AC&&!muted)voila(0)};
 function introSound(){
- if(window.HJS){if(!muted)HJS.play('intro',.85);return}
+ if(window.HJS){if(!muted){HJS.play('intro',.85);ig=AC.createGain();ig.connect(master);dest=ig;voila(3.1);dest=null}return}  // strings+harp file + Canva's foot-pop
  const q=.6;ig=AC.createGain();ig.connect(master);dest=ig;
  whoosh(0,3.3*q,160,4200,.55,.9);
  whoosh(.4*q,2.8*q,500,6000,.18,2.2);
@@ -584,7 +583,6 @@ const SFX={
 };
 function stepSound(dir){if(!AC)return;(SFX[snd]||SFX.chime)(dir,idx)}
 function unfoldSound(){
- if(window.HJS){if(!muted)HJS.play('unfold',.8);return}
  if(!AC)return;whoosh(0,1.3,500,5200,.1,1.1);
  for(let i=0;i<5;i++)tone(.15+i*.2,PENTA[(i*2)%7]*(i>2?2:1),.5,.02,'sine');
  [1046.5,1568].forEach((f,i)=>bell(1.05+i*.08,f,1.3,.02));
@@ -944,7 +942,7 @@ function goTo(n){
 const go=d=>goTo(idx+d);
 $('#line').addEventListener('click',e=>{e.stopPropagation();$('#blurb').classList.toggle('open')});
 $('#label').addEventListener('click',e=>e.stopPropagation());
-$('#cta').addEventListener('click',e=>{e.stopPropagation();audioInit();if(AC&&AC.state==='suspended')AC.resume();window.__aboutAudio={muted:()=>muted};window.__sea.open();if(window.HJS&&!muted)HJS.play('reveal',.75)});
+$('#cta').addEventListener('click',e=>{e.stopPropagation();audioInit();if(AC&&AC.state==='suspended')AC.resume();window.__aboutAudio={muted:()=>muted};window.__sea.open();});
 function skipIntro(){killIntroSound();if(mode==='intro')endIntro();else if(mode==='main')goTo(4)}
 $('#skip').addEventListener('click',e=>{e.stopPropagation();skipIntro()});
 $('#skip2').addEventListener('click',e=>{e.stopPropagation();audioInit();$('#start').classList.add('gone');setTimeout(()=>$('#start').style.display='none',800);try{localStorage.setItem('aboutIntroSeen','1')}catch(e){}mode='main';sprites.forEach((s,i)=>{s.x=cx;s.y=cy;s.s=i?.06:1;s.a=i?0:1});boost=.6;syncUI();showLabel();$('#hint').style.opacity=1});
@@ -1150,7 +1148,7 @@ function syncHUD(){
 let outT=0,firstDet=0;
 function more(){
  if(state==='out')return;closeDet();closeOver();state='out';root.classList.add('out');syncHUD();
- clearTimeout(outT);outT=setTimeout(()=>{if(state==='out'){$('#next').classList.add('open');$('#next').scrollTop=0;window.HJS&&HJS.play('connect',.7,3.5)}},2300);
+ clearTimeout(outT);outT=setTimeout(()=>{if(state==='out'){$('#next').classList.add('open');$('#next').scrollTop=0;window.__voila&&window.__voila()}},2300);
 }
 function closeOver(){clearTimeout(outT);clearTimeout(firstDet);if(state==='out'){state='surface';root.classList.remove('out');syncHUD()}['#next','#gal','#lb','#pan'].forEach(x=>$(x).classList.remove('open'))}
 const overOpen=()=>['#next','#gal','#lb'].some(x=>$(x).classList.contains('open'));
@@ -1173,7 +1171,7 @@ function openPanel(id){
  const d=PAN[id];$('#panT').textContent=d.t;$('#panS').textContent=d.s;
  $('#panL').innerHTML=d.p.map((q,i)=>`<li><strong>${q[0]}</strong>${q[1]}<br><a href="https://example.com/${id}-project-${i+1}" target="_blank" rel="noopener noreferrer">View project ↗</a></li>`).join('');
  $('#panR').innerHTML=d.r.map(x=>`<li>${x}</li>`).join('');
- $('#pan').classList.add('open');$('#pan .card').scrollTop=0;window.HJS&&HJS.play('portfolio',.7);
+ $('#pan').classList.add('open');$('#pan .card').scrollTop=0;
 }
 const panelOpen=()=>$('#pan').classList.contains('open');
 $('#panX').onclick=()=>$('#pan').classList.remove('open');
@@ -1247,7 +1245,6 @@ const sound=(()=>{
    const bp2=pan(.3-i*.1,.15-i*.1,.15,a+tm);b.connect(bg);bg.connect(bp2);bp2.connect(bus);b.start(a+tm);b.stop(a+tm+.2)});
  }
  function rise(k){
-  if(window.HJS){if(init())HJS.play('rise',.45+.4*k);return}
   if(!init())return;const a=AC.currentTime+.02,dur=.9;
   const s=AC.createBufferSource();s.buffer=nb;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.Q.value=1;
   bp.frequency.setValueAtTime(280,a);bp.frequency.exponentialRampToValueAtTime(2400,a+dur);

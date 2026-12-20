@@ -2,6 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-20 — Sound swap (branch sound-swap)
+- Removed added sounds 2–5 (harp glissando unfold, swell to light, shimmering tremolo, building pulse) and their mp3 files.
+- Restored the Canva site's original unfold (area 5) and rise sounds.
+- Kept the strings + harp intro file and added back Canva's foot-pop sound before About me.
+- "Let's connect" now plays the same foot-pop sound (replaces pulsing strings).
+
 ## 2026-12-19 (undo PR #4)
 - Undid PR #4 (laptop fit, About centering, iceberg tip-hopping) at Hannah's request; site is back to the PR #3 version. The undone work stays on branch fit-and-hop.
 
