@@ -7,6 +7,8 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Restored the Canva site's original unfold (area 5) and rise sounds.
 - Kept the strings + harp intro file and added back Canva's foot-pop sound before About me.
 - "Let's connect" now plays the same foot-pop sound (replaces pulsing strings).
+- About me: soft choir hum when you click between sections (Hannah's pick, about-5). Replaces the old click sounds, so the "Sound:" picker no longer changes anything.
+- Iceberg: glass bell when you switch between tips, a different pitch per tip (Hannah's pick, iceberg-2).
 
 ## 2026-12-19 (undo PR #4)
 - Undid PR #4 (laptop fit, About centering, iceberg tip-hopping) at Hannah's request; site is back to the PR #3 version. The undone work stays on branch fit-and-hop.
