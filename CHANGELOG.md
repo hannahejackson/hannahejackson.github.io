@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-20 — Quieter clicks (branch quieter-clicks)
+- About me clicks and iceberg tip clicks now play at half their previous volume.
+
 ## 2026-12-20 — Tweaks round (branch tweaks-dec20)
 - Removed the labels above the iceberg tips.
 - Home page text and iceberg made smaller so they take up less of the screen.
