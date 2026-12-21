@@ -8,6 +8,7 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Intro: strings + harp fades out just before the foot-pop, so they no longer overlap.
 - Let's connect: the foot-pop plays the moment the button is clicked, not when the page opens.
 - Menu: "My marketing iceberg" is now "Tip of the iceberg"; "Go deeper" is now "Beneath the surface".
+- Sounds: About clicks are now a crystal shimmer (about-B); switching iceberg tips is now a low breath whoosh (tip-3).
 
 ## 2026-12-20 — Sound swap (branch sound-swap)
 - Removed added sounds 2–5 (harp glissando unfold, swell to light, shimmering tremolo, building pulse) and their mp3 files.

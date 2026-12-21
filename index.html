@@ -442,8 +442,7 @@ button,input{font-family:'Poppins',system-ui,sans-serif}
    Files live in assets/sounds/. To swap a sound, replace the file or change the name here.
    Respects the site's sound on/off button. */
 window.HJS=(()=>{
- const FILES={intro:'intro-strings-harp',stepNext:'step-choir-next',stepBack:'step-choir-back',
-  tip1:'tip-glass-bell-1',tip2:'tip-glass-bell-2',tip3:'tip-glass-bell-3',tip4:'tip-glass-bell-4'};
+ const FILES={intro:'intro-strings-harp',stepNext:'step-crystal-next',stepBack:'step-crystal-back',tip:'tip-low-breath'};
  const cache={};
  const muted=()=>!!(window.__aboutAudio&&window.__aboutAudio.muted());
  function get(k){return cache[k]||(cache[k]=Object.assign(new Audio('assets/sounds/'+FILES[k]+'.mp3'),{preload:'auto'}))}
@@ -583,7 +582,7 @@ const SFX={
  box(dir,i){const s=[0,2,4,5];(dir>0?s:s.slice().reverse()).forEach((n,k)=>{tone(k*.085,PENTA[(n+i)%7]*(dir>0?1:.5)*2,.55,.04,'triangle');tone(k*.085,PENTA[(n+i)%7]*4,.25,.012,'sine')})},
  air(dir){whoosh(0,.85,dir>0?150:900,dir>0?900:150,.32,.7);tone(0,95,.6,.22,'sine',58)}
 };
-function stepSound(dir){if(window.HJS){if(!muted)HJS.play(dir>0?'stepNext':'stepBack',.7);return}  // choir hum (Hannah's pick, about-5)
+function stepSound(dir){if(window.HJS){if(!muted)HJS.play(dir>0?'stepNext':'stepBack',.7);return}  // crystal shimmer (Hannah's pick, about-B)
  if(!AC)return;(SFX[snd]||SFX.chime)(dir,idx)}
 function unfoldSound(){
  if(!AC)return;whoosh(0,1.3,500,5200,.1,1.1);
@@ -1165,7 +1164,7 @@ function down(){const n=performance.now();if(n-lastNav<700)return;
  else if(state==='dive'){lastNav=n;clearTimeout(autoDeep);state='deep';splash(.6);sound.dive(.6);syncHUD()}
  else if(state==='deep'){lastNav=n;state='base';splash(.5);sound.dive(.5);syncHUD()}}
 function up(){const n=performance.now();if(n-lastNav<700)return;clearTimeout(autoDeep);if(state==='base'){lastNav=n;state='deep';sound.rise(.5)}else if(state==='deep'){lastNav=n;state='dive';sound.rise(.6)}else if(state==='dive'){lastNav=n;state='surface';sound.rise(1)}syncHUD()}
-function tipSound(){window.HJS&&HJS.play('tip'+(sel+1),.6)}  // glass bell (Hannah's pick, iceberg-2)
+function tipSound(){window.HJS&&HJS.play('tip',.6)}  // low breath whoosh (Hannah's pick, tip-3)
 function nav(d){const n=sel+d;if(state!=='surface'||n<0||n>3)return;sel=n;tipSound();syncHUD();openDet()}
 function openGal(){closeOver();$('#gal').classList.add('open');$('#gal').scrollTop=0}
 $('#bMain').onclick=()=>{if(state==='base')window.__nav.to('contact');else down()};$('#bUp').onclick=()=>window.__nav.to('gallery');$('#know').onclick=()=>window.__nav.to('contact');$('#aNext').onclick=()=>nav(1);$('#aPrev').onclick=()=>nav(-1);$('#cGal').onclick=()=>window.__nav.to('gallery');$('#cCon').onclick=()=>window.__nav.to('contact');$('#nBack').onclick=()=>window.__nav.back();$('#nDeep').onclick=()=>window.__nav.to('deeper');$('#nWork').onclick=()=>window.__nav.to('gallery');$('#gDeep').onclick=()=>window.__nav.to('deeper');$('#gBack').onclick=()=>window.__nav.back();$('#lbX').onclick=()=>$('#lb').classList.remove('open');
