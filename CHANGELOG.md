@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-20 — About box shows right away (branch blurb-always-open)
+- On About me, the small box now appears with the title and italic line; no click needed.
+
 ## 2026-12-20 — Clicks at 18% (branch clicks-18-ascending)
 - About me and iceberg tip clicks now play at 18% volume.
 - About me clicks are ascending notes: each of the 5 areas has its own note, rising from area 1 to area 5.
