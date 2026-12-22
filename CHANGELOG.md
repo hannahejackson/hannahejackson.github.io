@@ -2,6 +2,14 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-21 — Match the published Canva site (branch canva-sync-dec21)
+- index.html replaced with Hannah's latest published Canva Code site (6 Perspectives, 5-tip iceberg, Beneath the surface, Go deeper, DM Serif Display + Inter fonts as in Canva). New images: perc, brain_mask, brain_edge, plane; updated culture and iceberg.
+- Kept the real résumé, email and LinkedIn links in place of Canva's placeholders.
+- Fonts: Poppins everywhere (Hannah: always Poppins, even when the Canva site uses other fonts).
+- Removed all sounds Claude had added (strings + harp intro, crystal clicks, low-breath tip whoosh). Only the Canva site's own sounds remain.
+- Let's connect page: the earlier pulsing strings play once at 6% volume when the page opens.
+- Intro: the foot-pop ding is now triggered by the animation so its top note lands exactly when little Hannah pops her foot (Canva had it about half a second late).
+
 ## 2026-12-21 — Résumé PDF properties (branch fix-resume-metadata)
 - Résumé PDF Title changed from "Scott Maddux" to "Hannah Jackson Résumé" and Author from "Fujitsu" to "Hannah Jackson" (template leftovers). Page content unchanged.
 
