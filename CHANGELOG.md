@@ -6,7 +6,7 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Copied Hannah's newest Canva code: single "Tip of the Iceberg & Beneath the Surface" nav item, home sparkles, new end screen (typed "There's still more below the surface... if you're interested" with pulsing Let's Connect button), Observation & Monitoring lens with magnifying glass, emoji creativity lens, new soft About clicks, faster intro, bubble sound on dive, rounded panels, updated perc.webp and iceberg_full.webp. Canva also fixed the SMU Style data bug.
 - Kept: Poppins everywhere (Canva's Allura/DM Serif/Inter swapped), real résumé/email/LinkedIn links, faint pulsing strings on Let's connect.
 - Intro foot-pop ding re-timed for Canva's faster intro: top note now lands about 1.8s in, on the foot pop.
-- End-screen line sized down so it fits on one line in Poppins (Canva's script font was narrower).
+- End-screen line ("There's still more below the surface... if you're interested") keeps Canva's Allura script font and size, per Hannah. Only exception to the Poppins rule.
 
 ## 2026-12-21 — Fix empty Professional Experience pop-up (branch fix-experience-popup)
 - The SMU Style card in the Social Media tip sat outside its list, which shifted the tip data so tip 05 had no content. Moved it back inside the Social Media projects. Same bug is in the Canva version.
