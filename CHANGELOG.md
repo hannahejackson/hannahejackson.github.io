@@ -2,6 +2,13 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-22 (4:30pm CT) — New home: looping orbit + little-me reveal (branch home-orbit-intro)
+- Home page: iceberg removed. The six illustrated elements now appear one at a time, float onto a thin orbit ring and keep circling forever (gentle bob and tilt). No little me on home.
+- Home copy from Hannah's brief: "Psychology · Business · French" / "A different way of seeing marketing." / "Curiosity, strategy, and creativity shape the way I see the world of marketing." / "Explore my perspective →". Résumé and LinkedIn links kept.
+- Clicking the CTA: the same orbit keeps running (no restart), little me appears in the center, spins, chime on landing, then the existing zoom-out and orbit fade.
+- Intro text replaced with the brief's copy: Hannah Jackson / Psychology · Business · French / "The way I see the world of marketing." / six-lenses paragraph. Old text was "Marketing through multiple lenses" + "Strategic · Human · Innovative · Cultural · Perceptive · Creative" + the "I approach marketing through six lenses..." paragraph (restore from commit cc4dbda if wanted).
+- The six lenses button and everything after it unchanged. Reduced-motion visitors get a still orbit.
+
 ## 2026-12-22 — Rounded corners everywhere (branch rounded-corners)
 - Cards and panels 14px, gallery tiles 12px, all buttons 10px, chips and small boxes 8px. Rose-gold hairline buttons redrawn as rounded rings (border-image can't round). Sticky note, laptop and full-width bars unchanged.
 
