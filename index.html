@@ -1983,6 +1983,8 @@ function applyStuck(){const f=noteFinal();noteEl.style.setProperty('--s',f.s);no
 function makeStuck(){noteEl.getAnimations().forEach(a=>a.cancel());noteEl.classList.remove('inscr');if(noteEl.parentNode!==document.body)document.body.appendChild(noteEl);noteEl.style.transform='';noteEl.style.clipPath=TORN;applyStuck();noteEl.classList.add('stuck');noteStuck=true}
 window.__noteVis=function(v){
  const b=$('#berg');if(deskOn)return;
+ // the recap note belongs to the iceberg pages only: never show it over Home or 6 Perspectives
+ if(v&&(!document.getElementById('home').classList.contains('gone')||document.body.classList.contains('aboutpage')))v=false;
  if(v){if(!noteStuck){buildNote(true);makeStuck()}b.classList.add('hasnote');noteEl.classList.add('on')}
  else{b.classList.remove('hasnote');noteEl.classList.remove('on')}
 };
@@ -2696,7 +2698,7 @@ addEventListener('resize',()=>{if(isOpen)resize()});
  function show(k){
   hist.push({k,fin:window.__fromFin||null});if(hist.length>12)hist.shift();setTimeout(()=>window.__navCfg&&window.__navCfg(),30);setTimeout(()=>window.__navCfg&&window.__navCfg(),400);
   const S=window.__sea;{const nb=document.getElementById('nBack');if(nb)nb.style.display=(k==='contact'&&(cur==='gallery'||cur==='deeper'))?'none':''}window.__deskAbort&&window.__deskAbort();
-  if(k==='home'){S.close();home.classList.remove('gone');window.__meReset&&window.__meReset()}
+  if(k==='home'){S.close();home.classList.remove('gone');window.__noteVis&&window.__noteVis(false);window.__meReset&&window.__meReset()}
   else if(k==='about'){S.close();home.classList.add('gone');window.__about.enter()}
   else if(k==='iceberg'){if(seaOpen()){S.surface();home.classList.add('gone')}else toSea()}
   else if(k==='contact'){toSea(S.more,true)}
