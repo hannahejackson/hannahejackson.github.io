@@ -872,7 +872,64 @@ body.dark .dots button.on{background:#4a2f33}
 #berg .nin .ctas button.pri{color:var(--ink)!important}
 </style>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
-  </head>
+  
+<style>
+/* Rounded corners on every box and button (Hannah, 2026-12-22).
+   Cards and panels 14px, tiles 12px, buttons 10px, small boxes and chips 8px.
+   Pills and circles keep their own shape. Written last so it wins over earlier rules. */
+html body #det,
+html body #berg #det,
+html body #pan .card,
+html body #berg #pan .card,
+html body #lb .lbc,
+html body #berg .lbc,
+html body .dlc,
+html body #dlens .dlc,
+html body .dcard,
+html body #berg .gend{border-radius:14px!important}
+html body .tile .tv,
+html body #ggrid .tile .tv{border-radius:12px!important}
+html body #homeGo,
+html body #home .go,
+html body #lensBtn,
+html body #cta,
+html body #bBeneath,
+html body #bDet,
+html body #bSurf,
+html body #bUp,
+html body #bMain,
+html body #nWork,
+html body #nDeep,
+html body .ctas button,
+html body .ctas button.pri,
+html body #gDeep,
+html body #berg #gDeep,
+html body #berg .gend button,
+html body #gfil button,
+html body #berg #gfil button,
+html body #rail button,
+html body #arrows button,
+html body #restart,
+html body #cCon,
+html body #cGal,
+html body #seaBack,
+html body #nBack,
+html body #gBack,
+html body #deskSkip,
+html body #fin button:not(#fCon):not(#fDeep):not(#fGal){border-radius:10px!important}
+html body #blurb,
+html body #soft span,
+html body .dcard .dv{border-radius:8px!important}
+html body #det,html body .dcard,html body #lb .lbc,html body .dlc{overflow:hidden}
+/* buttons with the rose-gold hairline: border-image can't be rounded, so the hairline is redrawn as a rounded ring */
+html body #berg :is(#fDeep,#fGal,#fCon,#nWork,#nDeep,#gDeep,#cCon,#know,#bSurf,#bDet,#bUp,#bMain,.ctas button,#gfil button.on){border-radius:10px!important;border-image:none!important;border-color:transparent!important}
+html body #berg :is(#fDeep,#fGal,#fCon,#nWork,#nDeep,#gDeep,#cCon,#know,#bSurf,#bDet,#bUp,#bMain,.ctas button,#gfil button.on)::before{content:""!important;display:block!important;position:absolute!important;inset:-1px!important;border:0!important;border-radius:inherit!important;padding:1px!important;background:var(--rg)!important;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:none!important;opacity:1!important}
+html body #berg :is(#nWork,#nDeep,#gDeep,#cCon,#know,#bSurf,#bDet,#bUp,#bMain,.ctas button,#gfil button.on){position:relative}
+html body #berg .gend button,html body #berg #gDeep,html body #berg #gfil button,html body #berg #fCon{border-radius:10px!important}
+
+html body .dcard .dv{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
+</style>
+</head>
  <body>
   <canvas id="c"></canvas>
   <nav id="nav" aria-label="Main">
