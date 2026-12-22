@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-22 (7:20am CT) — Final Canva sync (branch canva-final-sync)
+- Canva's restyle of the iceberg, Beneath the surface, four foundations, Let's connect and gallery pages (soft pink/cream, new sea_ice.webp iceberg, new connect.webp art). Fonts kept as in Canva.
+- Kept: real links, faint pulsing strings on Let's connect, chime when Little Me lands (tested 2.58s).
+- Planned as the last Canva sync: from here Claude edits the site directly (Option B).
+
 ## 2026-12-22 (5:50am CT) — Sync Canva v3 style edits, round 2 (branch canva-sync-v3b)
 - New editorial look from Canva: Cormorant Garamond + Jost fonts (kept exactly as in Canva, per Hannah; no Poppins swap), new lens art (biz, psych, tech, culture, perc), new bulb.webp and home_ice.webp, softer intro (Little Me now lands in a "happy" pose instead of the foot pop), single soft chime.
 - Kept: real résumé/email/LinkedIn links, faint pulsing strings on Let's connect.
