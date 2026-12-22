@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-22 — Sync Canva v3 style-edits page (branch canva-sync-v3)
+- Source: ibex-dsf6z6.my.canva.site/hannah-jackson-portfolio-v3-style-edits.
+- New from Canva: smarter back/forward buttons between Gallery and Go deeper ("Let's connect →" when you came from Go deeper), faster "..." on the end screen, lens label waits for the magnifying-glass hand-off.
+- Kept: Poppins (except the Allura end-screen line), real links, faint pulsing strings on Let's connect, intro ding on the foot pop.
+
 ## 2026-12-22 — Match the latest published Canva site (branch canva-sync-dec22)
 - Copied Hannah's newest Canva code: single "Tip of the Iceberg & Beneath the Surface" nav item, home sparkles, new end screen (typed "There's still more below the surface... if you're interested" with pulsing Let's Connect button), Observation & Monitoring lens with magnifying glass, emoji creativity lens, new soft About clicks, faster intro, bubble sound on dive, rounded panels, updated perc.webp and iceberg_full.webp. Canva also fixed the SMU Style data bug.
 - Kept: Poppins everywhere (Canva's Allura/DM Serif/Inter swapped), real résumé/email/LinkedIn links, faint pulsing strings on Let's connect.

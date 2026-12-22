@@ -77,6 +77,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #rail{display:flex;justify-content:center;gap:6px;margin-top:12px}
 #rail button{padding:7px 10px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,230,210,.55);border-bottom:1px solid rgba(239,230,210,.25)}
 #rail button.on{color:#efe6d2;border-color:#e4bfc0}
+#acts.swap #bMain{order:-1}
+#acts #bUp.xhide{display:none!important}
 #acts{display:flex;justify-content:center;align-items:stretch;gap:8px;margin-top:12px}
 #acts button{padding:13px 20px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(239,230,210,.5);color:#efe6d2;background:rgba(28,54,112,.6)}
 #acts button:hover{background:rgba(239,230,210,.12)}
@@ -1518,7 +1520,7 @@ function goTo(n){
  if(mode!=='main'||n===idx||n<0||n>LAST)return;
  const dir=n>idx?1:-1;if(idx===2&&n===3&&AREAS[2].key==='tech'){grab={t:0,jumped:false,tgt:[200,200],tip:null,hand:null,od:((-(3*2*Math.PI/NA)-orbitT)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)};fxNext=-1.25}else{grab=null;fxNext=0}idx=n;document.body.classList.toggle('last',idx===LAST);syncUI();audioInit();stepSound(dir);
  $('#hint').style.opacity=0;
- $('#label').classList.remove('show');clearTimeout(labelTimer);labelTimer=setTimeout(showLabel,320);
+ $('#label').classList.remove('show');clearTimeout(labelTimer);labelTimer=setTimeout(showLabel,grab?1250:320);
  notes.length=0;
  document.body.classList.toggle('dark',idx===LAST);if(AREAS[idx].key==='spark')bulbT=0;if(AREAS[idx].key==='prism'){fold=0;peelers=[];convT=0;convFrom=sprites.map(q=>({x:q.x,y:q.y}));Object.assign(sprites[LAST],{x:cx,y:H*.4,s:Math.min(W*1.0,H*.95)/S,a:0});setTimeout(()=>{if(idx===LAST)unfoldSound()},1150)}
  clearTimeout(ctaTimer);$('#cta').classList.remove('show');
@@ -1912,7 +1914,7 @@ function syncHUD(){
  $('#seaDepth').textContent=base?'Six base skills':deep?'The four foundations':dive?'Beneath the surface':'Above the surface';
  rail.style.display=surf?'flex':'none';[...rail.children].forEach((b,i)=>b.classList.toggle('on',i===sel));
  $('#arrows').style.display=dive?'flex':'none';$('#aPrev').disabled=sel===0;$('#aNext').disabled=false;
- $('#bUp').hidden=surf;$('#bUp').textContent='View gallery';
+ $('#bUp').hidden=surf;$('#bUp').textContent='View gallery';window.__navCfg&&window.__navCfg();
  const showMain=deep||base;$('#know').hidden=true;$('#bMain').hidden=!showMain;$('#bMain').textContent=base?'Let\u2019s connect':'Continue \u2193';
  $('#bMain').classList.toggle('big',showMain);
  TOP.forEach((q,i)=>q.el.classList.toggle('sel',i===sel));
@@ -1996,15 +1998,15 @@ function writeFin(){const el=fin.querySelector('.ft'),el2=fin.querySelector('.ft
  ftDl=setTimeout(()=>{ftTm=setInterval(()=>{el.textContent=FT_TXT.slice(0,++i);const a=A();if(a){a.whoosh(0,.025,1800,3000,.07,2.5);a.tone(0,i%5==0?140:110,.05,.05,'sine')}
   if(i>=FT_TXT.length){clearInterval(ftTm);
    // slow "..."
-   for(let d=1;d<=3;d++)T(()=>{el.textContent=FT_TXT+'.'.repeat(d);const a=A();if(a){a.tone(0,520+d*60,.22,.05,'sine',420+d*40);a.whoosh(0,.2,700,1400,.03,.8)}},350+d*330);
+   for(let d=1;d<=3;d++)T(()=>{el.textContent=FT_TXT+'.'.repeat(d);const a=A();if(a){a.tone(0,520+d*60,.22,.05,'sine',420+d*40);a.whoosh(0,.2,700,1400,.03,.8)}},350+d*150);
    // quick second line
    T(()=>{let k=0;const tm=setInterval(()=>{el2.textContent=L2.slice(0,++k);const a=A();if(a){a.whoosh(0,.03,3200,5200,.05,1.4);a.tone(0,1700+Math.random()*700,.035,.025,'sine')}
      if(k>=L2.length){clearInterval(tm);const a=A();if(a){a.tone(0,1175,.4,.04,'sine');a.tone(.07,1568,.5,.03,'sine')}
       T(()=>{fin.classList.add('btn');const a=A();if(a){a.tone(0,880,.18,.09,'sine',1200);a.tone(.07,1320,.12,.05,'sine')}},1000);
-      T(()=>{fin.classList.add('btn2');const a=A();if(a){a.tone(0,1100,.18,.09,'sine',1500);a.tone(.07,1650,.12,.05,'sine')}},1200)}},26)},350+3*330+520)}},48)},1000)}
+      T(()=>{fin.classList.add('btn2');const a=A();if(a){a.tone(0,1100,.18,.09,'sine',1500);a.tone(.07,1650,.12,.05,'sine')}},1200)}},26)},350+3*150+520)}},48)},1000)}
 function showFin(){resetOver();closeDet();lensBox.classList.remove('on');state='out';root.classList.add('out');syncHUD();fin.classList.add('on');writeFin()}
 $('#nBack').onclick=()=>window.__nav.back();$('#nDeep').onclick=()=>window.__nav.to('deeper');$('#nWork').onclick=()=>window.__nav.to('gallery');
-$('#gDeep').onclick=()=>window.__nav.to('deeper');$('#gBack').onclick=()=>window.__nav.back();$('#lbX').onclick=()=>$('#lb').classList.remove('open');
+$('#gDeep').onclick=()=>window.__nav.to($('#gDeep').dataset.to||'deeper');$('#gBack').onclick=()=>window.__nav.back();$('#lbX').onclick=()=>$('#lb').classList.remove('open');
 $('#seaBack').onclick=()=>window.__nav.back();
 
 /* ---- panel ---- */
@@ -2289,7 +2291,9 @@ addEventListener('resize',()=>{if(isOpen)resize()});
  const seaOpen=()=>window.__seaOpen;
  let cur='home';const stack=[];
  function toSea(after,keep){home.classList.add('gone');if(!seaOpen()||!keep)document.getElementById('cta').click();if(after){if(seaOpen())after();else setTimeout(after,60)}}
+ const hist=[];
  function show(k){
+  hist.push({k,fin:window.__fromFin||null});if(hist.length>12)hist.shift();setTimeout(()=>window.__navCfg&&window.__navCfg(),30);setTimeout(()=>window.__navCfg&&window.__navCfg(),400);
   const S=window.__sea;{const nb=document.getElementById('nBack');if(nb)nb.style.display=(k==='contact'&&(cur==='gallery'||cur==='deeper'))?'none':''}window.__deskAbort&&window.__deskAbort();
   if(k==='home'){S.close();home.classList.remove('gone');window.__meReset&&window.__meReset()}
   else if(k==='about'){S.close();home.classList.add('gone');window.__about.enter()}
@@ -2304,6 +2308,9 @@ addEventListener('resize',()=>{if(isOpen)resize()});
  function back(){
   if(window.__fromFin&&window.__fromFin===cur&&window.__sea.fin){window.__fromFin=null;stack.pop();cur='iceberg';mark(cur);document.body.classList.remove('aboutpage');window.__sea.fin();return}
   const k=stack.pop()||'iceberg';show(k)}
+ window.__navCfg=()=>{const h=hist,last=h[h.length-1]||{},prev=(h[h.length-2]||{}).k;const acts=document.getElementById('acts'),bUp=document.getElementById('bUp'),gD=document.getElementById('gDeep'),gp=document.querySelector('.gend p');
+  if(acts){acts.classList.remove('swap');bUp&&bUp.classList.remove('xhide');if(last.k==='deeper'){if(last.fin==='deeper')acts.classList.add('swap');else if(prev==='gallery'&&bUp)bUp.classList.add('xhide')}}
+  if(gD){if(last.k==='gallery'&&prev==='deeper'){gD.textContent='Let\u2019s connect \u2192';gD.dataset.to='contact';if(gp)gp.textContent='Ready when you are.'}else{gD.textContent='Go deeper \u2193';gD.dataset.to='deeper';if(gp)gp.textContent="There's more beneath the surface."}}};
  window.__nav={to,back,sync:()=>mark(cur)};
  document.getElementById('cta').addEventListener('click',e=>{if(e.isTrusted&&cur!=='iceberg'){stack.push(cur);cur='iceberg'}});
  const go=to;
