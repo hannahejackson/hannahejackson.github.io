@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-21 — Fix empty Professional Experience pop-up (branch fix-experience-popup)
+- The SMU Style card in the Social Media tip sat outside its list, which shifted the tip data so tip 05 had no content. Moved it back inside the Social Media projects. Same bug is in the Canva version.
+
 ## 2026-12-21 — Match the published Canva site (branch canva-sync-dec21)
 - index.html replaced with Hannah's latest published Canva Code site (6 Perspectives, 5-tip iceberg, Beneath the surface, Go deeper, DM Serif Display + Inter fonts as in Canva). New images: perc, brain_mask, brain_edge, plane; updated culture and iceberg.
 - Kept the real résumé, email and LinkedIn links in place of Canva's placeholders.
