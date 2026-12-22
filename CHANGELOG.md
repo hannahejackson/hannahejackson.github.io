@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-22 (5:50am CT) — Sync Canva v3 style edits, round 2 (branch canva-sync-v3b)
+- New editorial look from Canva: Cormorant Garamond + Jost fonts (kept exactly as in Canva, per Hannah; no Poppins swap), new lens art (biz, psych, tech, culture, perc), new bulb.webp and home_ice.webp, softer intro (Little Me now lands in a "happy" pose instead of the foot pop), single soft chime.
+- Kept: real résumé/email/LinkedIn links, faint pulsing strings on Let's connect.
+- Intro chime re-timed: Canva plays it at 2.95s; the landing is at about 2.56s, so it now fires from the animation when the spin ends (tested: 2.58s).
+
 ## 2026-12-22 — Sync Canva v3 style-edits page (branch canva-sync-v3)
 - Source: ibex-dsf6z6.my.canva.site/hannah-jackson-portfolio-v3-style-edits.
 - New from Canva: smarter back/forward buttons between Gallery and Go deeper ("Let's connect →" when you came from Go deeper), faster "..." on the end screen, lens label waits for the magnifying-glass hand-off.
