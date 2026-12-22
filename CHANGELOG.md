@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-21 — Résumé PDF properties (branch fix-resume-metadata)
+- Résumé PDF Title changed from "Scott Maddux" to "Hannah Jackson Résumé" and Author from "Fujitsu" to "Hannah Jackson" (template leftovers). Page content unchanged.
+
 ## 2026-12-20 — About box shows right away (branch blurb-always-open)
 - On About me, the small box now appears with the title and italic line; no click needed.
 
