@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-23 — Faster typing/rip, little me placement, sticky note (branch speed-me-note)
+- Laptop typing faster (tick 13ms, shorter pauses/stamp waits); note rip 520ms and fly-to-corner 1000ms.
+- Little me no longer pops up on iceberg tip 01; she appears on the intro and small to the left of the "Let's connect" heading.
+- Sticky note now leaves for good once the visitor moves on from the Professional Experience dive (tip 05).
+
 ## 2026-12-23 — Hourglass little me (branch little-me-hourglass)
 - New sprite assets/canva/me_new4.webp: from me_new3, shoulders/chest and hips 7% wider (option B), face and waist unchanged. me_new3 kept for rollback.
 
