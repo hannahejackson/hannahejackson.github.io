@@ -2,6 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-23 — Laptop note: "Case file: how I think" with stamps (branch case-file-note)
+- Note title (and laptop window bar) "Recap: the six lenses." → "Case file: how I think".
+- New questions, in order: Business / Psychology / Culture / Curiosity / Technology / Creativity. After each question is typed, a straight ink stamp with its subject thunks down; the stamps line up in one column. Each subject has its own palette color.
+- Typing about 40% faster. Stamps also show on the note stuck to the iceberg page.
+- Old lines were "1. Strategic lens: What creates value?" ... "6. Creative lens: What if we looked at it differently?" (restore from commit f542612 if wanted).
+
 ## 2026-12-23 — Lightbulb switches on (branch bulb-light-up)
 - Creativity & Curiosity lens: the bulb now arrives unlit (new assets/canva/bulb_off.webp: clear, see-through glass with no glow, made in code from bulb.webp), waits until it has settled in the center, then switches on once, smoothly (no flicker), with the rose rays.
 - Sound: one warm swell with a gentle bell chord as it lights (replaces the old 3-note chime on this lens).
