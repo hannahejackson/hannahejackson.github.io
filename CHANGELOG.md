@@ -6,6 +6,8 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Typed questions in the laptop/sticky note now use IBM Plex Mono italic (font option 5); font link updated.
 - Global Perspective & French lens plays assets/sounds/global-piano-strings.mp3 (original synthesized piano + strings, option 8) at 35% with fade in/out; stops when leaving the lens or the page, and respects Sound off.
 
+## 2026-12-23 — Intro page order (branch intro-name-above-me)
+- Intro after the zoom-out now reads: Hannah Jackson, little me, "The Power of Interconnected Knowledge in Marketing" (largest), line, Psychology · Business · French · Technology. Replaces "The way I see the world of marketing." Intro paragraph and button unchanged below.
 ## 2026-12-23 — Skip the iceberg (branch skip-iceberg, built on speed-me-note)
 - "Skip the iceberg →" button (bottom left) through the whole iceberg and beneath the surface. It plays a ~9s recap: the five tips (number, short name, existing one-line description) rise in, a waterline draws, the four foundations appear below, then it continues to the "There's still more below the surface" screen. A Continue button jumps ahead. The sticky note is dismissed when skipping.
 
