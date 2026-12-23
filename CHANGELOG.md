@@ -5,6 +5,14 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 ## 2026-12-23 — Glass prism + pill stamps (branch prism-glass-stamps)
 - Prism (Where It All Comes Together) restyled as frosted pearl glass: translucent blush facets, rose-gold edges, glass beads, rose-gold rings, softer bloom (option A).
 - Laptop/sticky-note stamps: solid lens-color pill with a rose-gold ring (style 5); stamp color passed as --c. Jost 600 weight added to the font link.
+## 2026-12-23 — Skip the iceberg (branch skip-iceberg, built on speed-me-note)
+- "Skip the iceberg →" button (bottom left) through the whole iceberg and beneath the surface. It plays a ~9s recap: the five tips (number, short name, existing one-line description) rise in, a waterline draws, the four foundations appear below, then it continues to the "There's still more below the surface" screen. A Continue button jumps ahead. The sticky note is dismissed when skipping.
+
+## 2026-12-23 — Faster typing/rip, little me placement, sticky note (branch speed-me-note)
+- Laptop typing faster (tick 13ms, shorter pauses/stamp waits); note rip 520ms and fly-to-corner 1000ms.
+- Little me no longer pops up on iceberg tip 01; she appears on the intro and small to the left of the "Let's connect" heading.
+- Sticky note now leaves for good once the visitor moves on from the Professional Experience dive (tip 05).
+
 ## 2026-12-23 — Hourglass little me (branch little-me-hourglass)
 - New sprite assets/canva/me_new4.webp: from me_new3, shoulders/chest and hips 7% wider (option B), face and waist unchanged. me_new3 kept for rollback.
 

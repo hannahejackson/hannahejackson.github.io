@@ -965,6 +965,35 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
 /* stamp style 5 (Hannah, 2026-12-23): solid lens-color pill with a rose-gold ring */
 #nl .stamp{background:var(--c);color:#f6f1e8!important;border:0;border-radius:999px;padding:4px 11px 3px;letter-spacing:.18em;box-shadow:0 0 0 2px #f6f1e8,0 0 0 3.5px #d1a08a;mix-blend-mode:normal;-webkit-mask:none;mask:none}
 #nl .stamp.on{opacity:1}
+#next .chd{display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(8px,1.2vw,16px);margin-top:10px}
+#next .chd .cme{height:clamp(56px,8.5vw,112px);margin-bottom:.4vw;width:auto;flex:none;filter:drop-shadow(0 4px 6px rgba(60,30,30,.18))}
+#next .chd h1{margin:0}
+
+/* "Skip the iceberg": quick recap of the tips + foundations, then the "there's still more" screen (Hannah, 2026-12-23) */
+#skipIce{position:absolute;left:18px;bottom:22px;z-index:6;padding:10px 18px;border-radius:9px;font:400 11px 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#713B4B;background:rgba(246,241,232,.78);border:1px solid rgba(113,59,75,.35);backdrop-filter:blur(6px);transition:background .2s,opacity .3s}
+#skipIce:hover{background:#713B4B;color:#f6f1e8}
+#berg.out #skipIce,#berg.recapon #skipIce{opacity:0;pointer-events:none}
+#recap{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:70px 24px 24px;background:radial-gradient(ellipse at 50% 40%,rgba(250,245,240,.94),rgba(236,222,216,.97));backdrop-filter:blur(8px);opacity:0;transition:opacity .5s}
+#recap.on{display:flex}#recap.vis{opacity:1}
+#recap .rin{width:min(1100px,100%);text-align:center}
+#recap .rk{font:400 12px 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#713B4B;opacity:0;transition:opacity .6s}
+#recap .rk.in{opacity:1}
+#recap .rtips{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.4vw,18px);margin-top:clamp(12px,2.4vh,22px);align-items:stretch}
+#recap .rt{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);text-align:left;padding:14px 14px 16px;border-radius:12px;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(246,232,228,.7));border:1px solid rgba(196,140,116,.45);box-shadow:0 10px 24px rgba(74,44,52,.1)}
+#recap .rt.in{opacity:1;transform:none}
+#recap .rt b{display:block;font:400 11px 'Jost',sans-serif;letter-spacing:.18em;color:#b0727a}
+#recap .rt h4{font:500 clamp(17px,1.6vw,21px)/1.15 'Cormorant Garamond',serif;color:#24283D;margin:6px 0 6px}
+#recap .rt p{font:300 13px/1.45 'Jost',sans-serif;color:#4a3a40;margin:0}
+#recap .rwl{height:1px;margin:clamp(18px,3.4vh,34px) auto clamp(14px,2.6vh,24px);width:0;background:linear-gradient(90deg,transparent,rgba(113,59,75,.55),transparent);transition:width 1s ease}
+#recap .rwl.in{width:100%}
+#recap .rbot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(10px,2vh,16px)}
+#recap .rb{opacity:0;transform:translateY(-10px);transition:opacity .6s,transform .6s;padding:9px 16px;border-radius:999px;font:400 14px 'Jost',sans-serif;color:#f6f1e8;background:#713B4B;box-shadow:0 0 0 2px #f6f1e8,0 0 0 3.5px #d1a08a}
+#recap .rb:nth-child(2){background:#b0727a}#recap .rb:nth-child(3){background:#24283D}#recap .rb:nth-child(4){background:#69745E}
+#recap .rb.in{opacity:1;transform:none}
+#recapGo{margin-top:clamp(18px,3.4vh,32px);padding:11px 24px;border-radius:9px;background:#24283D;color:#f6f1e8;font:400 12px 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .5s,background .2s}
+#recapGo.in{opacity:1}#recapGo:hover{background:#713B4B}
+@media(max-width:800px){#recap .rtips{grid-template-columns:1fr 1fr}#recap .rt p{display:none}}
+@media(prefers-reduced-motion:reduce){#recap .rt,#recap .rb{transform:none!important}}
 </style>
 </head>
  <body class="homepage">
@@ -1052,6 +1081,8 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
    <canvas id="sea"></canvas>
    <div id="pts"></div>
    <button id="seaBack">← Back</button>
+   <button id="skipIce">Skip the iceberg →</button>
+   <div id="recap" aria-live="polite"><div class="rin"><p class="rk">Tip of the iceberg</p><div class="rtips"></div><div class="rwl"></div><p class="rk rk2">Beneath the surface</p><div class="rbot"></div><button id="recapGo">Continue →</button></div></div>
    <div id="seaDepth"></div>
    <div id="corner">
     <button id="cGal">Gallery</button>
@@ -1102,7 +1133,7 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
     <div class="nin">
      <img class="cimg" src="assets/canva/connect.webp" alt=""> <button id="nBack">← Back</button>
      <p class="k">Thanks for diving in</p>
-     <h1>Let's connect</h1>
+     <div class="chd"><img class="cme" src="assets/canva/me_new4.webp" alt=""><h1>Let's connect</h1></div>
      <p class="lead">Placeholder: a short, warm line inviting people to get in touch.</p>
      <div class="links">
       <a href="mailto:hannahejacksons@gmail.com">hannahejacksons@gmail.com</a><a href="https://www.linkedin.com/in/hannah-jackson325" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -2136,26 +2167,26 @@ async function startDesk(){
  const lines=[...document.querySelectorAll('#nl .li')];
  for(let i=0;i<lines.length&&!deskAbort;i++){
   const li=lines[i],t=li.querySelector('.t'),rest=li.querySelector('.rest'),cur=li.querySelector('.cur');cur.style.display='inline-block';
-  const txt=LENSQ[i][1],per=1,tick=19;
+  const txt=LENSQ[i][1],per=1,tick=13;
   for(let c=0;c<txt.length&&!deskAbort;c+=per){
    const e=Math.min(txt.length,c+per);t.textContent=txt.slice(0,e);rest.textContent=txt.slice(e);
    if(skipType)continue;
-   pressKey(txt[e-1]);keyClick(txt[e-1]===' ');await sleep(tick+rnd(0,10)+(/[.,:;?]/.test(txt[e-1])?70:0));
+   pressKey(txt[e-1]);keyClick(txt[e-1]===' ');await sleep(tick+rnd(0,7)+(/[.,:;?]/.test(txt[e-1])?45:0));
   }
   t.textContent=txt;rest.textContent='';cur.style.display='none';
-  if(!skipType)await sleep(160);li.querySelector('.stamp').classList.add('on');if(!skipType){stampThud();await sleep(380)}
+  if(!skipType)await sleep(110);li.querySelector('.stamp').classList.add('on');if(!skipType){stampThud();await sleep(260)}
  }
  if(deskAbort)return;
- await sleep(skipType?300:1100);if(deskAbort)return;
+ await sleep(skipType?300:700);if(deskAbort)return;
  // tear it off the pad
  const rr=noteEl.getBoundingClientRect(),m2={x:rr.left,y:rr.top,s0:rr.width/NW},f=noteFinal();
  noteEl.classList.remove('inscr');document.body.appendChild(noteEl);noteEl.style.transform=`translate(${m2.x}px,${m2.y}px) scale(${m2.s0})`;
  deskEl.classList.add('warm');ripSound();noteEl.style.clipPath=TORN;
- const a1=noteEl.animate([{transform:`translate(${m2.x}px,${m2.y}px) scale(${m2.s0}) rotate(0deg)`},{transform:`translate(${m2.x+6}px,${m2.y+4}px) scale(${m2.s0}) rotate(2.5deg)`,offset:.3},{transform:`translate(${m2.x+18}px,${m2.y-26}px) scale(${m2.s0*1.02}) rotate(-6deg)`}],{duration:760,easing:'cubic-bezier(.45,0,.4,1)',fill:'forwards'});
+ const a1=noteEl.animate([{transform:`translate(${m2.x}px,${m2.y}px) scale(${m2.s0}) rotate(0deg)`},{transform:`translate(${m2.x+6}px,${m2.y+4}px) scale(${m2.s0}) rotate(2.5deg)`,offset:.3},{transform:`translate(${m2.x+18}px,${m2.y-26}px) scale(${m2.s0*1.02}) rotate(-6deg)`}],{duration:520,easing:'cubic-bezier(.45,0,.4,1)',fill:'forwards'});
  await a1.finished.catch(()=>{});if(deskAbort)return;
  deskEl.classList.remove('on');$('#berg').classList.add('hasnote');window.__sea.open();
  const fx=f.tx+NW-NW*f.s,fy=f.ty;
- const a2=noteEl.animate([{transform:`translate(${m2.x+18}px,${m2.y-26}px) scale(${m2.s0*1.02}) rotate(-6deg)`},{transform:`translate(${fx}px,${fy}px) scale(${f.s}) rotate(2deg)`}],{duration:1500,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
+ const a2=noteEl.animate([{transform:`translate(${m2.x+18}px,${m2.y-26}px) scale(${m2.s0*1.02}) rotate(-6deg)`},{transform:`translate(${fx}px,${fy}px) scale(${f.s}) rotate(2deg)`}],{duration:1000,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
  await a2.finished.catch(()=>{});if(deskAbort)return;
  deskOn=false;makeStuck();stickSound();
  noteEl.animate([{transform:`translate(${f.tx}px,${f.ty}px) scale(${f.s*1.08}) rotate(2deg)`},{transform:`translate(${f.tx}px,${f.ty}px) scale(${f.s}) rotate(2deg)`}],{duration:600,easing:'ease-out'});
@@ -2352,7 +2383,7 @@ const PAN={
 };
 let W=1,H=1,dpr=1,isOpen=false,running=false,t=0,last=0,state='surface',sel=0,boost=0,lastNav=0,detOpen=false;
 // the sticky recap note stays up across the whole iceberg journey and leaves only when Let's connect opens (Hannah, 2026-12-23)
-let conOn=false;
+let conOn=false,expSeen=false,noteGone=false;
 const cam={x:473,y:200,s:1};let tg={x:473,y:200,s:1};
 const src=new Image();let bc=null;
 src.onload=()=>{bc=document.createElement('canvas');bc.width=IW;bc.height=IH;const c=bc.getContext('2d');c.drawImage(src,0,0);c.filter='none'};
@@ -2450,6 +2481,8 @@ addEventListener('resize',()=>{if(state==='dive')layoutLens()});
 function syncHUD(){
  const p=TOP[sel];
  const surf=state==='surface',dive=state==='dive',deep=state==='deep',base=state==='base';
+ // the recap note leaves for good once the visitor moves on from the Professional Experience dive (last tip)
+ if(dive&&sel===LAST)expSeen=true;else if(expSeen)noteGone=true;
  $('#selnum').textContent=surf?p.n+' / 0'+NT:'';
  $('#seltitle').textContent=base?'Six base skills':deep?'The four foundations':p.name;
  $('#seldesc').textContent=base?'The foundations branch out into six skills that carry across every project.':deep?'Each foundation connects up to the lens points under every tip. Tap one for details.':p.desc;
@@ -2462,7 +2495,7 @@ function syncHUD(){
  TOP.forEach((q,i)=>q.el.classList.toggle('sel',i===sel));
  if(!surf&&!dive&&detOpen){detOpen=false;root.classList.remove('dopen','dived')}
  $('#bDet').hidden=!surf||detOpen;$('#bSurf').hidden=!dive;
- window.__noteVis&&window.__noteVis(isOpen&&!conOn);
+ window.__noteVis&&window.__noteVis(isOpen&&!conOn&&!noteGone);
 }
 let autoDeep=0,fastEnd=0,hopSub=false;
 $('#dArrow').onclick=e=>{e.stopPropagation();if(state!=='surface')return;const b=$('#dbody'),max=b.scrollHeight-b.clientHeight,bt=b.getBoundingClientRect().top;
@@ -2674,8 +2707,9 @@ const show=state==='surface'&&isOpen&&detOpen&&sel===0;
  if(!ch.open||ch.sp!==sel){ch.open=true;ch.sp=sel;ch.ph=0;ch.sung=false}
  ch.ph+=dt;
  const desk=W>=800,popT=desk?H*.18:H*.27,h=desk?Math.max(130,Math.min(260,H*.32)):Math.max(100,Math.min(200,popT-62)),popL=desk?W*.23:W*.05;
- if(!ch.sung&&ch.ph>=.9){ch.sung=true;if(window.__voila)window.__voila();(sel===0?hl:cc).classList.add('on')}
- window.__drawMe(g2,desk?Math.max(h*.32,popL-h*.34):popL+h*.26,desk?popT+h*.52:popT-h/2+4,h,t,{m:'seq',ph:ch.ph});
+ if(!ch.sung&&ch.ph>=.9){ch.sung=true;(sel===0?hl:cc).classList.add('on')}
+ // little me only appears on the intro and beside Let's connect (Hannah, 2026-12-23)
+ if(false)window.__drawMe(g2,desk?Math.max(h*.32,popL-h*.34):popL+h*.26,desk?popT+h*.52:popT-h/2+4,h,t,{m:'seq',ph:ch.ph});
 }
 function draw(dt){
  t+=dt;
@@ -2804,8 +2838,35 @@ function open(){
  Object.assign(cam,overview());syncHUD();clearTimeout(firstDet);firstDet=setTimeout(()=>{if(isOpen&&state==='surface'&&!overOpen())openDet()},1300);
  if(!running){running=true;last=performance.now();requestAnimationFrame(loop)}
 }
-function close(){window.__noteVis&&window.__noteVis(false);detOpen=false;clearTimeout(hopTm);lensBox.classList.remove('on');root.classList.remove('dopen','dived','out');resetOver();closeOver();clearTimeout(autoDeep);isOpen=false;window.__seaOpen=false;root.classList.remove('open');$('#pan').classList.remove('open')}
+function close(){window.__recapStop&&window.__recapStop();window.__noteVis&&window.__noteVis(false);detOpen=false;clearTimeout(hopTm);lensBox.classList.remove('on');root.classList.remove('dopen','dived','out');resetOver();closeOver();clearTimeout(autoDeep);isOpen=false;window.__seaOpen=false;root.classList.remove('open');$('#pan').classList.remove('open')}
 window.__sea={fin:showFin,open,close,more,gallery:openGal,deeper:goDeeper,beneath,surface:toSurface,closeOver};
+/* ---- skip the iceberg: brief recap, then the "there's still more" screen ---- */
+{const rc=$('#recap'),tipsEl=rc.querySelector('.rtips'),botEl=rc.querySelector('.rbot');let rTm=[];
+ const clear=()=>{rTm.forEach(clearTimeout);rTm=[]};
+ const at=(ms,f)=>rTm.push(setTimeout(f,ms));
+ function recapEnd(){clear();rc.classList.remove('vis');root.classList.remove('recapon');setTimeout(()=>{rc.classList.remove('on')},450);if(isOpen)showFin()}
+ window.__recapStop=()=>{clear();rc.classList.remove('vis','on');root.classList.remove('recapon')};
+ function recap(){
+  clear();noteGone=true;resetOver();closeDet();lensBox.classList.remove('on');syncHUD();
+  tipsEl.innerHTML=TOP.map(p=>`<div class="rt"><b>${p.n}</b><h4>${p.short}</h4><p>${p.desc}</p></div>`).join('');
+  botEl.innerHTML=BOT.map(b=>`<span class="rb">${b.name}</span>`).join('');
+  rc.querySelectorAll('.in').forEach(e=>e.classList.remove('in'));
+  root.classList.add('recapon');rc.classList.add('on');requestAnimationFrame(()=>rc.classList.add('vis'));
+  const K=(el)=>el.classList.add('in');
+  at(350,()=>K(rc.querySelector('.rk')));
+  [...tipsEl.children].forEach((el,i)=>at(700+i*380,()=>K(el)));
+  at(2900,()=>K(rc.querySelector('.rwl')));
+  at(3500,()=>K(rc.querySelector('.rk2')));
+  [...botEl.children].forEach((el,i)=>at(3900+i*300,()=>K(el)));
+  at(5300,()=>K($('#recapGo')));
+  at(9800,recapEnd);
+ }
+ $('#skipIce').addEventListener('click',e=>{e.stopPropagation();recap()});
+ $('#recapGo').addEventListener('click',e=>{e.stopPropagation();recapEnd()});
+ rc.addEventListener('click',e=>e.stopPropagation());
+ window.__sea.recap=recap;
+}
+
 
 /* ---- input ---- */
 let sx0=0,sy0=0,sOn=false;
