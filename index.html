@@ -8,7 +8,7 @@
   <title>Hannah Jackson | Marketing Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=Jost:wght@300;400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=Jost:wght@300;400&amp;family=IBM+Plex+Mono:ital,wght@1,400&amp;display=swap" rel="stylesheet">
   <style>
 /* PALETTE (saved): cream #F6F1E8, navy #17243A, burgundy #762F43, dusty rose #C99498, sage #87917B, espresso #59483F. Cream and navy dominate; rose is the main accent. */
 :root{--cream:#f6f1e8;--navy:#1f3a72;--burgundy:#762f43;--rose:#c99498;--sage:#87917b;--espresso:#59483f;--cream2:#f6f1e8;--navy2:rgba(31,58,114,.62);--burg:#762f43;--forest:#87917b;--esp:#59483f}
@@ -991,6 +991,9 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
 #recapGo.in{opacity:1}#recapGo:hover{background:#713B4B}
 @media(max-width:800px){#recap .rtips{grid-template-columns:1fr 1fr}#recap .rt p{display:none}}
 @media(prefers-reduced-motion:reduce){#recap .rt,#recap .rb{transform:none!important}}
+/* typed questions: IBM Plex Mono italic (Hannah picked font 5, 2026-12-23) */
+#note .t,#note .rest{font-family:'IBM Plex Mono',ui-monospace,monospace!important;font-weight:400!important;font-style:italic!important}
+#note #nl .t,#note #nl .rest{font-size:14px!important}
 </style>
 </head>
  <body class="homepage">
@@ -2066,10 +2069,16 @@ function fillLabel(){
  const a=AREAS[idx];$('#kick').textContent=a.k;$('#name').textContent=a.name;$('#name').classList.toggle('long',a.name.length>34);
  $('#line').textContent=a.line;$('#blurb').textContent=a.blurb;$('#blurb').classList.remove('open');
 }
+/* Global Perspective & French: soft piano + strings while that lens is showing (Hannah picked sound 8, 2026-12-23) */
+const GM=new Audio('assets/sounds/global-piano-strings.mp3');GM.preload='auto';let gmFade=0;
+function globalMusic(){const on=mode==='main'&&AREAS[idx]&&AREAS[idx].key==='culture'&&!muted&&document.body.classList.contains('aboutpage');clearInterval(gmFade);
+ if(on){try{GM.currentTime=0;GM.volume=0;const p=GM.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}gmFade=setInterval(()=>{GM.volume=Math.min(.35,GM.volume+.035);if(GM.volume>=.35)clearInterval(gmFade)},60)}
+ else if(!GM.paused){gmFade=setInterval(()=>{GM.volume=Math.max(0,GM.volume-.04);if(GM.volume<=0){GM.pause();clearInterval(gmFade)}},50)}}
+setInterval(()=>{if(!GM.paused&&!document.body.classList.contains('aboutpage'))globalMusic()},700);
 function showLabel(){fillLabel();placeLabel();$('#label').classList.add('show')}
 function goTo(n){
  if(mode!=='main'||n===idx||n<0||n>LAST||seq)return;
- const dir=n>idx?1:-1;if(idx===TI&&n===NI&&!RMQ.matches&&sprites[TI].s>.9){grab=null;seqStart();fxNext=-SQ.end}else{grab=null;fxNext=0}idx=n;document.body.classList.toggle('last',idx===LAST);syncUI();audioInit();if(!seq)stepSound(dir);
+ const dir=n>idx?1:-1;if(idx===TI&&n===NI&&!RMQ.matches&&sprites[TI].s>.9){grab=null;seqStart();fxNext=-SQ.end}else{grab=null;fxNext=0}idx=n;document.body.classList.toggle('last',idx===LAST);globalMusic();syncUI();audioInit();if(!seq)stepSound(dir);
  $('#hint').style.opacity=0;
  if(!seq){$('#label').classList.remove('show');clearTimeout(labelTimer);labelTimer=setTimeout(showLabel,grab?1250:320)}else clearTimeout(labelTimer);
  notes.length=0;
