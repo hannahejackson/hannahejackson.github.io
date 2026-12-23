@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-23 — Home tweaks (branch home-orbit-intro)
+- "Technology" added after "Psychology · Business · French" on the home page and intro page.
+- The Business, Marketing & Analytics element (briefcase) now circles on the home orbit too, so all seven elements orbit.
+
 ## 2026-12-22 (4:30pm CT) — New home: looping orbit + little-me reveal (branch home-orbit-intro)
 - Home page: iceberg removed. The six illustrated elements now appear one at a time, float onto a thin orbit ring and keep circling forever (gentle bob and tilt). No little me on home.
 - Home copy from Hannah's brief: "Psychology · Business · French" / "A different way of seeing marketing." / "Curiosity, strategy, and creativity shape the way I see the world of marketing." / "Explore my perspective →". Résumé and LinkedIn links kept.

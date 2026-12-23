@@ -944,6 +944,7 @@ html body #home #homeGo{display:inline-flex;align-items:center;gap:12px;margin-t
 html body #home #homeGo:hover{background:#713B4B}
 html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-content:center}
 @media(prefers-reduced-motion:reduce){#home .hx{animation:none}}
+@media(max-width:480px){#home .hk{font-size:10px;letter-spacing:.12em}}
 #lens .lt{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,30px);line-height:1.2;color:var(--navy);margin-top:clamp(12px,2.2vh,20px)}
 #lens .in>.lt{opacity:0;transform:translateY(8px);transition:opacity .8s ease,transform .8s ease}
 #lens.show .in>.lt{opacity:1;transform:none;transition-delay:.55s}
@@ -962,7 +963,7 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
    <img class="hb" src="assets/canva/home_ice.webp" alt="">
    <div id="hsp"></div>
    <div class="hx">
-    <p class="hk">Psychology · Business · French</p>
+    <p class="hk">Psychology · Business · French · Technology</p>
     <h1 class="ht">A different way of seeing marketing.</h1>
     <p class="hs">Curiosity, strategy, and creativity shape the way I see the world of marketing.</p>
     <button id="homeGo">Explore my perspective
@@ -978,7 +979,7 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
    <div class="in">
     <div id="lensMe"></div>
     <h1>Hannah Jackson</h1>
-    <p class="ln2">Psychology · Business · French</p>
+    <p class="ln2">Psychology · Business · French · Technology</p>
     <h2 class="lt">The way I see the world of marketing.</h2>
     <p class="intro">My perspective is shaped by six interconnected lenses: identifying what creates value, understanding why people care, exploring what else is possible, recognizing who we are trying to reach, uncovering what might be overlooked, and reimagining how we approach challenges.</p>
     <button id="lensBtn">The six lenses 
@@ -1557,10 +1558,10 @@ function drawIntro(dt){
  {const BKr=lensGo?HOLD:99,bkr=clamp((t-BKr)/1.7),ra=ss(.05,.55,ko)*(1-ss(0,.35,bkr))*(1-.9*ss(SEQE-.3,SEQE+.4,t));
   if(ra>.01){ctx.save();ctx.strokeStyle='rgba(31,58,114,'+(.2*ra)+')';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,7);ctx.stroke();ctx.restore()}
   const R=Math.hypot(W,H)*.55,hold=1-.9*ss(SEQE-.3,SEQE+.4,t);
-  for(let i=1;i<NA;i++){
+  for(let i=0;i<NA;i++){
    const th=i*Math.PI*2/NA+ot*.035,d=(Math.sin(th)+1)/2,tx=cx+Math.cos(th)*rx,ty=cy+Math.sin(th)*ry;
    // one at a time: each element fades in while floating a short way into its place on the ring
-   const ee=eo(clamp((ot-.85*(i-1))/2.3)),a0=i*Math.PI*2/NA+.5,sx=tx+Math.cos(a0)*S*.55,sy=ty+Math.sin(a0)*S*.35;
+   const ee=eo(clamp((ot-.75*i)/2.3)),a0=i*Math.PI*2/NA+.5,sx=tx+Math.cos(a0)*S*.55,sy=ty+Math.sin(a0)*S*.35;
    const bob=rm*Math.sin(ot*.55+i*1.9)*S*.018,x=sx+(tx-sx)*ee,y=sy+(ty-sy)*ee+bob,sz=S*(.3+.12*d)*(.8+.2*ee),al=ss(0,.6,ee)*(.4+.32*d)*(1-ss(0,.35,bkr))*hold;
    const im=spriteImg(i);if(!im||al<=.01)continue;
    ctx.save();ctx.globalAlpha=al;ctx.translate(x,y);ctx.rotate(rm*Math.sin(ot*.35+i*2.3)*.07);ctx.drawImage(im,-sz/2,-sz/2,sz,sz);ctx.restore();
