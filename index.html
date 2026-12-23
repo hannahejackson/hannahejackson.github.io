@@ -2343,6 +2343,8 @@ const PAN={
  ai:{t:'AI, Digital Tools & Innovation',s:'[One line: how technology and AI shape the way I work.]',p:[['Findings Desk','Tip 3'],['AI job agent (prototype)','Tip 3'],['This portfolio website','Tip 3'],['Competitor analysis tools','Tip 3'],['Shugs: product concepts','Tip 2']],r:['Digital marketing tools','AI applications','Evaluating use cases','Experimentation and ideation','Creative problem-solving','Technology certifications']}
 };
 let W=1,H=1,dpr=1,isOpen=false,running=false,t=0,last=0,state='surface',sel=0,boost=0,lastNav=0,detOpen=false;
+// the sticky recap note stays up across the whole iceberg journey and leaves only when Let's connect opens (Hannah, 2026-12-23)
+let conOn=false;
 const cam={x:473,y:200,s:1};let tg={x:473,y:200,s:1};
 const src=new Image();let bc=null;
 src.onload=()=>{bc=document.createElement('canvas');bc.width=IW;bc.height=IH;const c=bc.getContext('2d');c.drawImage(src,0,0);c.filter='none'};
@@ -2452,7 +2454,7 @@ function syncHUD(){
  TOP.forEach((q,i)=>q.el.classList.toggle('sel',i===sel));
  if(!surf&&!dive&&detOpen){detOpen=false;root.classList.remove('dopen','dived')}
  $('#bDet').hidden=!surf||detOpen;$('#bSurf').hidden=!dive;
- window.__noteVis&&window.__noteVis((surf||dive)&&isOpen);
+ window.__noteVis&&window.__noteVis(isOpen&&!conOn);
 }
 let autoDeep=0,fastEnd=0,hopSub=false;
 $('#dArrow').onclick=e=>{e.stopPropagation();if(state!=='surface')return;const b=$('#dbody'),max=b.scrollHeight-b.clientHeight,bt=b.getBoundingClientRect().top;
@@ -2466,28 +2468,28 @@ const fin=$('#fin');
 function resetOver(){try{clearInterval(ftTm);clearTimeout(ftDl);(window.__ftT||[]).forEach(clearTimeout);fin.classList.remove('btn','btn2')}catch(e){}fin.classList.remove('swirl','swoosh');$('#next').classList.remove('whirl');clearTimeout(outT);clearTimeout(finT);fin.classList.remove('on');['#next','#gal','#lb','#pan'].forEach(x=>$(x).classList.remove('open'))}
 /* final zoom-out with the three-button overlay */
 function finish(){
- if(state==='out')return;closeDet();resetOver();clearTimeout(rArrT);root.classList.remove('rarr');lensBox.classList.remove('on');state='out';root.classList.add('out');syncHUD();
+ if(state==='out')return;conOn=false;closeDet();resetOver();clearTimeout(rArrT);root.classList.remove('rarr');lensBox.classList.remove('on');state='out';root.classList.add('out');syncHUD();
  sound.rise(1);finT=setTimeout(()=>{if(state==='out'){fin.classList.add('on');writeFin()}},750);
 }
 /* contact page: iceberg zooms out behind it */
 function more(){
- const was=state==='out';closeDet();resetOver();lensBox.classList.remove('on');state='out';root.classList.add('out');syncHUD();
+ conOn=true;const was=state==='out';closeDet();resetOver();lensBox.classList.remove('on');state='out';root.classList.add('out');syncHUD();
  const wh=fin.classList.contains('on')||fin.classList.contains('swirl'),nx=$('#next');nx.classList.remove('whirl');if(wh){const r=$('#fCon').getBoundingClientRect();nx.style.transformOrigin=(r.left+r.width/2)+'px '+(r.top+r.height/2)+'px'}
  outT=setTimeout(()=>{if(state==='out'){if(wh){void nx.offsetWidth;nx.classList.add('whirl')}nx.classList.add('open');nx.scrollTop=0;window.__connectMusic&&window.__connectMusic();if(wh)setTimeout(()=>nx.classList.remove('whirl'),1000)}},was?120:(wh?60:900));
 }
-function closeOver(){const was=state==='out';clearTimeout(firstDet);resetOver();if(was){state='surface';root.classList.remove('out');syncHUD()}}
+function closeOver(){conOn=false;const was=state==='out';clearTimeout(firstDet);resetOver();if(was){state='surface';root.classList.remove('out');syncHUD()}}
 const overOpen=()=>['#next','#gal','#lb'].some(x=>$(x).classList.contains('open'))||fin.classList.contains('on');
 function goDeeper(){
- resetOver();clearTimeout(firstDet);clearTimeout(hopTm);closeDet();lensBox.classList.remove('on');root.classList.remove('out');
+ conOn=false;resetOver();clearTimeout(firstDet);clearTimeout(hopTm);closeDet();lensBox.classList.remove('on');root.classList.remove('out');
  state='deep';lastNav=performance.now();splash(1);sound.dive(1);syncHUD();
 }
 function toSurface(){
- resetOver();clearTimeout(firstDet);clearTimeout(hopTm);lensBox.classList.remove('on');root.classList.remove('out','dived');
+ conOn=false;resetOver();clearTimeout(firstDet);clearTimeout(hopTm);lensBox.classList.remove('on');root.classList.remove('out','dived');
  state='surface';detOpen=false;root.classList.remove('dopen');syncHUD();hopEnd=t+.6;
  hopTm=setTimeout(()=>{if(state==='surface'&&isOpen&&!overOpen())openDet()},1100);
 }
 function beneath(){
- resetOver();clearTimeout(firstDet);clearTimeout(hopTm);root.classList.remove('out');lensBox.classList.remove('on');
+ conOn=false;resetOver();clearTimeout(firstDet);clearTimeout(hopTm);root.classList.remove('out');lensBox.classList.remove('on');
  state='surface';detOpen=false;root.classList.remove('dopen');syncHUD();openDet();
  setTimeout(()=>{if(state==='surface')enterDive()},350);
 }
@@ -2536,7 +2538,7 @@ function writeFin(){const el=fin.querySelector('.ft'),el2=fin.querySelector('.ft
      if(k>=L2.length){clearInterval(tm);const a=A();if(a){a.tone(0,1175,.4,.04,'sine');a.tone(.07,1568,.5,.03,'sine')}
       T(()=>{fin.classList.add('btn');const a=A();if(a){a.tone(0,880,.18,.09,'sine',1200);a.tone(.07,1320,.12,.05,'sine')}},1000);
       T(()=>{fin.classList.add('btn2');const a=A();if(a){a.tone(0,1100,.18,.09,'sine',1500);a.tone(.07,1650,.12,.05,'sine')}},1200)}},26)},350+3*150+520)}},48)},1000)}
-function showFin(){resetOver();closeDet();lensBox.classList.remove('on');state='out';root.classList.add('out');syncHUD();fin.classList.add('on');writeFin()}
+function showFin(){conOn=false;resetOver();closeDet();lensBox.classList.remove('on');state='out';root.classList.add('out');syncHUD();fin.classList.add('on');writeFin()}
 $('#nBack').onclick=()=>window.__nav.back();$('#nDeep').onclick=()=>window.__nav.to('deeper');$('#nWork').onclick=()=>window.__nav.to('gallery');
 $('#gDeep').onclick=()=>window.__nav.to($('#gDeep').dataset.to||'deeper');$('#gBack').onclick=()=>window.__nav.back();$('#lbX').onclick=()=>$('#lb').classList.remove('open');
 $('#seaBack').onclick=()=>window.__nav.back();
