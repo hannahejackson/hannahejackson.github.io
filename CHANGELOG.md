@@ -2,8 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
-## 2026-12-23 — Home elements in 1.5s (branch home-1-5s)
-- All seven orbit elements now finish appearing in 1.5 seconds (was about 2.5s). Home text fades in from 1s.
+## 2026-12-23 — Faster home entrance + faster laptop start (branch home-1-5s)
+- All seven orbit elements now finish appearing in 1.5 seconds (was about 2.5s). Home text now fades in between the first and second element arriving (timed to the animation itself, not page load).
+- Laptop page: the laptop slides in in 0.8s (was 1.5s) and typing starts after about 0.85s (was 1.7s); the page fades in in 0.5s (was 0.9s).
 
 ## 2026-12-23 — New cartoon me + faster home (branch new-little-me)
 - Hannah's new illustration (white scalloped blouse, flared jeans, brown loafers) replaces little me everywhere. Background cut out in code; saved as assets/canva/me_new.webp. One image is used for every pose. The old me_stand/back/voila/wave files are kept for rollback, and the drawn-on smile is switched off for the new face.

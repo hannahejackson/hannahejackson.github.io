@@ -665,7 +665,7 @@ body.intro #skip,body.aboutpage #skip{display:block}
 #skip:hover{opacity:1}
 
 /* ---- desk section: neutral editorial restyle ---- */
-#desk{background:radial-gradient(ellipse at 50% 38%,#f8f3ea 0,#efe6da 62%,#e6dacd 100%);transition:opacity .9s ease}
+#desk{background:radial-gradient(ellipse at 50% 38%,#f8f3ea 0,#efe6da 62%,#e6dacd 100%);transition:opacity .5s ease}
 #desk::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.9%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.45%20%200%200%200%200%20.3%20%200%200%200%200%20.3%20%200%200%200%20.5%200%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E");opacity:.10;pointer-events:none}
 #burst{display:none}
 #desk .mon{width:min(720px,90vw,calc((100vh - 200px)/.97))}
@@ -935,7 +935,8 @@ body.homepage>:not(#c):not(#nav):not(#home):not(#restart):not(script):not(style)
 html body #home{background:transparent!important;transition:opacity .7s,visibility 0s .7s}
 html body #home:not(.gone){transition:opacity .7s}
 #home .hb,#home #hsp,#home .wash{display:none!important}
-#home .hx{position:absolute;left:0;right:0;top:var(--orbB,60vh);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;animation:hxIn 1s ease 1s both}
+#home .hx{position:absolute;left:0;right:0;top:var(--orbB,60vh);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;opacity:0}
+body.hxon #home .hx{animation:hxIn 1s ease both}
 @keyframes hxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #home .hk{font-family:'Jost',sans-serif;font-weight:300;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#713B4B}
 #home h1.ht{font-family:'Cormorant Garamond',serif;font-weight:300!important;font-size:clamp(30px,min(4.4vw,6vh),58px);line-height:1.05;color:#24283D;margin-top:clamp(8px,1.4vh,14px);letter-spacing:0}
@@ -943,7 +944,7 @@ html body #home:not(.gone){transition:opacity .7s}
 html body #home #homeGo{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(14px,2.6vh,28px);padding:12px 26px;background:#24283D;color:#F6F1E8;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:background .2s}
 html body #home #homeGo:hover{background:#713B4B}
 html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-content:center}
-@media(prefers-reduced-motion:reduce){#home .hx{animation:none}}
+@media(prefers-reduced-motion:reduce){body.hxon #home .hx{animation:none;opacity:1}}
 @media(max-width:480px){#home .hk{font-size:10px;letter-spacing:.12em}}
 #lens .lt{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.4vw,30px);line-height:1.2;color:var(--navy);margin-top:clamp(12px,2.2vh,20px)}
 #lens .in>.lt{opacity:0;transform:translateY(8px);transition:opacity .8s ease,transform .8s ease}
@@ -1575,7 +1576,7 @@ function endIntro(){
  setTimeout(()=>{if(mode==='main'){showLabel();$('#hint').style.opacity=1}},350);
 }
 function drawIntro(dt){
- ot+=dt*2.1;if(homeOn)introT=ME0;else introT+=dt*(introT<3.9?2.3:1.9);if(!lensGo&&introT>HOLD)introT=HOLD;const t=introT,ko=clamp(ot/3.3),rm=RMQ.matches?0:1;
+ ot+=dt*2.1;if(homeOn&&ot>=.45&&!document.body.classList.contains('hxon'))document.body.classList.add('hxon');if(homeOn)introT=ME0;else introT+=dt*(introT<3.9?2.3:1.9);if(!lensGo&&introT>HOLD)introT=HOLD;const t=introT,ko=clamp(ot/3.3),rm=RMQ.matches?0:1;
  // landing: the spin ends and the happy pose starts at t=5.55; voila() is one chime that starts at once
  if(introPop&&t>=5.55){introPop=false;if(AC&&!muted&&ig){dest=ig;voila(0);dest=null}}
  if(t>=SEQE+.3&&!lensShown){lensShown=true;$('#lens').classList.add('show');lensTm=setTimeout(()=>$('#lensBtn').classList.add('show'),1500)}
@@ -2122,8 +2123,8 @@ async function startDesk(){
  // comic pop
  whoosh(0,.9,300,900,.025,.6);
  const lap=$('#lap');
- lap.animate([{transform:'translateY(26px) scale(.985)',opacity:0},{transform:'translateY(0) scale(1)',opacity:1}],{duration:1500,easing:'cubic-bezier(.22,.61,.36,1)'});
- await sleep(1700);if(deskAbort)return;
+ lap.animate([{transform:'translateY(26px) scale(.985)',opacity:0},{transform:'translateY(0) scale(1)',opacity:1}],{duration:800,easing:'cubic-bezier(.22,.61,.36,1)'});
+ await sleep(850);if(deskAbort)return;
  const lines=[...document.querySelectorAll('#nl .li')];
  for(let i=0;i<lines.length&&!deskAbort;i++){
   const li=lines[i],t=li.querySelector('.t'),rest=li.querySelector('.rest'),cur=li.querySelector('.cur');cur.style.display='inline-block';
@@ -2243,7 +2244,7 @@ let aboutStarted=false;
 // home page: start (or keep) the looping orbit with no little me
 function homeOrbit(){
  if(mode==='intro'&&homeOn)return;
- seqAbort();killIntroSound();homeOn=true;initIntro(true);ot=RMQ.matches?9:0;
+ seqAbort();killIntroSound();homeOn=true;document.body.classList.remove('hxon');initIntro(true);ot=RMQ.matches?9:0;
 }
 // CTA from home: little me appears inside the same, still-running orbit, then the existing zoom-out and text
 function startReveal(){
