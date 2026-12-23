@@ -8,7 +8,7 @@
   <title>Hannah Jackson | Marketing Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=Jost:wght@300;400&amp;family=IBM+Plex+Mono:ital,wght@1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=Jost:wght@300;400;600&amp;family=IBM+Plex+Mono:ital,wght@1,400&amp;display=swap" rel="stylesheet">
   <style>
 /* PALETTE (saved): cream #F6F1E8, navy #17243A, burgundy #762F43, dusty rose #C99498, sage #87917B, espresso #59483F. Cream and navy dominate; rose is the main accent. */
 :root{--cream:#f6f1e8;--navy:#1f3a72;--burgundy:#762f43;--rose:#c99498;--sage:#87917b;--espresso:#59483f;--cream2:#f6f1e8;--navy2:rgba(31,58,114,.62);--burg:#762f43;--forest:#87917b;--esp:#59483f}
@@ -969,6 +969,9 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='60' height='30' filter='url(%23n)'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='60' height='30' filter='url(%23n)'/%3E%3C/svg%3E");
  transition:transform .16s cubic-bezier(.3,1.5,.6,1),opacity .1s}
 #nl .stamp.on{opacity:.9;transform:none}
+/* stamp style 5 (Hannah, 2026-12-23): solid lens-color pill with a rose-gold ring */
+#nl .stamp{background:var(--c);color:#f6f1e8!important;border:0;border-radius:999px;padding:4px 11px 3px;letter-spacing:.18em;box-shadow:0 0 0 2px #f6f1e8,0 0 0 3.5px #d1a08a;mix-blend-mode:normal;-webkit-mask:none;mask:none}
+#nl .stamp.on{opacity:1}
 #next .chd{display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(8px,1.2vw,16px);margin-top:10px}
 #next .chd .cme{height:clamp(56px,8.5vw,112px);margin-bottom:.4vw;width:auto;flex:none;filter:drop-shadow(0 4px 6px rgba(60,30,30,.18))}
 #next .chd h1{margin:0}
@@ -1380,11 +1383,11 @@ function facet(a,b,c,id,fr,LD,alpha=1){
  const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
  let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const m=Math.hypot(...n)||1;n=n.map(q=>q/m);
  const I=Math.abs(n[0]*LD[0]+n[1]*LD[1]+n[2]*LD[2]);
- const base=ACC[(id*7+3)%ACC.length];
- let col=mix(CREAM,base,ss(.05,.7,fr));
- col=col.map(q=>q*(.62+.55*I));
- const sp=Math.pow(I,10)*.6;col=mix(col,[246,241,232],sp);
- return {fill:rgb(col,alpha),I};
+ // frosted pearl glass facets (Hannah picked option A, 2026-12-23)
+ const tint=[[244,222,214],[226,190,180],[250,240,234],[214,170,158]][(id*7+3)%4];
+ let col=tint.map(q=>Math.min(255,q*(.8+.3*I)));
+ const sp=Math.pow(I,6)*.9;col=mix(col,[255,255,255],sp);
+ return {fill:rgb(col,alpha*(.5+.45*sp+.15*(1-ss(.05,.7,fr)))),I};
 }
 function drawOrigami(dt){
  const t=tNow,f=fold,R=290,c0=OS/2,cy0=OS/2+10;
@@ -1439,7 +1442,7 @@ function drawOrigami(dt){
  // glow underlay
  og.globalCompositeOperation='lighter';
  const gg=og.createRadialGradient(c0,cy0,10,c0,cy0,R*1.6);
- gg.addColorStop(0,`rgba(201,148,152,${.5*f})`);gg.addColorStop(.4,`rgba(201,148,152,${.3*f})`);gg.addColorStop(.75,`rgba(135,145,123,${.14*f})`);gg.addColorStop(1,'rgba(135,145,123,0)');
+ gg.addColorStop(0,`rgba(246,222,212,${.45*f})`);gg.addColorStop(.4,`rgba(232,196,184,${.25*f})`);gg.addColorStop(.75,`rgba(232,196,184,${.1*f})`);gg.addColorStop(1,'rgba(135,145,123,0)');
  og.fillStyle=gg;og.fillRect(0,0,OS,OS);
  og.globalCompositeOperation='source-over';
  og.lineJoin='round';
@@ -1451,9 +1454,9 @@ function drawOrigami(dt){
   const beads=BEADC.map((c,b)=>{const an=t*R0.sp+b*Math.PI*2/BEADC.length+R0.ph,pp=P(an);return {pp,c,z:pp[2],r:(b%3===0?15:10)}});
   return {seg,beads};
  });
- const drawSeg=(sg)=>{const a=proj(sg.p0),b=proj(sg.p1);og.beginPath();og.moveTo(a[0],a[1]);og.lineTo(b[0],b[1]);og.strokeStyle=`rgba(201,148,152,${.85*f})`;og.lineWidth=3.2;og.lineCap='round';og.stroke();og.strokeStyle=`rgba(246,241,232,${.6*f})`;og.lineWidth=1.1;og.stroke()};
+ const drawSeg=(sg)=>{const a=proj(sg.p0),b=proj(sg.p1);og.beginPath();og.moveTo(a[0],a[1]);og.lineTo(b[0],b[1]);og.strokeStyle=`rgba(196,140,116,${.8*f})`;og.lineWidth=3.2;og.lineCap='round';og.stroke();og.strokeStyle=`rgba(246,241,232,${.6*f})`;og.lineWidth=1.1;og.stroke()};
  const drawBead=(b)=>{const q=proj(b.pp),rr=b.r*f*(1+b.pp[2]*.15),c=b.c;if(rr<1)return;
-  const gr=og.createRadialGradient(q[0]-rr*.35,q[1]-rr*.4,rr*.1,q[0],q[1],rr);gr.addColorStop(0,`rgb(${Math.min(255,c[0]+90)},${Math.min(255,c[1]+90)},${Math.min(255,c[2]+90)})`);gr.addColorStop(.5,`rgb(${c})`);gr.addColorStop(1,`rgb(${c.map(v=>v*.55|0)})`);
+  const gr=og.createRadialGradient(q[0]-rr*.35,q[1]-rr*.4,rr*.1,q[0],q[1],rr);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.35,'rgba(250,236,230,.35)');gr.addColorStop(.85,'rgba(226,182,168,.45)');gr.addColorStop(1,'rgba(196,140,116,.85)');
   og.fillStyle=gr;og.beginPath();og.arc(q[0],q[1],rr,0,7);og.fill()};
  // soft contact shadow
  {const sh=og.createRadialGradient(c0,cy0+R*1.05,5,c0,cy0+R*1.05,R*.9);sh.addColorStop(0,`rgba(89,72,63,${.32*f})`);sh.addColorStop(1,'rgba(89,72,63,0)');og.save();og.translate(0,0);og.fillStyle=sh;og.beginPath();og.ellipse(c0,cy0+R*1.05,R*.95,R*.2,0,0,7);og.fill();og.restore()}
@@ -1465,7 +1468,7 @@ function drawOrigami(dt){
   og.beginPath();pts.forEach((p,i)=>{const q=proj(p);i?og.lineTo(q[0],q[1]):og.moveTo(q[0],q[1])});og.closePath();
   const al=it.peel?it.al:1,fcol=facet(pts[0],pts[1],pts[2],it.peel?it.id:it.tr[3],it.peel?1:it.tr[4],LD,al);
   og.fillStyle=fcol.fill;og.fill();
-  og.strokeStyle=`rgba(118,47,67,${.22*al})`;og.lineWidth=1;og.stroke();
+  og.strokeStyle=`rgba(184,124,100,${.75*al})`;og.lineWidth=1.6;og.stroke();
   if(fcol.I>.6)glints.push([pts,fcol.I,al]);
  }
  ringBits.forEach(rb=>{rb.seg.filter(x=>x.z>=0).forEach(drawSeg);rb.beads.filter(b=>b.z>=0).forEach(drawBead)});
@@ -1473,11 +1476,11 @@ function drawOrigami(dt){
  og.globalCompositeOperation='lighter';og.lineWidth=2;
  for(const [pts,I,al] of glints){
   og.beginPath();pts.forEach((p,i)=>{const q=proj(p);i?og.lineTo(q[0],q[1]):og.moveTo(q[0],q[1])});og.closePath();
-  og.strokeStyle=`rgba(246,241,232,${(I-.55)*.8*al*f})`;og.stroke();
+  og.strokeStyle=`rgba(255,255,255,${(I-.55)*.45*al*f})`;og.stroke();
  }
  // central bloom and sparkles
  const bl=og.createRadialGradient(c0,cy0-20,0,c0,cy0-20,R*.55);
- bl.addColorStop(0,`rgba(246,241,232,${.4*fc})`);bl.addColorStop(1,'rgba(246,241,232,0)');
+ bl.addColorStop(0,`rgba(246,241,232,${.12*fc})`);bl.addColorStop(1,'rgba(246,241,232,0)');
  og.fillStyle=bl;og.fillRect(0,0,OS,OS);
  for(let i=0;i<16;i++){
   const v=T([Math.cos(i*2.4+t*.3)*(.3+(i%4)*.22),Math.sin(i*2.4+t*.3)*(.3+(i%4)*.22),LAY[i%3].h*fold*.9]),q=proj(v),tw=Math.max(0,Math.sin(t*2.6+i*1.9)),sz=(5+10*tw)*f;
@@ -2144,7 +2147,7 @@ function pressKey(ch){
  list.forEach(d=>d.classList.add('dn'));setTimeout(()=>list.forEach(d=>d.classList.remove('dn')),110);
 }
 function buildNote(full){
- $('#nl').innerHTML=LENSQ.map((q,i)=>`<div class="li"><span class="q"><span class="t">${full?q[1]:''}</span><i class="cur" style="display:none"></i><span class="rest">${full?'':q[1]}</span></span><span class="stamp${full?' on':''}" style="color:${q[2]}">${q[0]}</span></div>`).join('');
+ $('#nl').innerHTML=LENSQ.map((q,i)=>`<div class="li"><span class="q"><span class="t">${full?q[1]:''}</span><i class="cur" style="display:none"></i><span class="rest">${full?'':q[1]}</span></span><span class="stamp${full?' on':''}" style="--c:${q[2]};color:${q[2]}">${q[0]}</span></div>`).join('');
 }
 function noteFinal(){const s1=W>=1100?.56:W>=800?Math.min(.6,(W*.26)/NW):.42;return{s:s1,tx:W-16-NW,ty:62,r:'2deg'}}
 function applyStuck(){const f=noteFinal();noteEl.style.setProperty('--s',f.s);noteEl.style.setProperty('--tx',f.tx+'px');noteEl.style.setProperty('--ty',f.ty+'px');noteEl.style.setProperty('--r',f.r)}
