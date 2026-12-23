@@ -993,7 +993,7 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
     <h1>Hannah Jackson</h1>
     <p class="ln2">Psychology · Business · French · Technology</p>
     <h2 class="lt">The way I see the world of marketing.</h2>
-    <p class="intro">My perspective is shaped by six interconnected lenses: identifying what creates value, understanding why people care, exploring what else is possible, recognizing who we are trying to reach, uncovering what might be overlooked, and reimagining how we approach challenges.</p>
+    <p class="intro">My perspective is shaped by six interconnected lenses: identifying what creates value, understanding why people care, recognizing who we are trying to reach, uncovering what might be overlooked, exploring what else is possible, and reimagining how we approach challenges.</p>
     <button id="lensBtn">The six lenses 
      <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
       <path d="M1 5h19M16 1l4 4-4 4" />
@@ -1196,13 +1196,15 @@ const P2D={};for(const k in ICON)P2D[k]=new Path2D(ICON[k]);
 const AREAS=[
  {key:'biz',k:'STRATEGIC',name:'Business, Marketing & Analytics',line:'Where insight meets opportunity...',blurb:'Combining financial understanding, market awareness and analytical thinking to recognize patterns, evaluate opportunities and inform strategic business decisions.',icons:['bars','trend','coin','mega','target']},
  {key:'psych',k:'HUMAN',name:'Psychology',line:'The why behind the data...',blurb:'Combining a thorough understanding of human behavior and research methods to understand the motivations, perceptions and experiences that shape consumer decisions.',icons:['heart','bulb','eye','chat','star']},
- {key:'tech',k:'INNOVATIVE',name:'AI & Technology',line:'Where human ideas meet emerging technology...',blurb:'Embracing emerging technology while recognizing the importance of human insight, creativity and critical thinking.',icons:['chip','code','wifi','bolt','spark']},
  {key:'culture',k:'CULTURAL',name:'Global Perspective & French',line:'Different cultures, different perspectives...',blurb:'Using cultural awareness to understand different consumer expectations, communication styles and brand perceptions, and to adapt across cultural groups.',icons:['globe','pin','chat','compass','heart']},
  {key:'perc',k:'PERCEPTIVE',name:'Observation & Monitoring',line:'Recognizing patterns, noticing details, and connecting the dots...',blurb:'"I\'m naturally attentive to what\'s happening around me. I notice details, recognize patterns, and pay attention to the little things that can reveal something bigger."',icons:['bulb','spark','compass','pin','star']},
+ {key:'tech',k:'INNOVATIVE',name:'AI & Technology',line:'Where human ideas meet emerging technology...',blurb:'Embracing emerging technology while recognizing the importance of human insight, creativity and critical thinking.',icons:['chip','code','wifi','bolt','spark']},
  {key:'spark',k:'CREATIVE',name:'Creativity & Curiosity',line:'Always asking, what if...',blurb:'Bringing together different interests, experiences and perspectives to think creatively and challenge conventional approaches.',icons:['qmark','plane','spark','drop','qmark']},
  {key:'prism',k:'ALL SIX LENSES',name:'Where It All Comes Together',line:'Six perspectives. One clearer view of the consumer.',blurb:'Each lens shows me something different. Together, they help me understand people more fully and turn those insights into stronger marketing.',icons:['pencil','spark','bulb','fold','compass']}
 ];
 const NA=AREAS.length,LAST=NA-1;
+// the robot sequence runs from AI & Technology (TI) to whatever lens comes right after it (NI)
+const TI=AREAS.findIndex(a=>a.key==='tech'),NI=TI+1;
 const ALLICONS=Object.keys(ICON);
 
 /* ---------- state ---------- */
@@ -1637,7 +1639,7 @@ function drawSprite(i,alphaMul=1,scaleMul=1,yOverride){
  const s=sprites[i],im=spriteImg(i);if(!im)return;
  const sz=S*s.s*scaleMul,al=s.a*alphaMul;if(al<=.005)return;
  const y=s.s>=.99?s.y+Math.sin(tNow*.9)*5:s.y;
- const key=AREAS[i].key,fx=(mode==='main'&&scaleMul===1&&s.s>.5&&(i===idx||(grab&&i===2)))?FX[key]:null;
+ const key=AREAS[i].key,fx=(mode==='main'&&scaleMul===1&&s.s>.5&&(i===idx||(grab&&i===TI)))?FX[key]:null;
  ctx.save();ctx.globalAlpha=al;
  if(!fx&&s.s>.6&&AREAS[i].key!=='prism'){ctx.shadowColor='rgba(31,58,114,.28)';ctx.shadowBlur=28;ctx.shadowOffsetY=14}
  ctx.translate(s.x,y);ctx.rotate(s.s>.9?Math.sin(tNow*.5+i)*.012:0);
@@ -1789,7 +1791,7 @@ function fxPerc(){
 }
 const FX={biz:fxBiz,psych:fxPsych,tech:fxTech,culture:fxCulture,perc:fxPerc};
 
-/* ---------- AI -> Global Perspective: the robot summons the next lens ----------
+/* ---------- AI -> Creativity & Curiosity: the robot summons the next lens (the bulb arrives unlit, then lights once centered) ----------
    One staged timeline (seconds from the click). Every stage has its own start time in SQ,
    so a single movement can be retimed without touching the others. */
 const RMQ=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
@@ -1872,7 +1874,7 @@ function seqStart(){
   ballA:1,ballS:.4,ballX:cx,ballY:cy,ballPix:0,ballSq:0,hold:null};
 }
 function seqEnd(){
- sprites[3].x=cx;sprites[3].y=cy;sprites[3].s=1;sprites[3].a=1;fxT=0;
+ sprites[NI].x=cx;sprites[NI].y=cy;sprites[NI].s=1;sprites[NI].a=1;fxT=0;
  fillLabel();placeLabel();$('#label').classList.add('show');seq=null;
 }
 function seqAbort(){if(!seq)return;document.getAnimations&&$('#label').getAnimations({subtree:true}).forEach(a=>a.cancel());seqEnd()}
@@ -1885,11 +1887,11 @@ function seqStep(dt){
  fire('c2',SQ.clap2,()=>{sClap();const p=robotPt(260,194);sparksAt(p,8,80);ringAt(p,6,38,.5,.4)});
  fire('wh',SQ.whistle,sWhistle);
  // ---- stage 2: the orbit answers ----
- fire('orb',SQ.orb0,()=>{sOrbit();q.o0=orbitT;const th3=3*2*Math.PI/NA+orbitT;q.delta=((TH_D-th3)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)+2*Math.PI});
+ fire('orb',SQ.orb0,()=>{sOrbit();q.o0=orbitT;const th3=NI*2*Math.PI/NA+orbitT;q.delta=((TH_D-th3)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)+2*Math.PI});
  if(t<SQ.orb0)orbitT+=dt*.16;
  else if(t<SQ.det){const p=(t-SQ.orb0)/(SQ.det-SQ.orb0);orbitT=q.o0+q.delta*Math.pow(p,1.6)}
  else orbitT+=dt*(.16+2.2*Math.exp(-(t-SQ.det)*2.4));
- const th3=3*2*Math.PI/NA+orbitT,d3=(Math.sin(th3)+1)/2,op=[cx+Math.cos(th3)*rx,cy+Math.sin(th3)*ry],os=.3+.12*d3,s3=sprites[3];
+ const th3=NI*2*Math.PI/NA+orbitT,d3=(Math.sin(th3)+1)/2,op=[cx+Math.cos(th3)*rx,cy+Math.sin(th3)*ry],os=.3+.12*d3,s3=sprites[NI];
  const C=robotPt(CATCH[0],CATCH[1]);
  if(t<SQ.det){const ex=ss(SQ.orb0,SQ.det,t);s3.x=op[0];s3.y=op[1];s3.s=os*(1+.18*ex);s3.a=1;q.ballA=0;q.p0=[op[0],op[1],os*1.18]}
  else if(t<SQ.arrive){
@@ -1910,7 +1912,7 @@ function seqStep(dt){
   if(q.hold){const pb=clamp((t-(SQ.dis0-.05))/(SQ.dis1-SQ.dis0-.05)),eb=eio(pb);q.ballX=q.hold[0]+(G[0]-q.hold[0])*eb;q.ballY=q.hold[1]+(G[1]-q.hold[1])*eb;q.ballS=BALL_S*(1-eb*.97);q.ballPix=ss(.1,.8,pb);q.ballA=1-ss(.8,1,pb);q.ballSq=0}
   for(let i=0;i<2;i++)if(dp>.05&&dp<.85){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*S*.3*q.techS;spawnP({type:'in',sx:q.techX+Math.cos(a)*r,sy:q.techY+Math.sin(a)*r*.9,tx:G[0]+rnd(-3,3),ty:G[1]+rnd(-2,2),dur:rnd(.5,.85),sz:2+Math.random()*2.4,col:SPK[Math.random()*4|0]})}
  }else{q.techA=0;q.ballA=q.t<SQ.ref0?0:q.ballA}
- // ---- stage 4: Global Perspective is rebuilt from the shadow ----
+ // ---- stage 4: the next lens (the bulb) is rebuilt from the shadow ----
  if(t>=SQ.ref0){
   fire('ref',SQ.ref0,()=>{sReform();fillLabel();placeLabel();$('#label').classList.add('show');labelReform(G);ringAt(G,4,S*.3,1.1,.3);
    for(let i=0;i<70;i++){const a=Math.random()*6.283,r=S*(.1+Math.random()*.28);spawnP({type:'out',sx:G[0],sy:G[1],tx:cx+Math.cos(a)*r,ty:cy+Math.sin(a)*r*.85,dur:rnd(.8,1.3),sz:1.8+Math.random()*2.4,col:SPK[Math.random()*4|0]})}});
@@ -1928,7 +1930,7 @@ function seqDraw(){
  if(sa>.01){const sz=.7+.3*ss(SQ.dis0,SQ.dis1,t),rx2=22*K*sz,ry2=7*K*sz;ctx.save();ctx.translate(G[0],G[1]);ctx.scale(1,ry2/rx2);const gr=ctx.createRadialGradient(0,0,0,0,0,rx2);gr.addColorStop(0,`rgba(40,22,28,${.62*sa})`);gr.addColorStop(.6,`rgba(60,34,40,${.3*sa})`);gr.addColorStop(1,'rgba(60,34,40,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(0,0,rx2,0,7);ctx.fill();ctx.restore()}
  // the robot (with its arms)
  if(q.techA>.004){
-  const im=spriteImg(2);
+  const im=spriteImg(TI);
   if(im){const sz=S*q.techS;ctx.save();ctx.globalAlpha=q.techA;ctx.translate(q.techX,q.techY);if(q.techPix<.01)ctx.rotate(q.L.rot);
    drawPix(im,0,0,sz,q.techPix);
    if(q.armsA>.01){const k=sz/400;ctx.scale(k,k);ctx.translate(-200,-200);ctx.globalAlpha=q.techA*q.armsA;
@@ -1940,7 +1942,7 @@ function seqDraw(){
     ctx.restore()}
    ctx.restore()}}
  // the lens in his arms (or flying in / re-forming)
- if(t>=SQ.det&&q.ballA>.004){const im=spriteImg(3);if(im){ctx.save();ctx.globalAlpha=q.ballA;ctx.translate(q.ballX,q.ballY);if(q.ballSq)ctx.scale(1+q.ballSq,1-q.ballSq);
+ if(t>=SQ.det&&q.ballA>.004){const im=spriteImg(NI);if(im){ctx.save();ctx.globalAlpha=q.ballA;ctx.translate(q.ballX,q.ballY);if(q.ballSq)ctx.scale(1+q.ballSq,1-q.ballSq);
    ctx.shadowColor='rgba(110,60,66,.22)';ctx.shadowBlur=14*(q.ballS<.5?1:0);ctx.shadowOffsetY=6;drawPix(im,0,0,S*q.ballS,q.ballPix);ctx.restore()}}
  // hands close over the ball so it truly sits in his arms
  if(t>=SQ.arrive-.05&&t<SQ.dis0+.3&&q.techA>.5){ctx.save();ctx.globalAlpha=q.techA*(1-ss(SQ.dis0,SQ.dis0+.3,t));ctx.translate(q.techX,q.techY);ctx.rotate(q.L.rot);ctx.scale(S/400,S/400);ctx.translate(-200,-200);
@@ -1969,25 +1971,25 @@ function drawMain(dt){
   const s=sprites[i];let tx,ty,ts,ta;
   if(i===idx){const hero=i===LAST;tx=cx;ty=hero?H*.4:cy;ts=hero?Math.min(W*1.0,H*.95)/S:1;ta=(hero&&convT<1.1)?0:1}
   else{const th=i*Math.PI*2/NA+orbitT,d=(Math.sin(th)+1)/2;tx=cx+Math.cos(th)*rx;ty=cy+Math.sin(th)*ry;ts=.3+.12*d;ta=.4+.32*d}
-  if(seq&&i===3&&seq.t<SQ.det)continue;
-  if(seq&&(i===2||i===3)){if(i===2&&seq.t>=SQ.dis1){s.x=tx;s.y=ty;s.s=ts;s.a=ta*ss(SQ.dis1+.5,SQ.end,seq.t)}continue}
+  if(seq&&i===NI&&seq.t<SQ.det)continue;
+  if(seq&&(i===TI||i===NI)){if(i===TI&&seq.t>=SQ.dis1){s.x=tx;s.y=ty;s.s=ts;s.a=ta*ss(SQ.dis1+.5,SQ.end,seq.t)}continue}
   if(grab){
-   if(i===2&&grab.t<1.05){tx=cx;ty=cy;ts=1;ta=1;s.x=cx;s.y=cy;s.s=1;s.a=1}
-   if(i===3&&grab.t<1.05){const th=i*Math.PI*2/NA+orbitT,d=(Math.sin(th)+1)/2;tx=cx+Math.cos(th)*rx;ty=cy+Math.sin(th)*ry;ts=.3+.12*d;ta=.95;
+   if(i===TI&&grab.t<1.05){tx=cx;ty=cy;ts=1;ta=1;s.x=cx;s.y=cy;s.s=1;s.a=1}
+   if(i===NI&&grab.t<1.05){const th=i*Math.PI*2/NA+orbitT,d=(Math.sin(th)+1)/2;tx=cx+Math.cos(th)*rx;ty=cy+Math.sin(th)*ry;ts=.3+.12*d;ta=.95;
     if(grab.t>=.7&&grab.hand){tx=grab.hand[0];ty=grab.hand[1];ts=.22}s.x=tx;s.y=ty;s.s=ts;s.a=ta}
   }
-  const kk=(grab&&(i===2||i===3)&&grab.t>=1.05)?1-Math.exp(-dt*9):k;
+  const kk=(grab&&(i===TI||i===NI)&&grab.t>=1.05)?1-Math.exp(-dt*9):k;
   s.x+=(tx-s.x)*kk;s.y+=(ty-s.y)*kk;s.s+=(ts-s.s)*kk;s.a+=(ta-s.a)*kk;
  }
  if(idx===LAST)convT+=dt;
  const conv=idx===LAST&&convT<1.9,cu=clamp(convT/1.25),ce=cu*cu*(3-2*cu);
- const BCOL=[[201,148,152],[201,148,152],[232,196,180],[246,241,232],[201,148,152],[232,196,180],[201,148,152]];
+ const BCOL=[[201,148,152],[201,148,152],[246,241,232],[201,148,152],[232,196,180],[232,196,180],[201,148,152]];
  const convPos=(k,q)=>{const f=convFrom[k]||{x:cx,y:cy},Cx=cx,Cy=H*.4,dx=f.x-Cx,dy=f.y-Cy,r0=Math.hypot(dx,dy)||200,a0=Math.atan2(dy,dx),e=Math.min(1,q),ee=e*e*(3-2*e),r=r0*(1-ee*.98),a=a0+e*Math.PI*3.2;return[Cx+Math.cos(a)*r,Cy+Math.sin(a)*r*.82]};
  if(conv&&convT<1.3)for(let i=0;i<LAST;i++){const p=convPos(i,cu);sprites[i].x=p[0];sprites[i].y=p[1]}
  const order=[...Array(NA).keys()].sort((a,b)=>sprites[a].s-sprites[b].s);
- if(grab&&grab.t<1.05){order.splice(order.indexOf(2),1);order.push(2);if(grab.t>=.7){order.splice(order.indexOf(3),1);order.push(3)}}
- if(grab&&grab.t<.7){const s2=sprites[2],s3=sprites[3],kk2=(S*s2.s)/400,r3=10;let dx=(s3.x-s2.x)/kk2,dy=(s3.y-s2.y)/kk2;const L=Math.hypot(dx,dy)||1;grab.tgt=[dx-dx/L*r3+0,dy-dy/L*r3]}
- if(seq){for(const x of [2,3]){const j=order.indexOf(x);if(j>=0&&(x===2?seq.t<SQ.dis1:seq.t>=SQ.det))order.splice(j,1)}}
+ if(grab&&grab.t<1.05){order.splice(order.indexOf(TI),1);order.push(TI);if(grab.t>=.7){order.splice(order.indexOf(NI),1);order.push(NI)}}
+ if(grab&&grab.t<.7){const s2=sprites[TI],s3=sprites[NI],kk2=(S*s2.s)/400,r3=10;let dx=(s3.x-s2.x)/kk2,dy=(s3.y-s2.y)/kk2;const L=Math.hypot(dx,dy)||1;grab.tgt=[dx-dx/L*r3+0,dy-dy/L*r3]}
+ if(seq){for(const x of [TI,NI]){const j=order.indexOf(x);if(j>=0&&(x===TI?seq.t<SQ.dis1:seq.t>=SQ.det))order.splice(j,1)}}
  for(const i of order){if(conv&&i<LAST&&convT<1.3){drawSprite(i,1-ce*.9,1-.75*ce)}else drawSprite(i,1,1)}
  if(seq)seqDraw();
  if(conv){
@@ -2036,7 +2038,7 @@ function fillLabel(){
 function showLabel(){fillLabel();placeLabel();$('#label').classList.add('show')}
 function goTo(n){
  if(mode!=='main'||n===idx||n<0||n>LAST||seq)return;
- const dir=n>idx?1:-1;if(idx===2&&n===3&&AREAS[2].key==='tech'&&!RMQ.matches&&sprites[2].s>.9){grab=null;seqStart();fxNext=-SQ.end}else{grab=null;fxNext=0}idx=n;document.body.classList.toggle('last',idx===LAST);syncUI();audioInit();if(!seq)stepSound(dir);
+ const dir=n>idx?1:-1;if(idx===TI&&n===NI&&!RMQ.matches&&sprites[TI].s>.9){grab=null;seqStart();fxNext=-SQ.end}else{grab=null;fxNext=0}idx=n;document.body.classList.toggle('last',idx===LAST);syncUI();audioInit();if(!seq)stepSound(dir);
  $('#hint').style.opacity=0;
  if(!seq){$('#label').classList.remove('show');clearTimeout(labelTimer);labelTimer=setTimeout(showLabel,grab?1250:320)}else clearTimeout(labelTimer);
  notes.length=0;

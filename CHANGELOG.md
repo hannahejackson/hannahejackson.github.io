@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-23 — AI & Technology moved before Creativity (branch tech-before-creativity)
+- 6 Perspectives order is now Business, Psychology, Global Perspective & French, Observation & Monitoring, AI & Technology, Creativity & Curiosity (home orbit follows).
+- Robot sequence now summons the lightbulb (arrives unlit, lights once centered) instead of the globe; indices come from TI/NI instead of hard-coded 2/3.
+- Intro paragraph phrases reordered to match (no new words). Convergence trail colors reordered.
+
 ## 2026-12-23 — Shorter little me (branch little-me-shorter)
 - Little me drawn 12% shorter everywhere (ME_K=.88 in drawMe), scaled toward her feet so she still stands on her shadow. Proportions unchanged.
 
