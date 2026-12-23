@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-23 — Skip the iceberg (branch skip-iceberg, built on speed-me-note)
+- "Skip the iceberg →" button (bottom left) through the whole iceberg and beneath the surface. It plays a ~9s recap: the five tips (number, short name, existing one-line description) rise in, a waterline draws, the four foundations appear below, then it continues to the "There's still more below the surface" screen. A Continue button jumps ahead. The sticky note is dismissed when skipping.
+
 ## 2026-12-23 — Faster typing/rip, little me placement, sticky note (branch speed-me-note)
 - Laptop typing faster (tick 13ms, shorter pauses/stamp waits); note rip 520ms and fly-to-corner 1000ms.
 - Little me no longer pops up on iceberg tip 01; she appears on the intro and small to the left of the "Let's connect" heading.
