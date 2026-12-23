@@ -2452,7 +2452,7 @@ function syncHUD(){
  TOP.forEach((q,i)=>q.el.classList.toggle('sel',i===sel));
  if(!surf&&!dive&&detOpen){detOpen=false;root.classList.remove('dopen','dived')}
  $('#bDet').hidden=!surf||detOpen;$('#bSurf').hidden=!dive;
- window.__noteVis&&window.__noteVis(surf&&isOpen);
+ window.__noteVis&&window.__noteVis((surf||dive)&&isOpen);
 }
 let autoDeep=0,fastEnd=0,hopSub=false;
 $('#dArrow').onclick=e=>{e.stopPropagation();if(state!=='surface')return;const b=$('#dbody'),max=b.scrollHeight-b.clientHeight,bt=b.getBoundingClientRect().top;
