@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-23 — Faster robot hand-off (branch robot-faster)
+- AI → Global Perspective: the part where the robot's lens dissolves and the new lens rebuilds now takes 2.6s instead of 3.65s (about 30% faster). Earlier steps unchanged. Old timing: dis1 6.6, ref0 7.05, ref1 8.55, end 9.1.
+
 ## 2026-12-23 — Laptop note: "In brief: how I think" with stamps (branch case-file-note; title changed to "In brief: how I think")
 - Note title (and laptop window bar) "Recap: the six lenses." → "In brief: how I think".
 - New questions, in order: Business / Psychology / Culture / Curiosity / Technology / Creativity. After each question is typed, a straight ink stamp with its subject thunks down; the stamps line up in one column. Each subject has its own palette color.
