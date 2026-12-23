@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-23 — New cartoon me + faster home (branch new-little-me)
+- Hannah's new illustration (white scalloped blouse, flared jeans, brown loafers) replaces little me everywhere. Background cut out in code; saved as assets/canva/me_new.webp. One image is used for every pose. The old me_stand/back/voila/wave files are kept for rollback, and the drawn-on smile is switched off for the new face.
+- Home page: the orbit elements appear faster (about 2.5s for all seven instead of about 3.9s), and the text fades in at 1.4s instead of 2.2s.
+
 ## 2026-12-23 — Faster robot hand-off (branch robot-faster)
 - AI → Global Perspective: the part where the robot's lens dissolves and the new lens rebuilds now takes 2.6s instead of 3.65s (about 30% faster). Earlier steps unchanged. Old timing: dis1 6.6, ref0 7.05, ref1 8.55, end 9.1.
 
