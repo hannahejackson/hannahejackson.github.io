@@ -1525,7 +1525,7 @@ function vivid(im){
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(vivid(i));i.onerror=()=>r(null);i.src=src})}
 /* the little me: illustrated avatar sprites */
 // Hannah's new cartoon (2026-12-23): one illustration used for every pose (the old me_stand/back/voila/wave files stay in assets for rollback)
-const MEI={};{const i=new Image();i.src='assets/canva/me_new3.webp';['stand','back','voila','wave'].forEach(k=>MEI[k]=i)}
+const MEI={};{const i=new Image();i.src='assets/canva/me_new4.webp';['stand','back','voila','wave'].forEach(k=>MEI[k]=i)}
 const meReady=()=>Promise.all(Object.values(MEI).map(i=>i.complete&&i.naturalWidth?1:new Promise(r=>{i.onload=i.onerror=r})));
 // little me is drawn 12% shorter (Hannah is 5'4"), shrinking toward her feet so she stays standing on her shadow
 const ME_K=.88;

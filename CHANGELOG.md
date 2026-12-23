@@ -4,6 +4,8 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 
 ## 2026-12-23 — Intro page order (branch intro-name-above-me)
 - Intro after the zoom-out now reads: Hannah Jackson, little me, "The Power of Interconnected Knowledge in Marketing" (largest), line, Psychology · Business · French · Technology. Replaces "The way I see the world of marketing." Intro paragraph and button unchanged below.
+## 2026-12-23 — Hourglass little me (branch little-me-hourglass)
+- New sprite assets/canva/me_new4.webp: from me_new3, shoulders/chest and hips 7% wider (option B), face and waist unchanged. me_new3 kept for rollback.
 
 ## 2026-12-23 — Slimmer little me (branch little-me-slimmer)
 - New sprite assets/canva/me_new3.webp: body at 90% width, face/head unchanged (narrowing eases in from the chin to the shoulders). Hannah picked option B. me_new2.webp kept for rollback.
