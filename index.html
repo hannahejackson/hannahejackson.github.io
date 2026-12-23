@@ -962,6 +962,9 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='60' height='30' filter='url(%23n)'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='60' height='30' filter='url(%23n)'/%3E%3C/svg%3E");
  transition:transform .16s cubic-bezier(.3,1.5,.6,1),opacity .1s}
 #nl .stamp.on{opacity:.9;transform:none}
+#next .chd{display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(8px,1.2vw,16px);margin-top:10px}
+#next .chd .cme{height:clamp(56px,8.5vw,112px);margin-bottom:.4vw;width:auto;flex:none;filter:drop-shadow(0 4px 6px rgba(60,30,30,.18))}
+#next .chd h1{margin:0}
 </style>
 </head>
  <body class="homepage">
@@ -1099,7 +1102,7 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
     <div class="nin">
      <img class="cimg" src="assets/canva/connect.webp" alt=""> <button id="nBack">← Back</button>
      <p class="k">Thanks for diving in</p>
-     <h1>Let's connect</h1>
+     <div class="chd"><img class="cme" src="assets/canva/me_new4.webp" alt=""><h1>Let's connect</h1></div>
      <p class="lead">Placeholder: a short, warm line inviting people to get in touch.</p>
      <div class="links">
       <a href="mailto:hannahejacksons@gmail.com">hannahejacksons@gmail.com</a><a href="https://www.linkedin.com/in/hannah-jackson325" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -2133,26 +2136,26 @@ async function startDesk(){
  const lines=[...document.querySelectorAll('#nl .li')];
  for(let i=0;i<lines.length&&!deskAbort;i++){
   const li=lines[i],t=li.querySelector('.t'),rest=li.querySelector('.rest'),cur=li.querySelector('.cur');cur.style.display='inline-block';
-  const txt=LENSQ[i][1],per=1,tick=19;
+  const txt=LENSQ[i][1],per=1,tick=13;
   for(let c=0;c<txt.length&&!deskAbort;c+=per){
    const e=Math.min(txt.length,c+per);t.textContent=txt.slice(0,e);rest.textContent=txt.slice(e);
    if(skipType)continue;
-   pressKey(txt[e-1]);keyClick(txt[e-1]===' ');await sleep(tick+rnd(0,10)+(/[.,:;?]/.test(txt[e-1])?70:0));
+   pressKey(txt[e-1]);keyClick(txt[e-1]===' ');await sleep(tick+rnd(0,7)+(/[.,:;?]/.test(txt[e-1])?45:0));
   }
   t.textContent=txt;rest.textContent='';cur.style.display='none';
-  if(!skipType)await sleep(160);li.querySelector('.stamp').classList.add('on');if(!skipType){stampThud();await sleep(380)}
+  if(!skipType)await sleep(110);li.querySelector('.stamp').classList.add('on');if(!skipType){stampThud();await sleep(260)}
  }
  if(deskAbort)return;
- await sleep(skipType?300:1100);if(deskAbort)return;
+ await sleep(skipType?300:700);if(deskAbort)return;
  // tear it off the pad
  const rr=noteEl.getBoundingClientRect(),m2={x:rr.left,y:rr.top,s0:rr.width/NW},f=noteFinal();
  noteEl.classList.remove('inscr');document.body.appendChild(noteEl);noteEl.style.transform=`translate(${m2.x}px,${m2.y}px) scale(${m2.s0})`;
  deskEl.classList.add('warm');ripSound();noteEl.style.clipPath=TORN;
- const a1=noteEl.animate([{transform:`translate(${m2.x}px,${m2.y}px) scale(${m2.s0}) rotate(0deg)`},{transform:`translate(${m2.x+6}px,${m2.y+4}px) scale(${m2.s0}) rotate(2.5deg)`,offset:.3},{transform:`translate(${m2.x+18}px,${m2.y-26}px) scale(${m2.s0*1.02}) rotate(-6deg)`}],{duration:760,easing:'cubic-bezier(.45,0,.4,1)',fill:'forwards'});
+ const a1=noteEl.animate([{transform:`translate(${m2.x}px,${m2.y}px) scale(${m2.s0}) rotate(0deg)`},{transform:`translate(${m2.x+6}px,${m2.y+4}px) scale(${m2.s0}) rotate(2.5deg)`,offset:.3},{transform:`translate(${m2.x+18}px,${m2.y-26}px) scale(${m2.s0*1.02}) rotate(-6deg)`}],{duration:520,easing:'cubic-bezier(.45,0,.4,1)',fill:'forwards'});
  await a1.finished.catch(()=>{});if(deskAbort)return;
  deskEl.classList.remove('on');$('#berg').classList.add('hasnote');window.__sea.open();
  const fx=f.tx+NW-NW*f.s,fy=f.ty;
- const a2=noteEl.animate([{transform:`translate(${m2.x+18}px,${m2.y-26}px) scale(${m2.s0*1.02}) rotate(-6deg)`},{transform:`translate(${fx}px,${fy}px) scale(${f.s}) rotate(2deg)`}],{duration:1500,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
+ const a2=noteEl.animate([{transform:`translate(${m2.x+18}px,${m2.y-26}px) scale(${m2.s0*1.02}) rotate(-6deg)`},{transform:`translate(${fx}px,${fy}px) scale(${f.s}) rotate(2deg)`}],{duration:1000,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
  await a2.finished.catch(()=>{});if(deskAbort)return;
  deskOn=false;makeStuck();stickSound();
  noteEl.animate([{transform:`translate(${f.tx}px,${f.ty}px) scale(${f.s*1.08}) rotate(2deg)`},{transform:`translate(${f.tx}px,${f.ty}px) scale(${f.s}) rotate(2deg)`}],{duration:600,easing:'ease-out'});
@@ -2349,7 +2352,7 @@ const PAN={
 };
 let W=1,H=1,dpr=1,isOpen=false,running=false,t=0,last=0,state='surface',sel=0,boost=0,lastNav=0,detOpen=false;
 // the sticky recap note stays up across the whole iceberg journey and leaves only when Let's connect opens (Hannah, 2026-12-23)
-let conOn=false;
+let conOn=false,expSeen=false,noteGone=false;
 const cam={x:473,y:200,s:1};let tg={x:473,y:200,s:1};
 const src=new Image();let bc=null;
 src.onload=()=>{bc=document.createElement('canvas');bc.width=IW;bc.height=IH;const c=bc.getContext('2d');c.drawImage(src,0,0);c.filter='none'};
@@ -2447,6 +2450,8 @@ addEventListener('resize',()=>{if(state==='dive')layoutLens()});
 function syncHUD(){
  const p=TOP[sel];
  const surf=state==='surface',dive=state==='dive',deep=state==='deep',base=state==='base';
+ // the recap note leaves for good once the visitor moves on from the Professional Experience dive (last tip)
+ if(dive&&sel===LAST)expSeen=true;else if(expSeen)noteGone=true;
  $('#selnum').textContent=surf?p.n+' / 0'+NT:'';
  $('#seltitle').textContent=base?'Six base skills':deep?'The four foundations':p.name;
  $('#seldesc').textContent=base?'The foundations branch out into six skills that carry across every project.':deep?'Each foundation connects up to the lens points under every tip. Tap one for details.':p.desc;
@@ -2459,7 +2464,7 @@ function syncHUD(){
  TOP.forEach((q,i)=>q.el.classList.toggle('sel',i===sel));
  if(!surf&&!dive&&detOpen){detOpen=false;root.classList.remove('dopen','dived')}
  $('#bDet').hidden=!surf||detOpen;$('#bSurf').hidden=!dive;
- window.__noteVis&&window.__noteVis(isOpen&&!conOn);
+ window.__noteVis&&window.__noteVis(isOpen&&!conOn&&!noteGone);
 }
 let autoDeep=0,fastEnd=0,hopSub=false;
 $('#dArrow').onclick=e=>{e.stopPropagation();if(state!=='surface')return;const b=$('#dbody'),max=b.scrollHeight-b.clientHeight,bt=b.getBoundingClientRect().top;
@@ -2671,8 +2676,9 @@ const show=state==='surface'&&isOpen&&detOpen&&sel===0;
  if(!ch.open||ch.sp!==sel){ch.open=true;ch.sp=sel;ch.ph=0;ch.sung=false}
  ch.ph+=dt;
  const desk=W>=800,popT=desk?H*.18:H*.27,h=desk?Math.max(130,Math.min(260,H*.32)):Math.max(100,Math.min(200,popT-62)),popL=desk?W*.23:W*.05;
- if(!ch.sung&&ch.ph>=.9){ch.sung=true;if(window.__voila)window.__voila();(sel===0?hl:cc).classList.add('on')}
- window.__drawMe(g2,desk?Math.max(h*.32,popL-h*.34):popL+h*.26,desk?popT+h*.52:popT-h/2+4,h,t,{m:'seq',ph:ch.ph});
+ if(!ch.sung&&ch.ph>=.9){ch.sung=true;(sel===0?hl:cc).classList.add('on')}
+ // little me only appears on the intro and beside Let's connect (Hannah, 2026-12-23)
+ if(false)window.__drawMe(g2,desk?Math.max(h*.32,popL-h*.34):popL+h*.26,desk?popT+h*.52:popT-h/2+4,h,t,{m:'seq',ph:ch.ph});
 }
 function draw(dt){
  t+=dt;
