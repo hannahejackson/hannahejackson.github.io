@@ -5,6 +5,8 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 ## 2026-12-23 — Glass prism + pill stamps (branch prism-glass-stamps)
 - Prism (Where It All Comes Together) restyled as frosted pearl glass: translucent blush facets, rose-gold edges, glass beads, rose-gold rings, softer bloom (option A).
 - Laptop/sticky-note stamps: solid lens-color pill with a rose-gold ring (style 5); stamp color passed as --c. Jost 600 weight added to the font link.
+## 2026-12-23 — Hourglass little me (branch little-me-hourglass)
+- New sprite assets/canva/me_new4.webp: from me_new3, shoulders/chest and hips 7% wider (option B), face and waist unchanged. me_new3 kept for rollback.
 
 ## 2026-12-23 — Slimmer little me (branch little-me-slimmer)
 - New sprite assets/canva/me_new3.webp: body at 90% width, face/head unchanged (narrowing eases in from the chin to the shoulders). Hannah picked option B. me_new2.webp kept for rollback.
