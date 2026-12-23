@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-23 — Global Perspective song shortened (branch global-song-short)
+- Piano + strings now plays ~1.3s on the Global Perspective lens (quick fade in, fade out starting at 1.15s).
+
 ## 2026-12-23 — Typing font + Global Perspective music (branch font-and-global-sound)
 - Typed questions in the laptop/sticky note now use IBM Plex Mono italic (font option 5); font link updated.
 - Global Perspective & French lens plays assets/sounds/global-piano-strings.mp3 (original synthesized piano + strings, option 8) at 35% with fade in/out; stops when leaving the lens or the page, and respects Sound off.

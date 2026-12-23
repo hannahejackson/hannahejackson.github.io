@@ -2080,9 +2080,11 @@ function fillLabel(){
  $('#line').textContent=a.line;$('#blurb').textContent=a.blurb;$('#blurb').classList.remove('open');
 }
 /* Global Perspective & French: soft piano + strings while that lens is showing (Hannah picked sound 8, 2026-12-23) */
-const GM=new Audio('assets/sounds/global-piano-strings.mp3');GM.preload='auto';let gmFade=0;
+const GM=new Audio('assets/sounds/global-piano-strings.mp3');GM.preload='auto';let gmFade=0,gmStop=0;
 function globalMusic(){const on=mode==='main'&&AREAS[idx]&&AREAS[idx].key==='culture'&&!muted&&document.body.classList.contains('aboutpage');clearInterval(gmFade);
- if(on){try{GM.currentTime=0;GM.volume=0;const p=GM.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}gmFade=setInterval(()=>{GM.volume=Math.min(.35,GM.volume+.035);if(GM.volume>=.35)clearInterval(gmFade)},60)}
+ if(on){try{GM.currentTime=0;GM.volume=0;const p=GM.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}gmFade=setInterval(()=>{GM.volume=Math.min(.35,GM.volume+.07);if(GM.volume>=.35)clearInterval(gmFade)},30);
+  // play only ~1.3s, then fade out (Hannah, 2026-12-23)
+  clearTimeout(gmStop);gmStop=setTimeout(()=>{clearInterval(gmFade);gmFade=setInterval(()=>{GM.volume=Math.max(0,GM.volume-.06);if(GM.volume<=0){GM.pause();clearInterval(gmFade)}},25)},1150)}
  else if(!GM.paused){gmFade=setInterval(()=>{GM.volume=Math.max(0,GM.volume-.04);if(GM.volume<=0){GM.pause();clearInterval(gmFade)}},50)}}
 setInterval(()=>{if(!GM.paused&&!document.body.classList.contains('aboutpage'))globalMusic()},700);
 function showLabel(){fillLabel();placeLabel();$('#label').classList.add('show')}
