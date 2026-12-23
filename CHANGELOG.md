@@ -26,6 +26,9 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 ## 2026-12-22 — Rounded corners everywhere (branch rounded-corners)
 - Cards and panels 14px, gallery tiles 12px, all buttons 10px, chips and small boxes 8px. Rose-gold hairline buttons redrawn as rounded rings (border-image can't round). Sticky note, laptop and full-width bars unchanged.
 
+## 2026-12-22 — Fix recap sticky note showing on Home (branch fix-sticky-note)
+- The "Recap: the six lenses" note could reappear over Home after visiting the gallery. It now only shows on the iceberg pages.
+
 ## 2026-12-22 (7:20am CT) — Final Canva sync (branch canva-final-sync)
 - Canva's restyle of the iceberg, Beneath the surface, four foundations, Let's connect and gallery pages (soft pink/cream, new sea_ice.webp iceberg, new connect.webp art). Fonts kept as in Canva.
 - Kept: real links, faint pulsing strings on Let's connect, chime when Little Me lands (tested 2.58s).
