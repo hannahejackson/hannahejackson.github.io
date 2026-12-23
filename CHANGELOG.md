@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-23 — Hourglass little me (branch little-me-hourglass)
+- New sprite assets/canva/me_new4.webp: from me_new3, shoulders/chest and hips 7% wider (option B), face and waist unchanged. me_new3 kept for rollback.
+
 ## 2026-12-23 — Slimmer little me (branch little-me-slimmer)
 - New sprite assets/canva/me_new3.webp: body at 90% width, face/head unchanged (narrowing eases in from the chin to the shoulders). Hannah picked option B. me_new2.webp kept for rollback.
 
