@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-23 — Shorter little me (branch little-me-shorter)
+- Little me drawn 12% shorter everywhere (ME_K=.88 in drawMe), scaled toward her feet so she still stands on her shadow. Proportions unchanged.
+
 ## 2026-12-23 — Faster home entrance + faster laptop start (branch home-1-5s)
 - All seven orbit elements now finish appearing in 1.5 seconds (was about 2.5s). Home text now fades in between the first and second element arriving (timed to the animation itself, not page load).
 - Laptop page: the laptop slides in in 0.8s (was 1.5s) and typing starts after about 0.85s (was 1.7s); the page fades in in 0.5s (was 0.9s).
