@@ -1458,14 +1458,13 @@ function paintBrush(g,x,y,rot,sc){
 }
 const BU=new Image();BU.src='assets/canva/bulb.webp';
 const BUO=new Image();BUO.src='assets/canva/bulb_off.webp';
-// the bulb arrives switched off, flickers three times, then glows (times in seconds after the lens opens)
-const BLIPS=[[.65,.72,.5],[.85,.95,.75],[1.05,1.11,.4]],BON=1.2;
-function bulbLit(t){if(t>=BON)return ss(BON,BON+.6,t)+.22*Math.sin(Math.PI*clamp((t-BON-.35)/.9));for(const b of BLIPS)if(t>=b[0]&&t<b[1])return b[2];return 0}
-// the sound, written against any audio context so it can be previewed offline: three soft filament ticks, then a warm glowing swell
+// the bulb arrives as clear glass and switches on once, smoothly, only after it has settled in the center (t = seconds since it settled)
+let bulbGo=false;
+function bulbLit(t){return ss(.15,.95,t)+.18*Math.sin(Math.PI*clamp((t-.55)/.9))}
+// the sound, written against any audio context so it can be previewed offline: one warm glowing swell with a bell shimmer
 window.__bulbSnd=(ac,dst,at)=>{const T=ac.currentTime+(at||0);
  const tn=(w,f,d,g,ty,f2)=>{const o=ac.createOscillator();o.type=ty||'sine';o.frequency.setValueAtTime(f,T+w);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T+w+d);const gn=ac.createGain();gn.gain.setValueAtTime(.0001,T+w);gn.gain.exponentialRampToValueAtTime(g,T+w+.015);gn.gain.exponentialRampToValueAtTime(.0001,T+w+d);o.connect(gn);gn.connect(dst);o.start(T+w);o.stop(T+w+d+.05)};
- BLIPS.forEach((b,i)=>{const w=b[0]-BLIPS[0][0];tn(w,2900+i*260,.05,.03,'sine',1800);tn(w,120,.07,.05,'triangle',90)});
- const w=BON-BLIPS[0][0];
+ const w=0;
  {const o=ac.createOscillator(),o2=ac.createOscillator(),gn=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(400,T+w);lp.frequency.exponentialRampToValueAtTime(2600,T+w+.8);
   o.type='triangle';o.frequency.value=329.63;o2.type='sine';o2.frequency.value=493.88;gn.gain.setValueAtTime(.0001,T+w);gn.gain.exponentialRampToValueAtTime(.07,T+w+.45);gn.gain.exponentialRampToValueAtTime(.0001,T+w+2.4);
   o.connect(lp);o2.connect(lp);lp.connect(gn);gn.connect(dst);o.start(T+w);o2.start(T+w);o.stop(T+w+2.5);o2.stop(T+w+2.5)}
@@ -1473,13 +1472,15 @@ window.__bulbSnd=(ac,dst,at)=>{const T=ac.currentTime+(at||0);
 };
 function drawBulb(dt){
  const g=bg2;g.clearRect(0,0,OS,OS);
- if(AREAS[idx]&&AREAS[idx].key==='spark'&&mode==='main')bulbT+=dt;
+ if(AREAS[idx]&&AREAS[idx].key==='spark'&&mode==='main'){
+  if(!bulbGo){const q=sprites[idx];if(Math.abs(q.x-cx)<S*.03&&Math.abs(q.y-cy)<S*.03&&q.s>.95)bulbGo=true}
+  if(bulbGo)bulbT+=dt}
  if(!BU.complete||!BU.naturalWidth)return;
  const t=bulbT,lit=bulbLit(t),pulse=.5+.5*Math.sin(tNow*2.6);
  const fit=Math.min(OS*.84/BU.naturalWidth,OS*.84/BU.naturalHeight),w=BU.naturalWidth*fit,h=BU.naturalHeight*fit,x0=OS/2-w*.372,y0=(OS-h)/2;
  const FX=x0+w*.362,FY=y0+h*.2;
- if(mode==='main'&&AREAS[idx]&&AREAS[idx].key==='spark'&&AC&&!muted&&t>BLIPS[0][0]-.02&&t<BON&&!window.__lit){window.__lit=1;window.__bulbSnd(AC,master,0)}
- if(t<.2)window.__lit=0;
+ if(mode==='main'&&AREAS[idx]&&AREAS[idx].key==='spark'&&AC&&!muted&&t>.1&&t<1&&!window.__lit){window.__lit=1;window.__bulbSnd(AC,master,0)}
+ if(t<.05)window.__lit=0;
  // soft rose glow that wakes up behind the bulb
  {const gr=g.createRadialGradient(FX,FY+h*.06,10,FX,FY+h*.06,OS*.42);gr.addColorStop(0,`rgba(246,222,208,${(.55+.15*pulse)*lit})`);gr.addColorStop(.45,`rgba(214,150,140,${.2*lit})`);gr.addColorStop(1,'rgba(214,150,140,0)');g.fillStyle=gr;g.fillRect(0,0,OS,OS)}
  if(BUO.complete&&BUO.naturalWidth&&lit<1){g.drawImage(BUO,x0,y0,w,h);g.globalAlpha=clamp(lit);g.drawImage(BU,x0,y0,w,h);g.globalAlpha=1}else g.drawImage(BU,x0,y0,w,h);
@@ -2023,7 +2024,7 @@ function goTo(n){
  $('#hint').style.opacity=0;
  if(!seq){$('#label').classList.remove('show');clearTimeout(labelTimer);labelTimer=setTimeout(showLabel,grab?1250:320)}else clearTimeout(labelTimer);
  notes.length=0;
- document.body.classList.toggle('dark',idx===LAST);if(AREAS[idx].key==='spark')bulbT=0;if(AREAS[idx].key==='prism'){fold=0;peelers=[];convT=0;convFrom=sprites.map(q=>({x:q.x,y:q.y}));Object.assign(sprites[LAST],{x:cx,y:H*.4,s:Math.min(W*1.0,H*.95)/S,a:0});setTimeout(()=>{if(idx===LAST)unfoldSound()},1150)}
+ document.body.classList.toggle('dark',idx===LAST);if(AREAS[idx].key==='spark'){bulbT=0;bulbGo=false}if(AREAS[idx].key==='prism'){fold=0;peelers=[];convT=0;convFrom=sprites.map(q=>({x:q.x,y:q.y}));Object.assign(sprites[LAST],{x:cx,y:H*.4,s:Math.min(W*1.0,H*.95)/S,a:0});setTimeout(()=>{if(idx===LAST)unfoldSound()},1150)}
  clearTimeout(ctaTimer);$('#cta').classList.remove('show');
  if(idx===LAST)ctaTimer=setTimeout(()=>{if(idx===LAST)$('#cta').classList.add('show')},1000);
 }

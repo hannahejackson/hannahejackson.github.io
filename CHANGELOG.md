@@ -3,8 +3,8 @@
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
 ## 2026-12-23 — Lightbulb switches on (branch bulb-light-up)
-- Creativity & Curiosity lens: the bulb now arrives unlit (new assets/canva/bulb_off.webp: clear, see-through glass with no glow, made in code from bulb.webp), flickers three times, then glows with the rose rays.
-- Sound: three soft filament ticks on the flickers, then a warm swell with a gentle bell chord (replaces the old 3-note chime on this lens).
+- Creativity & Curiosity lens: the bulb now arrives unlit (new assets/canva/bulb_off.webp: clear, see-through glass with no glow, made in code from bulb.webp), waits until it has settled in the center, then switches on once, smoothly (no flicker), with the rose rays.
+- Sound: one warm swell with a gentle bell chord as it lights (replaces the old 3-note chime on this lens).
 
 ## 2026-12-23 — Home tweaks (branch home-orbit-intro)
 - "Technology" added after "Psychology · Business · French" on the home page and intro page.
