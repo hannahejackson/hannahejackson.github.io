@@ -951,6 +951,13 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
 #lens.show .in>.lt{opacity:1;transform:none;transition-delay:.55s}
 #lens .intro{margin-top:clamp(12px,2.4vh,24px)!important}
 @media(max-height:720px){#lens{padding-top:40px}#lensMe{margin-bottom:10px!important}#lens .lt{font-size:22px;margin-top:8px}#lens .intro{margin-top:10px!important;line-height:1.5}#lensBtn{margin-top:16px!important}}
+/* intro order (Hannah, 2026-12-23): name, little me, headline (biggest), line, subjects */
+#lens .in>h1{font-size:clamp(22px,2.4vw,32px);margin-bottom:clamp(6px,1.4vh,14px)}
+#lensMe{margin-bottom:clamp(10px,2.2vh,22px)!important}
+#lens .lt{font-style:normal;font-weight:400;font-size:clamp(30px,min(4.2vw,6.4vh),54px);line-height:1.08;margin-top:0;max-width:640px}
+#lens .ln2{border-bottom:0!important;padding-bottom:0!important;padding-top:clamp(10px,1.8vh,16px);border-top:1px solid rgba(113,59,75,.35);margin-top:clamp(12px,2.2vh,20px)!important}
+#lens.show .in>h1{transition-delay:.1s}#lens.show .in>.lt{transition-delay:.35s}#lens.show .in>.ln2{transition-delay:.6s}#lens.show .in>.intro{transition-delay:.85s}
+@media(max-height:720px){#lens .in>h1{font-size:22px;margin-bottom:4px}#lens .lt{font-size:30px}}
 </style>
 <style>
 /* laptop note: "Case file" questions with subject stamps in one straight column */
@@ -1021,10 +1028,10 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
   </div>
   <div id="lens">
    <div class="in">
-    <div id="lensMe"></div>
     <h1>Hannah Jackson</h1>
+    <div id="lensMe"></div>
+    <h2 class="lt">The Power of Interconnected Knowledge in Marketing</h2>
     <p class="ln2">Psychology · Business · French · Technology</p>
-    <h2 class="lt">The way I see the world of marketing.</h2>
     <p class="intro">My perspective is shaped by six interconnected lenses: identifying what creates value, understanding why people care, recognizing who we are trying to reach, uncovering what might be overlooked, exploring what else is possible, and reimagining how we approach challenges.</p>
     <button id="lensBtn">The six lenses 
      <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
