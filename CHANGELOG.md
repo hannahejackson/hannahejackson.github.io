@@ -2,6 +2,13 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-23 — Lens swap, glassy stamps, little me spin (branch lens-swap-stamps-spin)
+- 6 Perspectives order is now Business, Psychology, Global, Creativity & Curiosity, AI & Technology, Observation; the robot now brings in the magnifying glass. Intro sentence, sticky-note rows and trail colours follow the new order.
+- Little me no longer bounces/laughs after the intro spin (calm idle instead).
+- Stamps: smaller note text so the stamps stay inside the note; stamps are now translucent glass pills.
+- Little me spins once (no sound) each time Let's connect opens; off for reduced-motion.
+- TODO (Hannah): refine the Skip the iceberg recap animation later.
+
 ## 2026-12-23 — Global Perspective song shortened (branch global-song-short)
 - Piano + strings now plays ~1.3s on the Global Perspective lens (quick fade in, fade out starting at 1.15s).
 
