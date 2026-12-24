@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-23 — Glass iceberg 3A (branch glass-iceberg-3a)
+- Iceberg page art (assets/canva/sea_ice.webp) replaced with the sharper 3A glass render (blush-to-blue carved glass, Blender/Cycles), fitted to the old silhouette and waterline, faint waterline across the glass, slight rose tint below the surface. Old file is in git history.
+- Let's connect background (iceberg_full.webp) is a different drawing and is unchanged.
 ## 2026-12-23 — Iceberg pages: warm-and-icy glass hybrid (branch iceberg-hybrid-glass)
 - Water: warm cream sky, warm blush at the surface easing into a slightly warm icy lavender below; white light beams and sparkles; icy + blush watercolor streaks at 80%.
 - Roots to the dive cards: ice blue-silver with white glints.
