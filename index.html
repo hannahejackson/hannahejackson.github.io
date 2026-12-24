@@ -1766,6 +1766,7 @@ function drawSprite(i,alphaMul=1,scaleMul=1,yOverride){
  const hid=(fx&&key==='perc')?1:0;
  if(hid<1){ctx.globalAlpha=al*(1-hid);ctx.drawImage(im,-sz/2,-sz/2,sz,sz);ctx.globalAlpha=al}
  if(fx){const k=sz/400;ctx.scale(k,k);ctx.translate(-200,-200);fx(k)}
+ else if(key==='culture'){const k=sz/400;ctx.save();ctx.scale(k,k);ctx.translate(-200,-200);drawCulProps(ctx,99,false);ctx.restore()}
  ctx.restore();
 }
 
@@ -1871,6 +1872,46 @@ function fxTech(k){
  const w=Math.sin(t*9)*.5,a1=-.45,a2=-1.3+w*.55,L1=40*ext,L2=38*ext,e1=[SH[0]+Math.cos(a1)*L1,SH[1]+Math.sin(a1)*L1],h1=[e1[0]+Math.cos(a2)*L2,e1[1]+Math.sin(a2)*L2];
  armPath(g,[SH,e1,h1],8,8);g.fillStyle='#c99498';g.beginPath();g.arc(e1[0],e1[1],5,0,7);g.fill();hand(g,h1[0],h1[1],true,a2+Math.PI/2);
 }
+
+/* CULTURE props: handbag, perfume, macarons and a wine glass that fills with rosé (no bottle) */
+const CP={};['bag','perfume','macaron','wine'].forEach(k=>{CP[k]=new Image();CP[k].src='assets/canva/cul_'+k+'.webp'});
+/* where each prop sits in the 400-unit art box: x, bottom y, height; order = pop-in order */
+const CPOS=[['bag',9,374,92],['perfume',82,372,107],['macaron',327,375,75],['wine',274,372,128]];
+const WF=21,POUR0=3.6,POURD=2.6;
+function pourSnd(){if(!AC||muted)return;const t0=AC.currentTime,d=POURD;
+ const s=AC.createBufferSource();s.buffer=noiseBuf;
+ const bp=AC.createBiquadFilter();bp.type='bandpass';bp.Q.value=7;bp.frequency.setValueAtTime(520,t0);bp.frequency.exponentialRampToValueAtTime(1500,t0+d);
+ const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=2400;
+ const g1=AC.createGain(),g2=AC.createGain();const n=60,c1=new Float32Array(n),c2=new Float32Array(n);
+ for(let i=0;i<n;i++){const u=i/(n-1),env=Math.min(1,u*9)*Math.min(1,(1-u)*6),flick=.65+.35*Math.random();c1[i]=.0001+.22*env*flick;c2[i]=.0001+.035*env*(.5+.5*Math.random())}
+ g1.gain.setValueCurveAtTime(c1,t0,d);g2.gain.setValueCurveAtTime(c2,t0,d);
+ s.connect(bp);bp.connect(g1);g1.connect(dest||master);s.connect(hp);hp.connect(g2);g2.connect(dest||master);s.start(t0,Math.random()*1.5);s.stop(t0+d+.05);
+ tone(d-.05,1760,.5,.02,'sine');tone(d,2637,.6,.012,'sine')}
+function drawCulProps(g,t,live){
+ CPOS.forEach((c,n)=>{const im=CP[c[0]];if(!im.complete||!im.naturalWidth)return;
+  const isW=c[0]==='wine',fw=isW?im.naturalWidth/WF:im.naturalWidth,ih=im.naturalHeight,h=c[3],w=h*fw/ih;
+  const q=live?clamp((t-2.45-n*.18)/.45):1;if(q<=0)return;
+  if(live&&q>0)once('cp'+n,()=>{if(AC&&!muted){tone(0,[1047,1175,1319,1568][n],.35,.035,'triangle');tone(.03,[2093,2349,2637,3136][n],.25,.012,'sine')}});
+  const sc=q<1?eob(q):1,x=c[1],yb=c[2];
+  g.save();g.globalAlpha=Math.min(1,q*2.2);
+  // soft contact shadow
+  const sg=g.createRadialGradient(x+w/2,yb,1,x+w/2,yb,w*.62);sg.addColorStop(0,'rgba(95,58,48,.26)');sg.addColorStop(1,'rgba(95,58,48,0)');
+  g.save();g.translate(x+w/2,yb);g.scale(1,.16);g.translate(-(x+w/2),-yb);g.fillStyle=sg;g.beginPath();g.arc(x+w/2,yb,w*.62,0,7);g.fill();g.restore();
+  g.translate(x+w/2,yb);g.scale(sc,sc);
+  if(isW){const pq=live?clamp((t-POUR0)/POURD):1;if(live&&t>=POUR0-.05)once('pour',pourSnd);
+   const lv=pq<1?pq*(1-.06*Math.sin(pq*9)):1,fi=Math.min(WF-1,lv*(WF-1)),f0=Math.floor(fi),fr=fi-f0;
+   g.drawImage(im,f0*fw,0,fw,ih,-w/2,-h,w,h);
+   if(fr>0&&f0<WF-1){g.globalAlpha*=fr;g.drawImage(im,(f0+1)*fw,0,fw,ih,-w/2,-h,w,h)}
+   // the stream: falls from above into the glass, then tails off
+   if(live&&t>POUR0-.25&&t<POUR0+POURD+.35){const top=-h-58,surf=-h*(.49+.275*lv),u0=clamp((t-(POUR0-.25))/.25),u1=clamp((t-(POUR0+POURD))/.35);
+    const y0=top+(surf-top)*u1,y1=top+(surf-top)*u0,wob=Math.sin(t*23)*.5;
+    if(y1>y0){const gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,'rgba(236,150,150,.15)');gr.addColorStop(.25,'rgba(232,140,142,.75)');gr.addColorStop(1,'rgba(226,128,132,.85)');
+     g.globalAlpha=1;g.fillStyle=gr;g.beginPath();g.moveTo(-2.2+wob,y0);g.lineTo(2.2+wob,y0);g.lineTo(1.4,y1);g.lineTo(-1.4,y1);g.closePath();g.fill();
+     g.fillStyle='rgba(255,236,232,.7)';g.fillRect(-.6+wob,y0,.9,y1-y0);
+     if(u1<1){for(let k=0;k<4;k++){const a=t*9+k*1.7,r=(Math.sin(a)*.5+.5)*7;g.fillStyle='rgba(240,170,170,'+(.5-.1*k)+')';g.beginPath();g.arc(Math.cos(a*1.3)*r,y1-Math.abs(Math.sin(a))*4,1.1,0,7);g.fill()}}}}
+  }else g.drawImage(im,-w/2,-h,w,h);
+  g.restore()});
+}
 /* CULTURE: the plane lifts off the globe and flies round it, bubbles pulse */
 function fxCulture(){
  const g=ctx,t=fxT;if(t<0)return;
@@ -1879,6 +1920,7 @@ function fxCulture(){
  // bubbles pulse and bob (drawn from the picture itself)
  [[222,25,86,70,0],[286,80,62,54,1.7]].forEach(b=>{const im=imgs.culture,k=im.width/400;const cx=b[0]+b[2]/2,cy=b[1]+b[3]/2,p=1.08+.07*Math.sin(t*4+b[4]),y=Math.sin(t*2.6+b[4])*4;
   g.save();g.translate(cx,cy+y);g.scale(p,p);g.translate(-cx,-cy);rrect(g,b[0],b[1],b[2],b[3],24);g.clip();g.drawImage(im,b[0]*k,b[1]*k,b[2]*k,b[3]*k,b[0],b[1],b[2],b[3]);g.restore()});
+ drawCulProps(g,t,true);
  if(!PL.complete||!PL.naturalWidth)return;
  const cxg=160,cyg=165,rx=150,ry=52,rot=-.3,rest={x:150,y:120,a:-.3,s:.3};
  const pos=a=>{const x=Math.cos(a)*rx,y=Math.sin(a)*ry;return[cxg+x*Math.cos(rot)-y*Math.sin(rot),cyg+x*Math.sin(rot)+y*Math.cos(rot)]};
