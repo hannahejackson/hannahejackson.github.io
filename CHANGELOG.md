@@ -2,9 +2,15 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Lens questions as titles, favicon (branch swap-labels-favicon)
+- My Marketing Advantage lenses: the question is now the big title (e.g. "Who are we reaching?") and the lens name is the small label above it. The final lens keeps its title.
+- Home blurb now ends "That's where I find them." (was "That's where I look.")
+- Rosé pours faster: 1.7s instead of 2.6s (sound shortened to match).
+- "Skip to the end" moved below the "My Marketing Advantage" label so they no longer overlap.
+- Tab icon (favicon): the puzzle brain. favicon.ico, favicon.png, apple-touch-icon.png.
 ## 2026-12-24 — Glass prism (branch glass-prism)
 - The final-lens prism is now the 3D-rendered rose glass figurine: it unfolds, sways, tilts, its beads travel the rings and glass shards drift off, same as the drawn version.
-- Played from two videos in assets/video/ (unfold 0.34 MB, seamless loop 2.4 MB). Each frame packs colour + transparency; WebGL joins them so the glass is see-through on any background (works in Safari). Videos start loading 1.5s after the page loads.
+- Played from two videos in assets/video/ (unfold 0.34 MB, seamless loop 2.4 MB). Each frame packs colour + transparency; WebGL joins them so the glass is see-through on any background (built to work in Safari, but not yet tested there). Videos start loading 1.5s after the page loads.
 - Falls back to the old drawn prism if WebGL or video isn't available.
 ## 2026-12-24 — Home: fields line removed (branch home-no-fields)
 - Removed "Psychology · Business · French · Technology" under the home headline (CSS left in place, unused). Blurb lines now balance so "look." no longer sits alone.
