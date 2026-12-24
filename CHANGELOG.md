@@ -6,6 +6,8 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Top nav: "6 Perspectives" renamed "My Marketing Advantage".
 - Intro page: the six-lenses paragraph removed (old text saved in the site copy doc, marked OLD).
 - Home headline: "Marketing, Seen Differently". Home button: "Explore my portfolio". Intro button: "The advantage". Lens-page corner label: "My Marketing Advantage". Lens 6 name: "Observation & Insight".
+- Intro page layout D1: editorial split (large little me left, text left-aligned right) with the six lens icons under the subjects line; stacks centered on phones.
+- Final lens italic line: "Six angles. One clearer view of the consumer."
 - Final lens title: "Where It All Comes Together" is now "Diverse Knowledge Creates a Marketing Advantage".
 - AI & Technology to the next lens: the robot's first clap now lands about 0.15s after the click (timeline starts at SEQ0=.8, hands already rising).
 ## 2026-12-23 — Glass iceberg 3A (branch glass-iceberg-3a)
