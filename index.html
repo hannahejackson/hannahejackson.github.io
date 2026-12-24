@@ -1490,7 +1490,7 @@ function facet(a,b,c,id,fr,LD,alpha=1){
    Falls back to the drawn 2D prism if WebGL or video isn't available. */
 const GP=(()=>{const o={ok:false,ready:false,unf:null,loop:null,cur:null,done:false,gl:null,cv:null};
  try{const cv=document.createElement('canvas');cv.width=cv.height=720;
-  const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});if(!gl)return o;
+  const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,preserveDrawingBuffer:true});if(!gl)return o;
   const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return x};
   const pr=gl.createProgram();
   gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
@@ -1511,13 +1511,20 @@ const GP=(()=>{const o={ok:false,ready:false,unf:null,loop:null,cur:null,done:fa
 addEventListener('load',()=>setTimeout(GP.load,1500));
 function drawOrigami(dt){
  if(!GP.ok||!GP.unf){drawOrigami2D(dt);return}
- const f=fold,c0=OS/2,cy0=OS/2+10,R=290;
- let v;
- if(f<=0){GP.done=false;if(!GP.unf.paused)GP.unf.pause();if(GP.unf.currentTime>0&&GP.unf.readyState>0)GP.unf.currentTime=0;v=GP.unf}
- else if(!GP.done){if(GP.unf.paused&&GP.unf.readyState>=2){const p=GP.unf.play();p&&p.catch(()=>{})}v=GP.unf;
-  if(GP.loop.paused&&GP.loop.currentTime>0)GP.loop.currentTime=0}
- else{if(GP.loop.paused){const p=GP.loop.play();p&&p.catch(()=>{})}v=GP.loop}
- if(!GP.frame(v)){drawOrigami2D(dt);return}
+ const f=fold,c0=OS/2,cy0=OS/2+10,R=290,U=GP.unf,L=GP.loop,rdy=U.readyState>=3&&L.readyState>=3;
+ // choose video or drawn prism once per showing, never mid-animation (switching caused the flashes)
+ if(f<=0){GP.mode=rdy?'video':'2d';GP.done=false;GP.drawn=false;if(!U.paused)U.pause();if(U.currentTime>0&&U.readyState>0)U.currentTime=0;if(!L.paused)L.pause();if(L.currentTime>0&&L.readyState>0)L.currentTime=0}
+ else if(!GP.mode){if(!rdy){drawOrigami2D(dt);return}GP.mode='video';GP.done=true}
+ if(GP.mode==='2d'){drawOrigami2D(dt);return}
+ let v=null;
+ if(f>0&&!GP.done){if(U.paused&&!U.ended){const p=U.play();p&&p.catch(()=>{})}v=U}
+ else if(GP.done){if(L.paused){const p=L.play();p&&p.catch(()=>{})}
+  // hold the unfold's last frame until the loop has actually started moving
+  v=(L.currentTime>0.01&&!L.seeking)?L:null}
+ else v=U;
+ const ok=v&&!v.seeking&&GP.frame(v);
+ if(ok)GP.drawn=true;
+ if(!ok&&!GP.drawn){drawOrigami2D(dt);return}
  og.clearRect(0,0,OS,OS);
  // soft glow underlay (same as before)
  og.globalCompositeOperation='lighter';
