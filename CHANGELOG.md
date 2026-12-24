@@ -2,6 +2,8 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — New lens tagline (branch tagline)
+- "Six perspectives. One approach to marketing" is now "Six angles. One clear picture." (Hannah picked option 2.)
 ## 2026-12-24 — Glass prism: no more glitching (branch prism-glitch)
 - The page used to fall back to the old drawn prism for a frame whenever a video was seeking or buffering (on entering the lens and at the unfold-to-loop switch), which showed up as flashes.
 - Now it decides video vs drawn prism once per showing, keeps the last good video frame instead of flashing, and holds the unfold's final frame until the loop is actually playing.
