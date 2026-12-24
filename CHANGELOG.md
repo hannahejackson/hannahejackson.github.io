@@ -5,7 +5,8 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 ## 2026-12-23 — Copy: My Marketing Advantage, lighter intro, robot claps right away (branch copy-advantage-intro)
 - Top nav: "6 Perspectives" renamed "My Marketing Advantage".
 - Intro page: the six-lenses paragraph removed (old text saved in the site copy doc, marked OLD).
-- Final lens title: "Where It All Comes Together" is now "The Power of a Broader Perspective".
+- Home headline: "Marketing, Seen Differently". Home button: "Explore my portfolio". Intro button: "The advantage". Lens-page corner label: "My Marketing Advantage". Lens 6 name: "Observation & Insight".
+- Final lens title: "Where It All Comes Together" is now "Diverse Knowledge Creates a Marketing Advantage".
 - AI & Technology to the next lens: the robot's first clap now lands about 0.15s after the click (timeline starts at SEQ0=.8, hands already rising).
 ## 2026-12-23 — Glass iceberg 3A (branch glass-iceberg-3a)
 - Iceberg page art (assets/canva/sea_ice.webp) replaced with the sharper 3A glass render (blush-to-blue carved glass, Blender/Cycles), fitted to the old silhouette and waterline, faint waterline across the glass, slight rose tint below the surface. Old file is in git history.
