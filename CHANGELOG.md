@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Glass prism: no more glitching (branch prism-glitch)
+- The page used to fall back to the old drawn prism for a frame whenever a video was seeking or buffering (on entering the lens and at the unfold-to-loop switch), which showed up as flashes.
+- Now it decides video vs drawn prism once per showing, keeps the last good video frame instead of flashing, and holds the unfold's final frame until the loop is actually playing.
 ## 2026-12-24 — Sharper glass prism (branch sharp-prism2)
 - Re-rendered the prism at 720px (was 540px) with cleaner noise removal and no extra sharpening, so the glass is crisp instead of grainy.
 - Videos encoded at higher quality (unfold 1.0 MB, loop 3.6 MB; loop is now a 6.3s seamless cycle). URLs carry ?v=2 so browsers fetch the new files.
