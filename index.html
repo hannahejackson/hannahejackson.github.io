@@ -1017,6 +1017,21 @@ html body .dlc{background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(240,
 html body .dlc b{color:#3a3450!important}
 html body #berg #bDet,html body #berg #bSurf,html body #berg #know,html body #know,html body #skipIce{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.2)),rgba(201,148,152,.35)!important;color:#713B4B!important;text-shadow:0 1px 0 rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.7)!important;border-radius:999px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 1.5px rgba(209,160,138,.7),0 6px 16px rgba(113,59,75,.15)!important;backdrop-filter:blur(6px)}
 html body #berg #bDet::before,html body #berg #bSurf::before,html body #berg #know::before,html body #know::before{display:none!important}
+
+/* Intro layout D1 (Hannah, 2026-12-24): editorial split, little me large on the left, text left-aligned on the right, six lens icons under the subjects line */
+@media(min-width:761px){
+#lens .in{display:grid!important;grid-template-columns:clamp(170px,17vw,240px) minmax(0,640px);column-gap:clamp(32px,4vw,56px);align-items:center;text-align:left;max-width:960px!important}
+#lens .in>h1{grid-column:2;grid-row:1;align-self:end}
+#lensMe{grid-column:1;grid-row:1/7;width:100%!important;height:clamp(260px,46vh,380px)!important;margin:0!important}
+#lens .lt{grid-column:2;text-align:left!important;font-size:clamp(36px,min(4.2vw,7vh),62px)!important;width:auto!important;margin-left:0!important}
+#lens .ln2{grid-column:2;text-align:left}
+#lens .irow{grid-column:2;justify-content:flex-start!important}
+#lensBtn{grid-column:2;justify-self:start}
+}
+#lens .irow{display:flex;gap:clamp(14px,1.8vw,24px);align-items:center;justify-content:center;margin-top:clamp(12px,2.2vh,20px);opacity:0;transform:translateY(8px);transition:opacity .8s ease .55s,transform .8s ease .55s}
+#lens.show .irow{opacity:1;transform:none}
+#lens .irow img{height:clamp(30px,5vh,42px);width:auto;opacity:.92;filter:drop-shadow(0 4px 8px rgba(60,40,50,.12))}
+@media(max-width:760px){#lens .irow img{height:26px}}
 </style>
 </head>
  <body class="homepage">
@@ -1048,6 +1063,7 @@ html body #berg #bDet::before,html body #berg #bSurf::before,html body #berg #kn
     <div id="lensMe"></div>
     <h2 class="lt">The Power of Interconnected Knowledge in Marketing</h2>
     <p class="ln2">Psychology · Business · French · Technology</p>
+    <div class="irow" aria-hidden="true"><img src="assets/canva/biz.webp" alt=""><img src="assets/canva/psych.webp" alt=""><img src="assets/canva/culture.webp" alt=""><img src="assets/canva/bulb.webp" alt=""><img src="assets/canva/tech.webp" alt=""><img src="assets/canva/perc.webp" alt=""></div>
     <button id="lensBtn">The advantage 
      <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
       <path d="M1 5h19M16 1l4 4-4 4" />
@@ -1256,7 +1272,7 @@ const AREAS=[
  {key:'spark',k:'CREATIVE',name:'Creativity & Curiosity',line:'Always asking, what if...',blurb:'Bringing together different interests, experiences and perspectives to think creatively and challenge conventional approaches.',icons:['qmark','plane','spark','drop','qmark']},
  {key:'tech',k:'INNOVATIVE',name:'AI & Technology',line:'Where human ideas meet emerging technology...',blurb:'Embracing emerging technology while recognizing the importance of human insight, creativity and critical thinking.',icons:['chip','code','wifi','bolt','spark']},
  {key:'perc',k:'PERCEPTIVE',name:'Observation & Insight',line:'Recognizing patterns, noticing details, and connecting the dots...',blurb:'"I\'m naturally attentive to what\'s happening around me. I notice details, recognize patterns, and pay attention to the little things that can reveal something bigger."',icons:['bulb','spark','compass','pin','star']},
- {key:'prism',k:'ALL SIX LENSES',name:'Diverse Knowledge Creates a Marketing Advantage',line:'Six perspectives. One clearer view of the consumer.',blurb:'Each lens shows me something different. Together, they help me understand people more fully and turn those insights into stronger marketing.',icons:['pencil','spark','bulb','fold','compass']}
+ {key:'prism',k:'ALL SIX LENSES',name:'Diverse Knowledge Creates a Marketing Advantage',line:'Six angles. One clearer view of the consumer.',blurb:'Each lens shows me something different. Together, they help me understand people more fully and turn those insights into stronger marketing.',icons:['pencil','spark','bulb','fold','compass']}
 ];
 const NA=AREAS.length,LAST=NA-1;
 // the robot sequence runs from AI & Technology (TI) to whatever lens comes right after it (NI)
