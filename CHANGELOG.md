@@ -2,6 +2,8 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Home blurb (branch home-blurb)
+- Home blurb is now "The best insights aren't in one place. They're in the gaps. That's where I look." (was "Curiosity, strategy, and creativity shape the way I see the world of marketing.")
 ## 2026-12-24 — Home page: smaller, higher orbit and a big headline (branch home-orbit)
 - The orbit ring and its elements are smaller, flatter and sit higher on the home page; they ease back to full size when "Explore my portfolio" is clicked. Code: resize() (hrx/hry/hcy/hsc) and drawIntro() (homeK blend).
 - Headline is now "Marketing Seen Differently" (no comma), much larger, sitting just below the middle of the page, with "Psychology · Business · French · Technology" underneath it.
