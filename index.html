@@ -1010,6 +1010,13 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
 #note .t,#note .rest{font-family:'IBM Plex Mono',ui-monospace,monospace!important;font-weight:400!important;font-style:italic!important}
 #note #nl .t,#note #nl .rest{font-size:12.5px!important}
 #nl{max-width:100%}
+
+/* HYBRID: above water = B frosted (warm glass), below water = slightly warm icy glass */
+html body #berg #det{background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(250,244,238,.62))!important;backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);border-radius:16px!important;color:#4a2f33!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(209,160,138,.55),0 30px 70px rgba(113,59,75,.16)!important}
+html body .dlc{background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(240,238,248,.46))!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.85)!important;border-top:1px solid rgba(255,255,255,.85)!important;border-radius:14px!important;color:#3a3450!important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(184,196,228,.75),0 0 0 2.2px rgba(214,178,170,.35),0 14px 30px rgba(70,70,110,.13)!important}
+html body .dlc b{color:#3a3450!important}
+html body #berg #bDet,html body #berg #bSurf,html body #berg #know,html body #know,html body #skipIce{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.2)),rgba(201,148,152,.35)!important;color:#713B4B!important;text-shadow:0 1px 0 rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.7)!important;border-radius:999px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 1.5px rgba(209,160,138,.7),0 6px 16px rgba(113,59,75,.15)!important;backdrop-filter:blur(6px)}
+html body #berg #bDet::before,html body #berg #bSurf::before,html body #berg #know::before,html body #know::before{display:none!important}
 </style>
 </head>
  <body class="homepage">
@@ -2415,7 +2422,7 @@ src.onload=()=>{bc=document.createElement('canvas');bc.width=IW;bc.height=IH;con
 src.src='assets/canva/sea_ice.webp';
 
 /* ---- sprites for watercolor streaks ---- */
-const COLS=[[201,148,152],[135,145,123],[118,47,67],[201,148,152],[118,47,67],[135,145,123]];
+const COLS=[[196,212,232],[188,178,206],[220,186,194],[200,214,230],[176,168,198],[226,200,204]];
 const spr=COLS.map(c=>{const k=document.createElement('canvas');k.width=420;k.height=130;const x=k.getContext('2d');x.filter='blur(16px)';
  for(let i=0;i<3;i++){x.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${.35+i*.1})`;x.beginPath();x.ellipse(210+(i-1)*30,65+(i-1)*6,150-i*25,22+i*6,(i-1)*.05,0,7);x.fill()}
  return k});
@@ -2748,29 +2755,29 @@ function draw(dt){
  const yW=SY(WL);
  g.setTransform(dpr,0,0,dpr,0,0);
  // sky
- const sk=g.createLinearGradient(0,Math.min(yW,0)-1,0,Math.max(yW,1));sk.addColorStop(0,'#F7F3ED');sk.addColorStop(1,'#F0E4DB');
+ const sk=g.createLinearGradient(0,Math.min(yW,0)-1,0,Math.max(yW,1));sk.addColorStop(0,'#F7F3ED');sk.addColorStop(1,'#F2EAE3');
  g.fillStyle=sk;g.fillRect(0,0,W,H);
  // water
  const wy=Math.max(yW,0);
- const wg=g.createLinearGradient(0,yW,0,SY(1300));wg.addColorStop(0,'#EADBD2');wg.addColorStop(.25,'#E3D0C8');wg.addColorStop(.7,'#DBC3BA');wg.addColorStop(1,'#D2B7AE');
+ const wg=g.createLinearGradient(0,yW,0,SY(1300));wg.addColorStop(0,'#EEE3DD');wg.addColorStop(.18,'#E8E1E3');wg.addColorStop(.5,'#E0DDE7');wg.addColorStop(1,'#D5D2E0');
  g.fillStyle=wg;g.fillRect(0,wy,W,H-wy);
  g.save();g.beginPath();g.rect(0,wy,W,H-wy);g.clip();
  // light shafts
  for(let i=0;i<5;i++){
   const x0=(i*.23+.04)*W+Math.sin(t*.22+i*1.7)*50,len=900*sc,w0=30*sc+i*6,w1=w0+210*sc;
-  const gr=g.createLinearGradient(0,yW,0,yW+len);gr.addColorStop(0,'rgba(255,251,246,.4)');gr.addColorStop(1,'rgba(255,251,246,0)');
+  const gr=g.createLinearGradient(0,yW,0,yW+len);gr.addColorStop(0,'rgba(255,253,251,.32)');gr.addColorStop(1,'rgba(255,255,255,0)');
   g.fillStyle=gr;g.beginPath();g.moveTo(x0,yW);g.lineTo(x0+w0,yW);g.lineTo(x0+w1-120*sc,yW+len);g.lineTo(x0-w1*.4-120*sc,yW+len);g.closePath();g.fill();
  }
  // watercolor streaks
  for(const s of streaks){
   const xx=((s.x+t*s.sp*sc)%(W+700))-350,yy=SY(s.y);if(yy<-100||yy>H+100)continue;
-  g.save();g.globalAlpha=s.a;g.translate(xx,yy);g.rotate(s.r+Math.sin(t*.2+s.x)*.04);g.scale(s.sc*sc*1.4,s.sc*sc*1.4);g.drawImage(spr[s.c],-210,-65);g.restore();
+  g.save();g.globalAlpha=s.a*.8;g.translate(xx,yy);g.rotate(s.r+Math.sin(t*.2+s.x)*.04);g.scale(s.sc*sc*1.4,s.sc*sc*1.4);g.drawImage(spr[s.c],-210,-65);g.restore();
  }
  // wavy depth bands
  g.lineWidth=1;
  for(let b=1;b<8;b++){
   const by=SY(WL+Math.pow(b,1.5)*60);if(by<0||by>H)continue;
-  g.strokeStyle=`rgba(113,59,75,${.09-b*.008})`;g.beginPath();
+  g.strokeStyle=`rgba(104,104,140,${.12-b*.011})`;g.beginPath();
   for(let x=0;x<=W;x+=14){const y=by+Math.sin(x*.01*(1/ (sc+.3))+t*(.5+b*.07)+b)*6*sc;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
  }
  g.restore();
@@ -2785,11 +2792,11 @@ function draw(dt){
    g.drawImage(bc,0,y0,IW,Math.min(step,IH-y0),ox+dx*sc,dy,IW*sc,Math.min(step,IH-y0)*sc+.8);
   }
   // water veil over the submerged part
-  const vg=g.createLinearGradient(0,oy+WL*sc,0,oy+IH*sc);vg.addColorStop(0,'rgba(227,208,200,0)');vg.addColorStop(1,'rgba(201,148,152,.10)');
+  const vg=g.createLinearGradient(0,oy+WL*sc,0,oy+IH*sc);vg.addColorStop(0,'rgba(227,208,200,0)');vg.addColorStop(1,'rgba(176,180,212,.10)');
   g.save();g.beginPath();g.rect(ox-20,oy+WL*sc,IW*sc+40,(IH-WL)*sc);g.clip();g.fillStyle=vg;g.fillRect(0,0,W,H);g.restore();
  }
  // motes
- g.fillStyle='rgba(186,128,134,.5)';
+ g.fillStyle='rgba(255,255,255,.95)';
  for(const m of motes){
   m.y-=m.v*dt;if(m.y<WL+10)m.y=980;
   const x=SX(m.x+Math.sin(t*.4+m.ph)*14),y=SY(m.y);if(y<-4||y>H+4||x<-4||x>W+4)continue;
@@ -2803,7 +2810,7 @@ function draw(dt){
   const px=[],py=[];
   for(let i=0;i<=N;i++){const u=i/N,v=1-u;px.push(v*v*v*x0+3*v*v*u*c1x+3*v*u*u*c2x+u*u*u*x1);py.push(v*v*v*y0+3*v*v*u*c1y+3*v*u*u*c2y+u*u*u*y1)}
   const n=Math.max(1,Math.floor(N*Math.min(1,prog)));
-  const L=[[18,.15,'201,148,152',1.8],[10,.22,'201,148,152',2.8],[4,.18,'226,186,168',3.6],[1.4,.8,'246,241,232',0]];
+  const L=[[10,.12,'190,206,232',1.4],[5,.2,'176,168,206',2],[2.2,.6,'150,166,204',.8],[1.2,1,'255,255,255',0]];
   g.lineJoin='round';g.lineCap='round';
   L.forEach((l,k)=>{if(lite&&k<2)return;g.strokeStyle='rgba('+l[2]+','+(l[1]*al).toFixed(3)+')';g.lineWidth=l[0]*w;
    if(k===3){g.setLineDash([6*w+2,9*w+2]);g.lineDashOffset=-t*26}
