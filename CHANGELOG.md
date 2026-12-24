@@ -2,6 +2,13 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-23 — Iceberg pages: warm-and-icy glass hybrid (branch iceberg-hybrid-glass)
+- Water: warm cream sky, warm blush at the surface easing into a slightly warm icy lavender below; white light beams and sparkles; icy + blush watercolor streaks at 80%.
+- Roots to the dive cards: ice blue-silver with white glints.
+- Details panel and all buttons (Open details, Back to the tip, Want to know more, Skip the iceberg): warm frosted glass, rose-gold rim, pink glass pills.
+- Underwater dive cards: icy frosted glass with a blue-lavender rim and a faint rose-gold outer ring.
+- Waterline streak unchanged (pink).
+
 ## 2026-12-23 — Home speed, quieter intro swoosh, big headline, song fade, typing pace (branch home-intro-typing-pace)
 - Home: the seven orbit elements now all arrive within ~1 second.
 - Intro: little me's entrance swooshes play at 10% of their old volume.
