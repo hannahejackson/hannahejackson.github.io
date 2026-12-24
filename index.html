@@ -1032,6 +1032,24 @@ html body #berg #bDet::before,html body #berg #bSurf::before,html body #berg #kn
 #lens.show .irow{opacity:1;transform:none}
 #lens .irow img{height:clamp(30px,5vh,42px);width:auto;opacity:.92;filter:drop-shadow(0 4px 8px rgba(60,40,50,.12))}
 @media(max-width:760px){#lens .irow img{height:26px}}
+
+/* ---- 2026-12-24: intro title C4+C3, frosted cream nav, icy glass main buttons ---- */
+#lens .lt .ic{position:relative;display:inline-block;font-style:italic;font-size:1.12em;color:#713B4B;line-height:1;padding-bottom:.14em}
+#lens .lt .ir{display:inline-block;font-size:.74em;margin-top:.12em}
+#lens .lt .ic .dt{position:absolute;bottom:-.02em;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F6DCC8,#B98068 70%);box-shadow:0 0 6px rgba(233,198,166,.9);transform:scale(0);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+#lens .lt .ic .dt.d1{left:4px}#lens .lt .ic .dt.d2{left:50%}#lens .lt .ic .dt.d3{left:calc(100% - 4px)}
+#lens .lt .ic .li{position:absolute;left:4px;right:4px;bottom:calc(-.02em + 3px);height:1.3px;background:linear-gradient(90deg,#B98068 0%,#B98068 35%,#F6DCC8 50%,#B98068 65%,#B98068 100%);background-size:300% 100%;background-position:100% 0;transform:scaleX(0);transform-origin:left center;transition:transform .75s cubic-bezier(.6,0,.3,1)}
+#lens.show .lt .ic .dt{transform:scale(1);opacity:1}
+#lens.show .lt .ic .dt.d1{transition-delay:2.2s}#lens.show .lt .ic .dt.d2{transition-delay:2.38s}#lens.show .lt .ic .dt.d3{transition-delay:2.56s}
+#lens.show .lt .ic .li{transform:scaleX(1);transition-delay:2.75s;animation:icShim 3.2s ease-in-out 3.5s infinite}
+@keyframes icShim{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){#lens.show .lt .ic .dt,#lens.show .lt .ic .li{transition:none;animation:none}}
+html body #nav{background:rgba(247,243,237,.62)!important;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(201,149,122,.7)!important;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 20px rgba(36,40,61,.05)}
+html body #nav button{color:#24283D!important;opacity:.78}
+html body #nav button:hover,html body #nav button.on{opacity:1}
+html body #nav button.on{box-shadow:inset 0 -1.5px 0 #C9957A!important}
+html body #home #homeGo,html body #lens #lensBtn{background:linear-gradient(135deg,rgba(246,250,253,.8),rgba(196,214,234,.62))!important;color:#24283D!important;border:1px solid rgba(132,162,198,.8)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 22px rgba(36,60,110,.12)!important}
+html body #home #homeGo:hover,html body #lens #lensBtn:hover{background:linear-gradient(135deg,rgba(250,252,255,.92),rgba(180,203,230,.75))!important;color:#24283D!important}
 </style>
 </head>
  <body class="homepage">
@@ -1061,7 +1079,7 @@ html body #berg #bDet::before,html body #berg #bSurf::before,html body #berg #kn
    <div class="in">
     <h1>Hannah Jackson</h1>
     <div id="lensMe"></div>
-    <h2 class="lt">Interconnected Knowledge Is Power in Marketing</h2>
+    <h2 class="lt"><span class="ic">Interconnected<i class="dt d1"></i><i class="dt d2"></i><i class="dt d3"></i><i class="li"></i></span><br><span class="ir">Knowledge Is Power in Marketing</span></h2>
     <p class="ln2">Psychology · Business · French · Technology</p>
     <div class="irow" aria-hidden="true"><img src="assets/canva/biz.webp" alt=""><img src="assets/canva/psych.webp" alt=""><img src="assets/canva/culture.webp" alt=""><img src="assets/canva/bulb.webp" alt=""><img src="assets/canva/tech.webp" alt=""><img src="assets/canva/perc.webp" alt=""></div>
     <button id="lensBtn">The advantage 

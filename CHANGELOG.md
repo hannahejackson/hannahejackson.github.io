@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Intro title C4+C3, frosted cream nav, icy glass main buttons (branch intro-title-nav-glass)
+- Intro title is now two lines: "Interconnected" (burgundy italic, a little larger) over "Knowledge Is Power in Marketing". After the intro text and button settle, three rose-gold dots pop in under "Interconnected" and a shimmering rose-gold line draws through them. Code: #lens .lt .ic (CSS block at the end of the last style tag).
+- Nav bar is frosted cream glass with navy text and a rose-gold hairline (was solid rose).
+- Main buttons (Explore my portfolio, The advantage) are icy blue glass with navy text (were solid navy).
 ## 2026-12-24 — Home blurb (branch home-blurb)
 - Home blurb is now "The best insights aren't in one place. They're in the gaps. That's where I look." (was "Curiosity, strategy, and creativity shape the way I see the world of marketing.")
 ## 2026-12-24 — Home page: smaller, higher orbit and a big headline (branch home-orbit)
