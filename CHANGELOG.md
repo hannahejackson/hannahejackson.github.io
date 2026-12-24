@@ -5,6 +5,12 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 ## 2026-12-23 — Glass iceberg 3A (branch glass-iceberg-3a)
 - Iceberg page art (assets/canva/sea_ice.webp) replaced with the sharper 3A glass render (blush-to-blue carved glass, Blender/Cycles), fitted to the old silhouette and waterline, faint waterline across the glass, slight rose tint below the surface. Old file is in git history.
 - Let's connect background (iceberg_full.webp) is a different drawing and is unchanged.
+## 2026-12-23 — Home speed, quieter intro swoosh, big headline, song fade, typing pace (branch home-intro-typing-pace)
+- Home: the seven orbit elements now all arrive within ~1 second.
+- Intro: little me's entrance swooshes play at 10% of their old volume.
+- Intro: "The Power of Interconnected Knowledge in Marketing" is much larger (up to 84px, two lines on laptops) as the page's main focus.
+- Global Perspective song: smooth ~0.55s fade that ends at 1.3s instead of a quick drop.
+- Laptop note: each line types in about 0.35s + 0.17s per word, then a slightly longer pause after each stamp (0.38s).
 
 ## 2026-12-23 — Lens swap, glassy stamps, little me spin (branch lens-swap-stamps-spin)
 - 6 Perspectives order is now Business, Psychology, Global, Creativity & Curiosity, AI & Technology, Observation; the robot now brings in the magnifying glass. Intro sentence, sticky-note rows and trail colours follow the new order.
