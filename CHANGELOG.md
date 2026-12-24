@@ -2,6 +2,8 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Keyboard recap wording (branch brand-connect)
+- Psychology question on the laptop typing recap: "What makes people connect?" → "What makes people connect to a brand?"
 ## 2026-12-24 — Global Perspective art: new props + rosé pour (branch globe-props)
 - Removed the French ribbon and Eiffel Tower from the globe art (assets/canva/culture.webp).
 - Added four 3D props in the site's glass/rose-gold look: handbag + perfume (left), wine glass + macarons (right). New files assets/canva/cul_*.webp.
