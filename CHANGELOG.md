@@ -4,6 +4,7 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 
 ## 2026-12-24 — Lens questions as titles, favicon (branch swap-labels-favicon)
 - My Marketing Advantage lenses: the question is now the big title (e.g. "Who are we reaching?") and the lens name is the small label above it. The final lens keeps its title.
+- Home blurb now ends "That's where I find them." (was "That's where I look.")
 - Tab icon (favicon): the puzzle brain. favicon.ico, favicon.png, apple-touch-icon.png.
 ## 2026-12-24 — Home: fields line removed (branch home-no-fields)
 - Removed "Psychology · Business · French · Technology" under the home headline (CSS left in place, unused). Blurb lines now balance so "look." no longer sits alone.
