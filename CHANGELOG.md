@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Burgundy glass nav, button rim, earlier dots, bolder "…" (branch glass-nav-dots)
+- Nav bar is now sheer burgundy glass (B2 style) with a rose-gold metal hairline and cream text.
+- Main buttons keep the B2 burgundy glass with B1's thinner rose-gold rim.
+- Intro: the three dots appear as soon as the "Interconnected / Knowledge Is Power in Marketing" title has settled (~1.2s), then the line draws.
+- Lens "…" is bigger and its sweep and pulse are bolder (dots lift, grow and glow rose gold).
 ## 2026-12-24 — Intro title C4+C3, frosted cream nav, burgundy metallic glass main buttons (branch intro-title-nav-glass)
 - Intro title is now two lines: "Interconnected" (burgundy italic, a little larger) over "Knowledge Is Power in Marketing". After the intro text and button settle, three rose-gold dots pop in under "Interconnected" and a shimmering rose-gold line draws through them. Code: #lens .lt .ic (CSS block at the end of the last style tag).
 - Nav bar is frosted cream glass with navy text and a rose-gold hairline (was solid rose).
