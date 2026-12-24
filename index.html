@@ -1032,6 +1032,23 @@ html body #berg #bDet::before,html body #berg #bSurf::before,html body #berg #kn
 #lens.show .irow{opacity:1;transform:none}
 #lens .irow img{height:clamp(30px,5vh,42px);width:auto;opacity:.92;filter:drop-shadow(0 4px 8px rgba(60,40,50,.12))}
 @media(max-width:760px){#lens .irow img{height:26px}}
+
+/* ---- tap cue + description on tap (2026-12-24) ---- */
+html body #label.show #line,html body #label.show #cue{pointer-events:auto;cursor:pointer}
+html body #label #line{padding-right:0}
+#cue{display:inline-block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22.31px,2.76vw,25.3px);letter-spacing:.06em;color:#5A5560;padding:6px 6px 6px 1px;vertical-align:baseline}
+#cue i{font-style:normal;display:inline-block}
+#cue.go i{animation:cueSweep .8s ease-in-out .5s both,cueDot 1.6s ease-in-out 2.1s infinite}
+#cue.go i:nth-child(2){animation-delay:.68s,2.3s}#cue.go i:nth-child(3){animation-delay:.86s,2.5s}
+#label.bopen #cue i{animation:none;opacity:1}
+@keyframes cueSweep{0%,100%{color:#5A5560;text-shadow:none}50%{color:#C98F78;text-shadow:0 0 10px rgba(233,180,150,.95),0 0 3px rgba(233,198,166,.9)}}
+@keyframes cueDot{0%,70%,100%{opacity:.45;transform:none}35%{opacity:1;transform:translateY(-2px)}}
+#tapHint{font-family:"IBM Plex Mono",monospace;font-style:italic;font-size:12px;line-height:16px;color:#713B4B;opacity:0;height:16px;margin-bottom:-18px;pointer-events:none;white-space:nowrap;margin-top:2px}
+#tapHint.go{animation:tapHint 4.6s ease .8s both}
+@keyframes tapHint{0%{opacity:0;transform:translateY(4px)}15%,75%{opacity:.85;transform:none}100%{opacity:0}}
+html body #label #blurb{opacity:0!important;visibility:hidden!important;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s;pointer-events:none}
+html body #label #blurb.open{opacity:1!important;visibility:visible!important;transform:none;transition:opacity .55s ease,transform .55s ease,visibility 0s}
+@media(prefers-reduced-motion:reduce){#cue.go,#cue.go i,#tapHint.go{animation:none}#tapHint.go{opacity:.85}}
 </style>
 </head>
  <body class="homepage">
@@ -1102,7 +1119,8 @@ html body #berg #bDet::before,html body #berg #bSurf::before,html body #berg #kn
   <div class="ui" id="label">
    <p id="kick"></p>
    <h2 id="name"></h2>
-   <button id="line"></button>
+   <button id="line"></button><span id="cue" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>
+   <div id="tapHint" aria-hidden="true">tap to read more</div>
    <div id="blurb"></div>
   </div>
   <div class="ui" id="hint">Tap right to go forward · left to go back</div>
@@ -2111,7 +2129,7 @@ function syncUI(quiet){
 }
 function fillLabel(){
  const a=AREAS[idx];$('#kick').textContent=a.k;$('#name').textContent=a.name;$('#name').classList.toggle('long',a.name.length>34);
- $('#line').textContent=a.line;$('#blurb').textContent=a.blurb;$('#blurb').classList.remove('open');
+ $('#line').textContent=a.line.replace(/\s*(\.\.\.|…)\s*$/,'');$('#blurb').textContent=a.blurb;$('#blurb').classList.remove('open');tapCue();
 }
 /* Global Perspective & French: soft piano + strings while that lens is showing (Hannah picked sound 8, 2026-12-23) */
 const GM=new Audio('assets/sounds/global-piano-strings.mp3');GM.preload='auto';let gmFade=0,gmStop=0;
@@ -2135,6 +2153,12 @@ function goTo(n){
 const go=d=>goTo(idx+d);
 
 $('#label').addEventListener('click',e=>e.stopPropagation());
+/* tap cue (Hannah, 2026-12-24): the "..." shimmers once with a rose-gold glow, then pulses softly; tap the line or the dots to show the description. "tap to read more" shows on the first lens only, once. */
+let tapHintDone=false;
+function tapCue(){const c=$('#cue'),l=$('#label');c.classList.remove('go');void c.offsetWidth;c.classList.add('go');l.classList.remove('bopen');
+ const h=$('#tapHint');h.classList.remove('go');if(!tapHintDone&&idx===0){void h.offsetWidth;h.classList.add('go');tapHintDone=true}}
+function toggleBlurb(e){e.stopPropagation();const b=$('#blurb'),o=!b.classList.contains('open');b.classList.toggle('open',o);$('#label').classList.toggle('bopen',o);$('#tapHint').classList.remove('go');tapHintDone=true;e.currentTarget.blur()}
+$('#line').addEventListener('click',toggleBlurb);$('#cue').addEventListener('click',toggleBlurb);
 $('#cta').addEventListener('click',e=>{e.stopPropagation();audioInit();if(AC&&AC.state==='suspended')AC.resume();window.__aboutAudio={muted:()=>muted};if(e.isTrusted&&!window.__seaOpen)startDesk();else window.__sea.open()});
 function skipIntro(){seqAbort();killIntroSound();if(mode==='intro')endIntro();else if(mode==='main')goTo(LAST)}
 $('#skip').addEventListener('click',e=>{e.stopPropagation();skipIntro()});
