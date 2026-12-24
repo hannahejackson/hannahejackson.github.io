@@ -2,6 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Before-the-iceberg polish (branch lens-polish)
+- Final lens: prism smaller and higher so it doesn't compete with the label and title.
+- Lens counter "01 / 07" removed; lens animation moved down 30px so floating icons clear "Six perspectives. One approach to marketing".
+- "See my work" now uses the burgundy glass button style; Restart button sits fully inside the nav bar.
+- Home: subtle rose-gold sparkles twinkle along the orbit.
+- Keyboard recap: first line "Where are there opportunities to provide value?"; natural typing rhythm (varied key timing, pauses after words and punctuation, the odd hesitation); cursor stays solid while typing and blinks when idle; pearl glass keys with a visible press; glossier rose-gold laptop with screen reflections.
 ## 2026-12-24 — Home blurb line break, 1-second pour (branch home-line-pour)
 - Home blurb: "...They're in the gaps." on line one, "That's where I find them." on its own line.
 - Rosé now fills in 1 second (sound matches).
