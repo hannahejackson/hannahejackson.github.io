@@ -972,9 +972,14 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
 /* stamp style 5 (Hannah, 2026-12-23): solid lens-color pill with a rose-gold ring */
 #nl .stamp{background:var(--c);color:#f6f1e8!important;border:0;border-radius:999px;padding:4px 11px 3px;letter-spacing:.18em;box-shadow:0 0 0 2px #f6f1e8,0 0 0 3.5px #d1a08a;mix-blend-mode:normal;-webkit-mask:none;mask:none}
 #nl .stamp.on{opacity:1}
+/* glassy translucent stamps (Hannah, 2026-12-23) */
+#nl .stamp{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 55%,rgba(255,255,255,0)),color-mix(in srgb,var(--c) 58%,transparent);color:#fff!important;text-shadow:0 1px 1px color-mix(in srgb,var(--c) 70%,#000 10%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 2px color-mix(in srgb,var(--c) 40%,transparent),0 0 0 1.5px rgba(209,160,138,.75),0 2px 6px color-mix(in srgb,var(--c) 25%,transparent);backdrop-filter:blur(3px)}
 #next .chd{display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(8px,1.2vw,16px);margin-top:10px}
 #next .chd .cme{height:clamp(56px,8.5vw,112px);margin-bottom:.4vw;width:auto;flex:none;filter:drop-shadow(0 4px 6px rgba(60,30,30,.18))}
 #next .chd h1{margin:0}
+@keyframes meSpin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+#next.open .chd .cme{animation:meSpin 1.1s cubic-bezier(.45,0,.25,1) .35s both}
+@media(prefers-reduced-motion:reduce){#next .chd .cme{animation:none!important}}
 
 /* "Skip the iceberg": quick recap of the tips + foundations, then the "there's still more" screen (Hannah, 2026-12-23) */
 #skipIce{position:absolute;left:18px;bottom:22px;z-index:6;padding:10px 18px;border-radius:9px;font:400 11px 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#713B4B;background:rgba(246,241,232,.78);border:1px solid rgba(113,59,75,.35);backdrop-filter:blur(6px);transition:background .2s,opacity .3s}
@@ -1003,7 +1008,8 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
 @media(prefers-reduced-motion:reduce){#recap .rt,#recap .rb{transform:none!important}}
 /* typed questions: IBM Plex Mono italic (Hannah picked font 5, 2026-12-23) */
 #note .t,#note .rest{font-family:'IBM Plex Mono',ui-monospace,monospace!important;font-weight:400!important;font-style:italic!important}
-#note #nl .t,#note #nl .rest{font-size:14px!important}
+#note #nl .t,#note #nl .rest{font-size:12.5px!important}
+#nl{max-width:100%}
 </style>
 </head>
  <body class="homepage">
@@ -1035,7 +1041,7 @@ html body #home .hx .ln{margin-top:clamp(10px,1.8vh,18px)!important;justify-cont
     <div id="lensMe"></div>
     <h2 class="lt">The Power of Interconnected Knowledge in Marketing</h2>
     <p class="ln2">Psychology · Business · French · Technology</p>
-    <p class="intro">My perspective is shaped by six interconnected lenses: identifying what creates value, understanding why people care, recognizing who we are trying to reach, uncovering what might be overlooked, exploring what else is possible, and reimagining how we approach challenges.</p>
+    <p class="intro">My perspective is shaped by six interconnected lenses: identifying what creates value, understanding why people care, recognizing who we are trying to reach, reimagining how we approach challenges, exploring what else is possible, and uncovering what might be overlooked.</p>
     <button id="lensBtn">The six lenses 
      <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
       <path d="M1 5h19M16 1l4 4-4 4" />
@@ -1241,9 +1247,9 @@ const AREAS=[
  {key:'biz',k:'STRATEGIC',name:'Business, Marketing & Analytics',line:'Where insight meets opportunity...',blurb:'Combining financial understanding, market awareness and analytical thinking to recognize patterns, evaluate opportunities and inform strategic business decisions.',icons:['bars','trend','coin','mega','target']},
  {key:'psych',k:'HUMAN',name:'Psychology',line:'The why behind the data...',blurb:'Combining a thorough understanding of human behavior and research methods to understand the motivations, perceptions and experiences that shape consumer decisions.',icons:['heart','bulb','eye','chat','star']},
  {key:'culture',k:'CULTURAL',name:'Global Perspective & French',line:'Different cultures, different perspectives...',blurb:'Using cultural awareness to understand different consumer expectations, communication styles and brand perceptions, and to adapt across cultural groups.',icons:['globe','pin','chat','compass','heart']},
- {key:'perc',k:'PERCEPTIVE',name:'Observation & Monitoring',line:'Recognizing patterns, noticing details, and connecting the dots...',blurb:'"I\'m naturally attentive to what\'s happening around me. I notice details, recognize patterns, and pay attention to the little things that can reveal something bigger."',icons:['bulb','spark','compass','pin','star']},
- {key:'tech',k:'INNOVATIVE',name:'AI & Technology',line:'Where human ideas meet emerging technology...',blurb:'Embracing emerging technology while recognizing the importance of human insight, creativity and critical thinking.',icons:['chip','code','wifi','bolt','spark']},
  {key:'spark',k:'CREATIVE',name:'Creativity & Curiosity',line:'Always asking, what if...',blurb:'Bringing together different interests, experiences and perspectives to think creatively and challenge conventional approaches.',icons:['qmark','plane','spark','drop','qmark']},
+ {key:'tech',k:'INNOVATIVE',name:'AI & Technology',line:'Where human ideas meet emerging technology...',blurb:'Embracing emerging technology while recognizing the importance of human insight, creativity and critical thinking.',icons:['chip','code','wifi','bolt','spark']},
+ {key:'perc',k:'PERCEPTIVE',name:'Observation & Monitoring',line:'Recognizing patterns, noticing details, and connecting the dots...',blurb:'"I\'m naturally attentive to what\'s happening around me. I notice details, recognize patterns, and pay attention to the little things that can reveal something bigger."',icons:['bulb','spark','compass','pin','star']},
  {key:'prism',k:'ALL SIX LENSES',name:'Where It All Comes Together',line:'Six perspectives. One clearer view of the consumer.',blurb:'Each lens shows me something different. Together, they help me understand people more fully and turn those insights into stronger marketing.',icons:['pencil','spark','bulb','fold','compass']}
 ];
 const NA=AREAS.length,LAST=NA-1;
@@ -1571,7 +1577,7 @@ function drawMe(g,x,y,h,t,pose){
  pose=pose||{};let mouth=null;let m=pose.m||'idle',ph=pose.ph||0,k='stand',sx=1,yy=0,rot=0;
  if(m==='seq'){const q=ph;if(q<.9){m='spin';ph=q/.9}else if(q<2.2){m='voila';ph=q-.9}else if(q<2.5){m='wave';ph=q-2.2}else m='idle'}
  if(m==='spin'){const a=ph*Math.PI*2,c=Math.cos(a);k=c>=0?'stand':'back';sx=Math.max(.07,Math.abs(c));yy=-Math.abs(Math.sin(a/2))*h*.04}
- else if(m==='happy'){k='stand';const L=ph<.6;yy=L?-Math.abs(Math.sin(ph*26))*h*.006:Math.sin(t*2.2)*h*.006;rot=L?Math.sin(ph*30)*.01:0;mouth=L?{o:1,w:1.14}:{o:1-.42*ss(.6,1.3,ph),w:1.14-.16*ss(.6,1.3,ph)}}
+ else if(m==='happy'&&false){k='stand';const L=ph<.6;yy=L?-Math.abs(Math.sin(ph*26))*h*.006:Math.sin(t*2.2)*h*.006;rot=L?Math.sin(ph*30)*.01:0;mouth=L?{o:1,w:1.14}:{o:1-.42*ss(.6,1.3,ph),w:1.14-.16*ss(.6,1.3,ph)}}
  else if(m==='voila'||m==='present'){k='voila';yy=-Math.sin(Math.min(1,ph*3)*Math.PI)*h*.035;rot=Math.sin(ph*4)*.012}
  else if(m==='wave'){k='wave'}
  else yy=Math.sin(t*2.2)*h*.006;
@@ -1835,7 +1841,7 @@ function fxPerc(){
 }
 const FX={biz:fxBiz,psych:fxPsych,tech:fxTech,culture:fxCulture,perc:fxPerc};
 
-/* ---------- AI -> Creativity & Curiosity: the robot summons the next lens (the bulb arrives unlit, then lights once centered) ----------
+/* ---------- AI -> Observation & Curiosity: the robot summons the next lens (the magnifying glass) ----------
    One staged timeline (seconds from the click). Every stage has its own start time in SQ,
    so a single movement can be retimed without touching the others. */
 const RMQ=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
@@ -1956,7 +1962,7 @@ function seqStep(dt){
   if(q.hold){const pb=clamp((t-(SQ.dis0-.05))/(SQ.dis1-SQ.dis0-.05)),eb=eio(pb);q.ballX=q.hold[0]+(G[0]-q.hold[0])*eb;q.ballY=q.hold[1]+(G[1]-q.hold[1])*eb;q.ballS=BALL_S*(1-eb*.97);q.ballPix=ss(.1,.8,pb);q.ballA=1-ss(.8,1,pb);q.ballSq=0}
   for(let i=0;i<2;i++)if(dp>.05&&dp<.85){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*S*.3*q.techS;spawnP({type:'in',sx:q.techX+Math.cos(a)*r,sy:q.techY+Math.sin(a)*r*.9,tx:G[0]+rnd(-3,3),ty:G[1]+rnd(-2,2),dur:rnd(.5,.85),sz:2+Math.random()*2.4,col:SPK[Math.random()*4|0]})}
  }else{q.techA=0;q.ballA=q.t<SQ.ref0?0:q.ballA}
- // ---- stage 4: the next lens (the bulb) is rebuilt from the shadow ----
+ // ---- stage 4: the next lens (Observation & Curiosity) is rebuilt from the shadow ----
  if(t>=SQ.ref0){
   fire('ref',SQ.ref0,()=>{sReform();fillLabel();placeLabel();$('#label').classList.add('show');labelReform(G);ringAt(G,4,S*.3,1.1,.3);
    for(let i=0;i<70;i++){const a=Math.random()*6.283,r=S*(.1+Math.random()*.28);spawnP({type:'out',sx:G[0],sy:G[1],tx:cx+Math.cos(a)*r,ty:cy+Math.sin(a)*r*.85,dur:rnd(.8,1.3),sz:1.8+Math.random()*2.4,col:SPK[Math.random()*4|0]})}});
@@ -2027,7 +2033,7 @@ function drawMain(dt){
  }
  if(idx===LAST)convT+=dt;
  const conv=idx===LAST&&convT<1.9,cu=clamp(convT/1.25),ce=cu*cu*(3-2*cu);
- const BCOL=[[201,148,152],[201,148,152],[246,241,232],[201,148,152],[232,196,180],[232,196,180],[201,148,152]];
+ const BCOL=[[201,148,152],[201,148,152],[246,241,232],[232,196,180],[232,196,180],[201,148,152],[201,148,152]];
  const convPos=(k,q)=>{const f=convFrom[k]||{x:cx,y:cy},Cx=cx,Cy=H*.4,dx=f.x-Cx,dy=f.y-Cy,r0=Math.hypot(dx,dy)||200,a0=Math.atan2(dy,dx),e=Math.min(1,q),ee=e*e*(3-2*e),r=r0*(1-ee*.98),a=a0+e*Math.PI*3.2;return[Cx+Math.cos(a)*r,Cy+Math.sin(a)*r*.82]};
  if(conv&&convT<1.3)for(let i=0;i<LAST;i++){const p=convPos(i,cu);sprites[i].x=p[0];sprites[i].y=p[1]}
  const order=[...Array(NA).keys()].sort((a,b)=>sprites[a].s-sprites[b].s);
@@ -2107,7 +2113,7 @@ $('#skip').addEventListener('click',e=>{e.stopPropagation();skipIntro()});
 
 /* ---- desk: typing the six questions, tearing off the note ---- */
 // laptop note (Hannah, 2026-12-23): each question is typed, then stamped with its subject
-const LENSQ=[['Business','Where is the opportunity, and what creates value?','#24283D'],['Psychology','What makes people connect?','#713B4B'],['Culture','How does context change the conversation?','#b0727a'],['Curiosity','What details did everyone else miss?','#8a7262'],['Technology','How can we make more possible?','#69745E'],['Creativity','What can we imagine, create, and discover?','#b77d6f']];
+const LENSQ=[['Business','Where is the opportunity, and what creates value?','#24283D'],['Psychology','What makes people connect?','#713B4B'],['Culture','How does context change the conversation?','#b0727a'],['Creativity','What can we imagine, create, and discover?','#b77d6f'],['Technology','How can we make more possible?','#69745E'],['Curiosity','What details did everyone else miss?','#8a7262']];
 let deskOn=false,deskAbort=false,noteStuck=false,skipType=false;
 const noteEl=$('#note'),deskEl=$('#desk');
 const TORN='polygon(0 5px,5% 1px,10% 6px,16% 2px,23% 7px,30% 1px,37% 5px,44% 0,51% 6px,58% 2px,66% 7px,73% 1px,80% 5px,88% 1px,94% 6px,100% 2px,100% 100%,0 100%)';
