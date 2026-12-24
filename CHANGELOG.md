@@ -2,6 +2,8 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Home: fields line removed (branch home-no-fields)
+- Removed "Psychology · Business · French · Technology" under the home headline (CSS left in place, unused). Blurb lines now balance so "look." no longer sits alone.
 ## 2026-12-24 — Keyboard recap wording (branch brand-connect)
 - Psychology question on the laptop typing recap: "What makes people connect?" → "What makes people connect to a brand?"
 ## 2026-12-24 — Global Perspective art: new props + rosé pour (branch globe-props)
