@@ -1061,7 +1061,7 @@ html body #berg #bDet::before,html body #berg #bSurf::before,html body #berg #kn
    <div class="in">
     <h1>Hannah Jackson</h1>
     <div id="lensMe"></div>
-    <h2 class="lt">The Power of Interconnected Knowledge in Marketing</h2>
+    <h2 class="lt">Interconnected Knowledge Is Power in Marketing</h2>
     <p class="ln2">Psychology · Business · French · Technology</p>
     <div class="irow" aria-hidden="true"><img src="assets/canva/biz.webp" alt=""><img src="assets/canva/psych.webp" alt=""><img src="assets/canva/culture.webp" alt=""><img src="assets/canva/bulb.webp" alt=""><img src="assets/canva/tech.webp" alt=""><img src="assets/canva/perc.webp" alt=""></div>
     <button id="lensBtn">The advantage 
@@ -1266,13 +1266,13 @@ const ICON={
 };
 const P2D={};for(const k in ICON)P2D[k]=new Path2D(ICON[k]);
 const AREAS=[
- {key:'biz',k:'STRATEGIC',name:'Business, Marketing & Analytics',line:'Where insight meets opportunity...',blurb:'Combining financial understanding, market awareness and analytical thinking to recognize patterns, evaluate opportunities and inform strategic business decisions.',icons:['bars','trend','coin','mega','target']},
- {key:'psych',k:'HUMAN',name:'Psychology',line:'The why behind the data...',blurb:'Combining a thorough understanding of human behavior and research methods to understand the motivations, perceptions and experiences that shape consumer decisions.',icons:['heart','bulb','eye','chat','star']},
- {key:'culture',k:'CULTURAL',name:'Global Perspective & French',line:'Different cultures, different perspectives...',blurb:'Using cultural awareness to understand different consumer expectations, communication styles and brand perceptions, and to adapt across cultural groups.',icons:['globe','pin','chat','compass','heart']},
- {key:'spark',k:'CREATIVE',name:'Creativity & Curiosity',line:'Always asking, what if...',blurb:'Bringing together different interests, experiences and perspectives to think creatively and challenge conventional approaches.',icons:['qmark','plane','spark','drop','qmark']},
- {key:'tech',k:'INNOVATIVE',name:'AI & Technology',line:'Where human ideas meet emerging technology...',blurb:'Embracing emerging technology while recognizing the importance of human insight, creativity and critical thinking.',icons:['chip','code','wifi','bolt','spark']},
- {key:'perc',k:'PERCEPTIVE',name:'Observation & Insight',line:'Recognizing patterns, noticing details, and connecting the dots...',blurb:'"I\'m naturally attentive to what\'s happening around me. I notice details, recognize patterns, and pay attention to the little things that can reveal something bigger."',icons:['bulb','spark','compass','pin','star']},
- {key:'prism',k:'ALL SIX LENSES',name:'Diverse Knowledge Creates a Marketing Advantage',line:'Six angles. One clearer view of the consumer.',blurb:'Each lens shows me something different. Together, they help me understand people more fully and turn those insights into stronger marketing.',icons:['pencil','spark','bulb','fold','compass']}
+ {key:'biz',k:"WHERE'S THE VALUE?",name:'Business, Marketing & Analytics',line:'Where insight meets opportunity...',blurb:'Combining financial understanding, market awareness and analytical thinking to recognize patterns, evaluate opportunities and inform strategic business decisions.',icons:['bars','trend','coin','mega','target']},
+ {key:'psych',k:'WHY DO PEOPLE CARE?',name:'Psychology',line:'The why behind the data...',blurb:'Combining a thorough understanding of human behavior and research methods to understand the motivations, perceptions and experiences that shape consumer decisions.',icons:['heart','bulb','eye','chat','star']},
+ {key:'culture',k:'WHO ARE WE REACHING?',name:'Global Perspective & French',line:'Different cultures, different perspectives...',blurb:'Using cultural awareness to understand different consumer expectations, communication styles and brand perceptions, and to adapt across cultural groups.',icons:['globe','pin','chat','compass','heart']},
+ {key:'spark',k:'WHAT IF?',name:'Creativity & Curiosity',line:'Always asking, what if...',blurb:'Bringing together different interests, experiences and perspectives to think creatively and challenge conventional approaches.',icons:['qmark','plane','spark','drop','qmark']},
+ {key:'tech',k:"WHAT'S POSSIBLE?",name:'AI & Technology',line:'Where human ideas meet emerging technology...',blurb:'Embracing emerging technology while recognizing the importance of human insight, creativity and critical thinking.',icons:['chip','code','wifi','bolt','spark']},
+ {key:'perc',k:"WHAT'S BEEN MISSED?",name:'Observation & Insight',line:'Recognizing patterns, noticing details, and connecting the dots...',blurb:'"I\'m naturally attentive to what\'s happening around me. I notice details, recognize patterns, and pay attention to the little things that can reveal something bigger."',icons:['bulb','spark','compass','pin','star']},
+ {key:'prism',k:'THE FULL PICTURE',name:'Diverse Knowledge Creates a Marketing Advantage',line:'Six angles. One clearer view of the consumer.',blurb:'Each lens shows me something different. Together, they help me understand people more fully and turn those insights into stronger marketing.',icons:['pencil','spark','bulb','fold','compass']}
 ];
 const NA=AREAS.length,LAST=NA-1;
 // the robot sequence runs from AI & Technology (TI) to whatever lens comes right after it (NI)
@@ -2359,6 +2359,70 @@ async function boot(){
 
 window.__aud={init:()=>{audioInit();if(AC&&AC.state==='suspended')AC.resume();return !!AC&&!muted},whoosh,tone};
 boot();
+/* ---------- Observation & Insight: constellation reveal (Hannah, 2026-12-24, "version 2") ----------
+   After the robot hand-off, stars trace a magnifying glass, it POPs into the real magnifier with a glow,
+   then a constellation forms inside the lens and keeps twinkling. Arriving at this lens any other way
+   shows the magnifier with its lens constellation fading in. All timings in seconds from the reveal start. */
+const OB={t0:null,quick:false,popSnd:0,twSnd:0,lastTw:0};
+const obCv=document.createElement('canvas');obCv.style.cssText='position:fixed;inset:0;pointer-events:none';
+(function(){const z=parseInt(getComputedStyle(cv).zIndex,10);obCv.style.zIndex=isNaN(z)?'1':String(z);cv.after(obCv)})();
+const obg=obCv.getContext('2d');
+let obR=7;const obRnd=()=>{obR=(obR*16807)%2147483647;return (obR-1)/2147483646};
+const OB_FIELD=[];for(let i=0;i<200;i++)OB_FIELD.push({x:obRnd(),y:obRnd(),r:.5+obRnd()*1.5,p:obRnd()*6.28,w:.6+obRnd()*1.6,rose:obRnd()<.35});
+const OB_RIM=[];for(let k=0;k<12;k++){const a=-Math.PI/2+k*Math.PI/6;OB_RIM.push([548+168*Math.cos(a),262+168*Math.sin(a)])}
+const OB_HND=[[430,380],[300,500],[170,620],[92,690]];
+const OB_IN=[];for(let i=0;i<40;i++){const a=obRnd()*6.283,r=Math.sqrt(obRnd())*148;OB_IN.push({x:548+Math.cos(a)*r,y:262+Math.sin(a)*r,r:.6+obRnd()*1.6,p:obRnd()*6.28})}
+const OB_C=[[480,200],[540,170],[610,215],[640,300],[580,340],[505,310],[560,262]],OB_E=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[6,1],[6,4]];
+const OB_POP=1.05;
+function obStar(x,y,r,a,rose){if(a<=0.01)return;const R3=r*3,gr=obg.createRadialGradient(x,y,0,x,y,R3),c=rose?'226,160,146':'170,192,232';gr.addColorStop(0,`rgba(255,255,255,${a})`);gr.addColorStop(.16,`rgba(255,253,250,${a*.95})`);gr.addColorStop(.34,`rgba(${c},${a*.32})`);gr.addColorStop(1,`rgba(${c},0)`);obg.fillStyle=gr;obg.beginPath();obg.arc(x,y,R3,0,7);obg.fill()}
+function obLine(a,b,al,w){if(al<=0.01)return;obg.strokeStyle=`rgba(196,130,116,${al})`;obg.lineWidth=w;obg.beginPath();obg.moveTo(a[0],a[1]);obg.lineTo(b[0],b[1]);obg.stroke()}
+function sObPop(){if(!AC||muted)return;tone(0,180,.22,.12,'sine',70);tone(0,900,.12,.05,'triangle',300);nburst(0,.06,2400,1.4,.12);[1568,2093,2637].forEach((f,i)=>tone(.03+i*.03,f,.9,.025,'sine'))}
+function sObTwinkle(n=7){if(!AC||muted)return;const P=[2093,2349,2637,3136,3520,4186];for(let i=0;i<n;i++){const f=P[(Math.random()*P.length)|0];tone(i*.11+Math.random()*.05,f,.6,.014+Math.random()*.01,'sine');tone(i*.11+.01,f*2.01,.35,.005,'sine')}}
+function obStart(quick){OB.t0=tNow;OB.quick=quick;OB.popSnd=0;OB.twSnd=0;OB.lastTw=0;if(FX.perc)FX.perc=null}
+// the reveal starts where the robot used to rebuild the magnifier; hide that rebuild
+const _seqStep=seqStep;seqStep=function(dt){_seqStep(dt);if(seq&&AREAS[NI].key==='perc'&&seq.t>=SQ.ref0){if(OB.t0===null||OB.quick)obStart(RMQ.matches);seq.ballA=0}};
+const _drawSprite=drawSprite;drawSprite=function(i,am=1,sm=1,yo){
+ if(i===NI&&idx===NI&&OB.t0!==null){const T=tNow-OB.t0;if(!OB.quick){am*=ss(OB_POP-.04,OB_POP+.06,T);const u=T-OB_POP;if(u>0&&u<.5)sm*=1+.14*Math.sin(Math.min(1,u/.5)*Math.PI)*Math.exp(-u*3)}}
+ return _drawSprite(i,am,sm,yo)};
+function obFrame(){
+ const dp=dpr||1;if(obCv.width!==Math.round(W*dp)||obCv.height!==Math.round(H*dp)){obCv.width=Math.round(W*dp);obCv.height=Math.round(H*dp);obCv.style.width=W+'px';obCv.style.height=H+'px'}
+ obg.setTransform(dp,0,0,dp,0,0);obg.clearRect(0,0,W,H);
+ const onLens=idx===NI&&mode==='main'&&document.body.classList.contains('aboutpage');
+ if(!onLens){if(OB.t0!==null&&!seq)OB.t0=null;return}
+ if(OB.t0===null&&!seq){obStart(true)}
+ if(OB.t0===null)return;
+ const T=tNow-OB.t0,s=(seq||(!OB.quick&&T<OB_POP+.6))?{x:cx,y:cy,s:1}:sprites[NI],sz=S*s.s,bob=s.s>=.99?Math.sin(tNow*.9)*5:0,P=(u,v)=>[s.x+(u-400)/800*sz,s.y+bob+(v-400)/800*sz];
+ const full=!OB.quick;
+ if(full){
+  // star field + trace + glow, then POP
+  const fieldA=ss(0,.3,T)*(1-.6*ss(OB_POP,OB_POP+.8,T));const X0=cx-W*.48,FW=W*.96,FH=H-46;
+  for(const f of OB_FIELD){const tw=.55+.45*Math.sin(tNow*f.w+f.p);obStar(X0+f.x*FW,46+f.y*FH*.92,f.r*.9,fieldA*tw*.6,f.rose)}
+  const out=1-ss(OB_POP,OB_POP+.12,T),glow=ss(.75,OB_POP,T),pts=OB_RIM.map(p=>P(...p)),hp=OB_HND.map(p=>P(...p));
+  const tr=k=>ss(.12+k*.045,.2+k*.045,T),hs=.12+12*.045;
+  for(let k=0;k<12;k++){const u=tr(k+1);if(tr(k)>0){const p=pts[k],q=pts[(k+1)%12];obLine(p,[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u],.9*out,1.6+glow*1.6)}}
+  obLine(pts[7],[pts[7][0]+(hp[0][0]-pts[7][0])*ss(hs,hs+.08,T),pts[7][1]+(hp[0][1]-pts[7][1])*ss(hs,hs+.08,T)],.9*out,1.6+glow*2);
+  for(let k=1;k<hp.length;k++){const u=ss(hs+k*.06,hs+k*.06+.08,T);obLine(hp[k-1],[hp[k-1][0]+(hp[k][0]-hp[k-1][0])*u,hp[k-1][1]+(hp[k][1]-hp[k-1][1])*u],.9*out,1.6+glow*2.4)}
+  pts.forEach((p,k)=>obStar(p[0],p[1],2.6+glow*2,tr(k)*out,k%2===0));hp.forEach((p,k)=>obStar(p[0],p[1],2.8+glow*2,ss(hs+k*.06,hs+k*.06+.08,T)*out,k%2===1));
+  // pop: bright flash + expanding ring + sparks
+  const u=T-OB_POP;if(u>-.05&&u<.9){const c=P(548,262),r=168/800*sz,fl=Math.exp(-Math.max(0,u)*5)*ss(-.05,0,u);
+   const gr=obg.createRadialGradient(c[0],c[1],0,c[0],c[1],r*2.2);gr.addColorStop(0,`rgba(255,252,246,${.95*fl})`);gr.addColorStop(.45,`rgba(255,226,210,${.55*fl})`);gr.addColorStop(1,'rgba(255,226,210,0)');obg.fillStyle=gr;obg.beginPath();obg.arc(c[0],c[1],r*2.2,0,7);obg.fill();
+   if(u>0){obg.strokeStyle=`rgba(214,160,146,${.8*(1-u/.9)})`;obg.lineWidth=2.5*(1-u/.9)+.5;obg.beginPath();obg.arc(c[0],c[1],r*(1+u*1.6),0,7);obg.stroke();
+    for(let k=0;k<14;k++){const a=k/14*6.283+.3,d=r*(1.05+u*2.2);obStar(c[0]+Math.cos(a)*d,c[1]+Math.sin(a)*d,1.8,(1-u/.9)*.9,k%2===0)}}}
+  if(T>=OB_POP-.02&&!OB.popSnd){OB.popSnd=1;sObPop()}
+ }
+ // lasting glow + constellation inside the lens
+ const T0=full?OB_POP+.25:0,c=P(548,262),r=168/800*sz,hk=ss(T0-.25,T0+.3,T)*(full?1-.5*ss(T0+1.2,T0+2.4,T):.5);
+ if(hk>0){const hg=obg.createRadialGradient(c[0],c[1],r*.7,c[0],c[1],r*1.6);hg.addColorStop(0,'rgba(255,230,216,0)');hg.addColorStop(.4,`rgba(255,226,210,${.4*hk})`);hg.addColorStop(1,'rgba(255,226,210,0)');obg.fillStyle=hg;obg.beginPath();obg.arc(c[0],c[1],r*1.6,0,7);obg.fill()}
+ obg.save();obg.beginPath();obg.arc(c[0],c[1],r*.9,0,7);obg.clip();
+ const sk=ss(T0,T0+.5,T);
+ for(const st of OB_IN){const p=P(st.x,st.y);obStar(p[0],p[1],st.r,sk*(.55+.45*Math.sin(tNow*1.6+st.p)),st.p>3)}
+ const lc=OB_C.map(p=>P(...p));OB_E.forEach(([a,b],j)=>obLine(lc[a],lc[b],.85*ss(T0+.25+j*.07,T0+.45+j*.07,T),1.3));
+ lc.forEach((p,j)=>{const flick=.75+.25*Math.max(0,Math.sin(tNow*(2.2+j*.7)+j*1.9))**8*1.6;obStar(p[0],p[1],(j===6?3.8:2.8)*flick,ss(T0+.15+j*.06,T0+.35+j*.06,T),j%2===0)});
+ obg.restore();
+ if(full&&T>=T0&&!OB.twSnd){OB.twSnd=1;sObTwinkle(8)}
+}
+const _frame=frame;frame=function(now){const r=_frame(now);try{obFrame()}catch(e){}return r};
+
 })();
 </script>
   <script>
