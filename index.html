@@ -1489,7 +1489,7 @@ function facet(a,b,c,id,fr,LD,alpha=1){
    Each video frame holds colour on top and transparency below; WebGL joins them so the glass is see-through.
    Falls back to the drawn 2D prism if WebGL or video isn't available. */
 const GP=(()=>{const o={ok:false,ready:false,unf:null,loop:null,cur:null,done:false,gl:null,cv:null};
- try{const cv=document.createElement('canvas');cv.width=cv.height=540;
+ try{const cv=document.createElement('canvas');cv.width=cv.height=720;
   const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});if(!gl)return o;
   const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return x};
   const pr=gl.createProgram();
@@ -1503,10 +1503,10 @@ const GP=(()=>{const o={ok:false,ready:false,unf:null,loop:null,cur:null,done:fa
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   o.gl=gl;o.cv=cv;o.ok=true}catch(e){o.ok=false}
  const mk=(src,loop)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=loop;v.preload='auto';v.src=src;return v};
- o.load=()=>{if(!o.ok||o.unf)return;o.unf=mk('assets/video/prism_unfold.mp4',false);o.loop=mk('assets/video/prism_loop.mp4',true);
+ o.load=()=>{if(!o.ok||o.unf)return;o.unf=mk('assets/video/prism_unfold.mp4?v=2',false);o.loop=mk('assets/video/prism_loop.mp4?v=2',true);
   o.unf.addEventListener('ended',()=>{o.done=true});o.unf.load();o.loop.load()};
  o.frame=v=>{if(!v||v.readyState<2)return false;const gl=o.gl;try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v)}catch(e){o.ok=false;return false}
-  gl.viewport(0,0,540,540);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true};
+  gl.viewport(0,0,720,720);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true};
  return o})();
 addEventListener('load',()=>setTimeout(GP.load,1500));
 function drawOrigami(dt){
@@ -1524,7 +1524,7 @@ function drawOrigami(dt){
  const gg=og.createRadialGradient(c0,cy0,10,c0,cy0,R*1.6);
  gg.addColorStop(0,`rgba(246,222,212,${.45*f})`);gg.addColorStop(.4,`rgba(232,196,184,${.25*f})`);gg.addColorStop(.75,`rgba(232,196,184,${.1*f})`);gg.addColorStop(1,'rgba(135,145,123,0)');
  og.fillStyle=gg;og.fillRect(0,0,OS,OS);og.globalCompositeOperation='source-over';
- const k=1.8,sz=540*k;og.drawImage(GP.cv,c0-270*k,cy0-262*k,sz,sz);
+ const k=1.35,sz=720*k;og.drawImage(GP.cv,c0-360*k,cy0-349*k,sz,sz);
 }
 function drawOrigami2D(dt){
  const t=tNow,f=fold,R=290,c0=OS/2,cy0=OS/2+10;

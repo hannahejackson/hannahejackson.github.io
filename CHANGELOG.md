@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Sharper glass prism (branch sharp-prism2)
+- Re-rendered the prism at 720px (was 540px) with cleaner noise removal and no extra sharpening, so the glass is crisp instead of grainy.
+- Videos encoded at higher quality (unfold 1.0 MB, loop 3.6 MB; loop is now a 6.3s seamless cycle). URLs carry ?v=2 so browsers fetch the new files.
 ## 2026-12-24 — Before-the-iceberg polish (branch lens-polish)
 - Final lens: prism smaller and higher so it doesn't compete with the label and title.
 - Lens counter "01 / 07" removed; lens animation moved down 30px so floating icons clear "Six perspectives. One approach to marketing".
