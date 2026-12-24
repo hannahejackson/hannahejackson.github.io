@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Observation constellation reveal, question labels, new intro title (branch obs-constellation)
+- AI & Technology to Observation & Insight: after the robot hand-off, stars trace a magnifying glass, it pops into the real magnifier with a glow (pop sound), then a constellation forms inside the lens with a twinkle sound and keeps flickering. Arriving at this lens another way shows the magnifier with its lens constellation fading in. Code: the "Observation & Insight: constellation reveal" block at the end of the main script (OB_POP = pop time).
+- Lens labels are now questions: WHERE'S THE VALUE? · WHY DO PEOPLE CARE? · WHO ARE WE REACHING? · WHAT IF? · WHAT'S POSSIBLE? · WHAT'S BEEN MISSED? · THE FULL PICTURE.
+- Intro title: "Interconnected Knowledge Is Power in Marketing".
 ## 2026-12-23 — Copy: My Marketing Advantage, lighter intro, robot claps right away (branch copy-advantage-intro)
 - Top nav: "6 Perspectives" renamed "My Marketing Advantage".
 - Intro page: the six-lenses paragraph removed (old text saved in the site copy doc, marked OLD).
