@@ -1080,6 +1080,22 @@ html body #label #blurb.open{opacity:1!important;visibility:visible!important;tr
 @media(prefers-reduced-motion:reduce){#cue.go,#cue.go i,#tapHint.go{animation:none}#tapHint.go{opacity:.85}}
 #home .hs{text-wrap:balance;max-width:720px}
 body.aboutpage:not(.intro) #skip{top:88px!important}
+#counter{display:none}
+/* See my work: same burgundy glass as the home/intro buttons (Hannah, 2026-12-24) */
+html body #cta{background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.12) 46%,rgba(255,255,255,0) 52%,rgba(255,255,255,.08) 100%) padding-box,linear-gradient(135deg,rgba(150,64,90,.45),rgba(96,34,56,.58)) padding-box,linear-gradient(115deg,#9C6450,#F6D9C4 28%,#B98068 46%,#FBE6D6 64%,#A86E5A 82%,#F0CDB6) border-box!important;color:#FBF1EA!important;border:1.2px solid transparent!important;box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 -1px 0 rgba(0,0,0,.18) inset,0 0 0 .5px rgba(255,255,255,.25),0 12px 28px rgba(36,40,61,.22)!important;backdrop-filter:blur(8px) saturate(1.4);-webkit-backdrop-filter:blur(8px) saturate(1.4);text-shadow:0 1px 1px rgba(0,0,0,.25)}
+html body #cta:hover{background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.12) 46%,rgba(255,255,255,0) 52%,rgba(255,255,255,.08) 100%) padding-box,linear-gradient(135deg,rgba(150,64,90,.6),rgba(96,34,56,.72)) padding-box,linear-gradient(115deg,#9C6450,#F6D9C4 28%,#B98068 46%,#FBE6D6 64%,#A86E5A 82%,#F0CDB6) border-box!important;color:#FFF7F1!important}
+html body #cta{border-radius:9px!important;padding:12px 28px!important;font-family:'Jost',sans-serif!important;font-weight:400!important;font-size:12px!important;letter-spacing:.14em!important;text-transform:uppercase}
+html body #restart{top:5px!important;padding:6px 12px!important}
+/* ---- keyboard recap: glassy rose-gold laptop, pearl glass keys, visible key presses (Hannah, 2026-12-24) ---- */
+#note.typing .cur{animation:none!important;opacity:1}
+#desk .bez{background:linear-gradient(115deg,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 60%,rgba(255,255,255,.3) 74%,rgba(255,255,255,0) 86%),linear-gradient(158deg,#f3ddd2 0,#dfbcae 44%,#c99d8e 78%,#e3c4b7 100%)!important;box-shadow:inset 0 .12cqw 0 rgba(255,255,255,.85),inset 0 0 0 .08cqw rgba(140,96,86,.35),0 1.4cqw 3cqw rgba(92,66,64,.22)!important}
+#desk .scr{box-shadow:0 0 0 .62cqw #120e10,0 0 0 .7cqw #3a2f33,0 0 0 .74cqw rgba(255,255,255,.25)!important}
+#desk .scr::after{background:linear-gradient(118deg,rgba(255,255,255,.34) 0,rgba(255,255,255,.08) 26%,rgba(255,255,255,0) 40%),linear-gradient(300deg,rgba(255,255,255,.12) 0,rgba(255,255,255,0) 30%)!important}
+#desk .deck{background:linear-gradient(100deg,rgba(255,255,255,.0) 0,rgba(255,255,255,.35) 18%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 66%,rgba(255,255,255,.22) 80%,rgba(255,255,255,0) 92%),linear-gradient(180deg,#ecd2c6 0,#ddbcae 50%,#c99f90 100%)!important;box-shadow:inset 0 .16cqw 0 rgba(255,255,255,.8),inset 0 -.18cqw 0 rgba(120,82,74,.4),0 1.2cqw 2.4cqw rgba(92,66,64,.22)!important}
+#kb{background:linear-gradient(180deg,rgba(150,104,94,.18),rgba(150,104,94,.08))!important;padding:.45cqw!important;border-radius:.55cqw!important;box-shadow:inset 0 .1cqw .3cqw rgba(92,60,54,.28),inset 0 -.06cqw 0 rgba(255,255,255,.4)!important}
+#kb .k{background:linear-gradient(180deg,rgba(255,255,255,.95) 0,rgba(252,243,238,.88) 45%,rgba(240,224,216,.85) 100%)!important;color:#8a5f62!important;border:.05cqw solid rgba(255,255,255,.9);box-shadow:0 .14cqw 0 rgba(176,128,116,.65),0 .3cqw .55cqw rgba(92,66,64,.18),inset 0 -.08cqw .1cqw rgba(200,160,150,.35)!important;transition:transform .06s ease-out,box-shadow .06s ease-out,background .06s!important}
+#kb .k.dn{transform:translateY(.16cqw)!important;background:linear-gradient(180deg,#f7dcd6 0,#efcac3 100%)!important;color:#713B4B!important;box-shadow:0 .02cqw 0 rgba(176,128,116,.65),0 .06cqw .12cqw rgba(92,66,64,.2),0 0 .9cqw rgba(226,150,156,.55),inset 0 .08cqw .2cqw rgba(140,80,80,.25)!important}
+#tp{background:linear-gradient(120deg,rgba(255,255,255,.4) 0,rgba(255,255,255,0) 40%),linear-gradient(#e3c6ba,#d6b4a7)!important;box-shadow:inset 0 0 0 .07cqw rgba(140,96,86,.3),inset 0 .1cqw 0 rgba(255,255,255,.55)!important}
 </style>
 </head>
  <body class="homepage">
@@ -1410,7 +1426,7 @@ function unfoldSound(){
 function resize(){
  dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
  cv.width=W*dpr;cv.height=H*dpr;
- S=Math.min(W*.78,(H-46)*.42,520);cx=W/2;cy=46+(H-46)/2-S*.5*.42-34+S*.5*.1;
+ S=Math.min(W*.78,(H-46)*.42,520);cx=W/2;cy=46+(H-46)/2-S*.5*.42-34+S*.5*.1+30;
  rx=Math.min(W*.46,S*1.2);ry=S*.3;
  document.documentElement.style.setProperty('--orbB',Math.round(cy+ry+S*.2)+'px');
  // home page: a smaller, flatter ring sitting higher, so the headline can sit large just below the middle
@@ -1473,7 +1489,7 @@ function facet(a,b,c,id,fr,LD,alpha=1){
    Each video frame holds colour on top and transparency below; WebGL joins them so the glass is see-through.
    Falls back to the drawn 2D prism if WebGL or video isn't available. */
 const GP=(()=>{const o={ok:false,ready:false,unf:null,loop:null,cur:null,done:false,gl:null,cv:null};
- try{const cv=document.createElement('canvas');cv.width=cv.height=720;
+ try{const cv=document.createElement('canvas');cv.width=cv.height=540;
   const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});if(!gl)return o;
   const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return x};
   const pr=gl.createProgram();
@@ -1490,7 +1506,7 @@ const GP=(()=>{const o={ok:false,ready:false,unf:null,loop:null,cur:null,done:fa
  o.load=()=>{if(!o.ok||o.unf)return;o.unf=mk('assets/video/prism_unfold.mp4',false);o.loop=mk('assets/video/prism_loop.mp4',true);
   o.unf.addEventListener('ended',()=>{o.done=true});o.unf.load();o.loop.load()};
  o.frame=v=>{if(!v||v.readyState<2)return false;const gl=o.gl;try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v)}catch(e){o.ok=false;return false}
-  gl.viewport(0,0,720,720);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true};
+  gl.viewport(0,0,540,540);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true};
  return o})();
 addEventListener('load',()=>setTimeout(GP.load,1500));
 function drawOrigami(dt){
@@ -1508,7 +1524,7 @@ function drawOrigami(dt){
  const gg=og.createRadialGradient(c0,cy0,10,c0,cy0,R*1.6);
  gg.addColorStop(0,`rgba(246,222,212,${.45*f})`);gg.addColorStop(.4,`rgba(232,196,184,${.25*f})`);gg.addColorStop(.75,`rgba(232,196,184,${.1*f})`);gg.addColorStop(1,'rgba(135,145,123,0)');
  og.fillStyle=gg;og.fillRect(0,0,OS,OS);og.globalCompositeOperation='source-over';
- const k=1.35,sz=720*k;og.drawImage(GP.cv,c0-360*k,cy0-349*k,sz,sz);
+ const k=1.8,sz=540*k;og.drawImage(GP.cv,c0-270*k,cy0-262*k,sz,sz);
 }
 function drawOrigami2D(dt){
  const t=tNow,f=fold,R=290,c0=OS/2,cy0=OS/2+10;
@@ -1756,6 +1772,11 @@ function drawIntro(dt){
  {homeK+=((homeOn?1:0)-homeK)*Math.min(1,dt*2.2);const hk=eio(clamp(homeK)),_cy=cy+(hcy-cy)*hk,_rx=rx+(hrx-rx)*hk,_ry=ry+(hry-ry)*hk,_S=S*(1+(hsc-1)*hk);
   {const cy=_cy,rx=_rx,ry=_ry,S=_S;const BKr=lensGo?HOLD:99,bkr=clamp((t-BKr)/1.7),ra=ss(.05,.55,ko)*(1-ss(0,.35,bkr))*(1-.9*ss(SEQE-.3,SEQE+.4,t));
   if(ra>.01){ctx.save();ctx.strokeStyle='rgba(31,58,114,'+(.2*ra)+')';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,7);ctx.stroke();ctx.restore()}
+  // subtle sparkles drifting along the home orbit (Hannah, 2026-12-24)
+  if(hk>.05&&ra>.01){ctx.save();const T=performance.now()/1000;for(let k=0;k<9;k++){const a=k*Math.PI*2/9+T*.05+Math.sin(k*3.1)*.3,tw=Math.max(0,Math.sin(T*(.9+k*.13)+k*2.3));if(tw<.05)continue;
+   const x=cx+Math.cos(a)*rx*(1+Math.sin(k*1.7)*.04),y=cy+Math.sin(a)*ry*(1+Math.cos(k*2.1)*.06),r=(2.2+(k%3)*1.1)*(.6+.4*tw);ctx.globalAlpha=.75*tw*hk*ra;
+   const g=ctx.createRadialGradient(x,y,0,x,y,r*3.2);g.addColorStop(0,'rgba(226,160,132,.55)');g.addColorStop(.4,'rgba(214,150,128,.22)');g.addColorStop(1,'rgba(214,150,128,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*3.2,0,7);ctx.fill();
+   ctx.fillStyle='rgba(196,128,104,.95)';ctx.beginPath();for(let q=0;q<8;q++){const aa=q*Math.PI/4+T*.4,rr=q%2?r*.28:r*1.6;ctx.lineTo(x+Math.cos(aa)*rr,y+Math.sin(aa)*rr)}ctx.closePath();ctx.fill()}ctx.restore()}
   const R=Math.hypot(W,H)*.55,hold=1-.9*ss(SEQE-.3,SEQE+.4,t);
   for(let i=0;i<NA;i++){
    const th=i*Math.PI*2/NA+ot*.035,d=(Math.sin(th)+1)/2,tx=cx+Math.cos(th)*rx,ty=cy+Math.sin(th)*ry;
@@ -2179,7 +2200,7 @@ function drawMain(dt){
  const k=1-Math.exp(-dt*(seq?9:(boost>0?3.2:4.6)));
  for(let i=0;i<NA;i++){
   const s=sprites[i];let tx,ty,ts,ta;
-  if(i===idx){const hero=i===LAST;tx=cx;ty=hero?H*.4:cy;ts=hero?Math.min(W*1.0,H*.95)/S:1;ta=(hero&&convT<1.1)?0:1}
+  if(i===idx){const hero=i===LAST;tx=cx;ty=hero?H*.27:cy;ts=hero?Math.min(W*.6,H*.48)/S:1;ta=(hero&&convT<1.1)?0:1}
   else{const th=i*Math.PI*2/NA+orbitT,d=(Math.sin(th)+1)/2;tx=cx+Math.cos(th)*rx;ty=cy+Math.sin(th)*ry;ts=.3+.12*d;ta=.4+.32*d}
   if(seq&&i===NI&&seq.t<SQ.det)continue;
   if(seq&&(i===TI||i===NI)){if(i===TI&&seq.t>=SQ.dis1){s.x=tx;s.y=ty;s.s=ts;s.a=ta*ss(SQ.dis1+.5,SQ.end,seq.t)}continue}
@@ -2260,7 +2281,7 @@ function goTo(n){
  $('#hint').style.opacity=0;
  if(!seq){$('#label').classList.remove('show');clearTimeout(labelTimer);labelTimer=setTimeout(showLabel,grab?1250:320)}else clearTimeout(labelTimer);
  notes.length=0;
- document.body.classList.toggle('dark',idx===LAST);if(AREAS[idx].key==='spark'){bulbT=0;bulbGo=false}if(AREAS[idx].key==='prism'){fold=0;peelers=[];convT=0;convFrom=sprites.map(q=>({x:q.x,y:q.y}));Object.assign(sprites[LAST],{x:cx,y:H*.4,s:Math.min(W*1.0,H*.95)/S,a:0});setTimeout(()=>{if(idx===LAST)unfoldSound()},1150)}
+ document.body.classList.toggle('dark',idx===LAST);if(AREAS[idx].key==='spark'){bulbT=0;bulbGo=false}if(AREAS[idx].key==='prism'){fold=0;peelers=[];convT=0;convFrom=sprites.map(q=>({x:q.x,y:q.y}));Object.assign(sprites[LAST],{x:cx,y:H*.27,s:Math.min(W*.6,H*.48)/S,a:0});setTimeout(()=>{if(idx===LAST)unfoldSound()},1150)}
  clearTimeout(ctaTimer);$('#cta').classList.remove('show');
  if(idx===LAST)ctaTimer=setTimeout(()=>{if(idx===LAST)$('#cta').classList.add('show')},1000);
 }
@@ -2281,7 +2302,7 @@ $('#skip').addEventListener('click',e=>{e.stopPropagation();skipIntro()});
 
 /* ---- desk: typing the six questions, tearing off the note ---- */
 // laptop note (Hannah, 2026-12-23): each question is typed, then stamped with its subject
-const LENSQ=[['Business','Where is the opportunity, and what creates value?','#24283D'],['Psychology','What makes people connect to a brand?','#713B4B'],['Culture','How does context change the conversation?','#b0727a'],['Creativity','What can we imagine, create, and discover?','#b77d6f'],['Technology','How can we make more possible?','#69745E'],['Curiosity','What details did everyone else miss?','#8a7262']];
+const LENSQ=[['Business','Where are there opportunities to provide value?','#24283D'],['Psychology','What makes people connect to a brand?','#713B4B'],['Culture','How does context change the conversation?','#b0727a'],['Creativity','What can we imagine, create, and discover?','#b77d6f'],['Technology','How can we make more possible?','#69745E'],['Curiosity','What details did everyone else miss?','#8a7262']];
 let deskOn=false,deskAbort=false,noteStuck=false,skipType=false;
 const noteEl=$('#note'),deskEl=$('#desk');
 const TORN='polygon(0 5px,5% 1px,10% 6px,16% 2px,23% 7px,30% 1px,37% 5px,44% 0,51% 6px,58% 2px,66% 7px,73% 1px,80% 5px,88% 1px,94% 6px,100% 2px,100% 100%,0 100%)';
@@ -2356,7 +2377,7 @@ async function startDesk(){
  const lap=$('#lap');
  lap.animate([{transform:'translateY(26px) scale(.985)',opacity:0},{transform:'translateY(0) scale(1)',opacity:1}],{duration:800,easing:'cubic-bezier(.22,.61,.36,1)'});
  await sleep(850);if(deskAbort)return;
- const lines=[...document.querySelectorAll('#nl .li')];
+ const lines=[...document.querySelectorAll('#nl .li')];noteEl.classList.add('typing');
  for(let i=0;i<lines.length&&!deskAbort;i++){
   const li=lines[i],t=li.querySelector('.t'),rest=li.querySelector('.rest'),cur=li.querySelector('.cur');cur.style.display='inline-block';
   const txt=LENSQ[i][1],per=1,words=txt.split(/\s+/).length,punc=(txt.match(/[.,:;?]/g)||[]).length,
@@ -2364,12 +2385,12 @@ async function startDesk(){
   for(let c=0;c<txt.length&&!deskAbort;c+=per){
    const e=Math.min(txt.length,c+per);t.textContent=txt.slice(0,e);rest.textContent=txt.slice(e);
    if(skipType)continue;
-   pressKey(txt[e-1]);keyClick(txt[e-1]===' ');await sleep(tick+rnd(0,7)+(/[.,:;?]/.test(txt[e-1])?45:0));
+   pressKey(txt[e-1]);keyClick(txt[e-1]===' ');{const ch=txt[e-1],nx=txt[e]||'';let d=rnd(22,46);if(ch===' ')d+=rnd(35,80);if(/[.,:;?]/.test(ch))d+=rnd(120,180);if(nx===' '&&Math.random()<.25)d+=rnd(20,50);if(Math.random()<.04)d+=rnd(120,220);await sleep(d)}
   }
   t.textContent=txt;rest.textContent='';cur.style.display='none';
   if(!skipType)await sleep(110);li.querySelector('.stamp').classList.add('on');if(!skipType){stampThud();await sleep(380)}
  }
- if(deskAbort)return;
+ noteEl.classList.remove('typing');if(deskAbort)return;
  await sleep(skipType?300:700);if(deskAbort)return;
  // tear it off the pad
  const rr=noteEl.getBoundingClientRect(),m2={x:rr.left,y:rr.top,s0:rr.width/NW},f=noteFinal();
