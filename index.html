@@ -1022,7 +1022,7 @@ html body #berg #bDet::before,html body #berg #bSurf::before,html body #berg #kn
  <body class="homepage">
   <canvas id="c"></canvas>
   <nav id="nav" aria-label="Main">
-   <button data-go="home" class="on">Home</button><button data-go="about">6 Perspectives</button><button data-go="iceberg">Tip of the Iceberg &amp; Beneath the Surface</button><button data-go="contact">Let’s connect</button><button data-go="gallery">View gallery</button><button data-go="deeper">Go deeper</button>
+   <button data-go="home" class="on">Home</button><button data-go="about">My Marketing Advantage</button><button data-go="iceberg">Tip of the Iceberg &amp; Beneath the Surface</button><button data-go="contact">Let’s connect</button><button data-go="gallery">View gallery</button><button data-go="deeper">Go deeper</button>
   </nav>
   <div id="home">
    <div class="wash" style="left:-8vw;top:55vh;width:44vw;height:34vh;background:#762f43"></div>
@@ -1048,7 +1048,6 @@ html body #berg #bDet::before,html body #berg #bSurf::before,html body #berg #kn
     <div id="lensMe"></div>
     <h2 class="lt">The Power of Interconnected Knowledge in Marketing</h2>
     <p class="ln2">Psychology · Business · French · Technology</p>
-    <p class="intro">My perspective is shaped by six interconnected lenses: identifying what creates value, understanding why people care, recognizing who we are trying to reach, reimagining how we approach challenges, exploring what else is possible, and uncovering what might be overlooked.</p>
     <button id="lensBtn">The six lenses 
      <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
       <path d="M1 5h19M16 1l4 4-4 4" />
@@ -1257,7 +1256,7 @@ const AREAS=[
  {key:'spark',k:'CREATIVE',name:'Creativity & Curiosity',line:'Always asking, what if...',blurb:'Bringing together different interests, experiences and perspectives to think creatively and challenge conventional approaches.',icons:['qmark','plane','spark','drop','qmark']},
  {key:'tech',k:'INNOVATIVE',name:'AI & Technology',line:'Where human ideas meet emerging technology...',blurb:'Embracing emerging technology while recognizing the importance of human insight, creativity and critical thinking.',icons:['chip','code','wifi','bolt','spark']},
  {key:'perc',k:'PERCEPTIVE',name:'Observation & Monitoring',line:'Recognizing patterns, noticing details, and connecting the dots...',blurb:'"I\'m naturally attentive to what\'s happening around me. I notice details, recognize patterns, and pay attention to the little things that can reveal something bigger."',icons:['bulb','spark','compass','pin','star']},
- {key:'prism',k:'ALL SIX LENSES',name:'Where It All Comes Together',line:'Six perspectives. One clearer view of the consumer.',blurb:'Each lens shows me something different. Together, they help me understand people more fully and turn those insights into stronger marketing.',icons:['pencil','spark','bulb','fold','compass']}
+ {key:'prism',k:'ALL SIX LENSES',name:'The Power of a Broader Perspective',line:'Six perspectives. One clearer view of the consumer.',blurb:'Each lens shows me something different. Together, they help me understand people more fully and turn those insights into stronger marketing.',icons:['pencil','spark','bulb','fold','compass']}
 ];
 const NA=AREAS.length,LAST=NA-1;
 // the robot sequence runs from AI & Technology (TI) to whatever lens comes right after it (NI)
@@ -1853,6 +1852,8 @@ const FX={biz:fxBiz,psych:fxPsych,tech:fxTech,culture:fxCulture,perc:fxPerc};
    so a single movement can be retimed without touching the others. */
 const RMQ=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 let seq=null;
+/* SEQ0: the timeline starts here (hands already rising) so the first clap lands ~0.15s after the click */
+const SEQ0=.8;
 const SQ={raise:.5,clap1:1.0,clap2:1.55,whistle:1.95,orb0:2.4,open:3.05,det:3.6,arrive:4.5,dis0:5.45,dis1:6.25,ref0:6.5,ref1:7.6,end:8.05};
 const SH_L=[239,200],SH_R=[281,200],CATCH=[260,212],GROUND=[200,264],BALL_S=.2,TH_D=.15;
 const R_L=[222,242],R_R=[298,242],RDY=[[226,214],[294,214]],RDY2=[[236,210],[284,210]],TOG=[[257,208],[263,208]];
@@ -1927,7 +1928,7 @@ function labelReform(g){labelChars().forEach(c=>{const r=c.getBoundingClientRect
  c.animate([{transform:`translate(${dx}px,${dy}px) scale(.05)`,opacity:0,filter:'blur(5px)'},{transform:`translate(${dx*.35}px,${dy*.35}px) scale(.7)`,opacity:.8,filter:'blur(1.5px)',offset:.5},{transform:'translate(0,0) scale(1)',opacity:1,filter:'blur(0px)'}],{duration:850,delay:Math.random()*350,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'})})}
 function seqStart(){
  audioInit();if(AC&&AC.state==='suspended')AC.resume();
- seq={t:0,fired:{},parts:[],rings:[],o0:0,delta:0,p0:null,L:{rot:0,dy:0},bob:0,techA:1,techS:1,techX:cx,techY:cy,techPix:0,armsA:1,pose:[R_L,R_R],
+ seq={t:SEQ0,fired:{},parts:[],rings:[],o0:0,delta:0,p0:null,L:{rot:0,dy:0},bob:0,techA:1,techS:1,techX:cx,techY:cy,techPix:0,armsA:1,pose:[R_L,R_R],
   ballA:1,ballS:.4,ballX:cx,ballY:cy,ballPix:0,ballSq:0,hold:null};
 }
 function seqEnd(){
@@ -1992,7 +1993,7 @@ function seqDraw(){
    drawPix(im,0,0,sz,q.techPix);
    if(q.armsA>.01){const k=sz/400;ctx.scale(k,k);ctx.translate(-200,-200);ctx.globalAlpha=q.techA*q.armsA;
     // the idle wave blends out while the new arms blend in
-    ctx.save();ctx.globalAlpha*=ss(0,.35,t);
+    ctx.save();ctx.globalAlpha*=ss(SEQ0,SEQ0+.12,t);
     const hl=drawArm(ctx,SH_L,q.pose[0]),hr=drawArm(ctx,SH_R,q.pose[1]);drawMitt(ctx,hl);drawMitt(ctx,hr);
     // whistle: two fine arcs of champagne light travel out from the visor
     const wt=t-SQ.whistle;if(wt>0&&wt<.85){for(let i=0;i<3;i++){const u=clamp((wt-i*.12)/.55);if(u<=0||u>=1)continue;ctx.strokeStyle=`rgba(226,170,150,${.55*(1-u)})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(266,150,16+u*70,-.75,.35);ctx.stroke()}}
