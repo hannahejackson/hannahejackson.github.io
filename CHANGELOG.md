@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Lens tap cue + description on tap (branch tap-cue)
+- Each lens line ends in "…" that shimmers once in rose gold with a soft glow, then the dots pulse gently. Tapping the line or the dots shows the description box (fades up); it's hidden until then.
+- "tap to read more" (typewriter italic) shows under the first lens only, once per visit, then fades.
+- Code: #cue / #tapHint markup in #label, tapCue() + toggleBlurb() next to the #label click handler, CSS block "tap cue + description on tap" at the end of the last style tag.
 ## 2026-12-24 — Home blurb (branch home-blurb)
 - Home blurb is now "The best insights aren't in one place. They're in the gaps. That's where I look." (was "Curiosity, strategy, and creativity shape the way I see the world of marketing.")
 ## 2026-12-24 — Home page: smaller, higher orbit and a big headline (branch home-orbit)
