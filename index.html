@@ -1078,7 +1078,7 @@ html body #label #line{padding-right:0}
 html body #label #blurb{opacity:0!important;visibility:hidden!important;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s;pointer-events:none}
 html body #label #blurb.open{opacity:1!important;visibility:visible!important;transform:none;transition:opacity .55s ease,transform .55s ease,visibility 0s}
 @media(prefers-reduced-motion:reduce){#cue.go,#cue.go i,#tapHint.go{animation:none}#tapHint.go{opacity:.85}}
-#home .hs{text-wrap:balance}
+#home .hs{text-wrap:balance;max-width:720px}
 body.aboutpage:not(.intro) #skip{top:88px!important}
 </style>
 </head>
@@ -1094,7 +1094,7 @@ body.aboutpage:not(.intro) #skip{top:88px!important}
    <div id="hsp"></div>
    <div class="hx">
     <h1 class="ht">Marketing Seen Differently</h1>
-    <p class="hs">The best insights aren't in one place. They're in the gaps. That's where I find them.</p>
+    <p class="hs">The best insights aren't in one place. They're in the gaps.<br>That's where I find them.</p>
     <button id="homeGo">Explore my portfolio
      <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
       <path d="M1 5h19M16 1l4 4-4 4" />
@@ -1923,7 +1923,7 @@ function fxTech(k){
 const CP={};['bag','perfume','macaron','wine'].forEach(k=>{CP[k]=new Image();CP[k].src='assets/canva/cul_'+k+'.webp'});
 /* where each prop sits in the 400-unit art box: x, bottom y, height; order = pop-in order */
 const CPOS=[['bag',9,374,92],['perfume',82,372,107],['macaron',327,375,75],['wine',274,372,128]];
-const WF=21,POUR0=3.6,POURD=1.7;
+const WF=21,POUR0=3.6,POURD=1;
 function pourSnd(){if(!AC||muted)return;const t0=AC.currentTime,d=POURD;
  const s=AC.createBufferSource();s.buffer=noiseBuf;
  const bp=AC.createBiquadFilter();bp.type='bandpass';bp.Q.value=7;bp.frequency.setValueAtTime(520,t0);bp.frequency.exponentialRampToValueAtTime(1500,t0+d);

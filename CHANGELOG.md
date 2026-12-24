@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Home blurb line break, 1-second pour (branch home-line-pour)
+- Home blurb: "...They're in the gaps." on line one, "That's where I find them." on its own line.
+- Rosé now fills in 1 second (sound matches).
 ## 2026-12-24 — Lens questions as titles, favicon (branch swap-labels-favicon)
 - My Marketing Advantage lenses: the question is now the big title (e.g. "Who are we reaching?") and the lens name is the small label above it. The final lens keeps its title.
 - Home blurb now ends "That's where I find them." (was "That's where I look.")
