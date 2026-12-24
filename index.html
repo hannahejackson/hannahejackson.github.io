@@ -935,11 +935,11 @@ body.homepage>:not(#c):not(#nav):not(#home):not(#restart):not(script):not(style)
 html body #home{background:transparent!important;transition:opacity .7s,visibility 0s .7s}
 html body #home:not(.gone){transition:opacity .7s}
 #home .hb,#home #hsp,#home .wash{display:none!important}
-#home .hx{position:absolute;left:0;right:0;top:var(--orbB,60vh);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;opacity:0}
+#home .hx{position:absolute;left:0;right:0;top:var(--hxT,50vh);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;opacity:0}
 body.hxon #home .hx{animation:hxIn 1s ease both}
 @keyframes hxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-#home .hk{font-family:'Jost',sans-serif;font-weight:300;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#713B4B}
-#home h1.ht{font-family:'Cormorant Garamond',serif;font-weight:300!important;font-size:clamp(30px,min(4.4vw,6vh),58px);line-height:1.05;color:#24283D;margin-top:clamp(8px,1.4vh,14px);letter-spacing:0}
+#home .hk{margin-top:clamp(14px,2.4vh,24px);font-family:'Jost',sans-serif;font-weight:300;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#713B4B}
+#home h1.ht{font-family:'Cormorant Garamond',serif;font-weight:300!important;font-size:clamp(40px,min(7.2vw,10.5vh),112px);line-height:1;color:#24283D;margin-top:0;letter-spacing:0}
 #home .hs{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(17px,min(1.8vw,2.7vh),23px);line-height:1.35;color:#5A5560;max-width:560px;margin-top:clamp(6px,1.2vh,12px)}
 html body #home #homeGo{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(14px,2.6vh,28px);padding:12px 26px;background:#24283D;color:#F6F1E8;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:background .2s}
 html body #home #homeGo:hover{background:#713B4B}
@@ -1045,8 +1045,8 @@ html body #berg #bDet::before,html body #berg #bSurf::before,html body #berg #kn
    <img class="hb" src="assets/canva/home_ice.webp" alt="">
    <div id="hsp"></div>
    <div class="hx">
+    <h1 class="ht">Marketing Seen Differently</h1>
     <p class="hk">Psychology · Business · French · Technology</p>
-    <h1 class="ht">Marketing, Seen Differently</h1>
     <p class="hs">Curiosity, strategy, and creativity shape the way I see the world of marketing.</p>
     <button id="homeGo">Explore my portfolio
      <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
@@ -1287,7 +1287,7 @@ const force=/[?&]intro/.test(location.search);
 const sprites=[];AREAS.forEach(()=>sprites.push({x:0,y:0,s:1,a:1}));
 let lensGo=false,lensShown=false,lensTm=0;const HOLD=7.9,SEQE=7.0;
 // home page: the orbit runs on its own clock (ot) and never restarts; little me waits at ME0 until the CTA is clicked
-let ot=0,homeOn=false;const ME0=2.95;
+let ot=0,homeOn=false,homeK=1,hcy=0,hrx=0,hry=0,hsc=1;const ME0=2.95;
 const imgs={};let bgCanvas=null;
 let particles=[],glyphs=[],notes=[],peelers=[];
 let brainOK=false;
@@ -1365,6 +1365,9 @@ function resize(){
  S=Math.min(W*.78,(H-46)*.42,520);cx=W/2;cy=46+(H-46)/2-S*.5*.42-34+S*.5*.1;
  rx=Math.min(W*.46,S*1.2);ry=S*.3;
  document.documentElement.style.setProperty('--orbB',Math.round(cy+ry+S*.2)+'px');
+ // home page: a smaller, flatter ring sitting higher, so the headline can sit large just below the middle
+ hsc=W<700?.9:.82;hrx=rx*(W<700?.92:.8);hry=ry*.72;hcy=46+(H-46)*(W<700?.31:.29);
+ document.documentElement.style.setProperty('--hxT',Math.round(Math.max(H*.5,hcy+hry+S*.3))+'px');
  placeLabel();
  buildBG();
 }
@@ -1660,7 +1663,8 @@ function drawIntro(dt){
  // swirling paper
  drawBG(-(1-eo(clamp(ot/3.6)))*1.9,1+(1-eio(ko))*.3);
  // one thin orbit ring; the objects drift slowly in and settle on it
- {const BKr=lensGo?HOLD:99,bkr=clamp((t-BKr)/1.7),ra=ss(.05,.55,ko)*(1-ss(0,.35,bkr))*(1-.9*ss(SEQE-.3,SEQE+.4,t));
+ {homeK+=((homeOn?1:0)-homeK)*Math.min(1,dt*2.2);const hk=eio(clamp(homeK)),_cy=cy+(hcy-cy)*hk,_rx=rx+(hrx-rx)*hk,_ry=ry+(hry-ry)*hk,_S=S*(1+(hsc-1)*hk);
+  {const cy=_cy,rx=_rx,ry=_ry,S=_S;const BKr=lensGo?HOLD:99,bkr=clamp((t-BKr)/1.7),ra=ss(.05,.55,ko)*(1-ss(0,.35,bkr))*(1-.9*ss(SEQE-.3,SEQE+.4,t));
   if(ra>.01){ctx.save();ctx.strokeStyle='rgba(31,58,114,'+(.2*ra)+')';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,7);ctx.stroke();ctx.restore()}
   const R=Math.hypot(W,H)*.55,hold=1-.9*ss(SEQE-.3,SEQE+.4,t);
   for(let i=0;i<NA;i++){
@@ -1670,7 +1674,7 @@ function drawIntro(dt){
    const bob=rm*Math.sin(ot*.55+i*1.9)*S*.018,x=sx+(tx-sx)*ee,y=sy+(ty-sy)*ee+bob,sz=S*(.3+.12*d)*(.8+.2*ee),al=ss(0,.6,ee)*(.4+.32*d)*(1-ss(0,.35,bkr))*hold;
    const im=spriteImg(i);if(!im||al<=.01)continue;
    ctx.save();ctx.globalAlpha=al;ctx.translate(x,y);ctx.rotate(rm*Math.sin(ot*.35+i*2.3)*.07);ctx.drawImage(im,-sz/2,-sz/2,sz,sz);ctx.restore();
-  }}
+  }}}
  // the little me appears, waves, then breaks apart into the five areas
  const BK=lensGo?HOLD:99,bk=clamp((t-BK)/1.7);
  const ma=(!lensGo)?ss(2.95,3.6,t):0;

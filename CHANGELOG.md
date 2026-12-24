@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Home page: smaller, higher orbit and a big headline (branch home-orbit)
+- The orbit ring and its elements are smaller, flatter and sit higher on the home page; they ease back to full size when "Explore my portfolio" is clicked. Code: resize() (hrx/hry/hcy/hsc) and drawIntro() (homeK blend).
+- Headline is now "Marketing Seen Differently" (no comma), much larger, sitting just below the middle of the page, with "Psychology · Business · French · Technology" underneath it.
 ## 2026-12-23 — Copy: My Marketing Advantage, lighter intro, robot claps right away (branch copy-advantage-intro)
 - Top nav: "6 Perspectives" renamed "My Marketing Advantage".
 - Intro page: the six-lenses paragraph removed (old text saved in the site copy doc, marked OLD).
