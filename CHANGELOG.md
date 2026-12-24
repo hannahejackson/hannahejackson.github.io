@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Glass prism (branch glass-prism)
+- The final-lens prism is now the 3D-rendered rose glass figurine: it unfolds, sways, tilts, its beads travel the rings and glass shards drift off, same as the drawn version.
+- Played from two videos in assets/video/ (unfold 0.34 MB, seamless loop 2.4 MB). Each frame packs colour + transparency; WebGL joins them so the glass is see-through on any background (works in Safari). Videos start loading 1.5s after the page loads.
+- Falls back to the old drawn prism if WebGL or video isn't available.
 ## 2026-12-24 — Home: fields line removed (branch home-no-fields)
 - Removed "Psychology · Business · French · Technology" under the home headline (CSS left in place, unused). Blurb lines now balance so "look." no longer sits alone.
 ## 2026-12-24 — Keyboard recap wording (branch brand-connect)

@@ -1464,7 +1464,49 @@ function facet(a,b,c,id,fr,LD,alpha=1){
  const sp=Math.pow(I,6)*.9;col=mix(col,[255,255,255],sp);
  return {fill:rgb(col,alpha*(.5+.45*sp+.15*(1-ss(.05,.7,fr)))),I};
 }
+
+/* GLASS PRISM: 3D-rendered glass figurine played from two videos (unfold, then a seamless loop).
+   Each video frame holds colour on top and transparency below; WebGL joins them so the glass is see-through.
+   Falls back to the drawn 2D prism if WebGL or video isn't available. */
+const GP=(()=>{const o={ok:false,ready:false,unf:null,loop:null,cur:null,done:false,gl:null,cv:null};
+ try{const cv=document.createElement('canvas');cv.width=cv.height=540;
+  const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});if(!gl)return o;
+  const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return x};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(u.x,u.y*.5)).rgb;float a=texture2D(t,vec2(u.x,.5+u.y*.5)).r;a=clamp((a-.03)/.97,0.,1.);gl_FragColor=vec4(c*a,a);}'));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return o;gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
+  [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  o.gl=gl;o.cv=cv;o.ok=true}catch(e){o.ok=false}
+ const mk=(src,loop)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.loop=loop;v.preload='auto';v.src=src;return v};
+ o.load=()=>{if(!o.ok||o.unf)return;o.unf=mk('assets/video/prism_unfold.mp4',false);o.loop=mk('assets/video/prism_loop.mp4',true);
+  o.unf.addEventListener('ended',()=>{o.done=true});o.unf.load();o.loop.load()};
+ o.frame=v=>{if(!v||v.readyState<2)return false;const gl=o.gl;try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v)}catch(e){o.ok=false;return false}
+  gl.viewport(0,0,540,540);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true};
+ return o})();
+addEventListener('load',()=>setTimeout(GP.load,1500));
 function drawOrigami(dt){
+ if(!GP.ok||!GP.unf){drawOrigami2D(dt);return}
+ const f=fold,c0=OS/2,cy0=OS/2+10,R=290;
+ let v;
+ if(f<=0){GP.done=false;if(!GP.unf.paused)GP.unf.pause();if(GP.unf.currentTime>0&&GP.unf.readyState>0)GP.unf.currentTime=0;v=GP.unf}
+ else if(!GP.done){if(GP.unf.paused&&GP.unf.readyState>=2){const p=GP.unf.play();p&&p.catch(()=>{})}v=GP.unf;
+  if(GP.loop.paused&&GP.loop.currentTime>0)GP.loop.currentTime=0}
+ else{if(GP.loop.paused){const p=GP.loop.play();p&&p.catch(()=>{})}v=GP.loop}
+ if(!GP.frame(v)){drawOrigami2D(dt);return}
+ og.clearRect(0,0,OS,OS);
+ // soft glow underlay (same as before)
+ og.globalCompositeOperation='lighter';
+ const gg=og.createRadialGradient(c0,cy0,10,c0,cy0,R*1.6);
+ gg.addColorStop(0,`rgba(246,222,212,${.45*f})`);gg.addColorStop(.4,`rgba(232,196,184,${.25*f})`);gg.addColorStop(.75,`rgba(232,196,184,${.1*f})`);gg.addColorStop(1,'rgba(135,145,123,0)');
+ og.fillStyle=gg;og.fillRect(0,0,OS,OS);og.globalCompositeOperation='source-over';
+ const k=1.8,sz=540*k;og.drawImage(GP.cv,c0-270*k,cy0-262*k,sz,sz);
+}
+function drawOrigami2D(dt){
  const t=tNow,f=fold,R=290,c0=OS/2,cy0=OS/2+10;
  og.clearRect(0,0,OS,OS);
  const spin=Math.sin(t*.4)*.35,tilt=.88+Math.sin(t*.5)*.1,zr=(1-f)*1.0+t*.3;
