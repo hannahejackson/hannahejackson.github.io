@@ -1880,7 +1880,7 @@ function fxTech(k){
 const CP={};['bag','perfume','macaron','wine'].forEach(k=>{CP[k]=new Image();CP[k].src='assets/canva/cul_'+k+'.webp'});
 /* where each prop sits in the 400-unit art box: x, bottom y, height; order = pop-in order */
 const CPOS=[['bag',9,374,92],['perfume',82,372,107],['macaron',327,375,75],['wine',274,372,128]];
-const WF=21,POUR0=3.6,POURD=2.6;
+const WF=21,POUR0=3.6,POURD=1.7;
 function pourSnd(){if(!AC||muted)return;const t0=AC.currentTime,d=POURD;
  const s=AC.createBufferSource();s.buffer=noiseBuf;
  const bp=AC.createBiquadFilter();bp.type='bandpass';bp.Q.value=7;bp.frequency.setValueAtTime(520,t0);bp.frequency.exponentialRampToValueAtTime(1500,t0+d);
