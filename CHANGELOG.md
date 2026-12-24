@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-24 — Intro title wording, "tap to read more" stays on lens 1, nav font (branch title-hint-nav)
+- Intro title: "Interconnected Knowledge Is" (Interconnected keeps the burgundy italic + connecting dots) over "Powerful in Marketing".
+- "tap to read more" now stays under the first lens until it's tapped; on the other lenses it shows, then fades.
+- Nav text matches the main buttons: Jost regular, 12px, wide letter spacing, cream.
 ## 2026-12-24 — Burgundy glass nav, button rim, earlier dots, bolder "…" (branch glass-nav-dots)
 - Nav bar is now sheer burgundy glass (B2 style) with a rose-gold metal hairline and cream text.
 - Main buttons keep the B2 burgundy glass with B1's thinner rose-gold rim.

@@ -1036,6 +1036,7 @@ html body #berg #bDet::before,html body #berg #bSurf::before,html body #berg #kn
 /* ---- 2026-12-24: intro title C4+C3, frosted cream nav, icy glass main buttons ---- */
 #lens .lt .ic{position:relative;display:inline-block;font-style:italic;font-size:1.12em;color:#713B4B;line-height:1;padding-bottom:.14em}
 #lens .lt .ir{display:inline-block;font-size:.74em;margin-top:.12em}
+#lens .lt .ik{font-size:.86em}
 #lens .lt .ic .dt{position:absolute;bottom:-.02em;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F6DCC8,#B98068 70%);box-shadow:0 0 6px rgba(233,198,166,.9);transform:scale(0);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 #lens .lt .ic .dt.d1{left:4px}#lens .lt .ic .dt.d2{left:50%}#lens .lt .ic .dt.d3{left:calc(100% - 4px)}
 #lens .lt .ic .li{position:absolute;left:4px;right:4px;bottom:calc(-.02em + 3px);height:1.3px;background:linear-gradient(90deg,#B98068 0%,#B98068 35%,#F6DCC8 50%,#B98068 65%,#B98068 100%);background-size:300% 100%;background-position:100% 0;transform:scaleX(0);transform-origin:left center;transition:transform .75s cubic-bezier(.6,0,.3,1)}
@@ -1047,7 +1048,7 @@ html body #berg #bDet::before,html body #berg #bSurf::before,html body #berg #kn
 /* nav: B2 sheer burgundy glass + rose-gold metal hairline, cream text (Hannah, 2026-12-24) */
 html body #nav{background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.1) 46%,rgba(255,255,255,0) 54%,rgba(255,255,255,.06) 100%),linear-gradient(135deg,rgba(150,64,90,.62),rgba(96,34,56,.72))!important;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:0!important;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 8px 22px rgba(96,34,56,.18)}
 html body #nav::after{content:"";position:fixed;left:0;right:0;top:45px;height:1.2px;background:linear-gradient(90deg,#9C6450,#F6D9C4 22%,#B98068 40%,#FBE6D6 58%,#A86E5A 78%,#F0CDB6);pointer-events:none}
-html body #nav button{color:#FBF1EA!important;opacity:.82;text-shadow:0 1px 1px rgba(0,0,0,.2)}
+html body #nav button{color:#FBF1EA!important;opacity:.82;text-shadow:0 1px 1px rgba(0,0,0,.25);font-family:'Jost',sans-serif!important;font-weight:400!important;font-size:12px!important;letter-spacing:.14em!important;text-transform:uppercase}
 html body #nav button:hover,html body #nav button.on{opacity:1}
 html body #nav button.on{box-shadow:inset 0 -1.5px 0 #F3D3BC!important}
 html body #nav button.on,html body #nav button:hover{color:#FFF7F1!important}
@@ -1068,6 +1069,8 @@ html body #label #line{padding-right:0}
 @keyframes cueDot{0%,70%,100%{opacity:.5;transform:none;color:#5A5560;text-shadow:none}35%{opacity:1;transform:translateY(-6px) scale(1.45);color:#B9806F;text-shadow:0 0 12px rgba(233,180,150,1),0 0 4px rgba(233,198,166,.9)}}
 #tapHint{font-family:"IBM Plex Mono",monospace;font-style:italic;font-size:12px;line-height:16px;color:#713B4B;opacity:0;height:16px;margin-bottom:-18px;pointer-events:none;white-space:nowrap;margin-top:2px}
 #tapHint.go{animation:tapHint 4.6s ease .8s both}
+#tapHint.stay{animation:tapHintIn .8s ease .8s both}
+@keyframes tapHintIn{from{opacity:0;transform:translateY(4px)}to{opacity:.85;transform:none}}
 @keyframes tapHint{0%{opacity:0;transform:translateY(4px)}15%,75%{opacity:.85;transform:none}100%{opacity:0}}
 html body #label #blurb{opacity:0!important;visibility:hidden!important;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s;pointer-events:none}
 html body #label #blurb.open{opacity:1!important;visibility:visible!important;transform:none;transition:opacity .55s ease,transform .55s ease,visibility 0s}
@@ -1101,7 +1104,7 @@ html body #label #blurb.open{opacity:1!important;visibility:visible!important;tr
    <div class="in">
     <h1>Hannah Jackson</h1>
     <div id="lensMe"></div>
-    <h2 class="lt"><span class="ic">Interconnected<i class="dt d1"></i><i class="dt d2"></i><i class="dt d3"></i><i class="li"></i></span><br><span class="ir">Knowledge Is Power in Marketing</span></h2>
+    <h2 class="lt"><span class="ic">Interconnected<i class="dt d1"></i><i class="dt d2"></i><i class="dt d3"></i><i class="li"></i></span> <span class="ik">Knowledge Is</span><br><span class="ir">Powerful in Marketing</span></h2>
     <p class="ln2">Psychology · Business · French · Technology</p>
     <div class="irow" aria-hidden="true"><img src="assets/canva/biz.webp" alt=""><img src="assets/canva/psych.webp" alt=""><img src="assets/canva/culture.webp" alt=""><img src="assets/canva/bulb.webp" alt=""><img src="assets/canva/tech.webp" alt=""><img src="assets/canva/perc.webp" alt=""></div>
     <button id="lensBtn">The advantage 
@@ -2179,8 +2182,10 @@ $('#label').addEventListener('click',e=>e.stopPropagation());
 /* tap cue (Hannah, 2026-12-24): the "..." shimmers once with a rose-gold glow, then pulses softly; tap the line or the dots to show the description. "tap to read more" shows on the first lens only, once. */
 let tapHintDone=false;
 function tapCue(){const c=$('#cue'),l=$('#label');c.classList.remove('go');void c.offsetWidth;c.classList.add('go');l.classList.remove('bopen');
- const h=$('#tapHint');h.classList.remove('go');if(!tapHintDone&&idx===0){void h.offsetWidth;h.classList.add('go');tapHintDone=true}}
-function toggleBlurb(e){e.stopPropagation();const b=$('#blurb'),o=!b.classList.contains('open');b.classList.toggle('open',o);$('#label').classList.toggle('bopen',o);$('#tapHint').classList.remove('go');tapHintDone=true;e.currentTarget.blur()}
+ // "tap to read more": stays under the first lens until it's tapped; on the other lenses it shows, then fades (Hannah, 2026-12-24)
+ const h=$('#tapHint');h.classList.remove('go','stay');void h.offsetWidth;
+ if(idx===0){if(!tapHintDone)h.classList.add('stay')}else if(idx!==LAST)h.classList.add('go')}
+function toggleBlurb(e){e.stopPropagation();const b=$('#blurb'),o=!b.classList.contains('open');b.classList.toggle('open',o);$('#label').classList.toggle('bopen',o);$('#tapHint').classList.remove('go','stay');if(idx===0)tapHintDone=true;e.currentTarget.blur()}
 $('#line').addEventListener('click',toggleBlurb);$('#cue').addEventListener('click',toggleBlurb);
 $('#cta').addEventListener('click',e=>{e.stopPropagation();audioInit();if(AC&&AC.state==='suspended')AC.resume();window.__aboutAudio={muted:()=>muted};if(e.isTrusted&&!window.__seaOpen)startDesk();else window.__sea.open()});
 function skipIntro(){seqAbort();killIntroSound();if(mode==='intro')endIntro();else if(mode==='main')goTo(LAST)}
