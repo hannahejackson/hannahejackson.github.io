@@ -6,6 +6,9 @@
      faint pulsing strings on Let's connect; intro chime timed to the landing after the spin. --><meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Hannah Jackson | Marketing Portfolio</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=Jost:wght@300;400;600&amp;family=IBM+Plex+Mono:ital,wght@1,400&amp;display=swap" rel="stylesheet">
@@ -2196,7 +2199,7 @@ function syncUI(quiet){
  if(quiet)return;
 }
 function fillLabel(){
- const a=AREAS[idx];$('#kick').textContent=a.k;$('#name').textContent=a.name;$('#name').classList.toggle('long',a.name.length>34);
+ const a=AREAS[idx],sw=a.key!=='prism',big=sw?a.k.charAt(0)+a.k.slice(1).toLowerCase():a.name;$('#kick').textContent=sw?a.name:a.k;$('#name').textContent=big;$('#name').classList.toggle('long',big.length>34);
  $('#line').textContent=a.line.replace(/\s*(\.\.\.|…)\s*$/,'');$('#blurb').textContent=a.blurb;$('#blurb').classList.remove('open');tapCue();
 }
 /* Global Perspective & French: soft piano + strings while that lens is showing (Hannah picked sound 8, 2026-12-23) */
