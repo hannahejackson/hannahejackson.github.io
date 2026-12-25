@@ -2,6 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-25 — Spinning iceberg doorway, softer laptop, sidebar labels (branch claude/project-thread-50un9a)
+- After the laptop page, the full glass iceberg now spins once on its own screen (assets/video/iceberg_spin.mp4, ~300 KB), then fades into the tip of the iceberg. Tap to skip. Skipped for reduced-motion users. Only on the laptop → iceberg path, not when jumping in from the nav.
+- The details panel now pops up 0.25s after the spin ends (it used to wait 1.3s after the iceberg opened).
+- Laptop re-rendered with softer light and less mirror-like metal so it no longer looks like it's glowing. Same camera, so the note and key highlights still line up.
+- Sidebar (depth gauge) labels: "The dive" → "Under the surface", "Core skills" → "The core".
+- Fix: the "In brief" note now also folds into its tab when you arrive from the laptop page.
 ## 2026-12-25 — Iceberg refinements: drawer, lens cards, depth gauge, core skills, phone (branch claude/project-thread-50un9a)
 - Details now slide in as a side drawer on desktop, so the iceberg stays visible. The intro line moved below the iceberg so it no longer covers the tip 01 label.
 - The "In brief" sticky note folds into a tab on the right edge after ~2.6s on the iceberg, so it no longer covers the drawer's close (×) or tip 05. Tap the tab (or the open note) to show/hide it.
