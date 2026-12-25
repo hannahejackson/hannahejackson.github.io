@@ -2,6 +2,13 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-25 — Iceberg refinements: drawer, lens cards, depth gauge, core skills, phone (branch claude/project-thread-50un9a)
+- Details now slide in as a side drawer on desktop, so the iceberg stays visible. The intro line moved below the iceberg so it no longer covers the tip 01 label.
+- The "In brief" sticky note folds into a tab on the right edge after ~2.6s on the iceberg, so it no longer covers the drawer's close (×) or tip 05. Tap the tab (or the open note) to show/hide it.
+- Dive cards wear their lens colour, stamp name and lens art (same as the note's stamps). Card titles are unchanged.
+- New depth gauge on the left (desktop ≥1100px): 5 tips, waterline, the dive, core skills, foundations. Each stop is clickable. Hidden during the dive so it doesn't cover the cards.
+- Order beneath the surface is now: core skills (6, labelled "Core skills") in the middle, then the four foundations last at the bottom. Lens points link to a core skill, core skills link down to their foundations. Foundation panels open from the bottom level.
+- Phone: nav folds into a ☰ menu, dive cards stack full width, skills/foundations use two columns, Skip button hides during the dive and the depths.
 ## 2026-12-25 — Laptop is now a true 3D render (branch laptop-3d)
 - The CSS-drawn laptop on the typing page is replaced by a Blender render: rose-gold metal body, pearl-glass keys, dark bezel and a soft floor shadow (assets/desk/laptop3d.webp, ~70 KB).
 - The camera looks straight at the screen, so the "In brief" note still sits exactly on it.
