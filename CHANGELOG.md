@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-25 — Laptop is now a true 3D render (branch laptop-3d)
+- The CSS-drawn laptop on the typing page is replaced by a Blender render: rose-gold metal body, pearl-glass keys, dark bezel and a soft floor shadow (assets/desk/laptop3d.webp, ~70 KB).
+- The camera looks straight at the screen, so the "In brief" note still sits exactly on it.
+- Key presses now light up the matching key on the render, including Shift for capitals. Key outlines were measured from the 3D scene.
+- The old CSS keyboard is still in the page but hidden, so nothing else changed in the typing logic.
 ## 2026-12-24 — New lens tagline (branch tagline)
 - "Six perspectives. One approach to marketing" is now "Six angles. One clear picture." (Hannah picked option 2.)
 ## 2026-12-24 — Glass prism: no more glitching (branch prism-glitch)
