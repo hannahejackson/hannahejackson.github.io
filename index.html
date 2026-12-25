@@ -1109,11 +1109,64 @@ html body #desk .deck{display:none!important}
 #keys3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #keys3d polygon{fill:rgba(226,150,156,0);stroke:none;transition:fill .09s ease;mix-blend-mode:multiply}
 #keys3d polygon.dn{fill:rgba(214,140,146,.55);filter:drop-shadow(0 0 .35cqw rgba(232,160,166,.9))}
+
+/* ==== Iceberg refinements (Hannah, 2026-12-25) ==== */
+/* 1. "In brief" note folds into a tab on the iceberg pages */
+#noteTab{display:none;position:fixed;right:0;top:calc(50% - 60px);z-index:96;writing-mode:vertical-rl;background:#f6f1e8;color:#713B4B;font:600 11px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:16px 9px;border-radius:10px 0 0 10px;border:1px solid #c99498;border-right:none;box-shadow:0 6px 18px rgba(60,36,34,.16);cursor:pointer;transition:transform .25s}
+#noteTab:hover{transform:translateX(-3px)}
+body.nfold #noteTab{display:block}
+body.nfold:not(.nopen) #note.stuck{opacity:0!important;pointer-events:none!important}
+body.nfold.nopen #note.stuck{z-index:97;cursor:pointer}
+body.nfold.nopen #note.stuck,body.nfold.nopen #note.stuck:hover{transform:translate(calc(var(--tx) - 40px),var(--ty)) scale(calc(var(--s)*1.3)) rotate(0deg)}
+/* 1. details open as a side drawer so the iceberg stays visible (desktop) */
+@media(min-width:800px){
+ html body #berg #det{left:auto!important;right:58px!important;top:70px!important;width:min(440px,36vw)!important;height:calc(100% - 160px)!important;min-height:0!important;transform-origin:100% 40%!important}
+ html body #berg #det #dtitle{font-size:clamp(26px,2.4vw,34px)!important;line-height:1.12!important;padding-right:34px}
+ html body #berg #hl{left:calc((100% - min(440px,36vw) - 58px)/2)!important;bottom:118px!important;top:auto!important;width:min(520px,44vw)!important}
+ html body #berg #dArrow{left:calc(100% - min(440px,36vw) - 110px)!important}
+ html body #berg.dived #det{left:23%!important;right:auto!important;width:54%!important;top:18%!important;height:96px!important;transform-origin:50% 0!important}
+ html body #berg.dived #det #dtitle{font-size:clamp(20px,2vw,28px)!important;padding-right:0}
+}
+#berg.dived #gauge{display:none!important}
+/* foundations now sit in one row at the bottom: labels centred under each point */
+html body .pt.bot .lbl,html body .pt.bot.r .lbl{left:50%!important;right:auto!important;top:24px!important;transform:translateX(-50%)!important;text-align:center!important;width:250px!important}
+@media(max-width:799px){#berg.dopen .pt.top .lbl{opacity:0}#berg.deepish #skipIce,#berg.dived #skipIce{display:none!important}html body #dlens .dlc.lc{padding:10px 60px 10px 14px!important}.dlc .lp{font-size:8.5px;padding:3px 8px;margin-bottom:4px}.dlc .li{width:42px;height:42px}html body #nav #navMenu{font-size:22px!important;padding:4px 6px!important;opacity:1!important}html body .pt.bot .lbl,html body .pt.bot.r .lbl{width:150px!important;top:18px!important}html body .pt.bot .lbl b{font-size:10.5px!important;letter-spacing:.03em!important}html body .pt.bot .lbl i{font-size:11px!important}}
+/* 2. dive cards wear their lens colour + icon */
+html body #dlens .dlc.lc{border-left:4px solid var(--lc)!important;padding-right:64px!important}
+.dlc .lp{display:inline-block;font:600 9.5px 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--lc);border-radius:20px;padding:4px 10px;margin-bottom:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.dlc .li{position:absolute;right:10px;top:10px;width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 5px 8px rgba(60,36,34,.18));pointer-events:none}
+/* 3. depth gauge: where am I on the journey */
+#gauge{position:absolute;left:30px;top:170px;bottom:120px;z-index:7;display:none;flex-direction:column;justify-content:space-between;font:500 10.5px 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+#berg.open:not(.out) #gauge{display:flex}
+#gauge::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:linear-gradient(#c99498,#9fb0c8)}
+#gauge button{display:flex;align-items:center;gap:12px;position:relative;color:#7a5a5e;text-shadow:0 0 10px rgba(247,243,237,.95);padding:0;background:none;border:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit}
+#gauge button i{width:11px;height:11px;border-radius:50%;background:#f6f1e8;border:1px solid #c99498;flex:none;transition:all .3s}
+#gauge button:hover{color:#713B4B}
+#gauge button.on{color:#713B4B;font-weight:600}
+#gauge button.on i{background:#713B4B;border-color:#713B4B;box-shadow:0 0 0 5px rgba(113,59,75,.15)}
+#gauge .wl{position:absolute;left:-4px;width:120px;border-top:1px dashed rgba(113,59,75,.45);font-size:8.5px;letter-spacing:.2em;color:#b0727a;padding-top:3px;pointer-events:none}
+@media(max-width:1099px){#gauge{display:none!important}}
+#navTop{display:none;height:46px;align-items:center;gap:14px;padding:0 18px;flex:none}
+#navTop span{font:500 12px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#FBF1EA}
+#navMenu{font-size:22px;line-height:1;color:#FBF1EA;background:none;border:0;padding:4px 6px;cursor:pointer}
+/* 5. phone layout */
+@media(max-width:799px){
+ #noteTab{top:150px}
+ html body #dlens .dlc{left:20px!important;width:calc(100% - 40px)!important;transform:none!important}
+ html body #dlens.on .dlc{transform:none!important}
+ html body #nav{overflow:visible;flex-direction:column;align-items:stretch;justify-content:flex-start!important;padding:0!important;height:46px}
+ html body #nav #navTop{display:flex}
+ html body #nav button[data-go]{display:none}
+ html body #nav.mopen{height:auto;padding-bottom:10px!important}
+ html body #nav.mopen button[data-go]{display:block;text-align:left;padding:13px 22px!important;font-size:13px!important}
+}
 </style>
 </head>
  <body class="homepage">
   <canvas id="c"></canvas>
+  <button id="noteTab" aria-label="Show In brief: how I think">In brief &#9666;</button>
   <nav id="nav" aria-label="Main">
+   <div id="navTop"><button id="navMenu" aria-label="Menu" aria-expanded="false">&#9776;</button><span>Hannah Jackson</span></div>
    <button data-go="home" class="on">Home</button><button data-go="about">My Marketing Advantage</button><button data-go="iceberg">Tip of the Iceberg &amp; Beneath the Surface</button><button data-go="contact">Let’s connect</button><button data-go="gallery">View gallery</button><button data-go="deeper">Go deeper</button>
   </nav>
   <div id="home">
@@ -1220,6 +1273,7 @@ html body #desk .deck{display:none!important}
     <p class="ft ft2"></p>
     <button id="fDeep">Go deeper</button><button id="fGal">View Gallery</button><button id="fCon">Let’s Connect</button>
    </div>
+   <nav id="gauge" aria-label="Where you are"></nav>
    <aside id="det" aria-label="Details">
     <div class="dhead">
      <span id="dnum"></span>
@@ -2374,12 +2428,19 @@ function buildNote(full){
 function noteFinal(){const s1=W>=1100?.56:W>=800?Math.min(.6,(W*.26)/NW):.42;return{s:s1,tx:W-16-NW,ty:62,r:'2deg'}}
 function applyStuck(){const f=noteFinal();noteEl.style.setProperty('--s',f.s);noteEl.style.setProperty('--tx',f.tx+'px');noteEl.style.setProperty('--ty',f.ty+'px');noteEl.style.setProperty('--r',f.r)}
 function makeStuck(){noteEl.getAnimations().forEach(a=>a.cancel());noteEl.classList.remove('inscr');if(noteEl.parentNode!==document.body)document.body.appendChild(noteEl);noteEl.style.transform='';noteEl.style.clipPath=TORN;applyStuck();noteEl.classList.add('stuck');noteStuck=true}
+/* 1. on the iceberg the note folds into an "In brief" tab after a moment; tap the tab (or the note) to open/close it (Hannah, 2026-12-25) */
+let nfoldT=0,nfoldSeen=false;
+function noteFold(v){clearTimeout(nfoldT);if(!v){document.body.classList.remove('nfold','nopen');return}
+ if(nfoldSeen)document.body.classList.add('nfold');else nfoldT=setTimeout(()=>{nfoldSeen=true;document.body.classList.add('nfold')},2600)}
+$('#noteTab').addEventListener('click',e=>{e.stopPropagation();const o=document.body.classList.toggle('nopen');$('#noteTab').innerHTML=o?'Close &#9656;':'In brief &#9666;'});
+noteEl.addEventListener('click',e=>{if(document.body.classList.contains('nopen')){e.stopPropagation();document.body.classList.remove('nopen');$('#noteTab').innerHTML='In brief &#9666;'}});
 window.__noteVis=function(v){
  const b=$('#berg');if(deskOn)return;
  // the recap note belongs to the iceberg pages only: never show it over Home or 6 Perspectives
  if(v&&(!document.getElementById('home').classList.contains('gone')||document.body.classList.contains('aboutpage')))v=false;
  if(v){if(!noteStuck){buildNote(true);makeStuck()}b.classList.add('hasnote');noteEl.classList.add('on')}
  else{b.classList.remove('hasnote');noteEl.classList.remove('on')}
+ noteFold(v);
 };
 addEventListener('resize',()=>{if(noteStuck)applyStuck()});
 window.__deskAbort=function(){if(!deskOn)return;deskAbort=true;deskOn=false;deskEl.classList.remove('on');noteEl.classList.remove('on');noteEl.style.transform='';noteEl.getAnimations().forEach(a=>a.cancel());$('#lap').getAnimations().forEach(a=>a.cancel())};
@@ -2662,21 +2723,25 @@ const LENS=[
  [['Creativity & Curiosity','Visual storytelling, content creation, brand consistency, creative direction.'],['Psychology','Audience engagement, communication, understanding what resonates.'],['Global Perspective & French','Connecting with different communities and adapting communication to each audience.'],['Intuition & Observation','Reading audience cues, noticing trends, spotting ways to improve engagement.']],
  [['Global Perspective & French','Bilingual communication, cross-cultural customer relations, cultural awareness, adaptability.'],['AI & Technology','Digital marketing tools, AI applications, technology certifications.'],['Business','Customer experience, product launches, sales, commercial awareness.'],['Psychology','Reading customer cues, understanding needs, adapting communication and service.']]
 ];
+// dive card name -> [lens stamp from the sticky note, lens art, lens colour] so each card matches its lens (Hannah, 2026-12-25)
+const LENS_LOOK={'Business':['Business','biz','#24283D'],'Psychology':['Psychology','psych','#713B4B'],'Global Perspective & French':['Culture','culture','#b0727a'],'Creativity & Curiosity':['Creativity','bulb','#b77d6f'],'AI & Technology':['Technology','tech','#69745E'],'Intuition & Observation':['Curiosity','perc','#8a7262']};
 const FOUND_OF={'Psychology':0,'Intuition & Observation':0,'Global Perspective & French':1,'Business':2,'AI & Technology':3,'Creativity & Curiosity':3};
 const CL=TOP.map((p,i)=>LENS[i].map((l,j)=>({x:p.x+(j-1.5)*38,y:WL+120+(j%2)*46,f:FOUND_OF[l[0]]})));
+// lens point -> one core skill (middle) that grows from the same foundation (bottom)
+const SKILL_OF=(c,i,j)=>{const m=[0,1,2,3,4,5].filter(k=>[[0,2],[0,1],[1,3],[1],[2,3],[0,2,3]][k].includes(c.f));return m[(i+j)%m.length]};
 const BOT=[
- {id:'human',name:'Human Behavior & Research',x:445,y:470},
- {id:'french',name:'French & Cross-Cultural Communication',x:490,y:600},
- {id:'fin',name:'Financial & Business Analysis',x:625,y:470},
- {id:'ai',name:'AI, Digital Tools & Innovation',x:585,y:600}
+ {id:'human',name:'Human Behavior & Research',x:90,y:930},
+ {id:'french',name:'French & Cross-Cultural Communication',x:390,y:930},
+ {id:'fin',name:'Financial & Business Analysis',x:690,y:930},
+ {id:'ai',name:'AI, Digital Tools & Innovation',x:990,y:930}
 ];
 const BASE=[
- {name:'Critical Thinking',x:40,y:930,f:[0,2]},
- {name:'Communication',x:240,y:930,f:[0,1]},
- {name:'Adaptability',x:440,y:930,f:[1,3]},
- {name:'Collaboration',x:640,y:930,f:[1]},
- {name:'Problem-Solving',x:840,y:930,f:[2,3]},
- {name:'Analytical Thinking',x:1040,y:930,f:[0,2,3]}
+ {name:'Critical Thinking',x:130,y:560,f:[0,2]},
+ {name:'Communication',x:290,y:640,f:[0,1]},
+ {name:'Adaptability',x:450,y:560,f:[1,3]},
+ {name:'Collaboration',x:610,y:640,f:[1]},
+ {name:'Problem-Solving',x:770,y:560,f:[2,3]},
+ {name:'Analytical Thinking',x:930,y:640,f:[0,2,3]}
 ];
 const PAN={
  human:{t:'Human Behavior & Research',s:'[One line: how understanding people shapes my marketing.]',p:[['Josh Cellars: research design','Tip 1'],['Shugs: consumer research and insights','Tip 1'],['Shugs: consumer personas and target audience','Tip 2'],['Social content and audience engagement','Tip 4']],r:['Research methods','Survey design','Behavioral analysis','Interpreting consumer motivations','Audience needs and perceptions','Human-centered design','Reading customer cues']},
@@ -2762,13 +2827,13 @@ function lensPos(j){
  if(desk()){const cw=Math.min(310,W*.235);return{x:W/2+(j-1.5)*(cw+14),y:H*[.5,.55,.52,.57][j],w:cw}}
  return{x:W*(j%2?.73:.27),y:H*(.6+Math.floor(j/2)*.185),w:W*.44};
 }
-function layoutLens(){[...lensBox.children].forEach((c,j)=>{const q=lensPos(j);c.style.left=q.x+'px';c.style.top=(q.y+14)+'px';c.style.width=q.w+'px'})}
+function layoutLens(){if(!desk()){let y=$('#det').getBoundingClientRect().top+108;[...lensBox.children].forEach(c=>{c.style.top=y+'px';y+=c.offsetHeight+10});return}[...lensBox.children].forEach((c,j)=>{const q=lensPos(j);c.style.left=q.x+'px';c.style.top=(q.y+14)+'px';c.style.width=q.w+'px'})}
 function enterDive(){
  if(state!=='surface')return;
  clearTimeout(hopTm);
  if(!detOpen){detOpen=true;root.classList.add('dopen');renderDet()}
  state='dive';lastNav=performance.now();diveT0=t;
- lensBox.innerHTML=LENS[sel].map((l,j)=>'<div class="dlc" style="--d:'+(.4+j*.12)+'s"><b>'+l[0]+'</b><p>'+l[1]+'</p></div>').join('');
+ lensBox.innerHTML=LENS[sel].map((l,j)=>{const m=LENS_LOOK[l[0]];return m?'<div class="dlc lc" style="--d:'+(.4+j*.12)+'s;--lc:'+m[2]+'"><span class="lp">'+m[0]+'</span><img class="li" src="assets/canva/'+m[1]+'.webp" alt=""><b>'+l[0]+'</b><p>'+l[1]+'</p></div>':'<div class="dlc" style="--d:'+(.4+j*.12)+'s"><b>'+l[0]+'</b><p>'+l[1]+'</p></div>'}).join('');
  layoutLens();root.classList.add('dived');
  requestAnimationFrame(()=>requestAnimationFrame(()=>lensBox.classList.add('on')));
  splash(.8);sound.bubbles();syncHUD();
@@ -2787,9 +2852,9 @@ function syncHUD(){
  // the recap note leaves for good once the visitor moves on from the Professional Experience dive (last tip)
  if(dive&&sel===LAST)expSeen=true;else if(expSeen)noteGone=true;
  $('#selnum').textContent=surf?p.n+' / 0'+NT:'';
- $('#seltitle').textContent=base?'Six base skills':deep?'The four foundations':p.name;
- $('#seldesc').textContent=base?'The foundations branch out into six skills that carry across every project.':deep?'Each foundation connects up to the lens points under every tip. Tap one for details.':p.desc;
- $('#seaDepth').textContent=base?'Six base skills':deep?'The four foundations':dive?'Beneath the surface':'Above the surface';
+ $('#seltitle').textContent=base?'The four foundations':deep?'Core skills':p.name;
+ $('#seldesc').textContent=base?'Everything above grows from these four foundations. Tap one for details.':deep?'Six skills that carry across every project.':p.desc;
+ $('#seaDepth').textContent=base?'The four foundations':deep?'Core skills':dive?'Beneath the surface':'Above the surface';
  rail.style.display=surf?'flex':'none';[...rail.children].forEach((b,i)=>b.classList.toggle('on',i===sel));
  $('#arrows').style.display=dive?'flex':'none';$('#aPrev').disabled=sel===0;$('#aNext').disabled=false;
  $('#bUp').hidden=surf;$('#bUp').textContent='View gallery';window.__navCfg&&window.__navCfg();
@@ -2797,7 +2862,7 @@ function syncHUD(){
  $('#bMain').classList.toggle('big',showMain);
  TOP.forEach((q,i)=>q.el.classList.toggle('sel',i===sel));
  if(!surf&&!dive&&detOpen){detOpen=false;root.classList.remove('dopen','dived')}
- $('#bDet').hidden=!surf||detOpen;$('#bSurf').hidden=!dive;
+ root.classList.toggle('deepish',deep||base);$('#bDet').hidden=!surf||detOpen;$('#bSurf').hidden=!dive;
  window.__noteVis&&window.__noteVis(isOpen&&!conOn&&!noteGone);
 }
 let autoDeep=0,fastEnd=0,hopSub=false;
@@ -2991,11 +3056,16 @@ function views(){
   return{x:(x0+x1)/2,y:(y0+y1)/2+(H*.1)/s,s};
  };
  const o=overview();
- return{surface:tipView(),dive:diveView(),deep:group(BOT,700,360),base:{x:540,y:930,s:Math.min(W/1250,H/960,.85)},out:(()=>{const sO=o.s*.92;return{x:o.x,y:205+(.39*H)/sO,s:sO}})()};
+ return{surface:tipView(),dive:diveView(),deep:desk()?{x:530,y:640,s:Math.min(W/1400,H/900,.9)}:{x:510,y:720,s:Math.min(W/540,H/760)},base:desk()?{x:540,y:900,s:Math.min(W/1500,H/960,.85)}:{x:510,y:1060,s:Math.min(W/560,H/800)},out:(()=>{const sO=o.s*.92;return{x:o.x,y:205+(.39*H)/sO,s:sO}})()};
 }
 function resize(){
- dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cvs.width=W*dpr;cvs.height=H*dpr;
+ dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cvs.width=W*dpr;cvs.height=H*dpr;layoutDepths();
 }
+/* core skills (middle) + foundations (bottom): one row each on desktop, two columns on phones (Hannah, 2026-12-25) */
+function layoutDepths(){const d=W>=800;
+ const SD=[[130,560],[290,640],[450,560],[610,640],[770,560],[930,640]],SP=[[370,520],[650,520],[370,650],[650,650],[370,780],[650,780]];
+ const FD=[[90,930],[390,930],[690,930],[990,930]],FP=[[370,940],[650,940],[370,1090],[650,1090]];
+ BASE.forEach((b,i)=>{[b.x,b.y]=(d?SD:SP)[i]});BOT.forEach((b,i)=>{[b.x,b.y]=(d?FD:FP)[i]})}
 function splash(k){for(let i=0;i<22*k;i++)bubbles.push({x:Math.random()*W,y:H+Math.random()*H*.6,r:2+Math.random()*7,v:80+Math.random()*180,ph:Math.random()*6.3,a:.25+Math.random()*.4})}
 
 /* ---- draw ---- */
@@ -3106,9 +3176,9 @@ function draw(dt){
  if(webA>0){
   TOP.forEach((p,i)=>CL[i].forEach((c,j)=>{
    rootL(SX(p.x),SY(WL),SX(c.x),SY(c.y),1,i*4+j,webA*.7,Math.max(.25,sc*.6),10,1);
-   const f=BOT[c.f];rootL(SX(c.x),SY(c.y),SX(f.x),SY(f.y),1,i*4+j+9,webA*.5,Math.max(.25,sc*.5),10,1);
+   const f=BASE[SKILL_OF(c,i,j)];rootL(SX(c.x),SY(c.y),SX(f.x),SY(f.y),1,i*4+j+9,webA*.5,Math.max(.25,sc*.5),10,1);
    g.fillStyle='rgba(246,241,232,'+(webA*.9)+')';g.beginPath();g.arc(SX(c.x),SY(c.y),Math.max(1.6,sc*2.6),0,7);g.fill()}));
-  if(state==='base'||state==='deep')BASE.forEach((b,k)=>b.f.forEach(fi=>{const f=BOT[fi];rootL(SX(f.x),SY(f.y),SX(b.x),SY(b.y),state==='base'?1:.0001,k*3+fi,.9,Math.max(.4,sc*.8),12,1)}));
+  if(state==='base'||state==='deep')BASE.forEach((b,k)=>b.f.forEach(fi=>{const f=BOT[fi];rootL(SX(b.x),SY(b.y),SX(f.x),SY(f.y),state==='base'?1:.0001,k*3+fi,.9,Math.max(.4,sc*.8),12,1)}));
  }
  // waterline waves (drawn over iceberg)
  for(let L=0;L<3;L++){
@@ -3125,8 +3195,8 @@ function draw(dt){
  const deepS=state==='deep';
  const place=(el,x,y,op,click,lbl)=>{el.style.transform=`translate(${SX(x).toFixed(1)}px,${SY(y+bob).toFixed(1)}px)`;el.style.opacity=op;el.classList.toggle('click',click);el.classList.toggle('nolbl',!lbl);el.classList.toggle('r',SX(x)<W*.5)};
  TOP.forEach((p,i)=>place(p.el,p.x,p.y,state==='surface'?(i===sel?1:.45):0,state==='surface',true));
- BASE.forEach(b=>place(b.el,b.x,b.y,state==='base'?1:deepS?.2:0,false,state==='base'));
- BOT.forEach(b=>{place(b.el,b.x,b.y,deepS?1:state==='base'?.5:0,deepS&&!panelOpen(),deepS||state==='base')});
+ BASE.forEach(b=>place(b.el,b.x,b.y,deepS?1:state==='base'?.5:0,false,deepS||state==='base'));
+ BOT.forEach(b=>{place(b.el,b.x,b.y,state==='base'?1:deepS?.2:0,state==='base'&&!panelOpen(),state==='base')});
  drawChar(dt,SX,SY,sc,bob);
 }
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -3143,6 +3213,17 @@ function open(){
 }
 function close(){window.__recapStop&&window.__recapStop();window.__noteVis&&window.__noteVis(false);detOpen=false;clearTimeout(hopTm);lensBox.classList.remove('on');root.classList.remove('dopen','dived','out');resetOver();closeOver();clearTimeout(autoDeep);isOpen=false;window.__seaOpen=false;root.classList.remove('open');$('#pan').classList.remove('open')}
 window.__sea={fin:showFin,open,close,more,gallery:openGal,deeper:goDeeper,beneath,surface:toSurface,closeOver};
+/* 3. depth gauge (Hannah, 2026-12-25): surface stops for each tip, the waterline, the dive, core skills, foundations */
+const gauge=$('#gauge');
+const GSTOPS=[...TOP.map((p,i)=>({k:'t'+i,l:p.n+' '+p.short,go:()=>{if(state==='surface')goTip(i-sel,true);else{toSurface();if(sel!==i)setTimeout(()=>goTip(i-sel,true),700)}}})),
+ {k:'dive',l:'The dive',go:()=>{if(state!=='dive')beneath()}},
+ {k:'deep',l:'Core skills',go:()=>{if(state!=='deep'){goDeeper()}}},
+ {k:'base',l:'Foundations',go:()=>{if(state==='base')return;if(state!=='deep')goDeeper();setTimeout(()=>{lastNav=0;down()},state==='deep'?0:750)}}];
+gauge.innerHTML=GSTOPS.map((g,i)=>'<button data-k="'+g.k+'"><i></i><span>'+g.l+'</span></button>'+(i===NT-1?'<span class="wl" aria-hidden="true">Waterline</span>':'')).join('');
+[...gauge.querySelectorAll('button')].forEach((b,i)=>b.onclick=e=>{e.stopPropagation();GSTOPS[i].go()});
+function syncGauge(){const k=state==='surface'?'t'+sel:state;gauge.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ const bs=gauge.querySelectorAll('button'),wl=gauge.querySelector('.wl');if(wl&&bs[NT]){const a=bs[NT-1].offsetTop,b=bs[NT].offsetTop;wl.style.top=((a+b)/2+5)+'px'}}
+setInterval(()=>{if(isOpen)syncGauge()},250);
 /* ---- skip the iceberg: brief recap, then the "there's still more" screen ---- */
 {const rc=$('#recap'),tipsEl=rc.querySelector('.rtips'),botEl=rc.querySelector('.rbot');let rTm=[];
  const clear=()=>{rTm.forEach(clearTimeout);rTm=[]};
@@ -3192,7 +3273,7 @@ addEventListener('resize',()=>{if(isOpen)resize()});
 
 /* ---- site navigation ---- */
 (function(){
- const home=document.getElementById('home'),btns=[...document.querySelectorAll('#nav button')];
+ const home=document.getElementById('home'),btns=[...document.querySelectorAll('#nav button[data-go]')];
  const mark=k=>btns.forEach(b=>b.classList.toggle('on',b.dataset.go===k||(k==='beneath'&&b.dataset.go==='iceberg')));
  const seaOpen=()=>window.__seaOpen;
  let cur='home';const stack=[];
@@ -3221,6 +3302,10 @@ addEventListener('resize',()=>{if(isOpen)resize()});
  document.getElementById('cta').addEventListener('click',e=>{if(e.isTrusted&&cur!=='iceberg'){stack.push(cur);cur='iceberg'}});
  const go=to;
  btns.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();window.__fromFin=null;go(b.dataset.go)}));
+ // phone: the nav folds into a menu button (Hannah, 2026-12-25)
+ const navEl=document.getElementById('nav'),mb=document.getElementById('navMenu');
+ mb.addEventListener('click',e=>{e.stopPropagation();const o=navEl.classList.toggle('mopen');mb.setAttribute('aria-expanded',o)});
+ btns.forEach(b=>b.addEventListener('click',()=>{navEl.classList.remove('mopen');mb.setAttribute('aria-expanded','false')}));
  document.getElementById('homeGo').addEventListener('click',e=>{e.stopPropagation();to('about')});
  home.addEventListener('click',e=>e.stopPropagation());
 })();
