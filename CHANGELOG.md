@@ -2,6 +2,8 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-26 — Spin sparkles for 1 second, then the info cards (branch claude/project-thread-50un9a)
+- The doorway clip now stops 1 second after the iceberg finishes spinning (2.4s total instead of 5.6s), then fades straight into the info cards.
 ## 2026-12-25 — Spinning iceberg doorway, softer laptop, sidebar labels (branch claude/project-thread-50un9a)
 - After the laptop page, the full glass iceberg now spins once on its own screen (assets/video/iceberg_spin.mp4, ~300 KB), then fades into the tip of the iceberg. Tap to skip. Skipped for reduced-motion users. Only on the laptop → iceberg path, not when jumping in from the nav.
 - The details panel now pops up 0.25s after the spin ends (it used to wait 1.3s after the iceberg opened).
