@@ -1278,7 +1278,7 @@ html body #dlens .dlc.lc{border-left:4px solid var(--lc)!important;padding-right
     <button id="fDeep">Go deeper</button><button id="fGal">View Gallery</button><button id="fCon">Let’s Connect</button>
    </div>
    <nav id="gauge" aria-label="Where you are"></nav>
-   <div id="spin" hidden aria-hidden="true"><video id="spinV" src="assets/video/iceberg_spin.mp4" muted playsinline preload="auto"></video></div>
+   <div id="spin" hidden aria-hidden="true"><video id="spinV" src="assets/video/iceberg_spin.mp4?v=2" muted playsinline preload="auto"></video></div>
    <aside id="det" aria-label="Details">
     <div class="dhead">
      <span id="dnum"></span>
@@ -3218,7 +3218,7 @@ function spinEnd(){if(!spinOn)return;spinOn=false;clearTimeout(spinT);spinEl.cla
  clearTimeout(firstDet);firstDet=setTimeout(()=>{if(isOpen&&state==='surface'&&!overOpen())openDet()},250)}
 function spinStart(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return false;
  spinOn=true;spinEl.hidden=false;requestAnimationFrame(()=>spinEl.classList.add('on'));try{spinV.currentTime=0}catch(e){}
- const pr=spinV.play();if(pr&&pr.catch)pr.catch(()=>spinEnd());spinT=setTimeout(spinEnd,7500);return true}
+ const pr=spinV.play();if(pr&&pr.catch)pr.catch(()=>spinEnd());spinT=setTimeout(spinEnd,5000);return true}
 spinV.addEventListener('ended',spinEnd);spinV.addEventListener('error',spinEnd);spinEl.addEventListener('click',e=>{e.stopPropagation();spinEnd()});
 function open(o){
  window.__nav&&window.__nav.sync&&window.__nav.sync();document.body.classList.remove('aboutpage');root.classList.remove('out');isOpen=true;window.__seaOpen=true;root.classList.add('open');resize();state='surface';sel=0;bubbles=[];clearTimeout(hopTm);hopEnd=-1;detOpen=false;lensProg=0;lensBox.classList.remove('on');root.classList.remove('dopen','dived','out');closeOver();
