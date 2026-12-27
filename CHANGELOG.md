@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-27: Canva design skill on the skills page
+- Overview of my skills, Creativity & Strategic Thinking: first placeholder replaced with "Graphic design and photo editing (advanced Canva: changing backgrounds, removing elements)" (Hannah's own description).
+
 ## 2026-12-26 — Spin sparkles for 1 second, then the info cards (branch claude/project-thread-50un9a)
 - The doorway clip now stops 1 second after the iceberg finishes spinning (2.4s total instead of 5.6s), then fades straight into the info cards.
 ## 2026-12-25 — Spinning iceberg doorway, softer laptop, sidebar labels (branch claude/project-thread-50un9a)
