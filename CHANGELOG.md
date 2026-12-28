@@ -2,6 +2,16 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Faster little me, core skills, mini portfolio previews (branch claude/round-5)
+- Intro: little me fades in at her place almost at once (about half a second), with no spin first, then the title and button. New arrival sound: warm piano. Three others are built in; preview with ?me=chime, ?me=air or ?me=drop.
+- Core skills: Hannah's own paragraphs from the notes doc. The first sentence shows; "Read more" opens the rest. "Problem-Solving" is now "Opportunity Recognition & Problem-Solving".
+- Tip 04: Runway and SMU Style goal and "Why I made it that way" from the notes doc; goal added to HP Basketball.
+- "There's still more": Uber swapped out for Runway and Belle Table (Uber stays under Tip 01). Every project now draws its own path (tip, lenses, core skills, foundations) and names it.
+- Mini portfolios: a preview picture beside every project and piece of coursework (assets/work/thumbs). Projects come first, then coursework, then skills.
+- Beneath the surface: the next tip opens in about 0.6 seconds instead of 1.75.
+- Examples only, not built: little me sounds, "this is my portfolio" ideas, Go deeper card ideas, rising water.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: Fix blank Home when an image fails to load
 - Home waited for every lens image and the Little Me image before showing anything. If the Little Me image failed or errored before the check ran, the wait never ended and Home stayed blank (nav + background only).
 - Now: lens images load in parallel, the wait is capped (6s images, 4s Little Me), and an already-failed image counts as done.
