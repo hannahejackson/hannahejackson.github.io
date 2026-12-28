@@ -2,6 +2,14 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: What I learned, invitation card (branch claude/round-9)
+- Let's connect: added "Industries are always evolving. I enjoy exploring what's next, where consumer expectations are headed, and the opportunities that come with it." under Hannah's question.
+- "There's still more", This website: "my creative vision, as a story you explore instead of read". Before: "a story you explore instead of read".
+- Tip 05: "What I learned" added for Terre Ugo, Runway, Lele Sadoughi, Hoops, Theta and SMU Style, written from Hannah's notes and broadened so it applies to any industry. Global Career Accelerator is still hidden.
+- Runway result: "Account growth and engagement." Needs a number from Hannah.
+- Go deeper card: ivory invitation style (option B). Before: rounded translucent card.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: Bigger Go deeper, photo stacks, one-button Let's connect (branch claude/round-7)
 - Go deeper: the iceberg is larger and its points are spread wider. Every point shows for a moment, then one level at a time. Title: "Every tip is rooted in 7 core skills and 4 foundations." Before: "Go deeper / Choose a point to open it".
 - Go deeper card: it no longer covers the first tip's label, and its line no longer runs through skill names.
