@@ -8,6 +8,18 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - My Marketing Advantage is now one screen: all six lenses on the orbit with their question and name, popping in one by one with a gentle float; hover/tap a lens to read its line. Replaces the six lens screens + final screen (old code still in place, just not reached from "The advantage").
 - The typing laptop is replaced by six cards ("In brief: how I think") that show all six questions at once, then continue to the iceberg after ~4.6s or a click. Old typing code kept as startDeskTyping.
 - Lens icons recolored richer (saturation +45%, contrast +12%, brightness -5%), files overwritten in assets/canva (originals in git history).
+## 2026-12-27: Name on the home page, matching lens names (Hannah approved the wording)
+- Home: new line above the headline, "Hannah Jackson · Consumer insights & brand marketing".
+- Observation & Insight lens description now matches the other five: "Noticing details, recognizing patterns, and paying attention to the little things that can reveal something bigger." (was the first-person quote "I'm naturally attentive to what's happening around me. I notice details, recognize patterns, and pay attention to the little things that can reveal something bigger.")
+- "Intuition & Observation" beneath the tips is now "Observation & Insight" everywhere.
+
+## 2026-12-27: One smooth dive, with the lens symbols under the surface (branch claude/hide-iceberg-base)
+- Tips screen: only the ice right below the waterline shows, and deeper ice fades into the water. The six lens symbols float there with their names. "The core" and "Foundations" appear only in Go deeper.
+- Beneath the surface: the panel lifts away, the water rises, and the four symbols behind that tip swim up into one row on a rose-gold thread. Each has its laptop-note question and description.
+- Removed from the dive: title box, close button, side arrows, dashed roots, Skip, "Back to the tip". Two buttons replace them: Back to (tip) and Next (tip). The side list stays.
+- Warmer water: blush and lilac instead of grey-blue.
+- "Under the surface" in the side list dives straight in. The repeated button inside the panel is hidden.
+- To undo: revert this branch's pull request.
 
 ## 2026-12-27: Quieter iceberg + spotlight project cards
 - When a tip's panel is open, the iceberg scene behind it blurs and fades so the work is the focus.
