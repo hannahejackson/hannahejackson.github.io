@@ -1966,6 +1966,35 @@ html body #berg#berg #conN .fb.one a:not(.p):hover{text-decoration-color:#762F43
 .pfiles ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .pfiles li a{display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid #6B4F5A55;color:#4A2C45;text-decoration:none;font:500 13px 'Jost',sans-serif;background:#fffdf8}
 .pfiles li a:hover{background:#6B4F5A14}
+
+/* ===== Gallery: Behind the Build tab ===== */
+#gintro{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--burg,#713B4B);margin:-6px 0 24px}
+html body #ggrid.btb{column-count:auto;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+html body #ggrid.btb .tile{margin:0 0 38px!important;min-width:0;max-width:100%}
+.tile.bt .bs{box-sizing:border-box;max-width:100%}
+html body #ggrid.btb .tile.wide{grid-column:1/-1}
+@media(max-width:820px){html body #ggrid.btb{grid-template-columns:1fr}}
+.tile.bt .bs{display:flex;align-items:stretch;gap:6px;background:#fbf7f1;padding:16px 14px 12px;box-shadow:0 0 0 1px rgba(113,59,75,.16),0 14px 30px rgba(63,42,39,.12);transition:box-shadow .5s ease}
+.tile.bt:hover .bs{box-shadow:0 0 0 1px rgba(201,148,152,.9),0 22px 44px rgba(63,42,39,.2)}
+.bs .st{flex:1 1 0;display:flex;flex-direction:column;align-items:center;min-width:0}
+.bs .st.w{flex:1.8 1 0}
+.bs .si{height:190px;width:100%;display:flex;align-items:center;justify-content:center}
+.tile.wide .bs .si{height:auto;aspect-ratio:16/10}
+.bs .si img{max-width:100%;max-height:100%;object-fit:contain}
+.tile.wide .bs .si img{box-shadow:0 0 0 1px rgba(113,59,75,.14),0 6px 14px rgba(63,42,39,.12)}
+.bs em{font-style:normal;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(63,42,39,.6);margin-top:10px;white-space:nowrap}
+.bs .st:last-child em{color:var(--burg,#713B4B);font-weight:600}
+.bs .ar{align-self:center;color:#c9959c;font-size:18px;padding-bottom:22px}
+.tile.bt .tk{display:block;font-family:'Jost',sans-serif;font-size:14px;line-height:1.5;color:rgba(63,42,39,.78);padding:4px 2px 0}
+@media(max-width:820px){.tile.wide .bs{overflow-x:auto;scroll-snap-type:x mandatory;justify-content:flex-start}.tile.wide .bs .st{flex:0 0 62%;scroll-snap-align:start}.tile.wide .bs .ar{flex:0 0 auto}}
+#lb .lbc.steps{max-width:1180px;width:94vw;grid-template-columns:2fr 1fr}
+@media(max-width:640px){#lb .lbc.steps{grid-template-columns:1fr}}
+.bsv{display:flex;flex-direction:column;height:100%;justify-content:center;gap:14px;padding:22px;background:#f3ebe1}
+.bsv img{width:100%;max-height:62vh;object-fit:contain;box-shadow:0 0 0 1px rgba(113,59,75,.14),0 10px 24px rgba(63,42,39,.14)}
+.bsn{display:flex;align-items:center;justify-content:center;gap:18px;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(63,42,39,.75)}
+.bsn b{color:var(--burg,#713B4B);font-weight:600}
+.bsn button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(113,59,75,.35);color:var(--esp,#3f2a27);font-size:16px;background:transparent;cursor:pointer}
+.bsn button:disabled{opacity:.3;cursor:default}
 </style>
 </head>
  <body class="homepage">
@@ -2181,6 +2210,7 @@ html body #berg#berg #conN .fb.one a:not(.p):hover{text-decoration-color:#762F43
      <h2>Selected work</h2>
      <p class="lead">Ideas made to be noticed.</p>
      <div id="gfil"></div>
+     <p id="gintro" hidden>This website, version by version. Every change was a choice.</p>
      <div id="ggrid"></div>
      <div class="gend">
       <p>There's more beneath the surface.</p>
@@ -4048,19 +4078,43 @@ const GALLERY=[
  {title:'Runway: Y’all Street',tag:'Best work',desc:'A post for The SMU Career Edit, written from the audience’s side.',img:'assets/work/runway-yall-street.webp',link:'assets/work/runway-yall-street.webp',ratio:1.25},
  {title:'Shug’s Bagels',tag:'Best work',desc:'Consumer-led brand strategy, from market gaps to product ideas.',img:'assets/work/shugs-strategy-slide18.webp',link:'assets/work/shugs-marketing-plan.pdf',ratio:0.5625},
  {title:'SMU Style stickers',tag:'Best work',desc:'Two sticker designs rooted in campus culture.',img:'assets/work/smu-style-stickers.webp',link:'assets/work/smu-style-stickers.webp',ratio:0.58},
- {title:'Belle Table',tag:'Best work',desc:'A website and holiday campaign localized for French speakers.',img:'assets/work/belle-table.webp',link:'assets/work/belle-table-presentation.pdf',ratio:0.5625}
+ {title:'Belle Table',tag:'Best work',desc:'A website and holiday campaign localized for French speakers.',img:'assets/work/belle-table.webp',link:'assets/work/belle-table-presentation.pdf',ratio:0.5625},
+
+ /* Behind the Build tab: this website, first try to now. Dates come from the site's Git history.
+    steps: [label, image, wide?]. wide:1 tiles span the full row. */
+ {title:'The home page',tag:'Behind the Build',wide:1,desc:'A plain starter, then navy, then cream, serif type and rose gold. Five versions in ten days.',steps:[['Dec 18','assets/work/build/home-1.webp'],['Dec 19','assets/work/build/home-2.webp'],['Dec 22','assets/work/build/home-3.webp'],['Dec 23','assets/work/build/home-4.webp'],['Now','assets/work/build/home-5.webp']],img:'',link:'',ratio:.6},
+ {title:'My Marketing Advantage',tag:'Behind the Build',wide:1,desc:'One lens per slide became one screen: six questions, one clear picture.',steps:[['Dec 19','assets/work/build/adv-1.webp'],['Dec 19','assets/work/build/adv-2.webp'],['Dec 21','assets/work/build/adv-3.webp'],['Dec 22','assets/work/build/adv-4.webp'],['Now','assets/work/build/adv-5.webp']],img:'',link:'',ratio:.6},
+ {title:'Tip of the iceberg',tag:'Behind the Build',wide:1,desc:'Navy watercolor peaks became a glass iceberg with five clickable tips.',steps:[['Dec 19','assets/work/build/tips-1.webp'],['Dec 21','assets/work/build/tips-2.webp'],['Dec 22','assets/work/build/tips-3.webp'],['Now','assets/work/build/tips-4.webp']],img:'',link:'',ratio:.6},
+ {title:'Beneath the surface',tag:'Behind the Build',wide:1,desc:'Four labels became one map of how every tip, lens and skill connects.',steps:[['Dec 19','assets/work/build/found-1.webp'],['Dec 21','assets/work/build/found-2.webp'],['Dec 22','assets/work/build/found-3.webp'],['Now','assets/work/build/found-4.webp']],img:'',link:'',ratio:.6},
+ {title:'Let’s connect',tag:'Behind the Build',wide:1,desc:'A placeholder line became a real invitation.',steps:[['Dec 19','assets/work/build/con-1.webp'],['Dec 22','assets/work/build/con-2.webp'],['Now','assets/work/build/con-3.webp']],img:'',link:'',ratio:.6},
+ {title:'Business lens',tag:'Behind the Build',desc:'Navy and gold became cream and rose gold.',steps:[['Dec 19','assets/work/build/el-biz-1.webp'],['Now','assets/work/build/el-biz-3.webp']],img:'',link:'',ratio:.6},
+ {title:'Psychology lens',tag:'Behind the Build',desc:'Loose puzzle pieces became a brain where the pieces fit.',steps:[['Dec 19','assets/work/build/el-psych-1.webp'],['Now','assets/work/build/el-psych-3.webp']],img:'',link:'',ratio:.6},
+ {title:'AI & Technology lens',tag:'Behind the Build',desc:'A cartoon robot became a glass helper beside a rose-gold laptop.',steps:[['Dec 19','assets/work/build/el-tech-1.webp'],['Now','assets/work/build/el-tech-3.webp']],img:'',link:'',ratio:.6},
+ {title:'Global Perspective lens',tag:'Behind the Build',desc:'Flags, a plane and the Eiffel Tower cleared out, one step at a time, to leave one globe.',steps:[['Dec 19','assets/work/build/el-glob-1.webp'],['Dec 21','assets/work/build/el-glob-2.webp'],['Dec 22','assets/work/build/el-glob-3.webp'],['Now','assets/work/build/el-glob-4.webp']],img:'',link:'',ratio:.6},
+ {title:'Observation lens',tag:'Behind the Build',desc:'An eye, then a pink magnifier, then rose-gold glass.',steps:[['Dec 21','assets/work/build/el-obs-1.webp'],['Dec 22','assets/work/build/el-obs-2.webp'],['Now','assets/work/build/el-obs-4.webp']],img:'',link:'',ratio:.6},
+ {title:'Creativity lens',tag:'Behind the Build',desc:'A sketched light bulb, then a glass one, then a brush that draws.',steps:[['Dec 21','assets/work/build/el-cre-1.webp'],['Dec 22','assets/work/build/el-cre-2.webp'],['Now','assets/work/build/el-cre-3.webp']],img:'',link:'',ratio:.6},
+ {title:'The prism',tag:'Behind the Build',wide:1,desc:'A flat paper fold became a 3D glass prism: all six lenses coming together.',steps:[['Dec 19','assets/work/build/el-prism-1.webp'],['Dec 21','assets/work/build/el-prism-2.webp'],['Dec 22','assets/work/build/el-prism-3.webp'],['Now','assets/work/build/el-prism-4.webp']],img:'',link:'',ratio:.6},
+ {title:'In brief: how I think',tag:'Behind the Build',desc:'Typed-out questions on a laptop became six cards you read at a glance.',steps:[['Before','assets/work/build/laptop-1.webp'],['Now','assets/work/build/laptop-2.webp']],img:'',link:'',ratio:.6},
+ {title:'The iceberg',tag:'Behind the Build',desc:'Watercolor first. Then five glass looks, side by side. One made the cut.',steps:[['First try','assets/work/build/ice-1.webp'],['Five tested','assets/work/build/ice-2.webp',1],['Now','assets/work/build/ice-3.webp']],img:'',link:'',ratio:.6},
+ {title:'Little Me',tag:'Behind the Build',desc:'Six cartoon styles tried. The final one is scaled to a true 5\u20194\u201d.',steps:[['First try','assets/work/build/me-1.webp'],['Version 2','assets/work/build/me-2.webp'],['Now','assets/work/build/me-3.webp']],img:'',link:'',ratio:.6}
 ];
 const WASH=[['#762f43','#c99498'],['#87917b','#c99498'],['#1f3a72','#87917b'],['#c99498','#762f43'],['#762f43','#c99498'],['#87917b','#1f3a72']];
 function vis(g,i){return g.img?`background-image:url('${g.img}');background-size:cover;background-position:center`:`background:radial-gradient(120% 90% at 20% 15%,${WASH[i%6][1]}cc,transparent 60%),radial-gradient(100% 90% at 85% 90%,${WASH[i%6][0]},transparent 70%),#f6f1e8`}
+/* Behind the Build: a strip of versions, first try to now */
+function btbTile(g,i){return `<button class="tile bt${g.wide?' wide':''}" data-i="${i}" aria-label="${g.title}"><span class="bs">${g.steps.map((st,k)=>`<span class="st${st[2]?' w':''}"><span class="si"><img src="${st[1]}" alt="" loading="lazy"></span><em>${st[0]}</em></span>${k<g.steps.length-1?'<span class="ar" aria-hidden="true">→</span>':''}`).join('')}</span><span class="cap"><b>${g.title}</b></span><span class="tk">${g.desc}</span></button>`}
+let lbSteps=null,lbK=0;
+function lbShow(){const g=lbSteps,k=lbK;$('#lbv').innerHTML=`<div class="bsv"><img src="${g.steps[k][1]}" alt="${g.title}, ${g.steps[k][0]}"><div class="bsn"><button class="bp" aria-label="Previous version"${k?'':' disabled'}>←</button><span><b>${g.steps[k][0]}</b> · ${k+1} of ${g.steps.length}</span><button class="bn" aria-label="Next version"${k<g.steps.length-1?'':' disabled'}>→</button></div></div>`}
+$('#lbv').addEventListener('click',e=>{if(!lbSteps)return;if(e.target.closest('.bp')&&lbK>0){lbK--;lbShow()}else if(e.target.closest('.bn')&&lbK<lbSteps.steps.length-1){lbK++;lbShow()}});
 let galTag='Best work';
 function renderGal(){
  const tags=[...new Set(['Best work',...GALLERY.map(g=>g.tag)])];
  $('#gfil').innerHTML=tags.map(t=>`<button class="${t===galTag?'on':''}" data-t="${t}">${t}</button>`).join('');
- $('#ggrid').innerHTML=GALLERY.map((g,i)=>({g,i})).filter(o=>o.g.tag===galTag).map(o=>`<button class="tile" data-i="${o.i}" aria-label="${o.g.title}"><span class="tv" style="${vis(o.g,o.i)}"><span class="ratio" style="padding-top:${o.g.ratio*100}%"></span></span><span class="cap"><b>${o.g.title}</b><i>${o.g.tag}</i></span></button>`).join('');
+ $('#ggrid').classList.toggle('btb',galTag==='Behind the Build');$('#gintro').hidden=galTag!=='Behind the Build';
+ $('#ggrid').innerHTML=GALLERY.map((g,i)=>({g,i})).filter(o=>o.g.tag===galTag).map(o=>o.g.steps?btbTile(o.g,o.i):`<button class="tile" data-i="${o.i}" aria-label="${o.g.title}"><span class="tv" style="${vis(o.g,o.i)}"><span class="ratio" style="padding-top:${o.g.ratio*100}%"></span></span><span class="cap"><b>${o.g.title}</b><i>${o.g.tag}</i></span></button>`).join('');
 }
 $('#gfil').addEventListener('click',e=>{const t=e.target.dataset&&e.target.dataset.t;if(t){galTag=t;renderGal()}});
 $('#ggrid').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const i=+b.dataset.i,g=GALLERY[i];
- $('#lbv').setAttribute('style',vis(g,i));$('#lbk').textContent=g.tag;$('#lbh').textContent=g.title;$('#lbp').textContent=g.desc;$('#lba').href=g.link;$('#lb').classList.add('open')});
+ const lbc=$('#lb .lbc');lbc.classList.toggle('steps',!!g.steps);if(g.steps){lbSteps=g;lbK=0;$('#lbv').setAttribute('style','');lbShow();$('#lba').style.display='none'}else{lbSteps=null;$('#lbv').innerHTML='';$('#lba').style.display='';$('#lbv').setAttribute('style',vis(g,i))}$('#lbk').textContent=g.tag;$('#lbh').textContent=g.title;$('#lbp').textContent=g.desc;$('#lba').href=g.link;$('#lb').classList.add('open')});
 renderGal();
 
 /* ---- sound: bubble trail, lighter (2b) ---- */
