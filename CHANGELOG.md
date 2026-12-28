@@ -12,6 +12,10 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Examples only, not built: little me sounds, "this is my portfolio" ideas, Go deeper card ideas, rising water.
 - To undo: revert this branch's pull request.
 
+## 2026-12-28: Fix blank Home when an image fails to load
+- Home waited for every lens image and the Little Me image before showing anything. If the Little Me image failed or errored before the check ran, the wait never ended and Home stayed blank (nav + background only).
+- Now: lens images load in parallel, the wait is capped (6s images, 4s Little Me), and an already-failed image counts as done.
+
 ## 2026-12-28: Living icons, new iceberg, linked tips (branch claude/robot-globe-iceberg)
 - Home: headline is now "People change. Memorable brands keep up." with "I understand what makes people care and turn it into ideas they stop for." (Hannah's words). Before: "Marketing Seen Differently" / "The best insights aren't in one place. They're in the gaps. That's where I find them."
 - My Marketing Advantage: every symbol floats and sways. The robot always waves, looks round and shows its live network; pointing at it draws thin lines to the other five. The plane circles the globe, slips behind it and stays gone until you point at the globe again. Constellation stars each have their own colour and flash one after another.

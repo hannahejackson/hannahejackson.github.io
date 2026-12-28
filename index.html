@@ -2531,7 +2531,8 @@ function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(
 /* the little me: illustrated avatar sprites */
 // Hannah's new cartoon (2026-12-23): one illustration used for every pose (the old me_stand/back/voila/wave files stay in assets for rollback)
 const MEI={};{const i=new Image();i.src='assets/canva/me_new4.webp';['stand','back','voila','wave'].forEach(k=>MEI[k]=i)}
-const meReady=()=>Promise.all(Object.values(MEI).map(i=>i.complete&&i.naturalWidth?1:new Promise(r=>{i.onload=i.onerror=r})));
+// an image that already failed (complete, width 0) no longer leaves this waiting forever (2026-12-28)
+const meReady=()=>Promise.all(Object.values(MEI).map(i=>i.complete?1:new Promise(r=>{i.addEventListener('load',r);i.addEventListener('error',r)})));
 // little me is drawn 12% shorter (Hannah is 5'4"), shrinking toward her feet so she stays standing on her shadow
 const ME_K=.88;
 function drawMe(g,x,y,h,t,pose){
@@ -2563,8 +2564,10 @@ function mePoints(){
  return pts.slice(0,3000);
 }
 async function loadAll(){
- for(const a of AREAS){if(a.key!=='prism'&&a.key!=='spark')imgs[a.key]=await loadImg('assets/canva/'+a.key+'.webp')}
- try{await meReady();window.__brain=mePoints();brainOK=true}catch(e){brainOK=false}
+ // load the lens images in parallel; never wait more than 6s, so a slow or failed file can't keep Home blank (2026-12-28)
+ const all=Promise.all(AREAS.filter(a=>a.key!=='prism'&&a.key!=='spark').map(async a=>{imgs[a.key]=await loadImg('assets/canva/'+a.key+'.webp')}));
+ await Promise.race([all,new Promise(r=>setTimeout(r,6000))]);
+ try{await Promise.race([meReady(),new Promise((_,j)=>setTimeout(j,4000))]);window.__brain=mePoints();brainOK=true}catch(e){brainOK=false}
 }
 const spriteImg=i=>AREAS[i].key==='prism'?OR:AREAS[i].key==='spark'?BR:imgs[AREAS[i].key];
 
