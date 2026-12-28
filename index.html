@@ -1174,7 +1174,7 @@ html body #dlens .dlc.lc{border-left:4px solid var(--lc)!important;padding-right
    To undo: delete this <style> block and see the matching CHANGELOG entry for the script edits. */
 :root{--navy:#17243A;--navy2:rgba(23,36,58,.74);--burg:#762F43;--n:#17243A;--n2:#465066;--b:#762F43;--line:rgba(201,148,152,.6)}
 body.dark{--navy:#17243A;--navy2:rgba(23,36,58,.74);--burg:#762F43}
-html body #berg{--ink:#17243A;--esp:#17243A;--choc:#17243A;--burg:#762F43}
+html body #berg{background:#F6F1E8;--ink:#17243A;--esp:#17243A;--choc:#17243A;--burg:#762F43}
 /* menu bar and main buttons: flat burgundy */
 html body #nav{background:#762F43!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
 html body #nav::after{display:none}
@@ -2871,6 +2871,7 @@ let conOn=false,expSeen=false,noteGone=false;
 const cam={x:473,y:200,s:1};let tg={x:473,y:200,s:1};
 const src=new Image();let bc=null;
 src.onload=()=>{bc=document.createElement('canvas');bc.width=IW;bc.height=IH;const c=bc.getContext('2d');c.drawImage(src,0,0);c.filter='none'};
+let srcTry=0;src.onerror=()=>{if(srcTry++<3)setTimeout(()=>{src.src='assets/canva/sea_ice.webp?r='+srcTry},600*srcTry)};
 src.src='assets/canva/sea_ice.webp';
 
 /* ---- sprites for watercolor streaks ---- */
@@ -3158,11 +3159,11 @@ const sound=(()=>{
 /* ---- camera ---- */
 /* first look: whole iceberg under the line of text; with the panel open, the iceberg slides into the space on the left */
 const panW=()=>Math.min(440,.36*W);
-function introView(){const top=desk()?Math.max(200,.25*H):Math.max(236,.32*H),s=desk()?Math.min(W/1060,(H-top-14)/800):W/680;
+function introView(){const top=desk()?Math.max(200,.25*H):Math.max(236,.32*H),s=Math.max(.15,desk()?Math.min(W/1060,(H-top-14)/800):W/680);
  return{x:desk()?508:539,y:140+(H/2-top)/s,s}}
 function tipView(){
  if(intro)return introView();
- if(desk()){const l=W>=1100?200:20,rr=W-28-panW(),fw=rr-l,s=Math.min(fw/800,H/820);return{x:508+(TOP[sel].x-539)*.3-((l+rr)/2-W/2)/s,y:140+(H/2-Math.max(170,.2*H))/s,s}}
+ if(desk()){const l=W>=1100?200:20,rr=W-28-panW(),fw=rr-l,s=Math.max(.15,Math.min(fw/800,H/820));return{x:508+(TOP[sel].x-539)*.3-((l+rr)/2-W/2)/s,y:140+(H/2-Math.max(170,.2*H))/s,s}}
  const p=TOP[sel],z=Math.min(W/360,H/430);
  return{x:p.x,y:p.y+.34*H/z,s:z};
 }
@@ -3322,9 +3323,11 @@ function draw(dt){
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 function loop(now){
  if(!isOpen){running=false;return}
- const dt=Math.min(.05,(now-last)/1000);last=now;
- if(bc)draw(dt);
+ // the first frame's clock can start behind 'last': never step backwards, and never let one bad number stop the drawing (2026-12-27)
+ const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
  requestAnimationFrame(loop);
+ if(!(isFinite(cam.x)&&isFinite(cam.y)&&isFinite(cam.s)&&cam.s>0))Object.assign(cam,views()[state]);
+ if(bc)draw(dt);
 }
 /* doorway: after the laptop page, the whole glass iceberg spins once before the tip of the iceberg appears (Hannah, 2026-12-25) */
 const spinEl=$('#spin'),spinV=$('#spinV');let spinOn=false,spinT=0;
