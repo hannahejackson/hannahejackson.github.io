@@ -2,6 +2,13 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: One-screen My Marketing Advantage, six cards, mauve + plum
+- Nav bar: light frosted cream with plum text, "Hannah Jackson" wordmark on the left (desktop), soft pill + blush dot for the current page, outlined Restart.
+- Main buttons (Explore my portfolio, The advantage, See my work, View project) are dusty mauve #6B4F5A pills with a blush arrow circle; text uses plum #4A2C45.
+- My Marketing Advantage is now one screen: all six lenses on the orbit with their question and name, popping in one by one with a gentle float; hover/tap a lens to read its line. Replaces the six lens screens + final screen (old code still in place, just not reached from "The advantage").
+- The typing laptop is replaced by six cards ("In brief: how I think") that show all six questions at once, then continue to the iceberg after ~4.6s or a click. Old typing code kept as startDeskTyping.
+- Lens icons recolored richer (saturation +45%, contrast +12%, brightness -5%), files overwritten in assets/canva (originals in git history).
+
 ## 2026-12-27: Quieter iceberg + spotlight project cards
 - When a tip's panel is open, the iceberg scene behind it blurs and fades so the work is the focus.
 - The bottom row of tip buttons is hidden on desktop (the left depth list already does this job).
