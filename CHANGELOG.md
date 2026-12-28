@@ -2,6 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-27: Quieter iceberg + spotlight project cards
+- When a tip's panel is open, the iceberg scene behind it blurs and fades so the work is the focus.
+- The bottom row of tip buttons is hidden on desktop (the left depth list already does this job).
+- The panel is wider (up to 660 px) and sits closer to the center; "Go beneath the surface" sits centered under it.
+- Project cards use the spotlight style: small label, serif title, italic note, up to 3 tags, a dark "View project" button that opens the details, and the work image on a blush arch. Experience and tool lists are unchanged.
+
 ## 2026-12-27: Fix, iceberg could open to a blank dark screen (branch claude/fix-iceberg-start)
 - Caused by the new first look: if the browser's animation clock started behind, or the window was very short, the drawing stopped. The clock can no longer step backwards, and the camera resets itself if it ever gets a bad number.
 - If the iceberg picture fails to load, it tries again up to 3 times. The screen behind it is now cream, not dark brown.
