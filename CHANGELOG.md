@@ -2,6 +2,15 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-27: Calmer iceberg, first look, and color balance (branch claude/calmer-iceberg, draft)
+- One set of controls on the iceberg: the side list, Back, "Go beneath the surface" and "Skip the iceberg" (now a plain link). Hidden: Gallery corner button, hand-drawn down arrow, "In brief" tab, and the bottom tabs when the side list is showing. Phones keep the tabs because the side list doesn't fit.
+- First look: the whole iceberg appears with "What you see is the work. What's beneath is how I think." (Claude's wording), the five tips light up one at a time, then "Choose a tip to explore". The panel no longer opens by itself.
+- Choosing a tip slides the iceberg left with the panel beside it. Closing the panel (x or Escape) brings back the whole iceberg.
+- Colors: plain cream backgrounds, background streaks at about a third of their old strength, navy for headings and body text, flat burgundy menu bar and main buttons, rose for thin lines. Laptop, 3D icons and lens colors unchanged.
+- Fix: the "continue" arrow from the last dive no longer lingers on the core skills screen.
+- The old "Dive beneath the surface of each iceberg tip..." line is hidden, not deleted.
+- To undo everything: close the pull request, or revert this branch's merge. To undo colors only: remove the color rules in the last style block of index.html.
+
 ## 2026-12-27: Fix scrolling on the iceberg tips
 - The invisible spin-doorway screen stayed on top after the spin ended (its display:flex overrode the hidden attribute), so it caught every scroll and click. It now gets display:none when hidden and ignores the pointer unless it is showing.
 

@@ -1168,6 +1168,104 @@ html body #dlens .dlc.lc{border-left:4px solid var(--lc)!important;padding-right
  html body #nav.mopen button[data-go]{display:block;text-align:left;padding:13px 22px!important;font-size:13px!important}
 }
 </style>
+<style>
+/* ==== Calmer iceberg + color balance (Hannah, 2026-12-27) ====
+   Cream leads, navy for all words, burgundy for main buttons and active states, rose for thin lines only.
+   To undo: delete this <style> block and see the matching CHANGELOG entry for the script edits. */
+:root{--navy:#17243A;--navy2:rgba(23,36,58,.74);--burg:#762F43;--n:#17243A;--n2:#465066;--b:#762F43;--line:rgba(201,148,152,.6)}
+body.dark{--navy:#17243A;--navy2:rgba(23,36,58,.74);--burg:#762F43}
+html body #berg{--ink:#17243A;--esp:#17243A;--choc:#17243A;--burg:#762F43}
+/* menu bar and main buttons: flat burgundy */
+html body #nav{background:#762F43!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+html body #nav::after{display:none}
+html body #nav button{opacity:.86;text-shadow:none}
+html body #nav button.on{box-shadow:inset 0 -2px 0 #F6F1E8!important}
+html body #restart{border-color:rgba(246,241,232,.5)!important;background:transparent!important;text-shadow:none!important}
+html body #home #homeGo,html body #lens #lensBtn,html body #cta{background:#762F43!important;color:#F6F1E8!important;border:1px solid #762F43!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:none}
+html body #home #homeGo:hover,html body #lens #lensBtn:hover,html body #cta:hover{background:#5E2435!important;border-color:#5E2435!important;color:#F6F1E8!important}
+html body #home #homeGo svg,html body #lens #lensBtn svg{color:#F6F1E8}
+/* words: navy */
+html body #home h1.ht{color:var(--n)}
+html body #home .hs,html body #cue{color:var(--n2)}
+html body #skip,html body #replay,html body #deskSkip{color:var(--n2)!important}
+html body #berg .nin h1,html body #berg #gal h2,html body #berg #dtitle,html body #berg #det,html body #berg #det b,html body #berg #det dd,html body #berg #det li,html body #berg #det p,html body #pan .card,html body #pan h2,html body #pan li,html body #pan p,html body .lbt h3,html body .lbt p{color:var(--n)!important}
+/* no dark haze behind an open panel */
+html body #berg.dopen:before{display:none}
+/* every other button on the iceberg pages: outline navy, or flat burgundy for the main one */
+html body #berg#berg :is(#fDeep,#fGal,#nDeep,#gDeep,#bUp,#bSurf,#bDet){background:#F6F1E8!important;color:var(--n)!important;border:1px solid var(--n)!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none}
+html body #berg#berg :is(#fCon,#nWork,#bMain){background:#762F43!important;color:#F6F1E8!important;border:1px solid #762F43!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none}
+html body #berg#berg :is(#fDeep,#fGal,#nDeep,#gDeep,#bUp,#bSurf,#bDet):hover{background:var(--n)!important;color:#F6F1E8!important}
+html body #berg#berg :is(#fCon,#nWork,#bMain):hover{background:#5E2435!important}
+html body #berg#berg :is(#fDeep,#fGal,#fCon,#nWork,#nDeep,#gDeep,#bSurf,#bDet,#bUp,#bMain,.ctas button,#gfil button.on)::before{display:none!important}
+html body #berg#berg .pt.base .lbl i,html body #berg#berg .pt.bot .lbl i{color:var(--n2)!important}
+html body #berg #det .ph{color:var(--n2)!important}
+html body #berg #det dt,html body #berg #det h5,html body #berg #det .dt i,html body #berg #dnum,html body #berg .k,html body #pan h4{color:var(--b)!important}
+html body #berg .nin .lead,html body #berg .gin .lead,html body #berg .skills p,html body #berg .skills span,html body #berg .skills div{color:var(--n2)!important}
+html body #berg .tile .cap b,html body #berg .gend p,html body #recap .rt p,html body #recap .rt h4{color:var(--n)!important}
+html body #recap .rt b{color:var(--b)}
+html body .pt.bot .lbl b,html body .pt.base .lbl b{color:var(--n)!important}
+html body #berg .pt .lbl i,html body #berg #hud p{color:var(--n2)!important}
+html body .dlc b,html body .dlc p,html body .dlc{color:var(--n)!important}
+/* surfaces: plain cream */
+html body #berg #next,html body #berg #gal{background:#F6F1E8!important}
+html body #recap{background:rgba(246,241,232,.97)}
+html body #recap .rt{background:#fff;border-color:var(--line);box-shadow:none}
+html body #recap .rb,html body #recap .rb:nth-child(n){background:var(--n);box-shadow:none}
+html body #spin{background:#F6F1E8}
+html body #berg#berg #fin{background:rgba(246,241,232,.82)!important}
+html body #berg #det{background:rgba(250,247,241,.96)!important;box-shadow:0 0 0 1px var(--line),0 24px 50px rgba(23,36,58,.14)!important}
+html body #berg #det .dhead{border-image:none!important;border-bottom:1px solid var(--line)!important}
+html body #berg #hud{background:linear-gradient(to top,rgba(232,232,232,.96) 28%,rgba(232,232,232,0))!important}
+html body #berg #gfil button.on{background:var(--n)!important}
+html body #berg .ctas button,html body #berg .ctas button.pri,html body #berg .nin .ctas button{background:transparent!important;color:var(--n)!important;border:1px solid var(--n)!important;border-image:none!important;box-shadow:none!important;text-shadow:none!important}
+html body #berg .ctas button.pri,html body #berg .nin .ctas button.pri,html body #berg #acts #bMain{background:#762F43!important;color:#F6F1E8!important;border:1px solid #762F43!important;border-image:none!important;box-shadow:none!important;text-shadow:none!important}
+/* one set of controls: the side list, Back, one "go beneath" button, Skip */
+#corner,#cCon,#dArrow,#noteTab,#hl{display:none!important}
+#gauge::before{background:rgba(23,36,58,.28)}
+#gauge{font-size:12px;letter-spacing:.08em}
+#gauge button{color:var(--n)}
+#gauge button:hover,#gauge button.on{color:var(--b)}
+#gauge button i{border-color:var(--n2)}
+#gauge button.on i{background:var(--b);border-color:var(--b);box-shadow:0 0 0 5px rgba(118,47,67,.14)}
+#gauge .wl{font-size:10px;letter-spacing:.12em;color:var(--n2);border-top-color:rgba(23,36,58,.4)}
+html body #skipIce{left:30px;bottom:26px;padding:6px 0;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none;color:var(--n)!important;font-size:12px;letter-spacing:.08em;text-transform:none;text-decoration:underline;text-underline-offset:4px;text-shadow:none}
+html body #skipIce:hover{color:var(--b)!important}
+#bGo{position:absolute;z-index:6;left:calc((100% - min(440px,36vw) - 28px)/2);bottom:20px;transform:translateX(-50%);padding:12px 22px;border-radius:9px;background:#F6F1E8;color:var(--b);border:1px solid var(--b);font:500 13px 'Jost',sans-serif;letter-spacing:.06em;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .4s,background .2s,color .2s}
+#berg.dopen.surf:not(.dived):not(.out) #bGo{opacity:1;visibility:visible}
+#bGo:hover{background:var(--b);color:#F6F1E8}
+/* first look */
+#bIntro{position:absolute;z-index:5;left:0;right:0;top:66px;text-align:center;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s}
+#berg.intro #bIntro{opacity:1;transform:none}
+#bIntro .bl{font:400 clamp(23px,2.5vw,36px)/1.15 'Cormorant Garamond',serif;color:var(--n);text-wrap:balance}
+#bIntro .bh{font:400 14px 'Jost',sans-serif;color:var(--b);margin-top:8px;opacity:0;transition:opacity .6s}
+#berg.hinted #bIntro .bh{opacity:1}
+#berg.intro #hud .num,#berg.intro #hud h3,#berg.intro #hud p,#berg.intro #hud #acts{display:none}
+html body #berg .pt .lbl,html body #berg .pt.top .lbl b{font-size:12.5px;letter-spacing:.06em}
+#berg.intro .pt.top.click .hit:hover~.lbl{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:800px){
+ html body #berg:not(.dived) #det{right:28px!important;top:70px!important;height:calc(100% - 98px)!important}
+ /* tip names sit beside the peak so they never overlap */
+ html body #berg.surf .pt.top .lbl{bottom:auto!important;top:-18px;width:150px}
+ html body #berg.surf .pt.top .lbl::after{display:none}
+ html body #berg.surf .pt.top:nth-child(-n+2) .lbl{left:-172px;right:auto;text-align:right}
+ html body #berg.surf .pt.top:nth-child(n+4) .lbl{left:24px;right:auto;text-align:left}
+ html body #berg.surf .pt.top:nth-child(3) .lbl{left:-75px;top:-54px;text-align:center}
+}
+@media(min-width:1100px){#berg.surf #hud{display:none}}
+@media(min-width:800px) and (max-width:1099px){#bGo{bottom:74px}#berg.surf.dopen #hud{right:calc(min(440px,36vw) + 28px)}#berg.surf #hud{padding-left:150px}#rail button span{display:none}}
+@media(max-width:799px){
+ #bIntro{top:104px;padding:0 22px}
+ html body #berg:not(.dived) #det{height:60%!important}
+ html body #skipIce{left:20px;bottom:18px}
+ #bGo{left:auto;right:20px;bottom:14px;transform:none;padding:10px 14px}
+ html body #berg.intro #hud{padding-bottom:62px}
+ #berg.intro #rail{flex-wrap:wrap;gap:4px 6px}
+ #berg.intro #rail button{font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--n)!important;padding:8px 8px}
+ #berg.intro #rail button span{display:inline!important;color:var(--n)!important}
+ html body #berg.surf .pt.top .lbl{width:30px;left:-15px;top:-38px;bottom:auto!important;text-align:center;font-size:0;letter-spacing:0}
+ html body #berg.surf .pt.top .lbl::after{display:none}
+}
+</style>
 </head>
  <body class="homepage">
   <canvas id="c"></canvas>
@@ -1264,6 +1362,8 @@ html body #dlens .dlc.lc{border-left:4px solid var(--lc)!important;padding-right
    </div>
    <button id="cCon">Let's connect</button>
    <div id="hl">Dive beneath the surface of each iceberg tip to learn how the six perspectives shape the way I think and approach challenges in each marketing project.</div>
+   <div id="bIntro"><p class="bl">What you see is the work. What’s beneath is how I think.</p><p class="bh">Choose a tip to explore</p></div>
+   <button id="bGo">Go beneath the surface ↓</button>
    <button id="know" hidden>Want to know more</button><button id="bSurf" hidden>↑ Back to the tip</button>
    <div id="dlens"></div>
    <button id="dArrow" aria-label="Beneath the surface"> 
@@ -1512,14 +1612,14 @@ function placeLabel(){const hero=idx===LAST&&mode==='main';$('#label').style.top
 function buildBG(){
  const bw=Math.ceil(Math.hypot(W,H)*1.05),c=document.createElement('canvas');c.width=bw;c.height=bw;
  const g=c.getContext('2d');g.fillStyle='#f6f1e8';g.fillRect(0,0,bw,bw);
- const cols=[PAL.rose,PAL.burg,PAL.forest,PAL.esp,PAL.rose,PAL.forest,PAL.burg];
+ const cols=[PAL.rose,PAL.esp,PAL.forest,PAL.esp,PAL.rose,PAL.forest,PAL.esp];
  g.filter='blur(26px)';
  let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
  for(let i=0;i<16;i++){
   const col=cols[i%cols.length],x=r()*bw,y=r()*bw,len=bw*(.18+r()*.28),ang=r()*Math.PI;
   for(let k=0;k<4;k++){
    g.save();g.translate(x+(r()-.5)*60,y+(r()-.5)*60);g.rotate(ang+(r()-.5)*.25);
-   g.fillStyle=rgb(col,.05+r()*.06);
+   g.fillStyle=rgb(col,(.05+r()*.06)*.3);
    g.beginPath();g.ellipse(0,0,len*(.6+r()*.4),12+r()*26,0,0,Math.PI*2);g.fill();g.restore();
   }
  }
@@ -2758,6 +2858,13 @@ const PAN={
  fin:{t:'Financial & Business Analysis',s:'[One line: how numbers and market thinking sharpen my work.]',p:[['Josh Cellars: research design','Tip 1'],['Uber: industry analysis','Tip 1'],['Shug’s Bagels: competitive positioning','Tip 2'],['Josh Cellars vs US wine consumption chart','Tip 3'],['Lele Sadoughi: Product Launch Intern','Tip 5']],r:['Financial analysis','Excel','Market evaluation','Data interpretation','Competitive positioning','Commercial awareness']},
  ai:{t:'AI, Digital Tools & Innovation',s:'[One line: how technology and AI shape the way I work.]',p:[['Findings Desk','Tip 3'],['AI job agent (prototype)','Tip 3'],['This portfolio website','Tip 3'],['Competitor analysis tools','Tip 3'],['Shug’s Bagels: product concepts','Tip 2'],['AI Piano Teacher survey','Survey','https://docs.google.com/forms/d/e/1FAIpQLSdpmdCJgHiyEB0S7IXbOl71gp5tSmiIQjJlYnYOGzrggevvBg/viewform?usp=header']],r:['Digital marketing tools','AI applications','Evaluating use cases','Experimentation and ideation','Creative problem-solving','Technology certifications']}
 };
+/* first look (Hannah, 2026-12-27): the whole iceberg appears, the tips light up one by one, and the panel opens only when a tip is chosen */
+let intro=false,inT=[];
+function introStop(){inT.forEach(clearTimeout);inT=[];intro=false;TOP.forEach(p=>p.lit=true);root.classList.remove('intro','hinted')}
+function introStart(delay){inT.forEach(clearTimeout);inT=[];intro=true;sel=0;detOpen=false;root.classList.remove('dopen','dived','hinted');root.classList.add('intro');TOP.forEach(p=>p.lit=false);syncHUD();
+ if(delay===undefined)return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ TOP.forEach((p,i)=>inT.push(setTimeout(()=>{p.lit=true},rm?0:delay+i*320)));
+ inT.push(setTimeout(()=>root.classList.add('hinted'),rm?0:delay+NT*320+200))}
 let W=1,H=1,dpr=1,isOpen=false,running=false,t=0,last=0,state='surface',sel=0,boost=0,lastNav=0,detOpen=false;
 // the sticky recap note stays up across the whole iceberg journey and leaves only when Let's connect opens (Hannah, 2026-12-23)
 let conOn=false,expSeen=false,noteGone=false;
@@ -2767,7 +2874,7 @@ src.onload=()=>{bc=document.createElement('canvas');bc.width=IW;bc.height=IH;con
 src.src='assets/canva/sea_ice.webp';
 
 /* ---- sprites for watercolor streaks ---- */
-const COLS=[[196,212,232],[188,178,206],[220,186,194],[200,214,230],[176,168,198],[226,200,204]];
+const COLS=[[196,212,232],[182,192,212],[214,208,204],[200,214,230],[172,184,206],[222,214,208]];
 const spr=COLS.map(c=>{const k=document.createElement('canvas');k.width=420;k.height=130;const x=k.getContext('2d');x.filter='blur(16px)';
  for(let i=0;i<3;i++){x.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${.35+i*.1})`;x.beginPath();x.ellipse(210+(i-1)*30,65+(i-1)*6,150-i*25,22+i*6,(i-1)*.05,0,7);x.fill()}
  return k});
@@ -2816,14 +2923,14 @@ function burst(){
  b.innerHTML=h;host.appendChild(b);setTimeout(()=>b.remove(),1300);
 }
 function openDet(){
- if(detOpen){renderDet();burst();return}
+ introStop();if(detOpen){renderDet();return}
  const d=$('#det');
  const pw=W>=800?.54*W:.9*W,pt=W>=800?.18*H:.27*H;
  d.style.setProperty('--ox',(pw/2)+'px');d.style.setProperty('--oy',(.16*H-pt)+'px')
  detOpen=true;root.classList.remove('dived');root.classList.add('dopen');renderDet();syncHUD()}
 function closeDet(){detOpen=false;root.classList.remove('dopen','dived');syncHUD()}
 $('#dbody').addEventListener('scroll',()=>{$('#dcue').classList.toggle('off',$('#dbody').scrollTop>24)},{passive:true});
-$('#dx').onclick=closeDet;$('#bDet').onclick=openDet;
+$('#dx').onclick=()=>{closeDet();introStart(0)};$('#bGo').onclick=e=>{e.stopPropagation();enterDive()};$('#bDet').onclick=openDet;
 
 /* ---- beneath the surface: one dive per tip, four lens cards ---- */
 const lensBox=$('#dlens');let lensProg=0,diveT0=0;
@@ -2839,7 +2946,7 @@ function lensPos(j){
 function layoutLens(){if(!desk()){let y=$('#det').getBoundingClientRect().top+108;[...lensBox.children].forEach(c=>{c.style.top=y+'px';y+=c.offsetHeight+10});return}[...lensBox.children].forEach((c,j)=>{const q=lensPos(j);c.style.left=q.x+'px';c.style.top=(q.y+14)+'px';c.style.width=q.w+'px'})}
 function enterDive(){
  if(state!=='surface')return;
- clearTimeout(hopTm);
+ clearTimeout(hopTm);introStop();
  if(!detOpen){detOpen=true;root.classList.add('dopen');renderDet()}
  state='dive';lastNav=performance.now();diveT0=t;
  lensBox.innerHTML=LENS[sel].map((l,j)=>{const m=LENS_LOOK[l[0]];return m?'<div class="dlc lc" style="--d:'+(.4+j*.12)+'s;--lc:'+m[2]+'"><span class="lp">'+m[0]+'</span><img class="li" src="assets/canva/'+m[1]+'.webp" alt=""><b>'+l[0]+'</b><p>'+l[1]+'</p></div>':'<div class="dlc" style="--d:'+(.4+j*.12)+'s"><b>'+l[0]+'</b><p>'+l[1]+'</p></div>'}).join('');
@@ -2864,15 +2971,16 @@ function syncHUD(){
  $('#seltitle').textContent=base?'The four foundations':deep?'Core skills':p.name;
  $('#seldesc').textContent=base?'Everything above grows from these four foundations. Tap one for details.':deep?'Seven skills that carry across every project.':p.desc;
  $('#seaDepth').textContent=base?'The four foundations':deep?'Core skills':dive?'Beneath the surface':'Above the surface';
- rail.style.display=surf?'flex':'none';[...rail.children].forEach((b,i)=>b.classList.toggle('on',i===sel));
+ root.classList.toggle('surf',surf);if(!surf)introStop();
+ rail.style.display=surf?'flex':'none';[...rail.children].forEach((b,i)=>b.classList.toggle('on',!intro&&i===sel));
  $('#arrows').style.display=dive?'flex':'none';$('#aPrev').disabled=sel===0;$('#aNext').disabled=false;
  $('#bUp').hidden=surf;$('#bUp').textContent='View gallery';window.__navCfg&&window.__navCfg();
  const showMain=deep||base;$('#know').hidden=true;$('#bMain').hidden=!showMain;$('#bMain').textContent=base?'Let\u2019s connect':'Continue \u2193';
  $('#bMain').classList.toggle('big',showMain);
- TOP.forEach((q,i)=>q.el.classList.toggle('sel',i===sel));
+ TOP.forEach((q,i)=>q.el.classList.toggle('sel',!intro&&i===sel));
  if(!surf&&!dive&&detOpen){detOpen=false;root.classList.remove('dopen','dived')}
- root.classList.toggle('deepish',deep||base);$('#bDet').hidden=!surf||detOpen;$('#bSurf').hidden=!dive;
- window.__noteVis&&window.__noteVis(isOpen&&!conOn&&!noteGone);
+ root.classList.toggle('deepish',deep||base);$('#bDet').hidden=!surf||detOpen||intro;$('#bSurf').hidden=!dive;
+ window.__noteVis&&window.__noteVis(false); // visitors already saw the note on the laptop (Hannah, 2026-12-27)
 }
 let autoDeep=0,fastEnd=0,hopSub=false;
 $('#dArrow').onclick=e=>{e.stopPropagation();if(state!=='surface')return;const b=$('#dbody'),max=b.scrollHeight-b.clientHeight,bt=b.getBoundingClientRect().top;
@@ -2895,16 +3003,15 @@ function more(){
  const wh=fin.classList.contains('on')||fin.classList.contains('swirl'),nx=$('#next');nx.classList.remove('whirl');if(wh){const r=$('#fCon').getBoundingClientRect();nx.style.transformOrigin=(r.left+r.width/2)+'px '+(r.top+r.height/2)+'px'}
  outT=setTimeout(()=>{if(state==='out'){if(wh){void nx.offsetWidth;nx.classList.add('whirl')}nx.classList.add('open');nx.scrollTop=0;window.__connectMusic&&window.__connectMusic();if(wh)setTimeout(()=>nx.classList.remove('whirl'),1000)}},was?120:(wh?60:900));
 }
-function closeOver(){conOn=false;const was=state==='out';clearTimeout(firstDet);resetOver();if(was){state='surface';root.classList.remove('out');syncHUD()}}
+function closeOver(){conOn=false;const was=state==='out';clearTimeout(firstDet);resetOver();if(was){state='surface';root.classList.remove('out');introStart(300)}}
 const overOpen=()=>['#next','#gal','#lb'].some(x=>$(x).classList.contains('open'))||fin.classList.contains('on');
 function goDeeper(){
- conOn=false;resetOver();clearTimeout(firstDet);clearTimeout(hopTm);closeDet();lensBox.classList.remove('on');root.classList.remove('out');
+ conOn=false;resetOver();clearTimeout(firstDet);clearTimeout(hopTm);closeDet();clearTimeout(rArrT);lensBox.classList.remove('on');root.classList.remove('out','rarr');
  state='deep';lastNav=performance.now();splash(1);sound.dive(1);syncHUD();
 }
 function toSurface(){
  conOn=false;resetOver();clearTimeout(firstDet);clearTimeout(hopTm);lensBox.classList.remove('on');root.classList.remove('out','dived');
- state='surface';detOpen=false;root.classList.remove('dopen');syncHUD();hopEnd=t+.6;
- hopTm=setTimeout(()=>{if(state==='surface'&&isOpen&&!overOpen())openDet()},1100);
+ state='surface';introStart(700);
 }
 function beneath(){
  conOn=false;resetOver();clearTimeout(firstDet);clearTimeout(hopTm);root.classList.remove('out');lensBox.classList.remove('on');
@@ -2912,7 +3019,7 @@ function beneath(){
  setTimeout(()=>{if(state==='surface')enterDive()},350);
 }
 function down(){const n=performance.now();if(n-lastNav<700)return;
- if(state==='surface'||state==='dive'){if(sel===LAST){lastNav=n;nav(1)}}
+ if(state==='surface'||state==='dive'){if(!intro&&sel===LAST){lastNav=n;nav(1)}}
  else if(state==='deep'){lastNav=n;state='base';splash(.5);sound.dive(.5);syncHUD()}}
 function up(){const n=performance.now();if(n-lastNav<700)return;
  if(state==='base'){lastNav=n;state='deep';sound.rise(.5)}
@@ -2924,16 +3031,16 @@ function goTip(d,force){
  if(state!=='surface'&&state!=='dive')return;const fromDive=state==='dive';
  const n=sel+d;if(n<0)return;if(n>LAST){finish();return}
  if(!d&&!force)return;
- clearTimeout(hopTm);sel=n;state='surface';leaveDive();
+ clearTimeout(hopTm);introStop();sel=n;state='surface';leaveDive();
  const dt=$('#det');
  if(fromDive){dt.classList.add('refill');$('#dbody').innerHTML='';$('#dtitle').textContent='';$('#dnum').textContent='';detOpen=true;
   hopSub=true;hopEnd=t+.3;fastEnd=t+1.2;syncHUD();
   hopTm=setTimeout(()=>{if(isOpen&&state==='surface'){dt.classList.remove('refill');renderDet();syncHUD()}},230)}
  else{detOpen=false;root.classList.remove('dopen');dt.classList.remove('refill');
-  hopSub=false;hopEnd=t+.4;fastEnd=t+1.2;syncHUD();
-  hopTm=setTimeout(()=>{if(state==='surface'&&isOpen)openDet()},620)}
+  hopSub=false;hopEnd=desk()?-1:t+.4;fastEnd=t+1.2;syncHUD();
+  hopTm=setTimeout(()=>{if(state==='surface'&&isOpen)openDet()},desk()?320:620)}
 }
-function nav(d){goTip(d,true)}
+function nav(d){if(intro){if(d>0&&state==='surface')goTip(0,true);return}goTip(d,true)}
 function openGal(){resetOver();root.classList.remove('dived');const gl=$('#gal');gl.classList.remove('burst');gl.classList.add('open');gl.scrollTop=0}
 $('#bMain').onclick=()=>{if(state==='base')window.__nav.to('contact');else down()};
 $('#bUp').onclick=()=>window.__nav.to('gallery');
@@ -3049,7 +3156,13 @@ const sound=(()=>{
 })();
 
 /* ---- camera ---- */
+/* first look: whole iceberg under the line of text; with the panel open, the iceberg slides into the space on the left */
+const panW=()=>Math.min(440,.36*W);
+function introView(){const top=desk()?Math.max(200,.25*H):Math.max(236,.32*H),s=desk()?Math.min(W/1060,(H-top-14)/800):W/680;
+ return{x:desk()?508:539,y:140+(H/2-top)/s,s}}
 function tipView(){
+ if(intro)return introView();
+ if(desk()){const l=W>=1100?200:20,rr=W-28-panW(),fw=rr-l,s=Math.min(fw/800,H/820);return{x:508+(TOP[sel].x-539)*.3-((l+rr)/2-W/2)/s,y:140+(H/2-Math.max(170,.2*H))/s,s}}
  const p=TOP[sel],z=Math.min(W/360,H/430);
  return{x:p.x,y:p.y+.34*H/z,s:z};
 }
@@ -3079,7 +3192,7 @@ function splash(k){for(let i=0;i<22*k;i++)bubbles.push({x:Math.random()*W,y:H+Ma
 const mc=document.createElement('canvas');mc.id='meC';root.appendChild(mc);
 const ch={open:false,ph:0,sung:false,sp:-1,dirty:false},HLE=$('#hl'),CCE=$('#cCon');
 function drawChar(dt,SX,SY,sc,bob){
-const show=state==='surface'&&isOpen&&detOpen&&sel===0;
+const show=false; // replaced by the first-look line (Hannah, 2026-12-27)
  const hl=HLE,cc=CCE;
  if(!show){if(ch.open||ch.dirty){ch.open=false;hl.classList.remove('on');cc.classList.remove('on');const g0=mc.getContext('2d');g0.setTransform(1,0,0,1,0,0);g0.clearRect(0,0,mc.width,mc.height);ch.dirty=false}return}
  const g2=mc.getContext('2d');if(mc.width!==Math.round(W*dpr)){mc.width=Math.round(W*dpr);mc.height=Math.round(H*dpr)}
@@ -3103,11 +3216,11 @@ function draw(dt){
  const yW=SY(WL);
  g.setTransform(dpr,0,0,dpr,0,0);
  // sky
- const sk=g.createLinearGradient(0,Math.min(yW,0)-1,0,Math.max(yW,1));sk.addColorStop(0,'#F7F3ED');sk.addColorStop(1,'#F2EAE3');
+ const sk=g.createLinearGradient(0,Math.min(yW,0)-1,0,Math.max(yW,1));sk.addColorStop(0,'#F6F1E8');sk.addColorStop(1,'#F3EEE6');
  g.fillStyle=sk;g.fillRect(0,0,W,H);
  // water
  const wy=Math.max(yW,0);
- const wg=g.createLinearGradient(0,yW,0,SY(1300));wg.addColorStop(0,'#EEE3DD');wg.addColorStop(.18,'#E8E1E3');wg.addColorStop(.5,'#E0DDE7');wg.addColorStop(1,'#D5D2E0');
+ const wg=g.createLinearGradient(0,yW,0,SY(1300));wg.addColorStop(0,'#ECE8E2');wg.addColorStop(.18,'#E4E4E6');wg.addColorStop(.5,'#D8DCE4');wg.addColorStop(1,'#C6CDDA');
  g.fillStyle=wg;g.fillRect(0,wy,W,H-wy);
  g.save();g.beginPath();g.rect(0,wy,W,H-wy);g.clip();
  // light shafts
@@ -3201,7 +3314,7 @@ function draw(dt){
  // DOM points
  const deepS=state==='deep';
  const place=(el,x,y,op,click,lbl)=>{el.style.transform=`translate(${SX(x).toFixed(1)}px,${SY(y+bob).toFixed(1)}px)`;el.style.opacity=op;el.classList.toggle('click',click);el.classList.toggle('nolbl',!lbl);el.classList.toggle('r',SX(x)<W*.5)};
- TOP.forEach((p,i)=>place(p.el,p.x,p.y,state==='surface'?(i===sel?1:.45):0,state==='surface',true));
+ TOP.forEach((p,i)=>place(p.el,p.x,p.y,state==='surface'?(intro?(p.lit?1:0):(i===sel?1:.5)):0,state==='surface'&&(!intro||p.lit),true));
  BASE.forEach(b=>place(b.el,b.x,b.y,deepS?1:state==='base'?.5:0,false,deepS||state==='base'));
  BOT.forEach(b=>{place(b.el,b.x,b.y,state==='base'?1:deepS?.2:0,state==='base'&&!panelOpen(),state==='base')});
  drawChar(dt,SX,SY,sc,bob);
@@ -3217,27 +3330,27 @@ function loop(now){
 const spinEl=$('#spin'),spinV=$('#spinV');let spinOn=false,spinT=0;
 function spinEnd(){if(!spinOn)return;spinOn=false;clearTimeout(spinT);spinEl.classList.remove('on');setTimeout(()=>{if(!spinOn){spinEl.hidden=true;try{spinV.pause()}catch(e){}}},500);
  // details pop up right as the spin screen fades
- clearTimeout(firstDet);firstDet=setTimeout(()=>{if(isOpen&&state==='surface'&&!overOpen())openDet()},250)}
+ clearTimeout(firstDet);if(isOpen&&state==='surface'&&!overOpen())introStart(700)}
 function spinStart(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return false;
  spinOn=true;spinEl.hidden=false;requestAnimationFrame(()=>spinEl.classList.add('on'));try{spinV.currentTime=0}catch(e){}
  const pr=spinV.play();if(pr&&pr.catch)pr.catch(()=>spinEnd());spinT=setTimeout(spinEnd,5000);return true}
 spinV.addEventListener('ended',spinEnd);spinV.addEventListener('error',spinEnd);spinEl.addEventListener('click',e=>{e.stopPropagation();spinEnd()});
 function open(o){
  window.__nav&&window.__nav.sync&&window.__nav.sync();document.body.classList.remove('aboutpage');root.classList.remove('out');isOpen=true;window.__seaOpen=true;root.classList.add('open');resize();state='surface';sel=0;bubbles=[];clearTimeout(hopTm);hopEnd=-1;detOpen=false;lensProg=0;lensBox.classList.remove('on');root.classList.remove('dopen','dived','out');closeOver();
- Object.assign(cam,overview());syncHUD();clearTimeout(firstDet);if(!(o&&o.spin&&spinStart()))firstDet=setTimeout(()=>{if(isOpen&&state==='surface'&&!overOpen())openDet()},1300);
+ clearTimeout(firstDet);introStart();Object.assign(cam,introView());if(!(o&&o.spin&&spinStart()))introStart(900);
  if(!running){running=true;last=performance.now();requestAnimationFrame(loop)}
 }
 function close(){if(spinOn){spinOn=false;clearTimeout(spinT);spinEl.classList.remove('on');spinEl.hidden=true;try{spinV.pause()}catch(e){}}window.__recapStop&&window.__recapStop();window.__noteVis&&window.__noteVis(false);detOpen=false;clearTimeout(hopTm);lensBox.classList.remove('on');root.classList.remove('dopen','dived','out');resetOver();closeOver();clearTimeout(autoDeep);isOpen=false;window.__seaOpen=false;root.classList.remove('open');$('#pan').classList.remove('open')}
 window.__sea={fin:showFin,open,close,more,gallery:openGal,deeper:goDeeper,beneath,surface:toSurface,closeOver};
 /* 3. depth gauge (Hannah, 2026-12-25): surface stops for each tip, the waterline, the dive, core skills, foundations */
 const gauge=$('#gauge');
-const GSTOPS=[...TOP.map((p,i)=>({k:'t'+i,l:p.n+' '+p.short,go:()=>{if(state==='surface')goTip(i-sel,true);else{toSurface();if(sel!==i)setTimeout(()=>goTip(i-sel,true),700)}}})),
+const GSTOPS=[...TOP.map((p,i)=>({k:'t'+i,l:p.n+' '+p.short,go:()=>{if(state==='surface')goTip(i-sel,true);else{toSurface();setTimeout(()=>{if(state==='surface')goTip(i-sel,true)},700)}}})),
  {k:'dive',l:'Under the surface',go:()=>{if(state!=='dive')beneath()}},
  {k:'deep',l:'The core',go:()=>{if(state!=='deep'){goDeeper()}}},
  {k:'base',l:'Foundations',go:()=>{if(state==='base')return;if(state!=='deep')goDeeper();setTimeout(()=>{lastNav=0;down()},state==='deep'?0:750)}}];
 gauge.innerHTML=GSTOPS.map((g,i)=>'<button data-k="'+g.k+'"><i></i><span>'+g.l+'</span></button>'+(i===NT-1?'<span class="wl" aria-hidden="true">Waterline</span>':'')).join('');
 [...gauge.querySelectorAll('button')].forEach((b,i)=>b.onclick=e=>{e.stopPropagation();GSTOPS[i].go()});
-function syncGauge(){const k=state==='surface'?'t'+sel:state;gauge.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+function syncGauge(){const k=state==='surface'?(intro?'':'t'+sel):state;gauge.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
  const bs=gauge.querySelectorAll('button'),wl=gauge.querySelector('.wl');if(wl&&bs[NT]){const a=bs[NT-1].offsetTop,b=bs[NT].offsetTop;wl.style.top=((a+b)/2+5)+'px'}}
 setInterval(()=>{if(isOpen)syncGauge()},250);
 /* ---- skip the iceberg: brief recap, then the "there's still more" screen ---- */
@@ -3280,7 +3393,7 @@ root.addEventListener('wheel',e=>{if(e.target.closest('#det'))return;if(panelOpe
 root.addEventListener('click',e=>{e.stopPropagation();if(state!=='surface'&&!panelOpen()&&!overOpen()&&!e.target.closest('button,a,.pt,#nav,#det,#fin,#lens')&&e.clientY<innerHeight*.5)up()});
 addEventListener('keydown',e=>{
  if(!isOpen)return;
- if(e.key==='Escape'){if($('#lb').classList.contains('open'))$('#lb').classList.remove('open');else if($('#gal').classList.contains('open'))$('#gal').classList.remove('open');else if($('#next').classList.contains('open'))$('#next').classList.remove('open');else panelOpen()?$('#pan').classList.remove('open'):up();return}
+ if(e.key==='Escape'){if($('#lb').classList.contains('open'))$('#lb').classList.remove('open');else if($('#gal').classList.contains('open'))$('#gal').classList.remove('open');else if($('#next').classList.contains('open'))$('#next').classList.remove('open');else if(panelOpen())$('#pan').classList.remove('open');else if(state==='surface'&&detOpen){closeDet();introStart(0)}else up();return}
  if(panelOpen()||overOpen())return;
  if(e.key==='ArrowDown')down();else if(e.key==='ArrowUp')up();else if(e.key==='ArrowRight')nav(1);else if(e.key==='ArrowLeft')nav(-1);
 });
