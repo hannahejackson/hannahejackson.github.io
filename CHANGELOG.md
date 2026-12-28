@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-27: Iceberg base stays hidden until Go deeper (branch claude/hide-iceberg-base)
+- Tip of the iceberg: the iceberg is larger and its bottom point runs off the screen. "The core" and "Foundations" are out of the side list there. Both appear with Go deeper (menu or end screen).
+- With a panel open, only the chosen tip shows its name.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-27: Quieter iceberg + spotlight project cards
 - When a tip's panel is open, the iceberg scene behind it blurs and fades so the work is the focus.
 - The bottom row of tip buttons is hidden on desktop (the left depth list already does this job).

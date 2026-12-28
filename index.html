@@ -1294,6 +1294,12 @@ html body #berg #det .dcard.spot .sp-art img{position:relative;display:block;max
 .dcard.spot.open .sp-more{display:block}
 .dcard.spot .sp-more .dlink{display:inline-block;margin-top:14px}
 @media(max-width:560px){.dcard.spot .sp-top{flex-direction:column-reverse}.dcard.spot .sp-art{padding:22px 22px 0}.dcard.spot .sp-arch{right:10%;width:80%;top:12px}html body #berg #det .dcard.spot .sp-t{font-size:30px!important}.dcard.spot .sp-txt{padding:18px 22px 22px}}
+/* the core and foundations stay hidden on the tips and beneath-the-surface screens; Go deeper reveals them (Hannah, 2026-12-27) */
+#berg.surf #gauge button[data-k="deep"],#berg.surf #gauge button[data-k="base"]{display:none}
+#berg.surf #gauge{bottom:230px}
+/* with a panel open, only the chosen tip keeps its name */
+#berg.surf.dopen .pt.top:not(.sel) .lbl{opacity:0}
+@media(min-width:800px) and (max-width:1099px){#berg.surf.dopen .pt.top .lbl{opacity:0}}
 </style>
 </head>
  <body class="homepage">
@@ -3206,11 +3212,11 @@ const sound=(()=>{
 /* ---- camera ---- */
 /* first look: whole iceberg under the line of text; with the panel open, the iceberg slides into the space on the left */
 const panW=()=>Math.min(440,.36*W);
-function introView(){const top=desk()?Math.max(200,.25*H):Math.max(236,.32*H),s=Math.max(.15,desk()?Math.min(W/1060,(H-top-14)/800):W/680);
+function introView(){const top=desk()?Math.max(200,.25*H):Math.max(236,.32*H),s=Math.max(.15,desk()?(H*1.08-top)/575:Math.min((H*1.06-top)/575,(W-64)/338)); // the bottom point stays below the screen until Go deeper (Hannah, 2026-12-27)
  return{x:desk()?508:539,y:140+(H/2-top)/s,s}}
 function tipView(){
  if(intro)return introView();
- if(desk()){const l=W>=1100?200:20,rr=W-28-panW(),fw=rr-l,s=Math.max(.15,Math.min(fw/800,H/820));return{x:508+(TOP[sel].x-539)*.3-((l+rr)/2-W/2)/s,y:140+(H/2-Math.max(170,.2*H))/s,s}}
+ if(desk()){const l=W>=1100?200:20,rr=W-28-panW(),fw=rr-l,s=Math.max(.15,(H*1.08-Math.max(170,.2*H))/575);return{x:508+(TOP[sel].x-539)*.3-((l+rr)/2-W/2)/s,y:140+(H/2-Math.max(170,.2*H))/s,s}}
  const p=TOP[sel],z=Math.min(W/360,H/430);
  return{x:p.x,y:p.y+.34*H/z,s:z};
 }
