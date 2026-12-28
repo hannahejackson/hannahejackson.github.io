@@ -1140,6 +1140,7 @@ html body #dlens .dlc.lc{border-left:4px solid var(--lc)!important;padding-right
 /* doorway spin screen */
 #spin{position:absolute;inset:0;z-index:60;background:#F7ECE6;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .45s ease;cursor:pointer}
 #spin.on{opacity:1}
+#spin[hidden]{display:none}#spin:not(.on){pointer-events:none}
 #spin video{height:min(82vh,960px);max-width:92vw;object-fit:contain;margin-top:46px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
 /* 3. depth gauge: where am I on the journey */
 #gauge{position:absolute;left:30px;top:170px;bottom:120px;z-index:7;display:none;flex-direction:column;justify-content:space-between;font:500 10.5px 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase}
