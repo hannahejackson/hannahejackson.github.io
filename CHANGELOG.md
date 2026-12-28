@@ -2,6 +2,19 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Bigger Go deeper, photo stacks, one-button Let's connect (branch claude/round-7)
+- Go deeper: the iceberg is larger and its points are spread wider. Every point shows for a moment, then one level at a time. Title: "Every tip is rooted in 7 core skills and 4 foundations." Before: "Go deeper / Choose a point to open it".
+- Go deeper card: it no longer covers the first tip's label, and its line no longer runs through skill names.
+- "There's still more": every tip now connects to all six lenses, plus the core skills and foundations it uses. Shorter lines. "This website" before: "showcases my ability to bring my creative visions to life to effectively communicate a story".
+- Tip 03: profile mockups & photo editors filled in; French oral exam practice added; both with pictures. Pictures of these three tools are rebuilt from the tools' own code, not live screenshots.
+- Tip 04: photo stacks for Runway, HP Basketball, Belle Table and Hoops, and more pictures on their pages.
+- Tip 05: now role, result and what I learned, so it no longer repeats Tip 04. Split into Internships and Campus and community. New order: Terre Ugo, Runway, Lele Sadoughi, Global Career Accelerator, Hoops, Theta, SMU Style. Before: Terre Ugo, Lele Sadoughi, GCA, Runway, SMU Style, Hoops, Theta. One line of certifications at the top; the full list stays at the end.
+- "What I learned" and Runway's result are empty in the code and hidden on the site until Hannah writes them.
+- Hoops: 35 participants and 50 volunteers signed up in the inaugural year (from Hannah).
+- Tip descriptions on the iceberg shortened.
+- Let's connect: one main button, email beside it, LinkedIn and Resume as quiet links. New line: "Every good marketing decision starts with a better question. What's yours?" Before: "If you're trying to understand why people choose what they choose, I'd love to talk." Removed: "Ask me about" links and "Always happy to grab coffee, too."
+- To undo: revert the commit named "Round 8".
+
 ## 2026-12-28: Cleaner Go deeper, overlap fix, real gallery (branch claude/round-7)
 - Fixed: on My Marketing Advantage the icon description stayed on top of "Six angles. One clear picture." after you moved off an icon. An entrance animation kept it visible.
 - Fixed: an open Go deeper card stayed on top of the gallery and Let's connect.
