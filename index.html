@@ -1314,8 +1314,6 @@ html body #dlens .dlc.lc{border-left:4px solid var(--lc)!important;padding-right
      </div>
      <h4>Overview of my skills</h4>
      <div class="skills" id="skills"></div>
-     <h4>Soft skills</h4>
-     <div class="soft" id="soft"></div>
      <div class="ctas">
       <button id="nWork" class="pri">View gallery</button><button id="nDeep">Go deeper</button>
      </div>
@@ -2978,8 +2976,6 @@ const SK=[
  ['Cultural Fluency & Language',['Placeholder skill','Placeholder skill','Placeholder skill']],
  ['Creativity & Strategic Thinking',['Graphic design and photo editing (advanced Canva: changing backgrounds, removing elements)','Placeholder skill','Placeholder skill']]
 ];
-const SOFT=['Cultural awareness','Adaptability','Communication','Active listening','Empathy','Problem solving','Confidence','Resilience','Interpersonal skills','Curiosity','Patience','Creative thinking','Group collaboration'];
-$('#soft').innerHTML=SOFT.map(x=>`<span>${x}</span>`).join('');
 $('#skills').innerHTML=SK.map((k,i)=>`<div class="sk"><span class="sn">0${i+1}</span><h5>${k[0]}</h5><p>${k[1].join(' · ')}</p></div>`).join('');
 
 /* ---- gallery TEMPLATE: add or edit your work here ----

@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-27: Soft skills list removed (branch claude/remove-soft-skills)
+- Let's connect: removed the "Soft skills" heading and its 13 tags (Hannah's request). The seven core skills beneath the iceberg already cover them.
+- Removed list, in case you want it back: Cultural awareness, Adaptability, Communication, Active listening, Empathy, Problem solving, Confidence, Resilience, Interpersonal skills, Curiosity, Patience, Creative thinking, Group collaboration.
+
 ## 2026-12-28: Approved changes from Hannah's filled-in content (items 1-5, 7, 10)
 - Tip 03: title "AI as a Creative & Strategic Advantage"; opening line and short description "Bringing creative visions to life faster, while making more room for the thinking that matters."; This portfolio website moved to the top as the "Main example" card. Short label stays "Applied AI".
 - Tip 04 opening line: "The best digital content connects..." (Hannah added "digital").
