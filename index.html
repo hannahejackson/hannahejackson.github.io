@@ -1767,6 +1767,68 @@ html body #berg#berg .pt.base.fon .lbl b,html body #berg#berg .pt.bot.fon .lbl b
 @media(min-width:1200px) and (max-width:1420px){#focus{right:18px;width:clamp(250px,20.6vw,290px)}.fcard{padding:20px}}
 #adv.linked.pick .lz:not(.hov){opacity:1!important}#advL{position:relative;z-index:1}
 @media(min-width:821px){#advL{position:static}#adv .lz{z-index:1}}
+/* ===== round 4: living icons, new iceberg, linked tips, less empty space (Hannah, 2026-12-28) ===== */
+#home h1.ht{font-size:clamp(27px,min(7.5vw,8.2vh),82px)!important;line-height:1.02!important}
+/* every symbol floats and sways, each at its own pace */
+.lz .ico{animation:sway 5.6s ease-in-out infinite!important;transform-origin:50% 90%}
+.lz-biz .ico{animation-duration:6.2s!important}.lz-psych .ico{animation-duration:5.2s!important}.lz-culture .ico{animation-duration:6.8s!important}.lz-perc .ico{animation-duration:5.9s!important}.lz-tech .ico{animation-duration:6.5s!important}
+@keyframes sway{0%,100%{translate:-3px 3px;rotate:-2.4deg}50%{translate:3px -10px;rotate:2.4deg}}
+.lz .ico>img:first-child{position:relative;z-index:1}.ico .fx{z-index:2}.lz .ico{isolation:isolate}
+/* only the picture and its words react */
+#adv .lz{pointer-events:none}#adv .lz .ico,#adv .lz .k,#adv .lz .n,#adv .lz .l2{pointer-events:auto;cursor:pointer}#adv .lz .k,#adv .lz .n{width:fit-content;margin-left:auto;margin-right:auto}
+/* constellation */
+.cons path{stroke:#C9A08E;opacity:.7}
+.cons .st{transform-box:fill-box;transform-origin:center}.cons .st *{transform-box:fill-box;transform-origin:center}
+.cons .st circle{fill:var(--c)}.cons .st .str{fill:var(--c)!important;stroke:#FFFDF9!important;stroke-width:3!important;opacity:1!important;animation:flash 3.3s cubic-bezier(.4,0,.2,1) var(--d) infinite}
+.cons .st .hal{opacity:0;filter:blur(9px);animation:halo 3.3s cubic-bezier(.4,0,.2,1) var(--d) infinite}
+@keyframes flash{0%,62%,100%{transform:scale(.42) rotate(0);opacity:.55}74%{transform:scale(1.7) rotate(45deg);opacity:1}86%{transform:scale(.7) rotate(90deg)}}
+@keyframes halo{0%,60%,100%{opacity:0;transform:scale(.5)}74%{opacity:.75;transform:scale(1.7)}}
+.lz.hov .cons .st .str,.lz.hov .cons .st .hal{animation-duration:1.9s}
+/* robot: always waving and looking round */
+.ico .rhead{position:absolute;left:56.875%;top:27.5%;width:19.5%;height:19.5%;background:url(assets/canva/tech_heads.webp) 0 0/2500% 100% no-repeat;z-index:1;animation:rhd 6.4s steps(24) infinite}
+@keyframes rhd{0%,14%{background-position:0 0}34%,62%{background-position:100% 0}82%,100%{background-position:0 0}}
+.lz-tech .arm{animation:armw 1.9s ease-in-out infinite!important}.lz-tech .arm .hd{animation:hdw 1.9s ease-in-out -.22s infinite!important}
+#adv.linked #advLk .g{stroke:#C08A72!important;stroke-width:1.4!important;animation:finl 1.5s cubic-bezier(.45,0,.2,1) forwards,linkg 3.6s ease-in-out infinite!important}
+@keyframes linkg{50%{stroke:#E39B7C;stroke-width:2.3}}
+#adv.linked .lz:not(.lz-tech) .ico{filter:drop-shadow(0 0 10px rgba(233,169,138,.55))}.lz .ico{transition:scale .5s cubic-bezier(.22,.7,.2,1),filter .9s ease}
+/* plane + brush */
+.ico .pl3{position:absolute;width:37%!important;height:auto!important;margin:0!important;opacity:0;animation:none!important;filter:drop-shadow(0 5px 5px rgba(89,50,50,.28))!important;transition:none!important}
+.ico .bsh{position:absolute;inset:-6%;background:url(assets/canva/brush_draw.webp) 0 0/1000% 600% no-repeat;filter:drop-shadow(0 12px 14px rgba(89,50,50,.2))}
+.lz-spark .ico>img:first-child{visibility:hidden}
+/* Go deeper: tips above the water, clearer "click me", a closer look */
+#berg.deepish .pt.top{pointer-events:auto}
+html body #berg#berg.deepish .pt.top .lbl{left:-78px!important;right:auto!important;width:156px;bottom:auto!important;top:-15px!important;transform:translateY(-100%);text-transform:none!important;text-align:center;font:600 18px/1.05 'Cormorant Garamond',serif!important;letter-spacing:0!important;color:#4A2C45!important;translate:0 0!important;opacity:1!important}
+html body #berg#berg.deepish .pt.top .lbl b{display:none}html body #berg#berg.deepish .pt.top .lbl::after{display:none!important}
+html body #berg#berg.deepish .pt.top .dot{width:12px;height:12px;left:-6px;top:-6px;scale:1!important;background:#FFF8F0;box-shadow:0 0 0 1.5px #8A4456,0 0 12px rgba(201,148,152,.8)}
+#berg.deepish #dTitle{top:58px!important;font-size:clamp(24px,2.15vw,32px)!important;transition:opacity .4s ease!important}#berg.near #dTitle{opacity:0!important}
+/* every point breathes until one is chosen */
+html body #berg#berg.deepish:not(.near) .pt.click .ring,#berg.deepish:not(.near) .sy .im::after{animation:tapme 2.4s ease-out infinite!important}
+html body #berg#berg.deepish .pt .ring{border-color:#8A4456!important;border-width:1.5px!important}
+#berg.deepish .sy .im{cursor:pointer}#berg.deepish .sy .im::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px solid #8A4456;opacity:0;pointer-events:none}
+@keyframes tapme{0%{transform:scale(.7);opacity:0}25%{opacity:.75}100%{transform:scale(1.65);opacity:0}}
+html body #berg#berg.deepish .pt .hit:hover~.lbl b,#berg.deepish .sy .im:hover~.nm,html body #berg#berg.deepish .pt.top .hit:hover~.lbl{color:#8A4456!important;text-decoration:underline!important;text-decoration-color:#C9959C!important;text-underline-offset:4px}
+#berg#berg .fcard small{font-weight:600}html body #berg#berg .fcard span{font:inherit!important;color:inherit!important;letter-spacing:inherit!important}
+html body #berg#berg.deepish .pt.bot .lbl i{font:500 14.5px 'Jost',sans-serif!important;color:#8A4456!important;opacity:1!important;letter-spacing:0!important;font-style:normal!important}
+.deepish[data-f="t"] .sy,.deepish[data-f="t"] .pt.base,.deepish[data-f="t"] .pt.bot,.deepish[data-f="c"] .pt.top,.deepish[data-f="f"] .pt.top{filter:opacity(.5)}
+#berg.deepish .pt.fon,#berg.deepish .sy.fon{filter:none!important}
+html body #berg#berg.deepish .pt.top.fon .dot{background:#8A4456;box-shadow:0 0 0 5px #C9959C55,0 0 18px #E9A98A}
+#pan .pj{font:500 16px/1.4 'Jost',sans-serif;color:#762F43;text-align:left;padding:0;text-decoration:underline;text-decoration-color:#C9959C;text-underline-offset:4px}#pan .pj:hover{color:#4A2C45}
+@media(max-width:1199px){.lev{display:none!important}html body #berg#berg .fcard div button span,.fcard p span,.fcard div button:nth-child(3){display:none!important}#berg#berg .fcard small{margin-bottom:1px}}
+@media(max-width:799px){html body #berg#berg.deepish .pt.top .lbl{width:72px;left:-36px!important;font:600 13px/1.05 'Cormorant Garamond',serif!important;top:-13px!important}#berg.deepish #dTitle{display:none}
+ html body #berg#berg .fcard div button span,.fcard p span,.fcard div button:nth-child(3){display:none!important}#berg#berg .fcard small{margin-bottom:1px}#berg.deepish .sy .tx{display:none}}
+#berg #pan.open{z-index:70}#berg.near .lev:has([data-z=t]){opacity:0!important;visibility:hidden}
+/* beneath the surface: fills the page */
+@media(min-width:800px){#berg.dived #dNav{bottom:clamp(26px,9.5vh,120px)}
+ #berg.dived .sy .tx h4{font-size:clamp(21px,min(2.1vw,3.7vh),36px)!important}#berg.dived.many .sy .tx h4{font-size:clamp(20px,min(1.66vw,3.5vh),32px)!important}#berg.dived .sy .tx .qq{font-size:clamp(13px,min(1.02vw,1.8vh),16px)!important}#berg.dived .sy .tx .ds{font-size:clamp(15px,min(1.2vw,2.1vh),19px)!important;line-height:1.5}}
+@media(min-width:800px) and (max-height:779px){#berg.dived #dNav{bottom:22px}#berg.dived .sy .tx .ds{font-size:14.5px!important;line-height:1.4}#berg.dived .sy .tx h4{min-height:0}}
+@media(min-width:800px) and (max-width:1439px) and (max-height:779px){#berg.many .sy .tx .ds{display:none}}
+@media(min-width:1200px) and (max-width:1420px){.lev button{max-width:168px}.lev button b{font-size:20px}.lev button small{font-size:14px}}
+/* skip the iceberg */
+#skipFx{position:absolute;inset:0;z-index:45;pointer-events:none;display:none}#skipFx.on{display:block}#skipFx svg{position:absolute;inset:0;width:100%;height:100%}#skipFx path{fill:none;stroke:#B2745C;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#skipFx .k{position:absolute;left:0;top:0}#skipFx .k i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#FFF8F0;box-shadow:0 0 0 1.5px #8A4456,0 0 14px rgba(201,148,152,.8)}#skipFx .k b{position:absolute;white-space:nowrap;font:600 26px/1 'Cormorant Garamond',serif;color:#4A2C45}
+#berg.skipping #pts,#berg.skipping #syms,#berg.skipping #bIntro,#berg.skipping #gauge,#berg.skipping #skipIce,#berg.skipping #seaBack,#berg.skipping .lev,#berg.skipping .zone,#berg.skipping #focus,#berg.skipping #dTitle,#berg.skipping #hud{opacity:0!important;pointer-events:none!important;transition:opacity .15s!important}
+#berg.skipping{background:#F6F1E8}
+@media(prefers-reduced-motion:reduce){.lz .ico,.ico .rhead,.cons .st *{animation:none!important}.cons .st .str{transform:scale(.8)}}
 
 /* project page extra files + foundations coursework (2026-12-28) */
 .pfiles ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
@@ -1788,8 +1850,8 @@ html body #berg#berg .pt.base.fon .lbl b,html body #berg#berg .pt.bot.fon .lbl b
    <div id="hsp"></div>
    <div class="hx">
     <p class="hn"><b>Hannah Jackson</b><span class="hd"> · </span><span class="hr">Consumer insights &amp; brand marketing</span></p>
-    <h1 class="ht">Marketing Seen Differently</h1>
-    <p class="hs">The best insights aren't in one place. They're in the gaps.<br>That's where I find them.</p>
+    <h1 class="ht">People change.<br>Memorable brands keep up.</h1>
+    <p class="hs">I understand what makes people care and turn it into ideas they stop for.</p>
     <button id="homeGo">Explore my portfolio
      <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
       <path d="M1 5h19M16 1l4 4-4 4" />
@@ -1804,7 +1866,7 @@ html body #berg#berg .pt.base.fon .lbl b,html body #berg#berg .pt.bot.fon .lbl b
     <div id="lensMe"></div>
     <h2 class="lt"><span class="ic">Interconnected<i class="dt d1"></i><i class="dt d2"></i><i class="dt d3"></i><i class="li"></i></span> <span class="ik">Knowledge Is</span><br><span class="ir">Powerful in Marketing</span></h2>
     <p class="ln2">Psychology · Business · French · Technology</p>
-    <div class="irow" aria-hidden="true"><img src="assets/canva/biz.webp" alt=""><img src="assets/canva/psych.webp" alt=""><img src="assets/canva/culture.webp" alt=""><img src="assets/canva/bulb.webp" alt=""><img src="assets/canva/tech.webp" alt=""><img src="assets/canva/perc.webp" alt=""></div>
+    <div class="irow" aria-hidden="true"><img src="assets/canva/biz.webp" alt=""><img src="assets/canva/psych.webp" alt=""><img src="assets/canva/culture.webp" alt=""><img src="assets/canva/brush.webp" alt=""><img src="assets/canva/tech.webp" alt=""><img src="assets/canva/perc.webp" alt=""></div>
     <button id="lensBtn">The advantage 
      <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
       <path d="M1 5h19M16 1l4 4-4 4" />
@@ -1836,7 +1898,7 @@ html body #berg#berg .pt.base.fon .lbl b,html body #berg#berg .pt.bot.fon .lbl b
    <div class="ring"></div>
    <div class="ctr"><div class="cst"><div class="cdef"><div class="eb2">My Marketing Advantage</div><h2>Six angles.<br>One clear picture.</h2></div><div class="cpk" aria-live="polite"></div></div><button id="advGo">See my work<span>&rarr;</span></button></div>
    <div id="advL"></div>
-   <div class="hint2">tap to read more</div>
+   <div class="hint2">Point at or tap any symbol</div>
   </div>
   <div id="six" aria-label="In brief: how I think">
    <div class="wrap"><h2>In brief: how I think</h2><div class="grid" id="sixG"></div><div class="bar2"><i></i></div></div>
@@ -1959,9 +2021,9 @@ html body #berg#berg .pt.base.fon .lbl b,html body #berg#berg .pt.bot.fon .lbl b
       </div>
       <div class="cv" aria-hidden="true">
        <svg viewBox="0 0 600 640"></svg>
-       <img class="s0" src="assets/canva/biz.webp" alt=""><img class="s1" src="assets/canva/psych.webp" alt=""><img class="s2" src="assets/canva/culture.webp" alt=""><img class="s3" src="assets/canva/bulb.webp" alt=""><img class="s4" src="assets/canva/tech.webp" alt=""><img class="s5" src="assets/canva/perc.webp" alt="">
+       <img class="s0" src="assets/canva/biz.webp" alt=""><img class="s1" src="assets/canva/psych.webp" alt=""><img class="s2" src="assets/canva/culture.webp" alt=""><img class="s3" src="assets/canva/brush.webp" alt=""><img class="s4" src="assets/canva/tech.webp" alt=""><img class="s5" src="assets/canva/perc.webp" alt="">
        <canvas class="pr" width="440" height="440"></canvas><img class="pr ps" src="assets/canva/prism_still.webp" alt="">
-       <p class="mm"><b>Marketing magic</b><span>Six ways of thinking, one point of view.</span></p>
+       <p class="mm"><b>Where the magic happens</b><span>Six ways of thinking, one point of view.</span></p>
       </div>
      </div>
     </div>
@@ -2392,7 +2454,7 @@ function paintBrush(g,x,y,rot,sc){
  g.fillStyle=gr;g.lineWidth=5;g.beginPath();g.moveTo(-17,-60);g.bezierCurveTo(-21,-30,-8,-8,0,0);g.bezierCurveTo(8,-8,21,-30,17,-60);g.closePath();g.fill();g.stroke();
  g.restore();
 }
-const BU=new Image();BU.src='assets/canva/bulb.webp';
+const BU=new Image();BU.src='assets/canva/brush.webp';
 const BUO=new Image();BUO.src='assets/canva/bulb_off.webp';
 // the bulb arrives as clear glass and switches on once, smoothly, only after it has settled in the center (t = seconds since it settled)
 let bulbGo=false;
@@ -2412,6 +2474,7 @@ function drawBulb(dt){
   if(!bulbGo){const q=sprites[idx];if(Math.abs(q.x-cx)<S*.03&&Math.abs(q.y-cy)<S*.03&&q.s>.95)bulbGo=true}
   if(bulbGo)bulbT+=dt}
  if(!BU.complete||!BU.naturalWidth)return;
+ {const f=OS*.9/Math.max(BU.naturalWidth,BU.naturalHeight),w=BU.naturalWidth*f,h=BU.naturalHeight*f;g.drawImage(BU,(OS-w)/2,(OS-h)/2,w,h);return} // the paintbrush (Hannah, 2026-12-28); the lit bulb below is kept for undo
  const t=bulbT,lit=bulbLit(t),pulse=.5+.5*Math.sin(tNow*2.6);
  const fit=Math.min(OS*.84/BU.naturalWidth,OS*.84/BU.naturalHeight),w=BU.naturalWidth*fit,h=BU.naturalHeight*fit,x0=OS/2-w*.372,y0=(OS-h)/2;
  const FX=x0+w*.362,FY=y0+h*.2;
@@ -3118,7 +3181,7 @@ function burstSVG(){
 }
 burstSVG();
 /* six cards replace the typing laptop (Hannah, 2026-12-28); the old typing version is kept below as startDeskTyping */
-const sixEl=$('#six'),SIXIMG={Business:'biz',Psychology:'psych',Culture:'culture',Creativity:'bulb',Technology:'tech',Curiosity:'perc'};
+const sixEl=$('#six'),SIXIMG={Business:'biz',Psychology:'psych',Culture:'culture',Creativity:'brush',Technology:'tech',Curiosity:'perc'};
 $('#sixG').innerHTML=LENSQ.map((q,i)=>`<div class="c" style="--c:${q[2]};animation-delay:${.15+i*.12}s"><img src="assets/canva/${SIXIMG[q[0]]}.webp" alt=""><div><u>${q[0]}</u><p>${q[1]}</p></div></div>`).join('');
 async function startDesk(){
  if(deskOn)return;deskOn=true;deskAbort=false;noteStuck=false;document.body.classList.remove('advon');
@@ -3175,41 +3238,64 @@ async function startDeskTyping(){
 window.__startDesk=startDesk;
 $('#deskSkip').addEventListener('click',e=>{e.stopPropagation();skipType=true});
 /* ---- one-screen My Marketing Advantage (Hannah, 2026-12-28): all six lenses at once, tap one to read its line ---- */
-const ADVIMG={biz:'biz',psych:'psych',culture:'culture',spark:'bulb',tech:'tech',perc:'perc'};
+const ADVIMG={biz:'biz',psych:'psych',culture:'culture',spark:'brush',tech:'tech',perc:'perc'};
 // small movements drawn over each symbol: they play when you point at it or tap it; the constellation and the robot's network never stop
 const ICOFX=(()=>{const sv=x=>'<svg class="fx" viewBox="0 0 800 800" aria-hidden="true">'+x+'</svg>',G='#C46A4A',st=(x,y,r,d)=>`<circle class="tw" style="--d:${d}s" cx="${x}" cy="${y}" r="${r}"/>`;
  const S=[[452,190],[520,150],[600,178],[640,250],[590,320],[500,330],[440,275],[540,245]],L=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[1,7],[7,4]];
  const N=[[435,214],[395,346],[693,349],[727,496],[635,464],[630,522],[57,509],[172,584]],R=[520,380],W=[[R,N[0]],[R,N[2]],[N[2],N[3]],[R,N[3]],[N[2],N[4]],[R,N[4]],[R,N[1]],[N[6],N[7]]];
- return{perc:sv('<g class="cons">'+L.map(([a,b],i)=>`<path d="M${S[a]}L${S[b]}"/>`).join('')+S.map((p,i)=>st(p[0],p[1],i===7?11:8,(i*.47).toFixed(2))).join('')+'</g>'),
- tech:sv(W.map(([a,b],i)=>`<path class="net" pathLength="100" style="--d:${(i*.55).toFixed(2)}s" d="M${a}L${b}"/>`).join('')+`<g class="arm"><path d="M578 402 Q628 392 640 340" stroke="#C99885" stroke-width="27"/><path d="M578 402 Q628 392 640 340" stroke="#F3E8DB" stroke-width="21"/><g class="hd"><circle cx="642" cy="322" r="22" fill="#F3E8DB" stroke="#C99885" stroke-width="4"/><path d="M628 306l-9-20M642 300v-24M656 306l9-20" stroke="#C99885" stroke-width="13"/><path d="M628 306l-9-20M642 300v-24M656 306l9-20" stroke="#F3E8DB" stroke-width="8"/></g></g>`),
+ // each star has its own colour and its own moment to flash
+ const CO=['#D14B63','#E39A1F','#7E52A0','#3F7FB5','#E2703F','#5E8F5A','#C0408A','#2F9A98'],T4=(x,y,r)=>`M${x} ${y-r}Q${x+r*.16} ${y-r*.16} ${x+r} ${y}Q${x+r*.16} ${y+r*.16} ${x} ${y+r}Q${x-r*.16} ${y+r*.16} ${x-r} ${y}Q${x-r*.16} ${y-r*.16} ${x} ${y-r}Z`;
+ return{perc:sv('<g class="cons">'+L.map(([a,b])=>`<path d="M${S[a]}L${S[b]}"/>`).join('')+S.map((p,i)=>`<g class="st" style="--d:${(-[0,1.5,.6,2.2,1.05,2.75,.3,1.9][i]).toFixed(2)}s;--c:${CO[i]}"><circle class="hal" cx="${p[0]}" cy="${p[1]}" r="34"/><path class="str" d="${T4(p[0],p[1],i===7?34:28)}"/><circle cx="${p[0]}" cy="${p[1]}" r="8"/></g>`).join('')+'</g>'),
+ tech:'<i class="rhead"></i>'+sv(W.map(([a,b],i)=>`<path class="net" pathLength="100" style="--d:${(i*.55).toFixed(2)}s" d="M${a}L${b}"/>`).join('')+`<g class="arm"><path d="M578 402 Q628 392 640 340" stroke="#C99885" stroke-width="27"/><path d="M578 402 Q628 392 640 340" stroke="#F3E8DB" stroke-width="21"/><g class="hd"><circle cx="642" cy="322" r="22" fill="#F3E8DB" stroke="#C99885" stroke-width="4"/><path d="M628 306l-9-20M642 300v-24M656 306l9-20" stroke="#C99885" stroke-width="13"/><path d="M628 306l-9-20M642 300v-24M656 306l9-20" stroke="#F3E8DB" stroke-width="8"/></g></g>`),
  biz:sv(`<path class="gr" pathLength="100" d="M345 502 Q505 440 604 276"/>`+[0,1,2].map(i=>`<g class="coin" style="--d:${i*.16}s"><ellipse cx="250" cy="518" rx="52" ry="17" fill="${G}"/><ellipse cx="250" cy="511" rx="52" ry="17" fill="#E9A98A" stroke="${G}" stroke-width="3"/></g>`).join('')),
  psych:'<i class="glow b1"></i><i class="glow b2"></i>',
- culture:'<img class="pln" src="assets/canva/plane.webp" alt="">',
- spark:'<i class="glow"></i>'+sv([[90,300],[700,120],[735,560],[60,560]].map((p,i)=>`<path class="spk" style="--d:${i*.18}s" d="M${p[0]} ${p[1]-34}L${p[0]+8} ${p[1]-8}L${p[0]+34} ${p[1]}L${p[0]+8} ${p[1]+8}L${p[0]} ${p[1]+34}L${p[0]-8} ${p[1]+8}L${p[0]-34} ${p[1]}L${p[0]-8} ${p[1]-8}Z"/>`).join(''))}})();
+ culture:'<img class="pl3" src="assets/canva/plane.webp" alt="">',
+ spark:'<i class="bsh"></i>'}})();
+/* the plane circles the globe once, slips behind it and is gone until you point at the globe again; the brush paints its gold line, then rests (Hannah, 2026-12-28) */
+const ANI=(()=>{const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let pT=-1,bT=-1,last=0,on=false;const PD=4.6,BD=3.9,NB=60,REST=42;
+ const E=x=>x*x*(3-2*x);
+ function plane(u){const e=document.querySelector('.lz-culture .pl3');if(!e)return;if(u<0||u>=1){e.style.opacity=0;return}
+  // starts hidden behind the globe, comes round the left side, crosses the front, goes round the right side and slips behind again
+  const a=u*Math.PI*2,x=-Math.sin(a)*42,z=-Math.cos(a),X=45+x,Y=45.5+z*11-x*.20,sc=.80+.24*z,dir=z>=0?1:-1,sq=Math.max(.34,Math.min(1,Math.abs(z)*1.3));
+  e.style.zIndex=z>0?3:-1;e.style.left=X+'%';e.style.top=Y+'%';e.style.opacity=u<.02||u>.98?0:1;e.style.transform=`translate(-50%,-50%) rotate(${(dir>0?8:-8)}deg) scale(${(sc*sq*dir).toFixed(3)},${sc.toFixed(3)})`}
+ function brush(fr){const e=document.querySelector('.lz-spark .bsh');if(e)e.style.backgroundPosition=(fr%10)/9*100+'% '+Math.floor(fr/10)/5*100+'%'}
+ function step(n){if(!document.body.classList.contains('advon')){on=false;return}const dt=Math.min(.05,(n-last)/1000);last=n;
+  if(pT>=0){pT+=dt;plane(pT/PD);if(pT>=PD)pT=-1}
+  if(bT>=0){bT+=dt;const f=Math.min(NB-1,Math.floor(bT/BD*NB)),h=!!document.querySelector('.lz-spark.hov');if(!h&&f>=REST&&f<REST+6){bT=-1;brush(REST)}else if(bT>=BD)bT=0;else brush(f)}
+  requestAnimationFrame(step)}
+ return{start(){if(calm){brush(REST);return}pT=-1;bT=-1;brush(0);last=performance.now();if(!on){on=true;requestAnimationFrame(step)}setTimeout(()=>{if(pT<0)pT=0},1500);setTimeout(()=>{if(bT<0)bT=0},1300)},
+  hover(k){if(calm)return;if(k==='culture'&&pT<0)pT=0;if(k==='spark'&&bT<0)bT=0}}})();
 function openAdv(){
  const L=AREAS.filter(a=>ADVIMG[a.key]),ang=[-150,-90,-30,30,90,150],box=$('#adv');box.classList.remove('pick');
  // order around the ring: top-left, top, top-right, bottom-right, bottom, bottom-left
  const ord=['biz','psych','culture','spark','tech','perc'].map(k=>L.find(a=>a.key===k)).filter(Boolean);
  const sc=k=>k.charAt(0)+k.slice(1).toLowerCase();
- $('#advL').innerHTML=ord.map((a,i)=>`<div class="lz lz-${a.key}" data-i="${i}" style="--a:${ang[i]};animation-delay:${.6+i*.22}s"><span class="ico" style="animation-delay:${i*.5}s"><img src="assets/canva/${ADVIMG[a.key]}.webp" alt="">${ICOFX[a.key]||''}</span><div class="k">${sc(a.k)}</div><div class="n">${a.name}</div><div class="l2">${a.blurb}${a.key==='psych'?'<div class="pl"><span>Big 5 (soon)</span><span>DISC (soon)</span></div>':''}</div></div>`).join('');
+ $('#advL').innerHTML=ord.map((a,i)=>`<div class="lz lz-${a.key}" data-i="${i}" style="--a:${ang[i]};animation-delay:${.6+i*.22}s"><span class="ico" style="animation-delay:${i*.5}s"><img src="assets/canva/${a.key==='tech'?'tech_body':ADVIMG[a.key]}.webp" alt="">${ICOFX[a.key]||''}</span><div class="k">${sc(a.k)}</div><div class="n">${a.name}</div><div class="l2">${a.blurb}${a.key==='psych'?'<div class="pl"><span>Big 5 (soon)</span><span>DISC (soon)</span></div>':''}</div></div>`).join('');
  placeAdv();
  // restart the CSS animations each time the screen opens
  box.style.display='none';void box.offsetWidth;box.style.display='';
- document.body.classList.add('advon');
+ document.body.classList.add('advon');ANI.start();
 }
 function placeAdv(){const w=innerWidth,h=innerHeight-46;if(w<=820)return;const rx=Math.min(580,w*.385),ry=Math.min(300,h*.335),cx=w/2,cy=h*.485;
  document.querySelectorAll('#advL .lz').forEach(e=>{const t=(+e.style.getPropertyValue('--a'))*Math.PI/180;e.style.left=(cx+Math.cos(t)*rx)+'px';e.style.top=(cy+Math.sin(t)*ry)+'px'})}
 addEventListener('resize',placeAdv);
 $('#advL').addEventListener('click',e=>{e.stopPropagation();const z=e.target.closest('.lz');if(!z)return;const on=!z.classList.contains('hov');document.querySelectorAll('#advL .lz').forEach(x=>x.classList.remove('hov'));if(on)z.classList.add('hov');$('#adv').classList.toggle('pick',on)});
 if(matchMedia('(hover:hover)').matches){$('#advL').addEventListener('mouseover',e=>{const z=e.target.closest('.lz');if(!z)return;document.querySelectorAll('#advL .lz').forEach(x=>x.classList.toggle('hov',x===z));$('#adv').classList.add('pick')});$('#advL').addEventListener('mouseleave',()=>{document.querySelectorAll('#advL .lz').forEach(x=>x.classList.remove('hov'));$('#adv').classList.remove('pick')})}
-$('#adv').addEventListener('click',e=>e.stopPropagation());
+$('#adv').addEventListener('click',e=>{e.stopPropagation();if(!e.target.closest('.lz,#advGo'))advRest()});
+/* the center goes back to the main text as soon as nothing is pointed at (Hannah, 2026-12-28). Only the picture and its two lines count, not the empty space around them */
+let restT=0;function advRest(){clearTimeout(restT);restT=0;document.querySelectorAll('#advL .lz.hov').forEach(x=>x.classList.remove('hov'));$('#adv').classList.remove('pick','linked');$('#advL').dispatchEvent(new Event('mouseleave'))}
+document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||!document.body.classList.contains('advon'))return;const on=e.target.closest&&e.target.closest('#advL .lz');if(on){clearTimeout(restT);restT=0}else if(!restT&&$('#adv').matches('.pick,.linked'))restT=setTimeout(advRest,140)},true);
+document.documentElement.addEventListener('mouseleave',()=>{if($('#adv').matches('.pick,.linked'))advRest()});addEventListener('blur',()=>{if($('#adv').matches('.pick,.linked'))advRest()});
 {const box=$('#adv'),sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='advLk';box.insertBefore(sv,box.firstChild);
  const c=k=>{const r=document.querySelector('.lz-'+k+' .ico').getBoundingClientRect(),b=box.getBoundingClientRect();return[r.x-b.x+r.width/2,r.y-b.y+r.height/2+box.scrollTop]};
  const off=()=>box.classList.remove('linked');
- $('#advL').addEventListener('click',e=>{const z=e.target.closest('.lz-tech');if(!z){off();return}e.stopImmediatePropagation();e.stopPropagation();if(box.classList.contains('linked')){off();return}
-  const a=c('tech');sv.innerHTML=['biz','psych','culture','spark','perc'].map((k,i)=>{const b=c(k),wd=Math.min(430,box.clientWidth*.31),d=k==='psych'&&innerWidth>820?`M${a} C${a[0]+wd} ${a[1]-30} ${b[0]+wd} ${b[1]+30} ${b[0]+46} ${b[1]}`:`M${a} C${a[0]} ${(a[1]+b[1])/2} ${b[0]} ${(a[1]+b[1])/2} ${b}`;return`<path class="g" pathLength="1" d="${d}" style="animation-delay:${i*.1}s"/><path class="n" pathLength="100" d="${d}" style="animation-delay:${.7+i*.3}s"/>`}).join('');
-  document.querySelectorAll('#advL .lz').forEach(x=>x.classList.toggle('hov',x===z));box.classList.add('pick','linked')},true);
- $('#advL').addEventListener('mouseover',e=>{const z=e.target.closest('.lz');if(z&&!z.classList.contains('lz-tech'))off()});addEventListener('resize',off)}
+ const link=()=>{if(box.classList.contains('linked'))return;const a=c('tech');sv.innerHTML=['perc','spark','biz','culture','psych'].map((k,i)=>{const b=c(k),w=box.clientWidth,sd=b[0]<a[0]?-1:1,e=[b[0]-sd*58,b[1]];
+   // the lines reach each symbol from the inside, so they never run through a name
+   const d=innerWidth<=820?`M${a} C${a[0]} ${(a[1]+b[1])/2} ${b[0]} ${(a[1]+b[1])/2} ${b}`:k==='psych'?`M${a[0]+40} ${a[1]} C${a[0]+Math.min(430,w*.31)} ${a[1]-30} ${b[0]+Math.min(430,w*.31)} ${b[1]+30} ${b[0]+62} ${b[1]}`:`M${a[0]+sd*46} ${a[1]} C${a[0]+sd*w*(k==='biz'||k==='culture'?.19:.12)} ${a[1]-10} ${a[0]+sd*w*(k==='biz'||k==='culture'?.2:.2)} ${b[1]+6} ${e}`;return`<path class="g" pathLength="1" d="${d}" style="animation-delay:${(i*.1).toFixed(2)}s,${(1.8+i*.1).toFixed(2)}s"/>`}).join('');
+  document.querySelectorAll('#advL .lz').forEach(x=>x.classList.toggle('hov',x.classList.contains('lz-tech')));box.classList.add('pick','linked')};
+ const fine=matchMedia('(hover:hover)').matches;
+ $('#advL').addEventListener('click',e=>{const z=e.target.closest('.lz');if(z&&z.classList.contains('lz-culture'))ANI.hover('culture');if(z&&z.classList.contains('lz-spark'))ANI.hover('spark');if(!z||!z.classList.contains('lz-tech')){off();return}e.stopImmediatePropagation();e.stopPropagation();if(box.classList.contains('linked')&&!fine){off();document.querySelectorAll('#advL .lz').forEach(x=>x.classList.remove('hov'));box.classList.remove('pick');return}link()},true);
+ let was='';$('#advL').addEventListener('mouseover',e=>{const z=e.target.closest('.lz');if(!z||!fine)return;const k=(z.className.match(/lz-(\w+)/)||[])[1];if(k===was)return;was=k;if(k==='tech')link();else{off();ANI.hover(k)}});$('#advL').addEventListener('mouseleave',()=>{was='';off()});addEventListener('resize',off)}
 {const pk=$('#adv .cpk');new MutationObserver(()=>{const h=document.querySelector('#advL .lz.hov');if(!h||!$('#adv').classList.contains('pick'))return;const x=h.querySelector('.n').textContent;if(pk.dataset.k===x)return;pk.dataset.k=x;pk.innerHTML='<b>'+x+'</b><div>'+h.querySelector('.l2').innerHTML+'</div>';pk.style.animation='none';void pk.offsetWidth;pk.style.animation=''}).observe($('#adv'),{subtree:true,attributes:true,attributeFilter:['class']})}
 $('#advGo').addEventListener('click',e=>{e.stopPropagation();audioInit();if(AC&&AC.state==='suspended')AC.resume();window.__aboutAudio={muted:()=>muted};if(!window.__seaOpen)startDesk();else{document.body.classList.remove('advon');window.__sea.open()}});
 
@@ -3413,17 +3499,17 @@ const TOP=[
 const NT=TOP.length,LAST=NT-1;
 const QUOTE='This project was completed as a group, giving me the opportunity to collaborate with a team, contribute to shared strategic decisions, and work together to develop a cohesive final recommendation. Our team\u2019s presentation and collaboration were recognized by our professor as the best in the class.';
 const DET=[
- {lead:'Data shows what happened. Insight explains why it matters.',sec:[['Projects',[P('Josh Cellars','Research proposal',[],{res:'A research plan for reaching younger drinkers through memes.',len:['Psychology','Business'],note:'Group project of 4 · based on “The Slang Paradox” (Journal of Marketing Research, 2025)',q:'How can brands use memes to increase engagement and brand awareness among younger audiences while the alcohol industry declines?',m:'Content analysis of Josh’s meme posts on Instagram and X → focus groups on why people engage → a 4-week A/B test of meme posts vs. standard posts.',f:'A proposal, so it wasn’t run. The case behind it: Josh sales rose 12% while wine fell 10%, with 250M+ earned impressions worth $2.3M (brand- and agency-reported).',r:'I designed the entire research proposal.',link:'assets/work/josh-cellars-research-proposal.pdf',linkText:'View the full proposal deck (PDF)',img:'assets/work/josh-cellars-cover.webp',alt:'Josh Cellars slide: 250M+ earned media impressions, $2.3M in earned media value, a collage of Josh memes, and Josh sales up 12% while the wine industry fell 10%'}),P('Uber','Industry analysis',[],{len:['Business','Curiosity'],q:'Is ride-sharing a good industry to start a brand in?',m:'Analyzed the market, Uber’s 4 P’s and its competitors.',res:'Worth entering, if the brand moves with self-driving technology.',f:'Ride-sharing is a good industry to invest in, as long as a brand keeps up with self-driving innovation.',r:'I led the project and completed most of the analysis for our group.',note:'Group project of 3 · October 2025',link:'assets/work/uber-industry-analysis.pdf',linkText:'View the full industry analysis (PDF)',img:'assets/work/uber-slide9.webp',alt:'Uber industry analysis slide: is ride-sharing a good industry to start a brand in?'}),P('Shug’s Bagels','Consumer research & insights',[],{res:'Food quality and convenience bring people in. Wait time is what stops them.',len:['Psychology','Business'],q:'Why do people choose Shug’s?',m:'Mintel research, 3 customer interviews outside the store, in-person observation and a menu capture of Shug’s and three competitors.',f:'Food quality and convenience bring people in, and customers value the deli-style menu. Wait time is the biggest barrier.',r:'I did the menu capture.',img:'assets/work/shugs-research-summary.webp',alt:'Shug’s Bagels research summary: four insights and four implications',link:'assets/work/shugs-consumer-insights.pdf',linkText:'View the full research deck (PDF)',files:[['My menu capture','assets/work/shugs/menu-capture.pdf']]})]]]},
+ {lead:'Data shows what happened. Insight explains why it matters.',sec:[['Projects',[P('Josh Cellars','Research proposal',[],{res:'A research plan for reaching younger drinkers through memes.',len:['Psychology','Business'],note:'Group project of 4 · based on “The Slang Paradox” (Journal of Marketing Research, 2025)',q:'How can brands use memes to increase engagement and brand awareness among younger audiences while the alcohol industry declines?',m:'Content analysis of Josh’s meme posts on Instagram and X → focus groups on why people engage → a 4-week A/B test of meme posts vs. standard posts.',f:'A proposal, so it wasn’t run. The case behind it: Josh sales rose 12% while wine fell 10%, with 250M+ earned impressions worth $2.3M (brand- and agency-reported).',r:'I designed the entire research proposal.',link:'assets/work/josh-cellars-research-proposal.pdf',linkText:'View the full proposal deck (PDF)',img:'assets/work/josh-cellars-cover.webp',alt:'Josh Cellars slide: 250M+ earned media impressions, $2.3M in earned media value, a collage of Josh memes, and Josh sales up 12% while the wine industry fell 10%'}),P('Uber','Industry analysis',[],{len:['Business','Curiosity'],q:'Is ride-sharing a good industry to start a brand in?',m:'Analyzed the market, Uber’s 4 P’s and its competitors.',res:'Worth entering, if the brand moves with self-driving technology.',f:'Ride-sharing is a good industry to invest in, as long as a brand keeps up with self-driving innovation.',r:'I led the project and completed most of the analysis for our group.',note:'Group project of 3 · October 2025',link:'assets/work/uber-industry-analysis.pdf',linkText:'View the full industry analysis (PDF)',img:'assets/work/uber-slide9.webp',alt:'Uber industry analysis slide: is ride-sharing a good industry to start a brand in?'}),P('Shug’s Bagels','Consumer research & insights',[],{res:'Food quality and convenience bring people in. Wait time is what stops them.',len:['Psychology','Business'],q:'Why do people choose Shug’s?',m:'Mintel research, 3 customer interviews outside the store, in-person observation and a menu capture of Shug’s and three competitors.',f:'Food quality and convenience bring people in. Wait time is what stops them. Customers also value the deli-style menu.',r:'I did the menu capture.',img:'assets/work/shugs-research-summary.webp',alt:'Shug’s Bagels research summary: four insights and four implications',link:'assets/work/shugs-consumer-insights.pdf',linkText:'View the full research deck (PDF)',files:[['My menu capture','assets/work/shugs/menu-capture.pdf']]})]]]},
  {lead:'Find the white space, then tell a story worth filling it with.',callout:['Group collaboration',QUOTE],sec:[['Project',[P('Shug’s Bagels','Consumer-led brand strategy',[],{len:['Psychology','Business','Creativity'],link:'assets/work/shugs-marketing-plan.pdf',linkText:'View the full marketing plan (PDF)',files:[['Perceptual map','assets/work/shugs/perceptual-map.pdf'],['Brand architecture','assets/work/shugs/brand-architecture.pdf'],['SWOT','assets/work/shugs/swot-summary.pdf'],['Customer persona','assets/work/shugs/customer-persona.webp'],['Protein bagel digital funnel','assets/work/shugs/protein-bagel-funnel.pdf'],['Digital funnel plan','assets/work/shugs/protein-bagel-digital-funnel-plan.pdf'],['Mini bagels promotion ideas','assets/work/shugs/mini-bagels-promotion.pdf'],['ChatGPT promotional ideas','assets/work/shugs/chatgpt-promotional-ideas.pdf']],img:'assets/work/shugs-strategy-slide18.webp',alt:'Shug’s Bagels marketing plan slide: new markets',steps:[['Research and SWOT analysis','Wait times, protein trends and quick snacking shaped the ideas.',0],['Consumer personas and target audience'],['Brand positioning and perceptual mapping'],['Brand architecture'],['Product concepts: mini bagels, a Shug’s truck and protein bagels'],['Promotional strategy and marketing funnel'],['Strategic recommendations and final presentation']]})]]]},
  {lead:'Bringing creative visions to life faster, while making more room for the thinking that matters.',callout:['Responsible AI & digital judgment','Shown inside every project below (prompt design, output evaluation, privacy awareness and knowing when human judgment is needed), not as a separate project.'],sec:[
   ['Projects',[Object.assign(TOOL('This portfolio website'),{tag:'Website',tool:0,res:'I imagined it. AI helped me build it.',rows:[['Goal','A portfolio as unique as the way I think, one that shows my creativity, skills, knowledge and the competitive advantage I’d bring to a team.'],['What I did','Chose the iceberg concept, directed the design and approved every change.'],['What I checked','I rejected versions that felt too corporate or cluttered, and corrected details that weren’t accurate.']]}),
-   Object.assign(TOOL('Modern Job Search Guide'),{tag:'Career',res:'An AI guide that helps job seekers get past automated résumé screens, improve their online profiles and prepare for offers.'}),Object.assign(TOOL('Profile mockups & photo editors'),{tag:'Content'})]]]},
+   Object.assign(TOOL('Modern Job Search Guide'),{tag:'Career',res:'An AI guide that helps job seekers get past automated résumé screens, improve their online profiles and prepare for offers.',link:'https://notebook.google.com/notebook/ca88ba94-2974-411a-b268-349d8ca3481e',linkText:'Open the guide'}),Object.assign(TOOL('Profile mockups & photo editors'),{tag:'Content'})]]]},
  {lead:'The best digital content connects what consumers care about with what makes a brand worth noticing, through thoughtful storytelling and visual identity.',sec:[['Projects',[
-  P('Kappa Alpha Theta','Social & recruitment',[],{len:['Psychology','Creativity'],res:'One cohesive look, made for the people the chapter wants to reach.',rows:[['Goal','Market the sorority to the people it wants to reach.'],['What I do','Create posts around themes and keep the feed organized and visually cohesive.'],['Why I made it that way','We adapted trends so they felt relevant to our audience and kept the chapter’s identity recognizable, which built a consistent online presence.'],['Brand collaborations','Poppi, Pop Up Bagels and local businesses.'],['My role','Social Media Committee member']]}),
-  P('Hoops and High-Fives','Non-profit marketing',[],{len:['Psychology','Creativity'],rows:[['Goal','Get sign-ups for an inclusive athletics event.'],['What I made','The event’s full digital presence: a sign-up website, a flyer and social content.'],['Why I made it that way','Every touchpoint needed to reflect the joy, inclusion and community behind the event, and reinforce its purpose: bringing people together.'],['My role','Marketing and Awareness Coordinator']],link:'assets/work/hoops-flyer.webp',linkText:'View the flyer',img:'assets/work/hoops-flyer.webp',alt:'Hoops and High Fives Inclusion Invitational flyer, Sunday June 14th'}),
-  P('HP Men’s Basketball','Graphic design',[],{len:['Creativity'],rows:[['What I made','A 2026–2027 season graphic styled as a movie cover.'],['Why I made it that way','A familiar movie captures attention, connects with the audience and makes the campaign memorable.']],link:'assets/work/hp-basketball-step-brothers.webp',linkText:'View the graphic',img:'assets/work/hp-basketball-step-brothers.webp',alt:'HP Men’s Basketball 2026-2027 graphic styled as a movie cover'}),
-  P('Runway','Social & brand',[],{len:['Business','Psychology','Creativity'],res:'Career news, told as stories students stop for.',rows:[['Goal','Get SMU students to sign up for Runway.'],['What I make','Five posts a week for The SMU Career Edit: trend stories, tips and job listings.'],['Why I made it that way','Students stop for entertaining posts, so I balanced engaging, relatable content with useful internship information.'],['My role','I launched and manage the account.']],gal:[['runway-yall-street','Y’all Street'],['runway-hillstone','Hillstone'],['runway-luxury-cafes','Luxury cafés'],['runway-retrofete','Retrofête'],['runway-pov','POV']],link:'https://www.instagram.com/runwaysmu/',linkText:'See the account',img:'assets/work/runway-yall-street.webp',alt:'The SMU Career Edit post: SMU, meet Y’all Street'}),
-  P('Belle Table localization','Localization · FREN 4391 · group of 3',[],{len:['Culture','Psychology'],rows:[['Goal','Make a tableware boutique feel natural to French speakers.'],['What we made','A localized website and a holiday campaign, “L’art d’offrir à Noël.”'],['Why we made it that way','In France, cultural context matters more than translating words literally.']],link:'assets/work/belle-table-case-study.pdf',linkText:'View the full case study (PDF)',files:[['The presentation','assets/work/belle-table-presentation.pdf'],['The localized website','assets/work/belle-table-website.pdf']],img:'assets/work/belle-table.webp',alt:'Belle Table localized homepage designs'}),
+  P('Kappa Alpha Theta','Social & recruitment',[],{len:['Psychology','Creativity'],res:'One cohesive look, made for the people the chapter wants to reach.',rows:[['Goal','Make new members and visitors see a fun, cool group of girls they’d want to be part of.'],['What I do','Create posts around themes and keep the feed organized and visually cohesive.'],['Why I made it that way','We used relevant trends to connect with our target audience while building a recognizable chapter identity and a consistent online presence.'],['Brand collaborations','Poppi, Pop Up Bagels and local businesses.'],['My role','Social Media Committee member']],img:'assets/work/theta-poppi.webp',alt:'Kappa Alpha Theta table on campus with rows of Poppi cans, Theta stickers and white Greek letters'}),
+  P('Hoops and High-Fives','Non-profit marketing',[],{len:['Psychology','Creativity'],rows:[['Goal','Get sign-ups for an inclusive athletics event.'],['What I made','The event’s full digital presence: a sign-up website, a flyer and social content.'],['Why I made it that way','Every touchpoint needed to bring the event’s mission of joy, inclusion and community connection to life.'],['My role','Marketing and Awareness Coordinator']],link:'https://www.hoopsandhigh5s.com/',linkText:'See the event website',link2:['assets/work/hoops-flyer.webp','View the flyer'],img:'assets/work/hoops-flyer.webp',alt:'Hoops and High Fives Inclusion Invitational flyer, Sunday June 14th'}),
+  P('HP Men’s Basketball','Graphic design',[],{len:['Creativity'],rows:[['What I made','A 2026–2027 season graphic styled as a movie cover.'],['Why I made it that way','A familiar movie concept captures attention, creates a connection and makes the campaign memorable.']],link:'assets/work/hp-basketball-step-brothers.webp',linkText:'View the graphic',img:'assets/work/hp-basketball-step-brothers.webp',alt:'HP Men’s Basketball 2026-2027 graphic styled as a movie cover'}),
+  P('Runway','Social & brand',[],{len:['Business','Psychology','Creativity'],res:'I put myself in the audience’s shoes, so every post fits their world.',rows:[['Goal','Get SMU students to sign up for Runway.'],['What I make','Five posts a week for The SMU Career Edit: trend stories, tips and job listings.'],['Why I made it that way','Students stop for entertaining posts, so I balanced engaging, relatable content with useful internship information.'],['My role','I launched and manage the account.']],gal:[['runway-yall-street','Y’all Street'],['runway-hillstone','Hillstone'],['runway-luxury-cafes','Luxury cafés'],['runway-retrofete','Retrofête'],['runway-pov','POV']],link:'https://www.instagram.com/runwaysmu/',linkText:'See the account',img:'assets/work/runway-yall-street.webp',alt:'The SMU Career Edit post: SMU, meet Y’all Street'}),
+  P('Belle Table localization','Localization · FREN 4391 · group of 3',[],{len:['Culture','Psychology'],rows:[['Goal','Make a tableware boutique feel natural to French speakers.'],['What we made','A localized website and a holiday campaign, “L’art d’offrir à Noël.”'],['Why I made it that way','In France, cultural context matters more than literal translation. I adapted the language and marketing approach to fit the target market, rethinking the message rather than simply translating it.']],link:'assets/work/belle-table-case-study.pdf',linkText:'View the full case study (PDF)',files:[['The presentation','assets/work/belle-table-presentation.pdf'],['The localized website','assets/work/belle-table-website.pdf']],img:'assets/work/belle-table.webp',alt:'Belle Table localized homepage designs'}),
   P('SMU Style','Creative direction',[],{len:['Creativity','Culture'],rows:[['Goal','Turn trends and student culture into merch and content.'],['What I made','Two sticker designs, along with lookbooks and short videos.'],['Why I made it that way','It needed to feel current and campus-specific, and match the brand identity, “where Dallas meets style.”'],['My role','Digital Media Coordinator, and Merchandising and Event Coordinator']],link:'assets/work/smu-style-stickers.webp',linkText:'View the stickers',img:'assets/work/smu-style-stickers.webp',alt:'SMU Style sticker designs, fall 2026'})]]]},
  {lead:'The strongest customer relationships are built by anticipating needs, adapting to individuals, and making every interaction count.',sec:[
   ['Experience',[
@@ -3444,7 +3530,7 @@ const LENS=[
  [['Global Perspective & French','Bilingual communication, cross-cultural customer relations, cultural awareness, adaptability.'],['AI & Technology','Digital marketing tools, AI applications, technology certifications.'],['Business','Customer experience, product launches, sales, commercial awareness.'],['Psychology','Reading customer cues, understanding needs, adapting communication and service.']]
 ];
 // dive card name -> [lens stamp from the sticky note, lens art, lens colour] so each card matches its lens (Hannah, 2026-12-25)
-const LENS_LOOK={'Business':['Business','biz','#24283D'],'Psychology':['Psychology','psych','#713B4B'],'Global Perspective & French':['Culture','culture','#b0727a'],'Creativity & Curiosity':['Creativity','bulb','#b77d6f'],'AI & Technology':['Technology','tech','#69745E'],'Observation & Insight':['Curiosity','perc','#8a7262']};
+const LENS_LOOK={'Business':['Business','biz','#24283D'],'Psychology':['Psychology','psych','#713B4B'],'Global Perspective & French':['Culture','culture','#b0727a'],'Creativity & Curiosity':['Creativity','brush','#b77d6f'],'AI & Technology':['Technology','tech','#69745E'],'Observation & Insight':['Curiosity','perc','#8a7262']};
 const FOUND_OF={'Psychology':0,'Observation & Insight':0,'Global Perspective & French':1,'Business':2,'AI & Technology':3,'Creativity & Curiosity':3};
 const CL=TOP.map((p,i)=>LENS[i].map((l,j)=>({x:p.x+(j-1.5)*38,y:WL+120+(j%2)*46,f:FOUND_OF[l[0]]})));
 // lens point -> one core skill (middle) that grows from the same foundation (bottom)
@@ -3464,11 +3550,11 @@ const BASE=[
  {name:'Analytical Thinking',x:930,y:640,f:[0,2,3]},
  {name:'Empathy',x:990,y:560,f:[0,1]}
 ];
-const PAN={
- human:{t:'Human Behavior & Research',s:'Understanding why people act is where every insight starts.',p:[['Josh Cellars: research design','Tip 1'],['Shug’s Bagels: consumer research and insights','Tip 1'],['Shug’s Bagels: consumer personas and target audience','Tip 2'],['Social content and audience engagement','Tip 4'],['Sleep & stress survey','Survey','https://docs.google.com/forms/d/e/1FAIpQLScVn5UJSM26Q3SoMLmUCr5vhqePFngNugUFiXtSU4N_XeW8uw/viewform?usp=header']],r:['Research methods','Survey design','Behavioral analysis','Interpreting consumer motivations','Audience needs and perceptions','Human-centered design','Reading customer cues']},
- french:{t:'French & Cross-Cultural Communication',s:'A second language taught me that the same message lands differently in every culture.',p:[['Belle Table localization','Tip 4'],['Terre Ugo: International Customer Experience Intern','Tip 5'],['DFP B2 certification (professional French, B2)','Tip 5'],['Internship video','Video','https://www.youtube.com/shorts/7ilU18m1_Wo']],r:['Bilingual communication','Cross-cultural customer relations','Cultural awareness','Adaptability','Adapting communication to each audience']},
- fin:{t:'Financial & Business Analysis',s:'Good ideas still have to make business sense.',p:[['Josh Cellars: research design','Tip 1'],['Uber: industry analysis','Tip 1'],['Shug’s Bagels: competitive positioning','Tip 2'],['Josh Cellars vs US wine consumption chart','Tip 3'],['Lele Sadoughi: Product Launch Intern','Tip 5']],r:['Financial analysis','Excel','Market evaluation','Data interpretation','Competitive positioning','Commercial awareness']},
- ai:{t:'AI, Digital Tools & Innovation',s:'I build with AI so I can spend more time on the thinking.',p:[['Findings Desk','Tip 3'],['AI job agent (prototype)','Tip 3'],['This portfolio website','Tip 3'],['Competitor analysis tools','Tip 3'],['Shug’s Bagels: product concepts','Tip 2'],['AI Piano Teacher survey','Survey','https://docs.google.com/forms/d/e/1FAIpQLSdpmdCJgHiyEB0S7IXbOl71gp5tSmiIQjJlYnYOGzrggevvBg/viewform?usp=header']],r:['Digital marketing tools','AI applications','Evaluating use cases','Experimentation and ideation','Creative problem-solving','Technology certifications']}
+const PAN={ // p: [name, label, link] or [name, label, tip number, project title] to open it on the iceberg
+ human:{t:'Human Behavior & Research',s:'Understanding why people act is where every insight starts.',p:[['Josh Cellars: research proposal','Research',0,'Josh Cellars'],['Shug’s Bagels: consumer research','Research',0,'Shug’s Bagels'],['Shug’s Bagels: personas and brand strategy','Strategy',1,'Shug’s Bagels'],['Runway: career content for SMU students','Content',3,'Runway'],['Sleep & stress survey','Survey','https://docs.google.com/forms/d/e/1FAIpQLScVn5UJSM26Q3SoMLmUCr5vhqePFngNugUFiXtSU4N_XeW8uw/viewform?usp=header']],r:['Research methods','Survey design','Behavioral analysis','Interpreting consumer motivations','Audience needs and perceptions','Human-centered design','Reading customer cues']},
+ french:{t:'French & Cross-Cultural Communication',s:'A second language taught me that the same message lands differently in every culture.',p:[['Belle Table localization','Localization',3,'Belle Table localization'],['Terre Ugo: International Customer Experience Intern','Experience',4,'Terre Ugo'],['Internship video','Video','https://www.youtube.com/shorts/7ilU18m1_Wo']],r:['Professional French, B2 (DFP certified)','Bilingual communication','Cross-cultural customer relations','Cultural awareness','Adapting communication to each audience']},
+ fin:{t:'Financial & Business Analysis',s:'Good ideas still have to make business sense.',p:[['Uber: industry analysis','Analysis',0,'Uber'],['Shug’s Bagels: positioning and market gaps','Strategy',1,'Shug’s Bagels'],['Josh Cellars: research proposal','Research',0,'Josh Cellars'],['Lele Sadoughi: Product Launch Intern','Experience',4,'Lele Sadoughi']],r:['Financial analysis','Excel','Market evaluation','Data interpretation','Competitive positioning','Commercial awareness']},
+ ai:{t:'AI, Digital Tools & Innovation',s:'I build with AI so I can spend more time on the thinking.',p:[['This portfolio website','AI build',2,'This portfolio website'],['Modern Job Search Guide','AI build',2,'Modern Job Search Guide'],['The Global Career Accelerator: Digital Marketing Intern','Experience',4,'The Global Career Accelerator'],['Shug’s Bagels: product concepts','Innovation',1,'Shug’s Bagels'],['AI Piano Teacher survey','Survey','https://docs.google.com/forms/d/e/1FAIpQLSdpmdCJgHiyEB0S7IXbOl71gp5tSmiIQjJlYnYOGzrggevvBg/viewform?usp=header']],r:['Digital marketing tools','AI applications','Evaluating use cases','Experimentation and ideation','Creative problem-solving','Technology certifications']}
 };
 /* first look (Hannah, 2026-12-27): the whole iceberg appears, the tips light up one by one, and the panel opens only when a tip is chosen */
 let intro=false,inT=[];
@@ -3482,7 +3568,7 @@ let W=1,H=1,dpr=1,isOpen=false,running=false,t=0,last=0,state='surface',sel=0,bo
 let conOn=false,expSeen=false,noteGone=false;
 const cam={x:473,y:200,s:1};let tg={x:473,y:200,s:1};
 const src=new Image();let bc=null;
-src.onload=()=>{bc=document.createElement('canvas');bc.width=IW;bc.height=IH;const c=bc.getContext('2d');c.drawImage(src,0,0);c.filter='none'};
+src.onload=()=>{bc=document.createElement('canvas');bc.width=IW;bc.height=IH;const c=bc.getContext('2d');c.drawImage(src,0,0);c.filter='none';const f=c.createLinearGradient(0,0,IW,0);f.addColorStop(0,'rgba(0,0,0,0)');f.addColorStop(.13,'#000');f.addColorStop(.87,'#000');f.addColorStop(1,'rgba(0,0,0,0)');c.globalCompositeOperation='destination-in';c.fillStyle=f;c.fillRect(0,0,IW,IH);c.globalCompositeOperation='source-over';c.clearRect(0,WL+8,300,IH);c.clearRect(752,WL+8,IW,IH)};
 let srcTry=0;src.onerror=()=>{if(srcTry++<3)setTimeout(()=>{src.src='assets/canva/sea_ice.webp?r='+srcTry},600*srcTry)};
 src.src='assets/canva/sea_ice.webp';
 
@@ -3498,9 +3584,9 @@ let bubbles=[];
 /* ---- DOM points ---- */
 const pts=$('#pts'),els=[];
 function mk(cls,html,onclick){const d=document.createElement('div');d.className='pt '+cls;d.innerHTML='<span class="ring"></span><span class="dot"></span><button class="hit" aria-label="open"></button><span class="lbl">'+html+'</span>';pts.appendChild(d);if(onclick)d.querySelector('.hit').onclick=onclick;return d}
-TOP.forEach((p,i)=>{p.el=mk('top click','<b>'+p.n+'</b>'+p.short,()=>{if(state==='surface'){if(sel!==i){goTip(i-sel,true)}else openDet()}});p.el.querySelector('.hit').setAttribute('aria-label',p.name)});
+TOP.forEach((p,i)=>{p.el=mk('top click','<b>'+p.n+'</b>'+p.short,()=>{if(state==='surface'){if(sel!==i){goTip(i-sel,true)}else openDet()}else if(state==='deep')focusTo('t',i)});p.el.querySelector('.hit').setAttribute('aria-label',p.name)});
 BASE.forEach(b=>{b.el=mk('low base','<b>'+b.name+'</b><i></i>',()=>focusTo('c',BASE.indexOf(b)));b.el.querySelector('.hit').setAttribute('aria-label',b.name)});
-BOT.forEach(b=>{b.el=mk('bot','<b>'+b.name+'</b><i>Learn more</i>',()=>focusTo('f',BOT.indexOf(b)));b.el.querySelector('.hit').setAttribute('aria-label',b.name)});
+BOT.forEach(b=>{b.el=mk('bot','<b>'+b.name+'</b><i>Mini portfolio \u2192</i>',()=>focusTo('f',BOT.indexOf(b)));b.el.querySelector('.hit').setAttribute('aria-label',b.name)});
 const rail=$('#rail');TOP.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML=p.n+' <span>'+p.short+'</span>';b.onclick=()=>{goTip(i-sel,true)};rail.appendChild(b)});
 
 /* ---- details panel: project cards (fill in your own info) ---- */
@@ -3543,7 +3629,7 @@ function openProj(id){const {c,rows}=PROJ[id],pg=$('#dpage');projFrom=document.a
  if(c.hl&&c.hl.length)h+='<p class="pchips">'+c.hl.join(' \u00b7 ')+'</p>';
  if(c.made)h+='<div class="pmore"><h4>What I produced</h4><p>'+c.made.join(' \u00b7 ')+'</p></div>';
  if(c.steps)h+='<div class="pmore"><h4>Deliverables, in the order the work happened</h4><ol>'+c.steps.map(x=>'<li>'+x[0]+(x[1]?'<span>'+ph(x[1])+'</span>':'')+(x[2]!==undefined?' <a class="jump" data-jump="'+x[2]+'">See the full research in Tip '+(x[2]+1)+' \u2197</a>':'')+'</li>').join('')+'</ol></div>';
- if(c.link)h+='<a class="plink" href="'+c.link+'" target="_blank" rel="noopener noreferrer">'+(c.linkText||'Project link')+' \u2197</a>';
+ if(c.link)h+='<a class="plink" href="'+c.link+'" target="_blank" rel="noopener noreferrer">'+(c.linkText||'Project link')+' \u2197</a>';if(c.link2)h+='<a class="plink" style="margin-left:22px" href="'+c.link2[0]+'" target="_blank" rel="noopener noreferrer">'+c.link2[1]+' \u2197</a>';
  if(c.files)h+='<div class="pmore pfiles"><h4>More from this project</h4><ul>'+c.files.map(f=>'<li><a href="'+f[1]+'" target="_blank" rel="noopener noreferrer">'+f[0]+' \u2197</a></li>').join('')+'</ul></div>';
  if(c.gal)h+='<div class="pgal">'+c.gal.map(g=>'<figure><img src="assets/work/'+g[0]+'.webp" alt="'+g[1]+' post"><figcaption>'+g[1]+'</figcaption></figure>').join('')+'</div>';
  if(c.len)h+='<div class="plens"><h4>The lenses behind it</h4><div>'+c.len.map(n=>{const q=SYQ.find(z=>z[0]===n);return '<span><img src="assets/canva/'+q[1]+'.webp" alt="">'+n+'</span>'}).join('')+'</div></div>';
@@ -3622,11 +3708,11 @@ function syncHUD(){
  rail.style.display=surf?'flex':'none';[...rail.children].forEach((b,i)=>b.classList.toggle('on',!intro&&i===sel));
  $('#arrows').style.display='none';$('#aPrev').disabled=sel===0;$('#aNext').disabled=false;
  $('#bUp').hidden=surf;$('#bUp').textContent='View gallery';window.__navCfg&&window.__navCfg();
- const showMain=deep||base;$('#know').hidden=true;$('#bMain').hidden=!showMain;$('#bMain').textContent='Let\u2019s connect \u2192';if(deep||base)$('#dTitle').innerHTML='Everything above grows from these <em>four foundations</em>';
+ const showMain=deep||base;$('#know').hidden=true;$('#bMain').hidden=!showMain;$('#bMain').textContent='Let\u2019s connect \u2192';if(deep||base)$('#dTitle').innerHTML='Every tip grows from these <em>four foundations</em>';
  $('#bMain').classList.toggle('big',showMain);
  TOP.forEach((q,i)=>q.el.classList.toggle('sel',!intro&&i===sel));
  if(!surf&&!dive&&detOpen){detOpen=false;root.classList.remove('dopen','dived')}
- if(deep&&!root.classList.contains('deepish')){clearTimeout(fTm);setTimeout(()=>{if(state!=='deep')return;focusTo('',-1);fTm=setTimeout(()=>focusTo('c',-1),5200)},0)}if(!deep){clearTimeout(fTm);fKey=null}
+ if(deep&&!root.classList.contains('deepish')){clearTimeout(fTm);setTimeout(()=>{if(state!=='deep')return;focusTo('',-1);fTm=setTimeout(()=>focusTo('c',-1),6500)},0)}if(!deep){clearTimeout(fTm);fKey=null}
  root.classList.toggle('deepish',deep||base);$('#bDet').hidden=!surf||detOpen||intro;$('#bSurf').hidden=true;
  window.__noteVis&&window.__noteVis(false); // visitors already saw the note on the laptop (Hannah, 2026-12-27)
 }
@@ -3671,7 +3757,7 @@ function down(){const n=performance.now();if(n-lastNav<700)return;
 }
 function up(){const n=performance.now();if(n-lastNav<700)return;
  if(state==='base'){lastNav=n;state='deep';sound.rise(.5)}
- else if(state==='deep'){lastNav=n;finish();return}
+ else if(state==='deep'){lastNav=n;if(fKey){focusTo('',-1);return}finish();return}
  else if(state==='dive'){lastNav=n;surfaceFromDive();return}
  syncHUD()}
 /* hop to another tip: zoom out, drift up and across, zoom in, pop-up blooms at starting size */
@@ -3740,13 +3826,16 @@ $('#seaBack').onclick=()=>window.__nav.back();
 const PANW={"human": [["Research methods final paper", "Paper", "assets/work/foundations/psych/research-methods-final-paper.pdf"], ["Team paper", "Paper", "assets/work/foundations/psych/team-paper.pdf"], ["Lab report", "Report", "assets/work/foundations/psych/lab-report.pdf"], ["Close relationships guidebook", "Guidebook", "assets/work/foundations/psych/close-relationships-guidebook.pdf"], ["Film assignment", "Paper", "assets/work/foundations/psych/film-assignment.pdf"], ["Organizational psychology paper", "Paper", "assets/work/foundations/psych/organizational-psychology-paper.pdf"], ["Psychology presentation", "Slides", "assets/work/foundations/psych/presentation-slides.pdf"]], "french": [["Dissertation", "Essay", "assets/work/foundations/french/dissertation.pdf"], ["Written CV (in French)", "CV écrit", "assets/work/foundations/french/cv-written.pdf"], ["Bilinguisme", "Visual essay", "assets/work/foundations/french/bilinguisme.pdf"], ["Bilinguisme visual essay", "Video", "assets/work/foundations/french/bilinguisme-visual-essay.mp4"], ["Publicis Groupe", "Slides", "assets/work/foundations/french/publicis-groupe-presentation.pdf"], ["Publicis Groupe: une entreprise française de communication", "Report", "assets/work/foundations/french/publicis-groupe-report.pdf"], ["Publicis company profile", "Fiche d’entreprise", "assets/work/foundations/french/publicis-company-profile.pdf"], ["Terre Ugo telephone guide", "Guide", "assets/work/foundations/french/terre-ugo-telephone-guide.pdf"], ["Internship report", "Rapport", "assets/work/foundations/french/internship-report.pdf"]], "fin": [["Finance group project 1", "Group project", "assets/work/foundations/fin/finance-group-project-1.pdf"], ["Finance group project 2", "Group project", "assets/work/foundations/fin/finance-group-project-2.pdf"], ["Finance group project 3", "Group project", "assets/work/foundations/fin/finance-group-project-3.pdf"]], "ai": [["AI tool design: final presentation", "Slides", "assets/work/foundations/ai/tool-design-final-presentation.pdf"], ["Initial tool design", "Design", "assets/work/foundations/ai/initial-tool-design.pdf"], ["Initial tool design reflection", "Reflection", "assets/work/foundations/ai/initial-tool-design-reflection.pdf"], ["Final tool design", "Design", "assets/work/foundations/ai/final-tool-design.pdf"], ["Final tool design reflection", "Reflection", "assets/work/foundations/ai/final-tool-design-reflection.pdf"], ["Measures draft", "Draft", "assets/work/foundations/ai/measures-draft.pdf"], ["Use case essay prep", "Prep", "assets/work/foundations/ai/use-case-essay-prep.pdf"], ["Use case essay: AI chat log", "Chat log", "assets/work/foundations/ai/use-case-essay-chat-log.pdf"], ["Use case evaluation", "Evaluation", "assets/work/foundations/ai/use-case-evaluation.pdf"]]};
 function openPanel(id){
  const d=PAN[id];$('#panT').textContent=d.t;$('#panS').textContent=d.s;
- $('#panL').innerHTML=d.p.map(q=>`<li><strong>${q[2]?`<a href="${q[2]}" target="_blank" rel="noopener noreferrer">${q[0]} ↗</a>`:q[0]}</strong>${q[1]}</li>`).join('');
+ $('#panL').innerHTML=d.p.map(q=>`<li><strong>${typeof q[2]==='number'?`<button type="button" class="pj" data-t="${q[2]}" data-n="${q[3]}">${q[0]} →</button>`:q[2]?`<a href="${q[2]}" target="_blank" rel="noopener noreferrer">${q[0]} ↗</a>`:q[0]}</strong>${q[1]}</li>`).join('');
  $('#panR').innerHTML=d.r.map(x=>`<li>${x}</li>`).join('');
  {const w=PANW[id]||[];$('#panWh').style.display=$('#panW').style.display=w.length?'':'none';$('#panW').innerHTML=w.map(q=>`<li><strong><a href="${q[2]}" target="_blank" rel="noopener noreferrer">${q[0]} ↗</a></strong>${q[1]}</li>`).join('')}
  $('#pan').classList.add('open');$('#pan .card').scrollTop=0;
 }
 const panelOpen=()=>$('#pan').classList.contains('open');
 $('#panX').onclick=()=>$('#pan').classList.remove('open');
+$('#panL').addEventListener('click',e=>{const b=e.target.closest('.pj');if(b){e.stopPropagation();goProject(+b.dataset.t,b.dataset.n)}});
+/* from anywhere underwater straight to a tip, and to one project inside it */
+function goProject(ti,name){$('#pan').classList.remove('open');toSurface();introStop();setTimeout(()=>{if(state!=='surface')return;sel=ti;introStop();openDet();if(name){const k=PROJ.findIndex(q=>q.c.t===name);if(k>=0)setTimeout(()=>{if(detOpen)openProj(k)},450)}},1250)}
 $('#pan').addEventListener('click',e=>{if(e.target.id==='pan')$('#pan').classList.remove('open')});
 
 /* ---- next page: skills ---- */
@@ -3841,7 +3930,7 @@ function tipView(){return introView()}
 function overview(){const s=Math.min(W/1060,H/1030);return{x:508,y:WL+.12*H/s,s}}
 function diveView(){const s=tipScale()*1.1;return{x:539,y:WL+(H/2-wlDive())/s,s}}
 /* ---- the six lens symbols: they float just under the surface, and the four behind the chosen tip swim up to meet you in the dive (Hannah, 2026-12-27) ---- */
-const SYQ=[['Business','biz','Where are there opportunities to provide value?'],['Psychology','psych','What makes people connect to a brand?'],['Culture','culture','How does context change the conversation?'],['Creativity','bulb','What can we imagine, create, and discover?'],['Technology','tech','How can we make more possible?'],['Curiosity','perc','What details did everyone else miss?']];
+const SYQ=[['Business','biz','Where are there opportunities to provide value?'],['Psychology','psych','What makes people connect to a brand?'],['Culture','culture','How does context change the conversation?'],['Creativity','brush','What can we imagine, create, and discover?'],['Technology','tech','How can we make more possible?'],['Curiosity','perc','What details did everyone else miss?']];
 const symBox=$('#syms'),SY6=SYQ.map((q,i)=>{const e=document.createElement('div');e.className='sy';e.innerHTML='<span class="im"><img src="assets/canva/'+q[1]+'.webp" alt=""></span><b class="nm">'+q[0]+'</b><div class="tx"><h4></h4><p class="qq">'+q[2]+'</p><p class="ds"></p></div>';symBox.appendChild(e);return{e,k:q[0],x:null,y:0,z:1,a:0}});
 let cutA=0,diveA=0,diveCol=300;
 function fillDive(){
@@ -3854,8 +3943,8 @@ function moveSyms(dt,SX,SY,T0){
  const d=desk(),dv=state==='dive',sf=state==='surface',dp=state==='deep',ou=state==='out',wy=H/2+(WL-T0.y)*T0.s,l=d&&W>=1100?215:(d?24:0),rr=W-(d?34:0);const N=LENS[sel].length;diveCol=(rr-l)/N;if(dv){root.classList.toggle('many',N>4)}
  const ord=LENS[sel].map(q=>LENS_LOOK[q[0]][0]);
  SY6.forEach((o,i)=>{const j=ord.indexOf(o.k),me=dv&&j>=0;let x,y,z;
-  if(me){z=d?Math.min(2.1,Math.max(1.6,H/430),diveCol/112):N>4?.92:1.15;if(d){x=l+diveCol*(j+.5);y=wlDive()+Math.max(98,.165*H)}else{x=52;y=wlDive()+58+j*Math.min(146,(H-wlDive()-(N>4?96:120))/N)}}
-  else if(dp||ou){const c=H/2;x=W/2+(521-T0.x)*T0.s+(i-2.5)*(d?(dp?Math.min(128,(W-420)/6):46):(dp?(W-16)/6:34));y=c+((dp?(d?383:372):375)-T0.y)*T0.s;z=dp?(d?.92:.62):.5}
+  if(me){z=d?Math.min(2.6,Math.max(1.6,H/375),diveCol/98):N>4?.92:1.15;if(d){x=l+diveCol*(j+.5);y=wlDive()+Math.max(98,.205*H)}else{x=52;y=wlDive()+58+j*Math.min(146,(H-wlDive()-(N>4?96:120))/N)}}
+  else if(dp||ou){const c=H/2;const kz=dp?T0.s/deepScale():1;x=W/2+(521-T0.x)*T0.s+(i-2.5)*(d?(dp?symGap()*kz:46):(dp?symGap()*kz:34));y=c+((dp?(d?383:372):375)-T0.y)*T0.s;z=dp?(d?.88:.62)*kz:.5}
   else{const gap=d?Math.min(66*tipScale(),150):(W-20)/6;z=d?1:.66;x=W/2+(i-2.5)*gap;y=wy+(d?62:42)+(d?8:4)*Math.sin(i*1.9);if(dv)y+=70}
   if(o.x===null){o.x=o.fx=x;o.y=o.fy=y;o.z=o.fz=z}
   const e=tw?eNow:1;o.x=o.fx+(x-o.fx)*e;o.y=o.fy+(y-o.fy)*e;o.z=o.fz+(z-o.fz)*e;
@@ -3878,28 +3967,28 @@ let hot=null;
 const hov=(el,k)=>{el.addEventListener('mouseenter',()=>hot=k);el.addEventListener('mouseleave',()=>{if(hot===k)hot=null})};
 TOP.forEach((p,i)=>hov(p.el.querySelector('.hit'),'t'+i));BASE.forEach((p,i)=>hov(p.el.querySelector('.hit'),'c'+i));BOT.forEach((p,i)=>hov(p.el.querySelector('.hit'),'f'+i));SY6.forEach((o,i)=>{const m=o.e.querySelector('.im');hov(m,'l'+i);m.addEventListener('click',e=>{if(state==='deep'){e.stopPropagation();focusTo('l',i)}})});
 const ZONE=[['zc',444,566],['zf',582,742]].map(q=>{const e=document.createElement('div');e.className='zone '+q[0];root.appendChild(e);return{e,a:q[1],b:q[2]}});
-const SECL={l:'Six ways I look at every project.',c:'How I work, whatever the project is.',f:'What I\u2019ve studied and practiced to get here.'};
+const SECL={l:'Six ways I look at every project.',c:'How I work, whatever the project is.',f:'What I\u2019ve studied and practiced to get here. Open each one like a mini portfolio.',t:'The work people see first.'};
 const COREL=['Turning psychology and marketing questions into research that holds up.','Explaining findings briefly and clearly, in English and French.','From a lavender estate in France to a startup\u2019s Instagram, I adjust fast.','Building Shug\u2019s research and brand plan as one team.','Finding fixes in real time, from customer service to research design.','Reading data for the why as well as the what.','Seeing the experience through the customer\u2019s eyes first.'];
 /* Go deeper, one thing at a time (Hannah, 2026-12-28): everything shows first, then the core skills come forward, then step through */
 const FO=document.createElement('section');FO.id='focus';FO.setAttribute('aria-live','polite');root.appendChild(FO);
 let fKey=null,fTm=0;
 function focusTo(z,i){clearTimeout(fTm);if(state!=='deep')return;fKey=z&&i>=0?z+i:null;root.dataset.f=z||'';
- [...SY6.map((o,k)=>[o.e,'l'+k]),...BASE.map((b,k)=>[b.el,'c'+k]),...BOT.map((b,k)=>[b.el,'f'+k])].forEach(([e,k])=>e.classList.toggle('fon',k===fKey));
- const list={l:SYQ,c:BASE,f:BOT}[z]||[],N=list.length,nm=(z,k)=>z==='l'?SYQ[k][0]:(z==='c'?BASE:BOT)[k].name,go=(t,z,i,c)=>'<button type="button" class="'+(c||'')+'" data-z="'+z+'" data-i="'+i+'">'+t+'</button>';let h;
- if(!z)h='<h3>Click any point to learn more</h3><p>Each one connects to the work above it.</p><div>'+go('Start with the core skills \u2192','c',-1,'p')+'</div>';
- else if(i<0){const T={l:'Beneath the surface',c:'Seven core skills',f:'Four foundations'}[z];h='<h3>'+T+'</h3><p>'+SECL[z]+'</p><div>'+go(nm(z,0)+' \u2192',z,0,'p')+(z==='f'?go('Core skills','c',-1):go('Four foundations','f',-1))+'</div>'}
- else{const tx=z==='l'?SYQ[i][2]:z==='c'?COREL[i]:PAN[BOT[i].id].s,n=i+1;
-  h='<small>'+({l:'Lens',c:'Core skill',f:'Foundation'})[z]+' '+n+' of '+N+'</small><h3>'+nm(z,i)+'</h3><p>'+tx+'</p>'+(z==='c'?'<p class="gr">Grows from '+BASE[i].f.map(k=>go(BOT[k].name,'f',k,'lk')).join(' and ').replace(/ and (?=.* and )/g,', ')+'</p>':'')+'<div>'+(z==='f'?'<button type="button" class="p" data-pan="'+BOT[i].id+'">See the projects</button>':'')+(n<N?go('Next: '+nm(z,n)+' \u2192',z,n,z==='f'?'':'p'):z==='c'?go('Four foundations \u2192','f',-1,'p'):'')+(z==='c'&&n<N?go('Four foundations','f',-1):z==='c'?'':go('Core skills','c',-1))+'</div>'}
+ [...TOP.map((o,k)=>[o.el,'t'+k]),...SY6.map((o,k)=>[o.e,'l'+k]),...BASE.map((b,k)=>[b.el,'c'+k]),...BOT.map((b,k)=>[b.el,'f'+k])].forEach(([e,k])=>e.classList.toggle('fon',k===fKey));
+ root.classList.toggle('near',!!fKey);const list={t:TOP,l:SYQ,c:BASE,f:BOT}[z]||[],N=list.length,nm=(z,k)=>z==='t'?TOP[k].short:z==='l'?SYQ[k][0]:(z==='c'?BASE:BOT)[k].name,go=(t,z,i,c)=>'<button type="button" class="'+(c||'')+'" data-z="'+z+'" data-i="'+i+'">'+t+'</button>';let h;
+ if(!z)h='<small>Everything here is clickable</small><h3>Click any point to see it up close</h3><p>Each one connects to the work above it.<span> The four foundations open like mini portfolios.</span></p><div>'+go('Start with the core skills \u2192','c',-1,'p')+'</div>';
+ else if(i<0){const T={t:'The tip',l:'Beneath the surface',c:'Seven core skills',f:'Four foundations'}[z];h='<h3>'+T+'</h3><p>'+SECL[z]+'</p><div>'+go(nm(z,0)+' \u2192',z,0,'p')+(z==='f'?go('Core skills','c',-1):go('Four foundations','f',-1))+'</div>'}
+ else{const tx=z==='t'?TOP[i].desc:z==='l'?SYQ[i][2]:z==='c'?COREL[i]:PAN[BOT[i].id].s,n=i+1;
+  h='<small>'+({t:'Tip',l:'Lens',c:'Core skill',f:'Foundation'})[z]+' '+n+' of '+N+'</small><h3>'+nm(z,i)+'</h3><p>'+tx+'</p>'+(z==='c'?'<p class="gr">Grows from '+BASE[i].f.map(k=>go(BOT[k].name,'f',k,'lk')).join(' and ').replace(/ and (?=.* and )/g,', ')+'</p>':'')+'<div>'+(z==='f'?'<button type="button" class="p" data-pan="'+BOT[i].id+'">Open this mini portfolio \u2192</button>':z==='t'?'<button type="button" class="p" data-tip="'+i+'">See the projects \u2192</button>':'')+(n<N?go('Next<span>: '+nm(z,n)+'</span> \u2192',z,n,z==='f'||z==='t'?'':'p'):z==='c'?go('Four foundations \u2192','f',-1,'p'):'')+(z==='c'&&n<N?go('Four foundations','f',-1):z==='c'?'':go('Core skills','c',-1))+'</div>'}
  FO.innerHTML='<div class="fcard">'+h+'</div>'}
-FO.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;clearTimeout(fTm);if(b.dataset.pan)openPanel(b.dataset.pan);else focusTo(b.dataset.z,+b.dataset.i)});
-const LEV=[['Beneath the surface',385,'l'],['Seven core skills',506,'c'],['Four foundations',649,'f']].map(q=>{const e=document.createElement('div');e.className='lev';e.innerHTML='<button type="button"><b>'+q[0]+'</b><small>'+SECL[q[2]]+'</small></button>';e.firstChild.onclick=v=>{v.stopPropagation();focusTo(q[2],-1)};root.appendChild(e);return{e,y:q[1]}});
+FO.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;clearTimeout(fTm);if(b.dataset.pan)openPanel(b.dataset.pan);else if(b.dataset.tip)goProject(+b.dataset.tip);else focusTo(b.dataset.z,+b.dataset.i)});
+const LEV=[['The tip',308,'t'],['Beneath the surface',385,'l'],['Seven core skills',506,'c'],['Four foundations',649,'f']].map(q=>{const e=document.createElement('div');e.className='lev';e.innerHTML='<button type="button" data-z="'+q[2]+'"><b>'+q[0]+'</b><small>'+SECL[q[2]]+'</small></button>';e.firstChild.onclick=v=>{v.stopPropagation();focusTo(q[2],-1)};root.appendChild(e);return{e,y:q[1]}});
 let diveLn=0;
 function gold(x0,y0,x1,y1,al,pr){if(al<.02||pr<=0)return;const m=(y1-y0)*.5,n=26,k=Math.max(1,Math.round(n*Math.min(1,pr)));g.beginPath();for(let i=0;i<=k;i++){const u=i/n,v=1-u,x=v*v*v*x0+3*v*v*u*x0+3*v*u*u*x1+u*u*u*x1,y=v*v*v*y0+3*v*v*u*(y0+m)+3*v*u*u*(y1-m)+u*u*u*y1;i?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle='rgba(178,116,92,'+al.toFixed(3)+')';g.stroke()}
 function row(P,al,pr){if(al<.02||pr<=0||P.length<2)return;const n=Math.max(1,(P.length-1)*Math.min(1,pr));g.beginPath();g.moveTo(P[0][0],P[0][1]);for(let i=0;i<Math.ceil(n);i++){const a=P[i],b=P[i+1],f=Math.min(1,n-i),mx=(a[0]+b[0])/2;for(let q=1;q<=12;q++){const u=q/12*f,v=1-u;g.lineTo(v*v*v*a[0]+3*v*v*u*mx+3*v*u*u*mx+u*u*u*b[0],v*v*v*a[1]+3*v*v*u*a[1]+3*v*u*u*b[1]+u*u*u*b[1])}}g.strokeStyle='rgba(178,116,92,'+al.toFixed(3)+')';g.stroke()}
 function links(dt,SX,SY,bob){
  const d=desk(),sf=state==='surface',dv=state==='dive',dp=state==='deep',ou=state==='out',age=t-stT;
  g.lineWidth=1.3;g.lineCap='round';g.lineJoin='round';
- const pos=k=>{const i=+k[1];if(k[0]==='l'){const o=SY6[i];return[o.x,o.py]}const q=(k[0]==='t'?TOP:k[0]==='c'?BASE:BOT)[i];return[SX(q.x),SY(q.y+bob)]};
+ const pos=k=>{const i=+k[1];if(k[0]==='l'){const o=SY6[i];return[o.x,o.py]}if(dp&&k[0]==='t')return[SX(tipX(i)),SY(tipY())];const q=(k[0]==='t'?TOP:k[0]==='c'?BASE:BOT)[i];return[SX(q.x),SY(q.y+bob)]};
  diveLn=dv?Math.min(1,diveLn+(age>.5?dt/.75:0)):Math.max(0,diveLn-dt*2.5);
  if(dv||diveLn>.01){ // chosen tip (its name at the top) -> its four lenses -> each other
   const ord=LENS[sel].map(q=>SY6.find(o=>o.k===LENS_LOOK[q[0]][0])),P=ord.map(o=>[o.x,o.py]),u=diveLn;
@@ -3908,7 +3997,7 @@ function links(dt,SX,SY,bob){
   else{const y0=wlDive()-12;gold(W/2,y0,P[0][0],P[0][1]-20,.8,u*2);row(P,.8,(u-.3)/.7)}
   if(dv)return}
  const ph=sf?(intro?(root.classList.contains('hinted')?1:0):detOpen?.5:1):dp||ou?1:0;linkA+=(ph-linkA)*Math.min(1,dt*1.8);if(linkA<.02)return;
- const showBelow=dp||ou;if(dp){g.save();g.beginPath();g.rect(0,d?116:150,W,H);g.clip()}const hk=hot||(dp?fKey:null);let act=null;if(hk&&(dp||(sf&&!detOpen))){act=new Set(EDGE.map((e,i)=>e[0]===hk||e[1]===hk?i:-1).filter(i=>i>=0))}
+ const showBelow=dp||ou;if(dp){g.save();g.beginPath();g.rect(0,d?100:110,W,H);g.clip()}const hk=hot||(dp?fKey:null);let act=null;if(hk&&(dp||(sf&&!detOpen))){act=new Set(EDGE.map((e,i)=>e[0]===hk||e[1]===hk?i:-1).filter(i=>i>=0))}
  EDGE.forEach((e,i)=>{const up=e[0][0]==='t',lv=up?0:e[0][0]==='l'?1:2;if(!up&&!showBelow)return;const faint=!act&&up&&sf&&!QUIET.has(i);if(!faint&&!(act?act.has(i)||QUIET.has(i):QUIET.has(i)))return;
   const a=pos(e[0]),b=pos(e[1]),pr=showBelow?(age-(up?.1:lv===1?.55:.85))/.6:1,ya=e[0][0]==='l'?a[1]+(d?46:30):a[1]+(e[0][0]==='c'?(d?34:28):8),yb=e[1][0]==='l'?b[1]-(d?30:20):b[1]-9;
   gold(a[0],ya,b[0],yb,linkA*(act?(act.has(i)?1:.14):(faint?.17:ou?.4:up?.5:.55)),pr)});
@@ -3920,8 +4009,12 @@ function links(dt,SX,SY,bob){
 }
 let linkA=0;
 /* underwater runs from the waterline (335) to the bottom point (715): three even bands, 335-462 lenses, 462-588 core, 588-715 foundations */
-const deepScale=()=>desk()?Math.max(.3,.62*H/380):Math.max(.3,Math.min(.56*H/380,W/330));
-function deepView(){const s=deepScale();return{x:desk()?525:520,y:WL+(H/2-(desk()?.185*H:.2*H))/s,s}}
+const deepScale=()=>desk()?Math.max(.3,(W<1200?.415:.585)*H/380):Math.max(.3,Math.min(.47*H/380,W/330));
+const wlDeep=()=>desk()?Math.max(164,.225*H):Math.max(150,.198*H);
+function deepBase(){const s=deepScale();return{x:(desk()?525:520)+(W>=1200?30/s:0),y:WL+(H/2-wlDeep())/s,s}}
+const symGap=()=>desk()?Math.min(116,(W-(W<1200?300:560))/6):(W-34)/6,tipX=i=>521+(i-2)*(desk()?Math.min(146,(W-(W<1200?200:560))/5):(W-40)/5)/deepScale(),tipY=()=>WL-(desk()?26:20)/deepScale();
+/* the point you choose stays where it is while everything around it grows a little */
+function deepView(){const v=deepBase();if(!fKey)return v;const z=fKey[0],i=+fKey[1],s=v.s*(W>=1200?1.13:1.05);const wx=z==='l'?521+(i-2.5)*symGap()/v.s:z==='t'?tipX(i):(z==='c'?BASE:BOT)[i].x,wy=z==='l'?(desk()?383:372):z==='t'?tipY():(z==='c'?BASE:BOT)[i].y,k=1-v.s/s;if(W<1200)return{x:v.x,y:WL+(H/2-wlDeep())/s,s};return{x:v.x+(wx-v.x)*k,y:v.y+(wy-v.y)*k,s}}
 function views(){
  const s0=Math.min(W/800,H/700);
  const group=(arr,mx,my)=>{
@@ -3936,7 +4029,7 @@ function resize(){
  dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cvs.width=W*dpr;cvs.height=H*dpr;layoutDepths();QUIET&&QUIET.clear();
 }
 /* core skills (middle) + foundations (bottom): one row each on desktop, two columns on phones (Hannah, 2026-12-25) */
-function layoutDepths(){const d=W>=800,s=deepScale(),u=(d?Math.min(172,(W-420)/5.2):Math.min(122,W/3.15))/s;
+function layoutDepths(){const d=W>=800,s=deepScale(),u=(d?Math.min(172,(W-(W<1200?160:420))/5.2):Math.min(122,W/3.15))/s;
  // core skills: a honeycomb centred on the middle band
  const C=d?[[-1.5,-1],[-.5,-1],[.5,-1],[1.5,-1],[-1,1],[0,1],[1,1]]:[[-.5,-2],[.5,-2],[-1,0],[0,0],[1,0],[-.5,2],[.5,2]],dy=d?21:20;
  BASE.forEach((b,i)=>{b.x=521+C[i][0]*u;b.y=(d?500:492)+C[i][1]*dy});
@@ -3960,11 +4053,12 @@ const show=false; // replaced by the first-look line (Hannah, 2026-12-27)
  // little me only appears on the intro and beside Let's connect (Hannah, 2026-12-23)
  if(false)window.__drawMe(g2,desk?Math.max(h*.32,popL-h*.34):popL+h*.26,desk?popT+h*.52:popT-h/2+4,h,t,{m:'seq',ph:ch.ph});
 }
-let stK='',stT=0,tw=null,eNow=1;
+let stK='',stZ='',stT=0,tw=null,eNow=1;
 const ease=u=>u<=0?0:u>=1?1:(1-Math.cos(Math.PI*u))/2;
 function glide(dt){
  const T0=views()[state],wy=v=>H/2+(WL-v.y)*v.s;
- if(stK!==state){const first=!stK||!running0;stK=state;stT=t;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const zk=state+(state==='deep'&&fKey?fKey:'');if(stZ!==zk&&stK===state&&running0){stZ=zk;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;tw=calm?null:{t:0,d:.85,x:cam.x,s:cam.s,w:wy(cam)};SY6.forEach(o=>{o.fx=o.x;o.fy=o.y;o.fz=o.z})}
+ if(stK!==state){stZ=zk;const first=!stK||!running0;stK=state;stT=t;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   tw=first||calm?null:{t:0,d:state==='deep'?1.5:state==='out'?1.5:1.15,x:cam.x,s:cam.s,w:wy(cam)};SY6.forEach(o=>{o.fx=o.x;o.fy=o.y;o.fz=o.z})}
  running0=true;
  if(tw){tw.t+=dt;const e=eNow=ease(tw.t/tw.d);cam.s=tw.s*Math.pow(T0.s/tw.s,e);cam.x=tw.x+(T0.x-tw.x)*e;const w=tw.w+(wy(T0)-tw.w)*e;cam.y=WL-(w-H/2)/cam.s;if(tw.t>=tw.d)tw=null}
@@ -4079,12 +4173,12 @@ function draw(dt){
  // DOM points
  const deepS=state==='deep';
  const place=(el,x,y,op,click,lbl)=>{el.style.transform=`translate(${SX(x).toFixed(1)}px,${SY(y+bob).toFixed(1)}px)`;el.style.opacity=op;el.classList.toggle('click',click);el.classList.toggle('nolbl',!lbl);el.classList.toggle('r',SX(x)<W*.5)};
- TOP.forEach(p=>p.el.classList.toggle('in',state==='surface'&&(!intro||!!p.lit)));TOP.forEach((p,i)=>place(p.el,p.x,p.y,state==='surface'?(intro?(p.lit?1:0):(i===sel?1:.5)):0,state==='surface'&&(!intro||p.lit),true));
+ const rvT=deepS?Math.max(0,Math.min(1,(t-stT-.25)/.5)):0;TOP.forEach(p=>p.el.classList.toggle('in',deepS||state==='surface'&&(!intro||!!p.lit)));TOP.forEach((p,i)=>deepS?place(p.el,tipX(i),tipY()-bob,rvT,true,true):place(p.el,p.x,p.y,state==='surface'?(intro?(p.lit?1:0):(i===sel?1:.5)):0,state==='surface'&&(!intro||p.lit),true));
  const rv=deepS?Math.max(0,Math.min(1,(t-stT-.45)/.5)):0,rv2=deepS?Math.max(0,Math.min(1,(t-stT-.75)/.5)):0;
  BASE.forEach(b=>{place(b.el,b.x,b.y,rv,deepS,deepS)});
  BOT.forEach(b=>{place(b.el,b.x,b.y,rv2,deepS&&!panelOpen(),deepS)});
  ZONE.forEach((q,i)=>{const a=SY(q.a),b=Math.min(H-(desk()?78:92),SY(q.b));q.e.style.transform='translateY('+a.toFixed(1)+'px)';q.e.style.height=Math.max(0,b-a).toFixed(1)+'px';q.e.style.opacity=deepS?(i?rv2:rv):0});
- LEV.forEach((q,i)=>{q.e.style.transform='translateY('+SY(q.y).toFixed(1)+'px)';q.e.style.opacity=deepS&&W>=1000?(i?(i>1?rv2:rv):Math.min(1,(t-stT)/1.2)):0});
+ LEV.forEach((q,i)=>{q.e.style.transform='translateY('+SY(q.y).toFixed(1)+'px)';q.e.style.opacity=deepS&&W>=1000?(i>1?(i>2?rv2:rv):Math.min(1,(t-stT)/1.2)):0});
  drawChar(dt,SX,SY,sc,bob);
 }
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -4144,10 +4238,32 @@ setInterval(()=>{if(isOpen)syncGauge()},250);
   at(5300,()=>K($('#recapGo')));
   at(9800,recapEnd);
  }
- $('#skipIce').addEventListener('click',e=>{e.stopPropagation();recap()});
+ $('#skipIce').addEventListener('click',e=>{e.stopPropagation();skipLine()});
  $('#recapGo').addEventListener('click',e=>{e.stopPropagation();recapEnd()});
  rc.addEventListener('click',e=>e.stopPropagation());
  window.__sea.recap=recap;
+ /* Hannah's pick, option 4 (2026-12-28) */
+ let skT=0;const fx=document.createElement('div');fx.id='skipFx';fx.innerHTML='<svg><path/></svg><div></div>';root.appendChild(fx);
+ const stop=()=>{cancelAnimationFrame(skT);skT=0;fx.classList.remove('on');root.classList.remove('skipping');[cvs,fin].forEach(e=>{e.style.transform=e.style.opacity=e.style.transition=e.style.transformOrigin=''});fin.classList.remove('byline')};
+ const was=window.__recapStop;window.__recapStop=()=>{was();stop()};
+ function skipLine(){
+  if(skT)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches||W<800){noteGone=true;showFin();return}
+  noteGone=true;resetOver();clearTimeout(hopTm);const cl=x=>x<0?0:x>1?1:x,E=x=>{x=cl(x);return x*x*(3-2*x)},P=(t,a,d)=>E((t-a)/d),mix=(a,b,k)=>a+(b-a)*k;
+  const wl=Math.max(150,Math.min(H*.72,H/2+(WL-cam.y)*cam.s)),A=TOP.map((p,i)=>{const d=p.el.querySelector('.dot').getBoundingClientRect(),l=p.el.querySelector('.lbl').getBoundingClientRect();return{x:d.x+d.width/2,y:d.y+d.height/2,lx:l.x+l.width/2-(d.x+d.width/2),ly:l.y+l.height/2-(d.y+d.height/2)}});
+  const box=fx.lastChild;box.innerHTML=TOP.map(p=>'<div class="k"><i></i><b>'+p.short.replace('&','&amp;')+'</b></div>').join('');const D=[...box.children],pa=fx.querySelector('path');
+  closeDet();lensBox.classList.remove('on');root.classList.add('skipping');fx.classList.add('on');
+  const X=i=>W*(.14+i*.18);cvs.style.transition='none';cvs.style.transformOrigin='50% '+wl+'px';let t0=0,TL=null;
+  const step=n=>{if(!t0)t0=n;const T=(n-t0)/1000,f=P(T,.15,.85);
+   cvs.style.transform='scaleY('+(1-f*.997)+')';cvs.style.opacity=1-P(T,.72,.25);
+   if(T>1.0&&!TL){cvs.style.opacity=0;showFin();fin.classList.add('byline');fin.style.transition='none';fin.style.opacity=0;const li=[...document.querySelectorAll('#finN li')],r=li[0].getBoundingClientRect(),q=li[li.length-1].getBoundingClientRect();TL=[r.x-16.5,r.y+20,Math.min(H+40,q.y+20)]}
+   const n1=TL?P(T,1.85,.9):0,k1=P(T,.5,.5),L=[];const G=TL||[0,0,0];
+   for(let j=0;j<=40;j++){const u=j/40,s=Math.sin(u*3.1416)*Math.sin(n1*3.1416);L.push([mix(mix(W/2-W/2*k1,W/2+W/2*k1,u),G[0],n1)+s*90,mix(wl,mix(G[1],G[2],u),n1)-s*120])}
+   pa.setAttribute('d','M'+L.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'));pa.style.opacity=P(T,.5,.3)*(1-P(T,3.0,.35));
+   D.forEach((d,i)=>{const k=P(T,.15+i*.07,.8),u=X(i)/W*40,j=Math.min(39,Math.floor(u)),w=[mix(L[j][0],L[j+1][0],u-j),mix(L[j][1],L[j+1][1],u-j)];d.style.transform='translate('+mix(A[i].x,n1>0?w[0]:X(i),k)+'px,'+mix(A[i].y,n1>0?w[1]:wl,k)+'px)';d.style.opacity=1-P(T,2.6,.3);const b=d.lastChild;b.style.transform='translate(-50%,-50%) translate('+mix(A[i].lx,0,k)+'px,'+mix(A[i].ly,-38,k)+'px)';b.style.opacity=1-P(T,1.8,.3)});
+   if(TL){const k=P(T,2.35,.7);fin.style.opacity=k}
+   if(T<3.45&&isOpen)skT=requestAnimationFrame(step);else stop()};
+  skT=requestAnimationFrame(step)}
+ window.__sea.skip=skipLine;
 }
 
 

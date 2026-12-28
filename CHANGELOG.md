@@ -2,6 +2,22 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Living icons, new iceberg, linked tips (branch claude/robot-globe-iceberg)
+- Home: headline is now "People change. Memorable brands keep up." with "I understand what makes people care and turn it into ideas they stop for." (Hannah's words). Before: "Marketing Seen Differently" / "The best insights aren't in one place. They're in the gaps. That's where I find them."
+- My Marketing Advantage: every symbol floats and sways. The robot always waves, looks round and shows its live network; pointing at it draws thin lines to the other five. The plane circles the globe, slips behind it and stays gone until you point at the globe again. Constellation stars each have their own colour and flash one after another.
+- Creativity: a paintbrush that paints its own gold line replaces the pencil bulb everywhere (assets/canva/brush.webp, brush_draw.webp). The bulb files are kept.
+- Spinning iceberg: unchanged for now. A new version (broad peak, thick base, icy texture) is saved as assets/video/iceberg_spin_v3.mp4 but on hold, because it doesn't match the glass iceberg that follows it.
+- My Marketing Advantage: the center text returns to "Six angles. One clear picture." as soon as you stop pointing at a symbol (it could get stuck).
+- Skip the iceberg: option 4. The five tips slide onto one line, and the line becomes the timeline on the ending page. Phones and reduced motion go straight there. The old recap is still in the code (window.__sea.recap).
+- Go deeper: the five tips now sit above the water and connect to everything below. Clicking a point moves in a little; clicking empty water steps back out. Every point pulses until one is chosen. The four foundations are called mini portfolios, and their projects open the real project pages. Removed from those lists: work that is no longer on the site (Findings Desk, competitor tools, wine chart).
+- Beneath the surface: larger symbols and text, and the buttons sit higher, so there is less empty space.
+- Let's connect: the prism label is "Where the magic happens" (before: "Marketing magic").
+- Projects: Theta cover photo and Hoops event website added, Modern Job Search Guide link added, Runway result line, and "Why I made it that way" updated from Hannah's notes doc for Theta, Hoops, HP Basketball and Belle Table. Runway and SMU Style wait for her final version.
+- Uber deck went live from another chat while this was in progress. A few numbers on the slides disagree; Hannah is checking them.
+- Merged with the uploaded-work update: its links, gallery tabs and coursework lists are all kept.
+- Examples only, not built: beneath-the-surface ideas and "still more" ideas.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: Uploaded work added (Uber, Belle Table, Shug's extras, gallery tab, Foundations coursework)
 - Uber card now links the full industry analysis deck (PDF). Belle Table links the full case study, plus the presentation and the localized website.
 - Shug's project pages get a "More from this project" row: perceptual map, brand architecture, SWOT, customer persona, protein bagel funnel + plan, mini bagels promotion ideas, ChatGPT promotional ideas (strategy) and Hannah's menu capture (research). The 23-page SWOT analysis with Shug's transaction data was left out.
