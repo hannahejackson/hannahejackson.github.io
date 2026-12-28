@@ -11,6 +11,7 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Links: both Shug's decks as PDFs. Public versions leave out customer names and the Mintel pages, and fix three typos. Images open full size; Runway links to the account. Still missing: Uber deck, Belle Table, Hoops sign-up site, Modern Job Search Guide.
 - Shug's research: wording now matches the deck (quality and convenience bring people in, wait time is the barrier). Cover image is the summary slide instead of the Mintel charts.
 - Tip 04 cards filled from Hannah's answers and résumé, with five Runway posts. "AI Job Search Guide" is now "Modern Job Search Guide". New goal line for This portfolio website.
+- Tip 04: "Why I made it that way" filled from Hannah's notes doc (light edits for grammar only).
 - Unfinished text in [brackets] never shows on project pages.
 - To undo: revert this branch's pull request.
 
