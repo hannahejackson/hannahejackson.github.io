@@ -8,6 +8,7 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Tip 05: "What I learned" added for Terre Ugo, Runway, Lele Sadoughi, Hoops, Theta and SMU Style, written from Hannah's notes and broadened so it applies to any industry. Global Career Accelerator is still hidden.
 - Runway result: "Account growth and engagement." Needs a number from Hannah.
 - Go deeper card: ivory invitation style (option B). Before: rounded translucent card.
+- Fixed: the Go deeper level names stayed on screen after choosing a point and going back to the iceberg.
 - To undo: revert this branch's pull request.
 
 ## 2026-12-28: Bigger Go deeper, photo stacks, one-button Let's connect (branch claude/round-7)

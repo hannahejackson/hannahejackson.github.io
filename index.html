@@ -3921,7 +3921,7 @@ function syncHUD(){
  $('#bMain').classList.toggle('big',showMain);
  TOP.forEach((q,i)=>q.el.classList.toggle('sel',!intro&&i===sel));
  if(!surf&&!dive&&detOpen){detOpen=false;root.classList.remove('dopen','dived')}
- if(deep&&!root.classList.contains('deepish')){clearTimeout(fTm);root.classList.add('allon');clearTimeout(window.__allT);setTimeout(()=>{if(state!=='deep')return;focusTo('c',-1)},0);window.__allT=setTimeout(()=>root.classList.remove('allon'),matchMedia('(prefers-reduced-motion: reduce)').matches?1500:2900)}if(!deep){clearTimeout(window.__allT);root.classList.remove('allon');clearTimeout(fTm);fKey=null;FL2.classList.remove('on')}
+ if(deep&&!root.classList.contains('deepish')){clearTimeout(fTm);root.classList.add('allon');clearTimeout(window.__allT);setTimeout(()=>{if(state!=='deep')return;focusTo('c',-1)},0);window.__allT=setTimeout(()=>root.classList.remove('allon'),matchMedia('(prefers-reduced-motion: reduce)').matches?1500:2900)}if(!deep){clearTimeout(window.__allT);root.classList.remove('allon');clearTimeout(fTm);fKey=null;FL2.classList.remove('on');root.classList.remove('near')}
  root.classList.toggle('deepish',deep||base);$('#bDet').hidden=!surf||detOpen||intro;$('#bSurf').hidden=true;
  window.__noteVis&&window.__noteVis(false); // visitors already saw the note on the laptop (Hannah, 2026-12-27)
 }
