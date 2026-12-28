@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-27: Josh Cellars card cover
+- Josh Cellars card image = Hannah's growth slide (250M+, $2.3M, meme collage, sales graph).
+
 ## 2026-12-27: Fix scrolling on the iceberg tips
 - The invisible spin-doorway screen stayed on top after the spin ended (its display:flex overrode the hidden attribute), so it caught every scroll and click. It now gets display:none when hidden and ignores the pointer unless it is showing.
 
