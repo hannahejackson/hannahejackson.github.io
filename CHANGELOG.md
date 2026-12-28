@@ -6,7 +6,7 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Uber card now links the full industry analysis deck (PDF). Belle Table links the full case study, plus the presentation and the localized website.
 - Shug's project pages get a "More from this project" row: perceptual map, brand architecture, SWOT, customer persona, protein bagel funnel + plan, mini bagels promotion ideas, ChatGPT promotional ideas (strategy) and Hannah's menu capture (research). The 23-page SWOT analysis with Shug's transaction data was left out.
 - Gallery: tabs are now "Best work" (opens first, still placeholders until Hannah picks) and "Graphics & Social Content" (Hoops flyer, Step Brothers season graphic, Alumni Recognition Game, raffle flyer, sponsor thank-you). Graphics showing players are held until permission is confirmed.
-- Each Foundations pop-up has a new "Coursework" list linking every piece of work (psychology papers, French essays/reports/video, finance group projects, AI tool design). The written CV was left out because it has a phone number. PDF metadata (authors) was stripped.
+- Each Foundations pop-up has a new "Coursework" list linking every piece of work (psychology papers, French essays/reports/video, finance group projects, AI tool design). The written CV is included with the phone number and its icon removed (page re-rendered as an image, so no hidden text remains). PDF metadata (authors) was stripped.
 
 ## 2026-12-28: Quicker dive, focus view, magic prism, links (branch claude/quicker-dive-and-focus)
 - Moves between the tips and beneath the surface take about half as long, with the same soft start and stop.
