@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-27: Fix scrolling on the iceberg tips
+- The invisible spin-doorway screen stayed on top after the spin ended (its display:flex overrode the hidden attribute), so it caught every scroll and click. It now gets display:none when hidden and ignores the pointer unless it is showing.
+
 ## 2026-12-27: First images on project cards (Hannah's picks)
 - Card images supported (`img` on a card). Images in assets/work/.
 - Uber: slide 9. Shug's research: slide 5. Shug's strategy: slide 18. Belle Table: presentation page 4 (O7). SMU Style: both sticker pages, note at the bottom cropped out. Hoops and High-Fives: June 14th flyer (B1, Claude's pick).
