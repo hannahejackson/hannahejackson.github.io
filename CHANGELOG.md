@@ -2,6 +2,15 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Cleaner Go deeper, overlap fix, real gallery (branch claude/round-7)
+- Fixed: on My Marketing Advantage the icon description stayed on top of "Six angles. One clear picture." after you moved off an icon. An entrance animation kept it visible.
+- Go deeper: one level at a time. Four quiet names on the left switch levels; only that level shows its labels. Lines appear only for the point you choose, with the points it connects to. Removed: colored bands, the all-over lines, pulsing rings, the intro card and "Skip the iceberg" on this page.
+- Removed from the path: the spinning iceberg and the "In brief" laptop page. "See my work" goes straight to the iceberg. Both are still in the code (spinStart, startDesk).
+- Social & Content order: Runway, Kappa Alpha Theta, SMU Style, HP Basketball, Belle Table, Hoops. Before: Theta, Hoops, HP Basketball, Runway, Belle Table, SMU Style.
+- "There's still more": Hannah's lines for This website and Terre Ugo.
+- Gallery: the nine placeholders are replaced by six real pieces (Josh Cellars, Runway Y'all Street, SMU Style stickers, Theta, Shug's, Belle Table).
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: Rising water, portfolio peek, card beside the point (branch claude/round-6)
 - Home: "Consumer behavior is constantly changing. Memorable brands keep up." Before: "People change. Memorable brands keep up."
 - Iceberg: title is now "My marketing portfolio" with "Five tips, five sections. Click one to open it." Before: "See the work. Then see the thinking behind it." / "Choose a tip to explore". Pointing at a tip shows three pictures from that section.
