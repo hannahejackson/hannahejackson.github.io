@@ -1426,6 +1426,29 @@ html body #berg#berg .pt.bot .lbl i{font:400 12.5px 'Jost',sans-serif!important;
 #berg.deepish .sy .nm{font-size:13px}
 @media(max-width:799px){html body #berg#berg .pt.base .lbl{width:104px!important;top:30px!important}html body #berg#berg .pt.base .lbl b{font-size:11.5px!important}html body #berg#berg .pt.bot .lbl{width:118px!important}html body #berg#berg .pt.bot .lbl b{font-size:14.5px!important}html body #berg#berg .pt.bot .lbl i{display:none}#berg.deepish .sy .nm{font-size:10px}#berg.deepish #dTitle{top:92px;font-size:21px;padding:0 20px}}
 @media(max-width:799px){html body #berg#berg .pt.bot .lbl{width:74px!important}html body #berg#berg .pt.bot .lbl b{font-size:13px!important}#pts>.pt.bot:nth-last-child(3) .lbl,#pts>.pt.bot:nth-last-child(1) .lbl{width:92px!important}#pts>.pt.bot:nth-last-child(4) .lbl,#pts>.pt.bot:nth-last-child(3) .lbl{right:calc(50% + 14px)!important}#pts>.pt.bot:nth-last-child(2) .lbl,#pts>.pt.bot:nth-last-child(1) .lbl{left:calc(50% + 14px)!important}#berg.deepish #dTitle{top:100px;font-size:20px;text-wrap:balance}}
+/* project page: bigger work image, result line, lens symbols, next project (Hannah, 2026-12-28) */
+@media(min-width:800px){
+ html body #berg#berg #det{transition:opacity .7s ease,transform .9s cubic-bezier(.4,0,.2,1),width .6s cubic-bezier(.45,0,.15,1),height .6s cubic-bezier(.45,0,.15,1),right .6s cubic-bezier(.45,0,.15,1)!important}
+ html body #berg#berg.inproj:not(.dived) #det{width:min(800px,62vw)!important;right:max(28px,calc(50vw - 500px))!important;height:calc(100% - 100px)!important}
+ #berg.inproj #bGo{opacity:0!important;visibility:hidden!important}
+ .pin{padding:22px 44px 40px}
+ .lay-path .ptop{grid-template-columns:.74fr 1.26fr;gap:32px;margin-bottom:34px}
+}
+.lay-path .pimg{padding:56px 20px 22px}
+html body #berg #dpage .pres{font:500 17px/1.4 'Jost',sans-serif!important;color:#17243A!important;margin:14px 0 0}
+html body #berg #dpage .pn{font-size:16.5px!important;margin-top:12px}
+html body #berg #dpage .pc-q p{font-size:27px!important;line-height:1.22!important}
+.lay-path .pgrid{gap:26px}
+.plens{margin-top:34px;padding-top:22px;border-top:1px solid rgba(178,116,92,.35)}
+.plens>div{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:12px}
+.plens span{display:flex;align-items:center;gap:12px;font:400 15.5px 'Jost',sans-serif;color:#17243A}
+.plens img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 5px 7px rgba(110,60,66,.2))}
+.pend{margin-top:32px;padding-top:20px;border-top:1px solid rgba(178,116,92,.35);text-align:right}
+.pnext{font:500 25px/1.1 'Cormorant Garamond',serif;color:#762F43;text-align:right}
+.pnext small{display:block;font:400 13px 'Jost',sans-serif;color:#465066;margin-bottom:4px}
+.pnext:hover{color:#17243A}
+.pinin{animation:pinin .5s ease both}@keyframes pinin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pinin{animation:none}}
 </style>
 </head>
  <body class="homepage">
@@ -2965,20 +2988,20 @@ const TOP=[
 const NT=TOP.length,LAST=NT-1;
 const QUOTE='This project was completed as a group, giving me the opportunity to collaborate with a team, contribute to shared strategic decisions, and work together to develop a cohesive final recommendation. Our team\u2019s presentation and collaboration were recognized by our professor as the best in the class.';
 const DET=[
- {lead:'[One line: how I turn research questions into consumer insight.]',sec:[['Projects',[P('Josh Cellars','Research proposal',[],{note:'Group project of 4 · based on “The Slang Paradox” (Journal of Marketing Research, 2025)',q:'How can brands use memes to increase engagement and brand awareness among younger audiences while the alcohol industry declines?',m:'Content analysis of Josh’s meme posts on Instagram and X → focus groups on why people engage → a 4-week A/B test of meme posts vs. standard posts.',f:'A proposal, so it wasn’t run. The case behind it: Josh sales rose 12% while wine fell 10%, with 250M+ earned impressions worth $2.3M (brand- and agency-reported).',r:'I designed the entire research proposal.',link:'assets/work/josh-cellars-research-proposal.pdf',linkText:'View the full proposal deck (PDF)',img:'assets/work/josh-cellars-cover.webp',alt:'Josh Cellars slide: 250M+ earned media impressions, $2.3M in earned media value, a collage of Josh memes, and Josh sales up 12% while the wine industry fell 10%'}),P('Uber','Industry analysis',[],{note:'Group project of 3 · October 2025',img:'assets/work/uber-slide9.webp',alt:'Uber industry analysis slide: is ride-sharing a good industry to start a brand in?'}),P('Shug’s Bagels','Consumer research & insights',[],{img:'assets/work/shugs-research-slide5.webp',alt:'Shug’s Bagels consumer insights slide: secondary research from the Mintel report'})]]]},
- {lead:'[One line: how research became a consumer-led brand strategy.]',callout:['Group collaboration',QUOTE],sec:[['Project',[P('Shug’s Bagels','Consumer-led brand strategy',[],{img:'assets/work/shugs-strategy-slide18.webp',alt:'Shug’s Bagels marketing plan slide: new markets',steps:[['Research and SWOT analysis','[One line: how the Tip 1 research informed this strategy.]',0],['Consumer personas and target audience'],['Brand positioning and perceptual mapping'],['Brand architecture'],['Product concepts'],['Promotional strategy and marketing funnel'],['Strategic recommendations and final presentation']]})]]]},
+ {lead:'[One line: how I turn research questions into consumer insight.]',sec:[['Projects',[P('Josh Cellars','Research proposal',[],{res:'A research plan for reaching younger drinkers through memes.',len:['Psychology','Business'],note:'Group project of 4 · based on “The Slang Paradox” (Journal of Marketing Research, 2025)',q:'How can brands use memes to increase engagement and brand awareness among younger audiences while the alcohol industry declines?',m:'Content analysis of Josh’s meme posts on Instagram and X → focus groups on why people engage → a 4-week A/B test of meme posts vs. standard posts.',f:'A proposal, so it wasn’t run. The case behind it: Josh sales rose 12% while wine fell 10%, with 250M+ earned impressions worth $2.3M (brand- and agency-reported).',r:'I designed the entire research proposal.',link:'assets/work/josh-cellars-research-proposal.pdf',linkText:'View the full proposal deck (PDF)',img:'assets/work/josh-cellars-cover.webp',alt:'Josh Cellars slide: 250M+ earned media impressions, $2.3M in earned media value, a collage of Josh memes, and Josh sales up 12% while the wine industry fell 10%'}),P('Uber','Industry analysis',[],{len:['Business','Curiosity'],q:'Is ride-sharing a good industry to start a brand in?',m:'Analyzed the market, Uber’s 4 P’s and its competitors.',note:'Group project of 3 · October 2025',img:'assets/work/uber-slide9.webp',alt:'Uber industry analysis slide: is ride-sharing a good industry to start a brand in?'}),P('Shug’s Bagels','Consumer research & insights',[],{res:'Quality, speed and a deli-style menu bring people in.',len:['Psychology','Business'],q:'Why do people choose Shug’s?',m:'Mintel research, customer intercepts outside the store, in-person observation and a menu capture.',f:'Quality, speed and a deli-style menu bring people in.',r:'I did the menu capture.',img:'assets/work/shugs-research-slide5.webp',alt:'Shug’s Bagels consumer insights slide: secondary research from the Mintel report'})]]]},
+ {lead:'[One line: how research became a consumer-led brand strategy.]',callout:['Group collaboration',QUOTE],sec:[['Project',[P('Shug’s Bagels','Consumer-led brand strategy',[],{len:['Psychology','Business','Creativity'],img:'assets/work/shugs-strategy-slide18.webp',alt:'Shug’s Bagels marketing plan slide: new markets',steps:[['Research and SWOT analysis','[One line: how the Tip 1 research informed this strategy.]',0],['Consumer personas and target audience'],['Brand positioning and perceptual mapping'],['Brand architecture'],['Product concepts'],['Promotional strategy and marketing funnel'],['Strategic recommendations and final presentation']]})]]]},
  {lead:'Bringing creative visions to life faster, while making more room for the thinking that matters.',callout:['Responsible AI & digital judgment','Shown inside every project below (prompt design, output evaluation, privacy awareness and knowing when human judgment is needed), not as a separate project.'],sec:[
   ['Main example',[Object.assign(TOOL('This portfolio website',null,'Main example'),{tag:'Build'})]],
   ['Marketing tools & content',[TOOL('Findings Desk'),TOOL('Feed planner'),TOOL('Profile mockups'),TOOL('Carousel template'),TOOL('Competitor sheets')]],
   ['Research & analytics',[TOOL('Josh Cellars vs US wine consumption chart'),TOOL('Competitor analysis tools')]],
   ['Automation & development',[TOOL('AI job agent',null,'Prototype')]]]},
  {lead:'The best digital content connects what consumers care about with what makes a brand worth noticing, through thoughtful storytelling and visual identity.',sec:[['Projects',[
-  P('Kappa Alpha Theta','Social & recruitment',['Social media','Recruitment','Event promotion','Brand collaborations','Philanthropy and organizational branding (where I contributed)'],{think:1}),
-  P('Hoops and High-Fives','Non-profit marketing',['Brand awareness','Social content','Sponsor recognition','Community engagement','Event promotion'],{think:1,img:'assets/work/hoops-flyer.webp',alt:'Hoops and High Fives Inclusion Invitational flyer, Sunday June 14th'}),
-  P('HP Men’s Basketball','Graphic design',[],{think:1,img:'assets/work/hp-basketball-step-brothers.webp',alt:'HP Men’s Basketball 2026-2027 graphic styled as a movie cover'}),
-  P('Runway','Social & brand',['Account growth from 0','Brand identity and style guide','Content strategy','Content calendar','Collaborations','Audience engagement'],{think:1}),
-  P('Belle Table localization','Localization · FREN 4391 · group of 3',['Market and cultural research','Localized messaging','Visual campaign','Promotional assets','Website design'],{think:1,img:'assets/work/belle-table.webp',alt:'Belle Table localized homepage designs'}),
-  P('SMU Style','Creative direction',['Creative direction','Merch concepts','Campus collaborations','Event promotion'],{think:1,img:'assets/work/smu-style-stickers.webp',alt:'SMU Style sticker designs, fall 2026'})]]]},
+  P('Kappa Alpha Theta','Social & recruitment',['Social media','Recruitment','Event promotion','Brand collaborations','Philanthropy and organizational branding (where I contributed)'],{len:['Psychology','Creativity'],think:1}),
+  P('Hoops and High-Fives','Non-profit marketing',['Brand awareness','Social content','Sponsor recognition','Community engagement','Event promotion'],{len:['Psychology','Creativity'],think:1,img:'assets/work/hoops-flyer.webp',alt:'Hoops and High Fives Inclusion Invitational flyer, Sunday June 14th'}),
+  P('HP Men’s Basketball','Graphic design',[],{len:['Creativity'],think:1,img:'assets/work/hp-basketball-step-brothers.webp',alt:'HP Men’s Basketball 2026-2027 graphic styled as a movie cover'}),
+  P('Runway','Social & brand',['Account growth from 0','Brand identity and style guide','Content strategy','Content calendar','Collaborations','Audience engagement'],{len:['Business','Psychology','Creativity'],think:1}),
+  P('Belle Table localization','Localization · FREN 4391 · group of 3',['Market and cultural research','Localized messaging','Visual campaign','Promotional assets','Website design'],{len:['Culture','Psychology'],think:1,img:'assets/work/belle-table.webp',alt:'Belle Table localized homepage designs'}),
+  P('SMU Style','Creative direction',['Creative direction','Merch concepts','Campus collaborations','Event promotion'],{len:['Creativity','Culture'],think:1,img:'assets/work/smu-style-stickers.webp',alt:'SMU Style sticker designs, fall 2026'})]]]},
  {lead:'The strongest customer relationships are built by anticipating needs, adapting to individuals, and making every interaction count.',sec:[
   ['Experience',[
    P('Terre Ugo','International Customer Experience Intern',[],{badge:'Most relevant',note:'Real customers, in two languages, in an international setting.'}),
@@ -3061,7 +3084,7 @@ const rail=$('#rail');TOP.forEach((p,i)=>{const b=document.createElement('button
 const ph=s=>s&&s[0]==='['?'<span class="ph">'+s+'</span>':s;
 const esc=s=>s;
 function cardH(c){
- const rows=c.rows||[['Research question / goal',c.q||PHD.q],['Method',c.m||PHD.m],['Findings / result',c.f||PHD.f],['My role',c.r||PHD.r]];
+ const rows=c.rows||[[sel===0?'Question':'Goal',c.q||PHD.q],['Method',c.m||PHD.m],['Findings',c.f||PHD.f],['My role',c.r||PHD.r]];
  if(c.think)rows.push(['The thinking','[Why this message, visual direction, audience or collaboration]']);
  if(!c.compact)return spotH(c,rows);
  let h='<div class="dcard'+(c.compact?' cpt':'')+(c.badge==='Most relevant'?' star':'')+'">';
@@ -3092,23 +3115,25 @@ const PROJ=[],LAY=(new URLSearchParams(location.search).get('layout'))||'path';
 let projFrom=null;
 function openProj(id){const {c,rows}=PROJ[id],pg=$('#dpage');projFrom=document.activeElement;
  const nm=['q','m','f','r'],cell=(x,i)=>'<div class="pc pc-'+(rows===c.rows||!nm[i]?'x':nm[i])+'"><h4>'+x[0]+'</h4><p>'+ph(x[1])+'</p></div>';
- let h='<div class="pin lay-'+LAY+'"><button class="pback" type="button">\u2190 All projects</button><div class="ptop"><div class="ptt"><i class="sp-k">'+c.tag+(c.badge?' \u00b7 '+c.badge:'')+'</i><h3>'+c.t+'</h3>'+(c.note?'<p class="pn">'+c.note+'</p>':'')+'</div>'+(c.img?'<div class="pimg"><img src="'+c.img+'" alt="'+(c.alt||c.t)+'"></div>':'')+'</div>';
+ let h='<div class="pin lay-'+LAY+'"><button class="pback" type="button">\u2190 All projects</button><div class="ptop"><div class="ptt"><i class="sp-k">'+c.tag+(c.badge?' \u00b7 '+c.badge:'')+'</i><h3>'+c.t+'</h3>'+(c.res?'<p class="pres">'+c.res+'</p>':'')+(c.note?'<p class="pn">'+c.note+'</p>':'')+'</div>'+(c.img?'<div class="pimg"><img src="'+c.img+'" alt="'+(c.alt||c.t)+'"></div>':'')+'</div>';
  h+='<div class="pgrid">'+rows.map(cell).join('')+'</div>';
  if(c.hl&&c.hl.length)h+='<p class="pchips">'+c.hl.join(' \u00b7 ')+'</p>';
  if(c.made)h+='<div class="pmore"><h4>What I produced</h4><p>'+c.made.join(' \u00b7 ')+'</p></div>';
  if(c.steps)h+='<div class="pmore"><h4>Deliverables, in the order the work happened</h4><ol>'+c.steps.map(x=>'<li>'+x[0]+(x[1]?'<span>'+ph(x[1])+'</span>':'')+(x[2]!==undefined?' <a class="jump" data-jump="'+x[2]+'">See the full research in Tip '+(x[2]+1)+' \u2197</a>':'')+'</li>').join('')+'</ol></div>';
  if(c.link)h+='<a class="plink" href="'+c.link+'" target="_blank" rel="noopener noreferrer">'+(c.linkText||'Project link')+' \u2197</a>';
- pg.innerHTML=h+'</div>';pg.scrollTop=0;pg.setAttribute('aria-hidden','false');$('#det').classList.add('proj');
- pg.querySelector('.pback').onclick=closeProj;pg.querySelectorAll('.jump').forEach(a=>a.onclick=()=>goTip(+a.dataset.jump-sel,true));
+ if(c.len)h+='<div class="plens"><h4>The lenses behind it</h4><div>'+c.len.map(n=>{const q=SYQ.find(z=>z[0]===n);return '<span><img src="assets/canva/'+q[1]+'.webp" alt="">'+n+'</span>'}).join('')+'</div></div>';
+ const nx=PROJ[id+1];h+='<div class="pend">'+(nx?'<button class="pnext" type="button"><small>Next project</small>'+nx.c.t+' \u2192</button>':'<button class="pnext pall" type="button">\u2190 All projects</button>')+'</div>';
+ pg.innerHTML=h+'</div>';pg.scrollTop=0;pg.setAttribute('aria-hidden','false');$('#det').classList.add('proj');root.classList.add('inproj');pg.firstChild.classList.add('pinin');
+ pg.querySelector('.pback').onclick=closeProj;pg.querySelector('.pnext').onclick=()=>nx?openProj(id+1):closeProj();pg.querySelectorAll('.jump').forEach(a=>a.onclick=()=>goTip(+a.dataset.jump-sel,true));
  setTimeout(()=>{const b=pg.querySelector('.pback');b&&b.focus({preventScroll:true})},60);
 }
-function closeProj(){const d=$('#det');if(!d.classList.contains('proj'))return false;d.classList.remove('proj');$('#dpage').setAttribute('aria-hidden','true');if(projFrom&&projFrom.isConnected)projFrom.focus({preventScroll:true});return true}
+function closeProj(){const d=$('#det');if(!d.classList.contains('proj'))return false;d.classList.remove('proj');root.classList.remove('inproj');$('#dpage').setAttribute('aria-hidden','true');if(projFrom&&projFrom.isConnected)projFrom.focus({preventScroll:true});return true}
 $('#dbody').addEventListener('click',e=>{const b=e.target.closest('[data-proj]');if(b){e.stopPropagation();openProj(+b.dataset.proj)}});
 let detOpenFlag=false;
 function renderDet(){
  const p=TOP[sel],d=DET[sel];
  $('#dnum').textContent=p.n+' / 0'+NT;$('#dtitle').textContent=p.name;
- if(!d||!d.sec)return;PROJ.length=0;$('#det').classList.remove('proj');
+ if(!d||!d.sec)return;PROJ.length=0;$('#det').classList.remove('proj');root.classList.remove('inproj');
  $('#dbody').innerHTML='<p class="lead">'+ph(d.lead)+'</p>'+(d.callout?'<div class="callout"><i>'+d.callout[0]+'</i><p>'+d.callout[1]+'</p></div>':'')+d.sec.map(x=>'<h5>'+x[0]+'</h5>'+x[1].map(cardH).join('')).join('')+'<div class="diveEnd"><button id="bBeneath">Beneath the surface \u2193</button></div>';
  $('#bBeneath').onclick=enterDive;
  $('#dbody').querySelectorAll('.jump').forEach(a=>a.onclick=()=>goTip(+a.dataset.jump-sel,true));
@@ -3126,7 +3151,7 @@ function openDet(){
  const pw=W>=800?.54*W:.9*W,pt=W>=800?.18*H:.27*H;
  d.style.setProperty('--ox',(pw/2)+'px');d.style.setProperty('--oy',(.16*H-pt)+'px')
  detOpen=true;root.classList.remove('dived');root.classList.add('dopen');renderDet();syncHUD()}
-function closeDet(){detOpen=false;root.classList.remove('dopen','dived');syncHUD()}
+function closeDet(){root.classList.remove('inproj');detOpen=false;root.classList.remove('dopen','dived');syncHUD()}
 $('#dbody').addEventListener('scroll',()=>{$('#dcue').classList.toggle('off',$('#dbody').scrollTop>24)},{passive:true});
 $('#dx').onclick=()=>{closeDet();introStart(0)};$('#bGo').onclick=e=>{e.stopPropagation();enterDive()};$('#bDet').onclick=openDet;
 
@@ -3144,7 +3169,7 @@ function lensPos(j){
 function layoutLens(){if(!desk()){let y=$('#det').getBoundingClientRect().top+108;[...lensBox.children].forEach(c=>{c.style.top=y+'px';y+=c.offsetHeight+10});return}[...lensBox.children].forEach((c,j)=>{const q=lensPos(j);c.style.left=q.x+'px';c.style.top=(q.y+14)+'px';c.style.width=q.w+'px'})}
 function enterDive(){
  if(state!=='surface')return;
- clearTimeout(hopTm);introStop();
+ clearTimeout(hopTm);introStop();root.classList.remove('inproj');
  if(!detOpen){detOpen=true;root.classList.add('dopen');renderDet()}
  state='dive';lastNav=performance.now();diveT0=t;
  lensBox.innerHTML='';fillDive();root.classList.add('dived');
