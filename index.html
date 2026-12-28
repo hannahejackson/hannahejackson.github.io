@@ -1847,6 +1847,55 @@ html body #berg#berg #pan .pv strong a,html body #berg#berg #pan .pv strong .pj{
 #berg#berg .ft3 span{min-height:2.7em;max-width:34em;line-height:1.35}#finN li{padding:7px 0}
 @media(prefers-reduced-motion:reduce){#finS path.own{animation:none!important;stroke-dashoffset:0}}
 
+/* ===== round 6: sleek and simple (Hannah, 2026-12-28) ===== */
+#home h1.ht{font-size:clamp(27px,min(4.9vw,7.6vh),74px)!important;line-height:1.06!important;text-wrap:balance}
+@media(max-width:560px){#home h1.ht{font-size:min(7.3vw,34px)!important}}
+/* constellation: quiet */
+.cons path{stroke:#C9A79A!important;stroke-width:2.4!important;opacity:.55!important}
+.cons circle.st{fill:#B9826E;transform-box:fill-box;transform-origin:center;animation:sdot 7.5s ease-in-out var(--d) infinite!important}
+@keyframes sdot{0%,100%{transform:scale(.75);fill:#C9959C}25%{transform:scale(1.35);fill:#8A4456}50%{transform:scale(.85);fill:#C79A6B}75%{transform:scale(1.2);fill:#7D7396}}
+/* iceberg: portfolio title and peek */
+#bIntro .bl{font-size:clamp(28px,3.3vw,50px)!important;font-weight:500!important}#bIntro .bh{font:500 17px 'Jost',sans-serif!important;color:#762F43}
+#peek{position:absolute;z-index:20;width:320px;box-sizing:border-box;background:#FDF8F1;border:1px solid #E3CBC2;border-radius:16px;padding:14px;box-shadow:0 30px 50px -28px rgba(74,42,69,.6);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .28s ease,transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s .3s;cursor:pointer}
+#peek.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}#peek>div{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#peek img{width:100%;height:76px;object-fit:cover;object-position:50% 20%;border-radius:8px;display:block;background:#fff}
+#berg#berg #peek b{display:block;font:600 24px/1.1 'Cormorant Garamond',serif;color:#4A2C45;margin:12px 2px 3px}#berg#berg #peek p{font:400 15px/1.4 'Jost',sans-serif;color:#2b3550;margin:0 2px}html body #berg#berg #peek button{font:500 15px 'Jost',sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#762F43;padding:0;margin:9px 2px 2px;text-decoration:underline;text-decoration-color:#C9959C;text-underline-offset:4px}
+html body #berg#berg.peeking .pt.top:not(.pked) .lbl{opacity:.08!important}
+/* rising water */
+#wave{position:absolute;inset:0;z-index:44;display:none;pointer-events:none}#wave.show{display:block}#wave canvas{position:absolute;inset:0;width:100%;height:100%}
+#wave .wc{position:absolute;left:0;right:0;top:var(--top);bottom:0;display:flex;flex-direction:column;align-items:center;padding:0 clamp(24px,4vw,70px) 26px;box-sizing:border-box;opacity:0;transition:opacity .22s ease}#wave.up .wc{opacity:1;transition:opacity .3s ease .25s;pointer-events:auto}
+#berg#berg .wt{font:500 clamp(25px,2.3vw,34px)/1.1 'Cormorant Garamond',serif;color:#17243A;margin:0 0 clamp(8px,1.6vh,18px)}#berg#berg .wt em{color:#762F43;font-style:italic}
+.wr{flex:1;width:100%;max-width:1360px;display:grid;grid-template-columns:repeat(var(--c),1fr);gap:0 clamp(12px,1.6vw,28px);align-items:start;min-height:0}
+.w{text-align:center;cursor:pointer;outline-offset:6px;opacity:0;translate:0 26px;transition:opacity .4s ease,translate .6s cubic-bezier(.2,.7,.2,1)}#wave.up .w{opacity:1;translate:0 0;transition-delay:var(--d)}
+.wr.pk .w{transition-delay:0s!important}.wr.pk .w:not(.on){opacity:.42!important}
+.w img{height:clamp(66px,11.5vh,112px);width:100%;object-fit:contain;filter:drop-shadow(0 10px 11px rgba(89,50,50,.2));transition:transform .45s cubic-bezier(.2,.7,.2,1)}.w.on img{transform:translateY(-4px) scale(1.05)}
+#berg#berg .w h4{font:600 clamp(19px,min(1.7vw,3vh),26px)/1.08 'Cormorant Garamond',serif;color:#17243A;margin:8px 0 5px;text-transform:none;letter-spacing:0;text-wrap:balance}
+#berg#berg .w .q{font:400 clamp(14.5px,min(1.1vw,1.9vh),17px)/1.4 'Jost',sans-serif;color:#762F43;margin:0 auto;max-width:215px;text-wrap:balance}
+#berg#berg .w .s{font:400 clamp(14px,min(1.05vw,1.8vh),16px)/1.45 'Jost',sans-serif;color:#2b3550;margin:7px auto 0;max-width:225px;opacity:0;transform:translateY(5px);transition:opacity .3s,transform .35s;text-wrap:balance}.w.on .s{opacity:1!important;transform:none!important}
+.wb{display:flex;gap:12px;justify-content:center;margin-top:10px}html body #berg#berg .wb button{font:500 15px 'Jost',sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;padding:11px 22px;border-radius:999px;border:1px solid #762F43;color:#762F43;background:rgba(253,248,241,.75)}html body #berg#berg .wb .n{background:#762F43;color:#FDF8F1}
+html body #berg#berg.wet #det{translate:0 -26px}html body #berg#berg #det{transition:opacity .4s ease,translate .9s cubic-bezier(.35,0,.15,1),transform .5s cubic-bezier(.4,0,.2,1),width .45s cubic-bezier(.45,0,.15,1),height .45s cubic-bezier(.45,0,.15,1),right .45s cubic-bezier(.45,0,.15,1)!important}
+#berg.wet #bGo,#berg.wet #skipIce,#berg.wet #gauge,#berg.wet #hud{opacity:0!important;pointer-events:none!important;transition:opacity .25s!important}
+@media(max-width:799px){#wave .wc{padding:0 18px 14px}.wr{grid-template-columns:1fr;gap:0;align-content:space-evenly}.w{display:grid;grid-template-columns:54px 1fr;column-gap:14px;text-align:left;align-items:center}.w img{height:50px;grid-row:1/4}#berg#berg .w h4{font-size:20px;margin:0}#berg#berg .w .q,#berg#berg .w .s{margin:1px 0 0;max-width:none;font-size:14.5px;line-height:1.35}#berg#berg .w .s{display:none}#berg#berg .w.on .s{display:block}}
+@media(min-width:800px) and (max-height:700px){#berg#berg .w .s{display:none}#berg#berg .w.on .q{display:none}#berg#berg .w.on .s{display:block;margin-top:0}}
+@media(prefers-reduced-motion:reduce){.w,#wave .wc{transition:none!important}}
+/* Go deeper card beside its point */
+#fline{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}#fline path{fill:none;stroke:#8A4456;stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}#fline.on path{opacity:.85;stroke-dashoffset:0;transition:stroke-dashoffset .55s cubic-bezier(.45,0,.2,1) .15s}
+@media(min-width:1200px){#focus.by{transform:none;transition:none}#focus.by.lf{right:auto;left:22px;width:min(292px,21vw)}}
+#berg.near .lev{opacity:0!important;visibility:hidden}
+#berg#berg .fcard small{font:500 14px 'Jost',sans-serif!important}
+html body #berg#berg .fcard>button.p{font:500 15px 'Jost',sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;background:#6B4F5A;color:#FDF8F1;border-radius:999px;padding:10px 18px;margin-top:15px}html body #berg#berg .fcard>button.p:hover{background:#573F49}
+.fcard .nv{flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:10px;margin-top:16px!important;padding-top:13px;border-top:1px solid #EBD9D1}.fcard .nv i{font:400 14.5px 'Jost',sans-serif;color:#465066}
+html body #berg#berg .fcard .nv .ar{width:40px;height:40px;padding:0!important;display:grid!important;place-items:center;text-align:center;font:400 18px/1 'Jost',sans-serif!important;border-radius:50%}
+html body #berg#berg .fcard .nv .ar.nx{background:#6B4F5A;color:#FDF8F1}
+@media(max-width:1199px){.fcard .nv{margin-top:10px!important;padding-top:9px}html body #berg#berg .fcard .nv .ar{width:36px;height:36px}html body #berg#berg .fcard>button.p{margin-top:9px;padding:8px 15px}}
+@media(max-width:799px){#berg#berg .fcard small{display:none}}
+@media(max-width:1199px){.fcard{position:relative}html body #berg#berg .fcard>button.p{position:absolute;left:50%;bottom:15px;transform:translateX(-50%);margin:0;z-index:1}.fcard:has(>button.p) .nv i{visibility:hidden}}
+@media(min-width:800px){html body #berg#berg.deepish .pt.base:nth-of-type(10) .lbl{width:176px!important;margin-left:calc(var(--lm,0px))}}
+@media(min-width:861px) and (max-height:779px){#berg#berg #finN h2{font-size:44px}#berg#berg #finN .fl{font-size:19px;margin-top:9px}#berg#berg #finN .ft3{margin-top:12px}#berg#berg #finN li{padding:5px 0}#finN .fb{margin-top:14px}#finN{padding-top:58px!important;padding-bottom:16px!important}}
+/* ending: five dots, five themes */
+#berg#berg #finN li{grid-template-columns:172px 1fr;gap:16px;padding:9px 0;align-items:baseline}#berg#berg #finN li b{font:600 21px/1.15 'Cormorant Garamond',serif;color:#4A2C45}#berg#berg #finN li span{font:400 15px/1.45 'Jost',sans-serif;color:#465066}#berg#berg #finN li em{display:block;font:500 16px/1.35 'Jost',sans-serif;font-style:normal;color:#17243A}
+#berg#berg .ft3{margin:22px 0 2px}#berg#berg .ft3 span{min-height:0}
+@media(max-width:860px){#berg#berg #finN li{grid-template-columns:1fr;gap:1px}}
+
 /* project page extra files + foundations coursework (2026-12-28) */
 .pfiles ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .pfiles li a{display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid #6B4F5A55;color:#4A2C45;text-decoration:none;font:500 13px 'Jost',sans-serif;background:#fffdf8}
@@ -1858,7 +1907,7 @@ html body #berg#berg #pan .pv strong a,html body #berg#berg #pan .pv strong .pj{
   <button id="noteTab" aria-label="Show In brief: how I think">In brief &#9666;</button>
   <nav id="nav" aria-label="Main">
    <div id="navTop"><button id="navMenu" aria-label="Menu" aria-expanded="false">&#9776;</button><span>Hannah Jackson</span></div>
-   <button data-go="home" class="on">Home</button><button data-go="about">My Marketing Advantage</button><button data-go="iceberg">Tip of the Iceberg &amp; Beneath the Surface</button><button data-go="contact">Let’s connect</button><button data-go="gallery">View gallery</button><button data-go="deeper">Go deeper</button>
+   <button data-go="home" class="on">Home</button><button data-go="about">My Marketing Advantage</button><button data-go="iceberg">Tip of the Iceberg &amp; Beneath the Surface</button><button data-go="deeper">Go deeper</button><button data-go="gallery">Gallery</button><button data-go="contact">Let’s connect</button>
   </nav>
   <div id="home">
    <div class="wash" style="left:-8vw;top:55vh;width:44vw;height:34vh;background:#762f43"></div>
@@ -1867,7 +1916,7 @@ html body #berg#berg #pan .pv strong a,html body #berg#berg #pan .pv strong .pj{
    <div id="hsp"></div>
    <div class="hx">
     <p class="hn"><b>Hannah Jackson</b><span class="hd"> · </span><span class="hr">Consumer insights &amp; brand marketing</span></p>
-    <h1 class="ht">People change.<br>Memorable brands keep up.</h1>
+    <h1 class="ht">Consumer behavior is constantly changing.<br>Memorable brands keep up.</h1>
     <p class="hs">I understand what makes people care and turn it into ideas they stop for.</p>
     <button id="homeGo">Explore my portfolio
      <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
@@ -1958,7 +2007,7 @@ html body #berg#berg #pan .pv strong a,html body #berg#berg #pan .pv strong .pj{
    </div>
    <button id="cCon">Let's connect</button>
    <div id="hl">Dive beneath the surface of each iceberg tip to learn how the six perspectives shape the way I think and approach challenges in each marketing project.</div>
-   <div id="bIntro"><p class="bl">See the work. Then see the thinking behind it.</p><p class="bh">Choose a tip to explore</p></div>
+   <div id="bIntro"><p class="bl">My marketing portfolio</p><p class="bh">Five tips, five sections. Click one to open it.</p></div>
    <button id="bGo">Go beneath the surface ↓</button>
    <button id="know" hidden>Want to know more</button><button id="bSurf" hidden>↑ Back to the tip</button>
    <div id="dlens"></div>
@@ -1983,15 +2032,15 @@ html body #berg#berg #pan .pv strong a,html body #berg#berg #pan .pv strong .pj{
        <p class="fk">The full picture</p>
        <h2>There’s still more below the surface</h2>
        <p class="fl">I connect what’s often kept separate: psychology, business, culture and technology.</p>
-       <p class="ft3">When things change, I look for what comes next. <span>Point at a project to see its path.</span></p>
+       <p class="ft3">When things change, I look for what comes next. <span>Point at one to follow it down.</span></p>
        <ul>
-        <li tabindex="0" data-p="t0|l1,l0|c0,c5|f0,f2"><b>Josh Cellars</b><span>Wine sales were falling, so I designed a study on how memes reach a new generation.</span></li>
-        <li tabindex="0" data-p="t1|l1,l0,l3|c4,c3|f0,f2"><b>Shug’s Bagels</b><span>The market had gaps, so we turned them into new product ideas.</span></li>
-        <li tabindex="0" data-p="t3|l5,l1,l3|c4,c2|f0,f3"><b>Runway</b><span>Students scroll past job posts, so I turned career news into stories they stop for.</span></li>
-        <li tabindex="0" data-p="t3|l2,l1|c1,c6|f1,f0"><b>Belle Table</b><span>A literal translation wasn’t enough, so I rethought the message for French shoppers.</span></li>
-        <li tabindex="0" data-p="t2|l4,l3|c2,c4|f3"><b>This website</b><span>A résumé couldn’t show how I think, so I used AI to build something that could.</span></li>
+        <li tabindex="0" data-p="t0|l1,l0|c0,c5|f0,f2"><b>Research &amp; Insights</b><span><em>Find the why behind the change.</em>Josh Cellars: how memes reach a new generation</span></li>
+        <li tabindex="0" data-p="t1|l1,l0,l3|c4,c3|f0,f2"><b>Brand Strategy</b><span><em>Turn a gap into an idea.</em>Shug’s Bagels: three new product ideas</span></li>
+        <li tabindex="0" data-p="t2|l4,l3|c2,c4|f3"><b>Applied AI</b><span><em>Use new tools to think further.</em>This website: imagined by me, built with AI</span></li>
+        <li tabindex="0" data-p="t3|l5,l1,l3|c4,c2|f0,f3"><b>Social &amp; Content</b><span><em>Tell stories people stop for.</em>Runway: career news in students’ words</span></li>
+        <li tabindex="0" data-p="t4|l2,l1|c2,c6|f1,f0"><b>Experience</b><span><em>Adapt to the person in front of you.</em>Terre Ugo: visitors served in two languages</span></li>
        </ul>
-       <div class="fb"><button class="p" data-f="contact">Let’s connect <i>→</i></button><button data-f="deeper">Go deeper</button><button data-f="gallery">View gallery</button></div>
+       <div class="fb"><button class="p" data-f="deeper">Go deeper <i>→</i></button><button data-f="gallery">Gallery</button><button data-f="contact">Let’s connect</button></div>
       </div>
       <div class="fi" aria-hidden="true"><img src="assets/canva/sea_ice.webp" alt=""><svg id="finS" viewBox="0 0 1017 1000"></svg></div>
      </div>
@@ -2210,7 +2259,7 @@ const ME_SND={
  drop(ac,d,T){[[0,620,1180,.075],[.14,820,1500,.04]].forEach(([w,a,b,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(a,T+w);o.frequency.exponentialRampToValueAtTime(b,T+w+.09);g.gain.setValueAtTime(.0001,T+w);g.gain.exponentialRampToValueAtTime(v,T+w+.012);g.gain.exponentialRampToValueAtTime(.0001,T+w+.32);o.connect(g);g.connect(d);o.start(T+w);o.stop(T+w+.36)})}};
 function meTone(ac,d,T,f,len,v,ty,att,lp){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+att);g.gain.exponentialRampToValueAtTime(.0001,T+len);if(lp){const l=ac.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;o.connect(l);l.connect(g)}else o.connect(g);g.connect(d);o.start(T);o.stop(T+len+.05)}
 window.__meSnd=ME_SND;
-function meSound(){if(!AC||muted)return;const k=new URLSearchParams(location.search).get('me');(ME_SND[k]||ME_SND.piano)(AC,master,AC.currentTime+.03)}
+function meSound(){if(!AC||muted)return;const k=new URLSearchParams(location.search).get('me');(ME_SND[k]||ME_SND.chime)(AC,master,AC.currentTime+.03)}
 function introSound(){
  const q=.5;ig=AC.createGain();ig.connect(master);dest=ig;
  whoosh(0,3.3*q,160,4200,.055,.9);   // 10% of the old level (Hannah, 2026-12-23)
@@ -3275,7 +3324,7 @@ const ICOFX=(()=>{const sv=x=>'<svg class="fx" viewBox="0 0 800 800" aria-hidden
  const N=[[435,214],[395,346],[693,349],[727,496],[635,464],[630,522],[57,509],[172,584]],R=[520,380],W=[[R,N[0]],[R,N[2]],[N[2],N[3]],[R,N[3]],[N[2],N[4]],[R,N[4]],[R,N[1]],[N[6],N[7]]];
  // each star has its own colour and its own moment to flash
  const CO=['#D14B63','#E39A1F','#7E52A0','#3F7FB5','#E2703F','#5E8F5A','#C0408A','#2F9A98'],T4=(x,y,r)=>`M${x} ${y-r}Q${x+r*.16} ${y-r*.16} ${x+r} ${y}Q${x+r*.16} ${y+r*.16} ${x} ${y+r}Q${x-r*.16} ${y+r*.16} ${x-r} ${y}Q${x-r*.16} ${y-r*.16} ${x} ${y-r}Z`;
- return{perc:sv('<g class="cons">'+L.map(([a,b])=>`<path d="M${S[a]}L${S[b]}"/>`).join('')+S.map((p,i)=>`<g class="st" style="--d:${(-[0,1.5,.6,2.2,1.05,2.75,.3,1.9][i]).toFixed(2)}s;--c:${CO[i]}"><circle class="hal" cx="${p[0]}" cy="${p[1]}" r="34"/><path class="str" d="${T4(p[0],p[1],i===7?34:28)}"/><circle cx="${p[0]}" cy="${p[1]}" r="8"/></g>`).join('')+'</g>'),
+ return{perc:sv('<g class="cons">'+L.map(([a,b])=>`<path d="M${S[a]}L${S[b]}"/>`).join('')+S.map((p,i)=>`<circle class="st" style="--d:${(-[0,2.1,4.3,1.2,5.4,3.2,6.1,2.8][i]).toFixed(1)}s" cx="${p[0]}" cy="${p[1]}" r="${i===7?12:9.5}"/>`).join('')+'</g>'),
  tech:'<i class="rhead"></i>'+sv(W.map(([a,b],i)=>`<path class="net" pathLength="100" style="--d:${(i*.55).toFixed(2)}s" d="M${a}L${b}"/>`).join('')+`<g class="arm"><path d="M578 402 Q628 392 640 340" stroke="#C99885" stroke-width="27"/><path d="M578 402 Q628 392 640 340" stroke="#F3E8DB" stroke-width="21"/><g class="hd"><circle cx="642" cy="322" r="22" fill="#F3E8DB" stroke="#C99885" stroke-width="4"/><path d="M628 306l-9-20M642 300v-24M656 306l9-20" stroke="#C99885" stroke-width="13"/><path d="M628 306l-9-20M642 300v-24M656 306l9-20" stroke="#F3E8DB" stroke-width="8"/></g></g>`),
  biz:sv(`<path class="gr" pathLength="100" d="M345 502 Q505 440 604 276"/>`+[0,1,2].map(i=>`<g class="coin" style="--d:${i*.16}s"><ellipse cx="250" cy="518" rx="52" ry="17" fill="${G}"/><ellipse cx="250" cy="511" rx="52" ry="17" fill="#E9A98A" stroke="${G}" stroke-width="3"/></g>`).join('')),
  psych:'<i class="glow b1"></i><i class="glow b2"></i>',
@@ -3713,36 +3762,63 @@ function enterDive(){
  clearTimeout(hopTm);introStop();root.classList.remove('inproj');
  if(!detOpen){detOpen=true;root.classList.add('dopen');renderDet()}
  state='dive';lastNav=performance.now();diveT0=t;
- lensBox.innerHTML='';fillDive();root.classList.add('dived');
+ lensBox.innerHTML='';fillDive();root.classList.add('wet');wave.fill();wave.go(1);
  requestAnimationFrame(()=>requestAnimationFrame(()=>lensBox.classList.add('on')));
  splash(.35);sound.bubbles();syncHUD();
  clearTimeout(rArrT);
 }
 let rArrT=0;
-function leaveDive(){clearTimeout(rArrT);root.classList.remove('rarr');lensBox.classList.remove('on');root.classList.remove('dived')}
+function leaveDive(){clearTimeout(rArrT);root.classList.remove('rarr');lensBox.classList.remove('on');root.classList.remove('dived','wet');wave.go(0)}
 function surfaceFromDive(){if(state!=='dive')return;state='surface';leaveDive();sound.rise(.8);syncHUD()}
 $('#bSurf').onclick=surfaceFromDive;
 addEventListener('resize',()=>{if(state==='dive')layoutLens()});
 
+/* the water: drawn from the iceberg scene itself (same colours, light and ice), with a living surface */
+const wave=(()=>{const box=document.createElement('section');box.id='wave';box.setAttribute('aria-label','Beneath the surface');box.innerHTML='<canvas></canvas><div class="wc"><p class="wt"></p><div class="wr"></div><div class="wb"><button type="button" class="b"></button><button type="button" class="n"></button></div></div>';root.appendChild(box);
+ const c=box.firstChild,g=c.getContext('2d'),R=box.querySelector('.wr'),bub=Array.from({length:34},()=>({x:Math.random(),y:Math.random(),r:1.2+Math.random()*4.2,v:20+Math.random()*44,p:Math.random()*6}));
+ let lv=0,want=0,T=0,L=0,on=false;const top=()=>desk()?H-Math.min(H*.6,Math.max(408,H*.535)):Math.min(168,.2*H);
+ const wv=(x,a)=>(Math.sin(x*.0075+T*1.5)*8+Math.sin(x*.017-T*2.1)*4)*a+Math.sin(x*.041+T*2.8)*1.4;
+ function step(n){const dt=Math.min(.05,(n-(L||n))/1000);L=n;T+=dt;const k=Math.min(1,dt*(want?3.4:4.6));lv+=(want-lv)*k;if(Math.abs(want-lv)<.002)lv=want;
+  if(!isOpen||(!want&&lv<.004)){lv=0;on=false;box.classList.remove('show');return}
+  const q=Math.min(1.5,dpr);if(c.width!==Math.round(W*q)||c.height!==Math.round(H*q)){c.width=Math.round(W*q);c.height=Math.round(H*q)}g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);
+  const y0=H+30-lv*(H+30-top()),am=1+1.9*Math.sin(Math.PI*Math.min(1,lv)),K=cvs.width/W,wl=Math.max(40,H/2+(WL-cam.y)*cam.s);
+  g.save();g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+8;x+=8)g.lineTo(x,y0+wv(x,am));g.lineTo(W,H);g.closePath();g.clip();g.fillStyle='#EADDDF';g.fillRect(0,0,W,H);
+  if(cvs.height-wl*K>20)g.drawImage(cvs,0,(wl+4)*K,cvs.width,cvs.height-(wl+4)*K,0,y0-14,W,(H-wl)*Math.max(1.12,(H-top())/(H-wl)));
+  const d=g.createLinearGradient(0,y0,0,H);d.addColorStop(0,'rgba(250,238,232,.5)');d.addColorStop(.35,'rgba(234,224,234,.66)');d.addColorStop(1,'rgba(212,212,230,.8)');g.fillStyle=d;g.fillRect(0,0,W,H);
+  for(let i=0;i<5;i++){const a=(i*.22+.05)*W+Math.sin(T*.3+i*1.7)*40,w=g.createLinearGradient(0,y0,0,H);w.addColorStop(0,'rgba(255,253,250,.42)');w.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=w;g.beginPath();g.moveTo(a,y0-20);g.lineTo(a+50+i*9,y0-20);g.lineTo(a-30+i*12,H);g.lineTo(a-170,H);g.fill()}
+  const h=H-y0;for(const b of bub){b.y-=b.v*dt/Math.max(200,h);if(b.y<.01)b.y=1;const x=b.x*W+Math.sin(T*1.8+b.p)*6,y=y0+b.y*h,a=Math.min(1,b.y*7);g.globalAlpha=a*.7;g.strokeStyle='#fff';g.lineWidth=1;g.beginPath();g.arc(x,y,b.r,0,7);g.stroke()}g.globalAlpha=1;g.restore();
+  [[0,2.6,'rgba(255,252,248,.95)'],[7,1.1,'rgba(255,250,246,.55)'],[14,1,'rgba(178,116,122,.24)']].forEach(([o,w,k])=>{g.strokeStyle=k;g.lineWidth=w;g.beginPath();for(let x=0;x<=W+8;x+=8){const y=y0+o+wv(x+o*14,am);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()});
+  requestAnimationFrame(step)}
+ const hot=i=>{[...R.children].forEach((e,k)=>e.classList.toggle('on',k===i));R.classList.toggle('pk',i>=0)};
+ R.addEventListener('mouseover',e=>{const w=e.target.closest('.w');if(w&&matchMedia('(hover:hover)').matches)hot([...R.children].indexOf(w))});R.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover)').matches)hot(-1)});
+ R.addEventListener('click',e=>{const w=e.target.closest('.w');if(w&&!matchMedia('(hover:hover)').matches)hot(w.classList.contains('on')?-1:[...R.children].indexOf(w))});R.addEventListener('focusin',e=>{const w=e.target.closest('.w');if(w&&w.matches(':focus-visible'))hot([...R.children].indexOf(w))});
+ box.addEventListener('click',e=>e.stopPropagation());box.querySelector('.b').onclick=()=>surfaceFromDive();box.querySelector('.n').onclick=()=>nav(1);
+ return{fill(){hot(-1);box.querySelector('.wt').innerHTML='Beneath <em>'+TOP[sel].short.replace('&','&amp;')+'</em>';R.style.setProperty('--c',LENS[sel].length);
+   R.innerHTML=LENS[sel].map((l,j)=>{const k=LENS_LOOK[l[0]],q=SYQ.find(z=>z[0]===k[0]);return'<div class="w" tabindex="0" style="--d:'+(.22+j*.06).toFixed(2)+'s"><img src="assets/canva/'+k[1]+'.webp" alt=""><h4>'+l[0].replace('&','&amp;')+'</h4><p class="q">'+q[2]+'</p><p class="s">'+l[1]+'</p></div>'}).join('');
+   box.querySelector('.b').textContent='\u2191 Back up';box.querySelector('.n').textContent=sel===LAST?'See the whole iceberg \u2192':'Next: '+TOP[sel+1].short+' \u2192'},
+  go(v){want=v;box.classList.toggle('up',!!v);box.style.setProperty('--top',(top()+(desk()?26:20))+'px');if(v)box.classList.add('show');if(!on&&(v||lv>0)){on=true;L=0;requestAnimationFrame(step)}},top}})();
+addEventListener('resize',()=>{if(state==='dive')wave.go(1)});
+$('#det').addEventListener('click',e=>{if(state==='dive'){e.stopPropagation();e.preventDefault();surfaceFromDive()}},true);
+
 /* ---- HUD ---- */
 function syncHUD(){
  const p=TOP[sel];
- const surf=state==='surface',dive=state==='dive',deep=state==='deep',base=state==='base';
+ const surf=state==='surface',dive=state==='dive',deep=state==='deep',base=state==='base';if(!dive&&root.classList.contains('wet')){root.classList.remove('wet');wave.go(0)}
  // the recap note leaves for good once the visitor moves on from the Professional Experience dive (last tip)
  if(dive&&sel===LAST)expSeen=true;else if(expSeen)noteGone=true;
  $('#selnum').textContent=surf?p.n+' / 0'+NT:'';
  $('#seltitle').textContent=base?'The four foundations':deep?'Core skills':p.name;
  $('#seldesc').textContent=base?'Everything above grows from these four foundations. Tap one for details.':deep?'Seven skills that carry across every project.':p.desc;
  $('#seaDepth').textContent=base?'The four foundations':deep?'Core skills':dive?'Beneath the surface':'Above the surface';
- root.classList.toggle('surf',surf);if(!surf)introStop();
+ root.classList.toggle('surf',surf||dive);if(!surf)introStop();
  rail.style.display=surf?'flex':'none';[...rail.children].forEach((b,i)=>b.classList.toggle('on',!intro&&i===sel));
  $('#arrows').style.display='none';$('#aPrev').disabled=sel===0;$('#aNext').disabled=false;
- $('#bUp').hidden=surf;$('#bUp').textContent='View gallery';window.__navCfg&&window.__navCfg();
- const showMain=deep||base;$('#know').hidden=true;$('#bMain').hidden=!showMain;$('#bMain').textContent='Let\u2019s connect \u2192';if(deep||base)$('#dTitle').innerHTML='Every tip grows from these <em>four foundations</em>';
+ $('#bUp').hidden=surf;$('#bUp').textContent='Let\u2019s connect';window.__navCfg&&window.__navCfg();
+ const showMain=deep||base;$('#know').hidden=true;$('#bMain').hidden=!showMain;$('#bMain').textContent='Next: gallery \u2192';if(deep||base)$('#dTitle').innerHTML='Every tip grows from these <em>four foundations</em>';
  $('#bMain').classList.toggle('big',showMain);
  TOP.forEach((q,i)=>q.el.classList.toggle('sel',!intro&&i===sel));
  if(!surf&&!dive&&detOpen){detOpen=false;root.classList.remove('dopen','dived')}
- if(deep&&!root.classList.contains('deepish')){clearTimeout(fTm);setTimeout(()=>{if(state!=='deep')return;focusTo('',-1);fTm=setTimeout(()=>focusTo('c',-1),6500)},0)}if(!deep){clearTimeout(fTm);fKey=null}
+ if(deep&&!root.classList.contains('deepish')){clearTimeout(fTm);setTimeout(()=>{if(state!=='deep')return;focusTo('',-1);fTm=setTimeout(()=>focusTo('c',-1),6500)},0)}if(!deep){clearTimeout(fTm);fKey=null;FL2.classList.remove('on')}
  root.classList.toggle('deepish',deep||base);$('#bDet').hidden=!surf||detOpen||intro;$('#bSurf').hidden=true;
  window.__noteVis&&window.__noteVis(false); // visitors already saw the note on the laptop (Hannah, 2026-12-27)
 }
@@ -3803,8 +3879,8 @@ function goTip(d,force){
 }
 function nav(d){if(intro){if(d>0&&state==='surface')goTip(0,true);return}goTip(d,true)}
 function openGal(){resetOver();root.classList.remove('dived');const gl=$('#gal');gl.classList.remove('burst');gl.classList.add('open');gl.scrollTop=0}
-$('#bMain').onclick=()=>window.__nav.to('contact');
-$('#bUp').onclick=()=>window.__nav.to('gallery');
+$('#bMain').onclick=()=>window.__nav.to('gallery');
+$('#bUp').onclick=()=>window.__nav.to('contact');
 $('#aNext').onclick=()=>nav(1);$('#aPrev').onclick=()=>nav(-1);
 $('#cGal').onclick=()=>window.__nav.to('gallery');$('#cCon').onclick=()=>window.__nav.to('contact');
 $('#fDeep').onclick=()=>{window.__fromFin='deeper';fin.classList.add('go');fin.style.transition='none';fin.classList.remove('on');window.__nav.to('deeper');setTimeout(()=>{fin.classList.remove('go');fin.style.transition=''},800)};
@@ -3836,12 +3912,12 @@ function finDraw(){const v=$('#finS'),X={};TOP.forEach((p,i)=>X['t'+i]=[p.x,p.y]
  Object.keys(X).forEach((k,i)=>{h+=`<circle data-k="${k}" class="${k[0]}" style="animation-delay:${(D[k[0]]+.1+(i%7)*.07).toFixed(2)}s" cx="${X[k][0]}" cy="${X[k][1]}" r="${k[0]==='t'?8.5:k[0]==='l'?7:5.5}"/>`});
  v.innerHTML='';void v.getBoundingClientRect();v.innerHTML=h;
  // each project draws its own path: tip -> lenses -> core skills -> foundations (Hannah, 2026-12-28)
- const NM={t:i=>TOP[i].short,l:i=>SYQ[i][0],c:i=>BASE[i].name,f:i=>BOT[i].name},say=document.querySelector('.ft3 span'),rest='Point at a project to see its path.';say.textContent=rest;
+ const NM={t:i=>TOP[i].short,l:i=>SYQ[i][0],c:i=>BASE[i].name,f:i=>BOT[i].name},say=document.querySelector('.ft3 span'),rest='Point at one to follow it down.';say.textContent=rest;
  document.querySelectorAll('#finN li').forEach(li=>{const L=li.dataset.p.split('|').map(x=>x.split(',')),K=new Set(L.flat());
   const on=()=>{v.querySelectorAll('.own').forEach(e=>e.remove());let o='';for(let r=0;r<3;r++){const A=L[r],B=L[r+1],n=Math.max(A.length,B.length);for(let q=0;q<n;q++){const a=X[A[Math.min(q,A.length-1)]],b=X[B[Math.min(q,B.length-1)]],m=(b[1]-a[1])/2;o+=`<path class="own" pathLength="1" style="animation-delay:${r*.16}s" d="M${a} C${a[0]} ${a[1]+m} ${b[0]} ${b[1]-m} ${b}"/>`}}
    const f=v.querySelector('circle'),t=document.createElementNS('http://www.w3.org/2000/svg','g');t.innerHTML=o;[...t.children].forEach(e=>v.insertBefore(e,f));
    v.classList.add('hv');v.querySelectorAll('[data-k]').forEach(q=>q.classList.toggle('on',K.has(q.dataset.k)));document.querySelectorAll('#finN li').forEach(x=>x.classList.toggle('on',x===li));
-   say.textContent=L.slice(1).map(g=>g.map(k=>NM[k[0]](+k[1])).join(' + ')).join(' \u2192 ')};
+   };
   const off=()=>{v.classList.remove('hv');v.querySelectorAll('.own').forEach(e=>e.remove());li.classList.remove('on');say.textContent=rest};li.onmouseenter=li.onfocus=on;li.onmouseleave=li.onblur=off;li.onclick=on})}
 (()=>{const P=[[70,62],[158,26],[252,54],[348,26],[442,54],[532,26]],C=[300,214],d=p=>`M${p[0]} ${p[1]+44} C${p[0]} 172 ${C[0]+(p[0]-300)*.2} 150 ${C[0]} ${C[1]}`;
  $('#conN svg').innerHTML=P.map((p,i)=>`<path pathLength="1" style="animation-delay:${.2+i*.09}s" d="${d(p)}"/>`).join('')+P.map((p,i)=>`<path pathLength="100" class="q" style="animation-delay:${1.5+i*.55}s" d="${d(p)}"/>`).join('')+'<path pathLength="1" class="o" d="M300 514 L300 552"/>'+[[120,585,9],[480,578,11],[150,618,6],[455,622,6]].map((q,i)=>`<path class="k" style="animation-delay:${2+i*.5}s" d="M${q[0]} ${q[1]-q[2]*1.7}Q${q[0]} ${q[1]} ${q[0]+q[2]*1.7} ${q[1]}Q${q[0]} ${q[1]} ${q[0]} ${q[1]+q[2]*1.7}Q${q[0]} ${q[1]} ${q[0]-q[2]*1.7} ${q[1]}Q${q[0]} ${q[1]} ${q[0]} ${q[1]-q[2]*1.7}Z"/>`).join('');
@@ -3982,7 +4058,7 @@ function fillDive(){
 }
 $('#dBack').onclick=e=>{e.stopPropagation();surfaceFromDive()};$('#dNext').onclick=e=>{e.stopPropagation();nav(1)};
 function moveSyms(dt,SX,SY,T0){
- const d=desk(),dv=state==='dive',sf=state==='surface',dp=state==='deep',ou=state==='out',wy=H/2+(WL-T0.y)*T0.s,l=d&&W>=1100?215:(d?24:0),rr=W-(d?34:0);const N=LENS[sel].length;diveCol=(rr-l)/N;if(dv){root.classList.toggle('many',N>4)}
+ const d=desk(),dv=false,sf=state==='surface'||state==='dive',dp=state==='deep',ou=state==='out',wy=H/2+(WL-T0.y)*T0.s,l=d&&W>=1100?215:(d?24:0),rr=W-(d?34:0);const N=LENS[sel].length;diveCol=(rr-l)/N;if(dv){root.classList.toggle('many',N>4)}
  const ord=LENS[sel].map(q=>LENS_LOOK[q[0]][0]);
  SY6.forEach((o,i)=>{const j=ord.indexOf(o.k),me=dv&&j>=0;let x,y,z;
   if(me){z=d?Math.min(2.6,Math.max(1.6,H/375),diveCol/98):N>4?.92:1.15;if(d){x=l+diveCol*(j+.5);y=wlDive()+Math.max(98,.205*H)}else{x=52;y=wlDive()+58+j*Math.min(146,(H-wlDive()-(N>4?96:120))/N)}}
@@ -4006,6 +4082,15 @@ function pickQuiet(){QUIET.clear();const X={};TOP.forEach((p,i)=>X['t'+i]=(p.x-5
  const best=(n,side)=>{let m=null,w=1e9;EDGE.forEach((e,i)=>{if(e[side]===n&&(side?e[0][0]:e[1][0])){const v=Math.abs(X[e[0]]-X[e[1]]);if(v<w){w=v;m=i}}});if(m!==null)QUIET.add(m)};
  SYQ.forEach((q,i)=>{best('l'+i,1);best('l'+i,0)});BASE.forEach((q,i)=>{best('c'+i,1);best('c'+i,0)});TOP.forEach((q,i)=>best('t'+i,0));BOT.forEach((q,i)=>best('f'+i,1))}
 let hot=null;
+/* point at a tip and its section peeks out (Hannah, 2026-12-28) */
+const PEEK=[[['josh-cellars-cover','shugs-research-summary','uber-slide9'],'Josh Cellars, Shug\u2019s Bagels and Uber'],[['shugs-strategy-slide18','shugs/customer-persona','shugs-research-slide5'],'Shug\u2019s Bagels, from research to launch plan'],[['thumbs/this-website','thumbs/tool-design-final-presentation','thumbs/use-case-evaluation'],'This website, a job search guide and more'],[['theta-poppi','runway-yall-street','smu-style-stickers'],'Theta, Runway, SMU Style and more'],[['thumbs/terre-ugo-telephone-guide','runway-pov','hoops-flyer'],'Seven roles and my certifications']];
+const pk=document.createElement('div');pk.id='peek';root.appendChild(pk);let pkT=0,pkI=-1;
+function peek(i){clearTimeout(pkT);if(i<0){pkT=setTimeout(()=>{pkI=-1;pk.classList.remove('on');root.classList.remove('peeking');TOP.forEach(p=>p.el.classList.remove('pked'))},170);return}
+ if(W<1000||state!=='surface'||detOpen||!matchMedia('(hover:hover)').matches)return;if(pkI!==i){pkI=i;const d=PEEK[i];pk.innerHTML='<div>'+d[0].map(q=>'<img src="assets/work/'+q+'.webp" alt="">').join('')+'</div><b>'+TOP[i].short.replace('&','&amp;')+'</b><p>'+d[1]+'</p><button type="button">Open this section \u2192</button>';
+  const r=TOP[i].el.querySelector('.dot').getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,w=320,h=236;pk.style.left=Math.min(W-w-20,x+(i<3?34:26))+'px';pk.style.top=Math.min(H-h-20,y+(i<3?18:40))+'px'}
+ pk.classList.add('on');root.classList.add('peeking');TOP.forEach((p,k)=>p.el.classList.toggle('pked',k===i))}
+pk.onmouseenter=()=>clearTimeout(pkT);pk.onmouseleave=()=>peek(-1);pk.onclick=e=>{e.stopPropagation();const i=pkI;peek(-1);if(i>=0){introStop();if(sel!==i)goTip(i-sel,true);else openDet()}};
+TOP.forEach((p,i)=>{[p.el.querySelector('.hit'),p.el.querySelector('.lbl')].forEach(e=>{e.addEventListener('mouseenter',()=>peek(i));e.addEventListener('mouseleave',()=>peek(-1))});p.el.querySelector('.hit').addEventListener('click',()=>{pkI=-1;pk.classList.remove('on');root.classList.remove('peeking')})});
 const hov=(el,k)=>{el.addEventListener('mouseenter',()=>hot=k);el.addEventListener('mouseleave',()=>{if(hot===k)hot=null})};
 TOP.forEach((p,i)=>hov(p.el.querySelector('.hit'),'t'+i));BASE.forEach((p,i)=>hov(p.el.querySelector('.hit'),'c'+i));BOT.forEach((p,i)=>hov(p.el.querySelector('.hit'),'f'+i));SY6.forEach((o,i)=>{const m=o.e.querySelector('.im');hov(m,'l'+i);m.addEventListener('click',e=>{if(state==='deep'){e.stopPropagation();focusTo('l',i)}})});
 const ZONE=[['zc',444,566],['zf',582,742]].map(q=>{const e=document.createElement('div');e.className='zone '+q[0];root.appendChild(e);return{e,a:q[1],b:q[2]}});
@@ -4027,15 +4112,23 @@ function focusTo(z,i){clearTimeout(fTm);if(state!=='deep')return;fKey=z&&i>=0?z+
  if(!z)h='<small>Everything here is clickable</small><h3>Click any point to see it up close</h3><p>Each one connects to the work above it.<span> The four foundations open like mini portfolios.</span></p><div>'+go('Start with the core skills \u2192','c',-1,'p')+'</div>';
  else if(i<0){const T={t:'The tip',l:'Beneath the surface',c:'Seven core skills',f:'Four foundations'}[z];h='<h3>'+T+'</h3><p>'+SECL[z]+'</p><div>'+go(nm(z,0)+' \u2192',z,0,'p')+(z==='f'?go('Core skills','c',-1):go('Four foundations','f',-1))+'</div>'}
  else{const tx=z==='t'?TOP[i].desc:z==='l'?SYQ[i][2]:z==='c'?COREL[i][0]+'</p><p class="rest">'+COREL[i][1]+'</p><button type="button" class="more" aria-expanded="false">Read more</button><p hidden>':PAN[BOT[i].id].s,n=i+1;
-  h='<small>'+({t:'Tip',l:'Lens',c:'Core skill',f:'Foundation'})[z]+' '+n+' of '+N+'</small><h3>'+nm(z,i)+'</h3><p>'+tx+'</p>'+(z==='c'?'<p class="gr">Grows from '+BASE[i].f.map(k=>go(BOT[k].name,'f',k,'lk')).join(' and ').replace(/ and (?=.* and )/g,', ')+'</p>':'')+'<div>'+(z==='f'?'<button type="button" class="p" data-pan="'+BOT[i].id+'">Open this mini portfolio \u2192</button>':z==='t'?'<button type="button" class="p" data-tip="'+i+'">See the projects \u2192</button>':'')+(n<N?go('Next<span>: '+nm(z,n)+'</span> \u2192',z,n,z==='f'||z==='t'?'':'p'):z==='c'?go('Four foundations \u2192','f',-1,'p'):'')+(z==='c'&&n<N?go('Four foundations','f',-1):z==='c'?'':go('Core skills','c',-1))+'</div>'}
- FO.innerHTML='<div class="fcard">'+h+'</div>'}
-FO.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;clearTimeout(fTm);if(b.classList.contains('more')){const o=b.parentNode.classList.toggle('full');b.textContent=o?'Read less':'Read more';b.setAttribute('aria-expanded',o);return}if(b.dataset.pan)openPanel(b.dataset.pan);else if(b.dataset.tip)goProject(+b.dataset.tip);else focusTo(b.dataset.z,+b.dataset.i)});
+  const ORD=['t','l','c','f'],NN={t:5,l:6,c:7,f:4},step=v=>{let k=ORD.indexOf(z),j=i+v;if(j<0){k=(k+3)%4;j=NN[ORD[k]]-1}else if(j>=N){k=(k+1)%4;j=0}return[ORD[k],j]},ar=(v,t,l)=>{const[a,b]=step(v);return'<button type="button" class="ar'+(v>0?' nx':'')+'" data-z="'+a+'" data-i="'+b+'" aria-label="'+l+'">'+t+'</button>'};
+  h='<small>'+({t:'Tip',l:'Lens',c:'Core skill',f:'Mini portfolio'})[z]+'</small><h3>'+nm(z,i)+'</h3><p>'+tx+'</p>'+(z==='f'?'<button type="button" class="p" data-pan="'+BOT[i].id+'">Open it \u2192</button>':z==='t'?'<button type="button" class="p" data-tip="'+i+'">See the projects \u2192</button>':'')+'<div class="nv">'+ar(-1,'\u2190','Previous')+'<i>'+n+' of '+N+'</i>'+ar(1,'\u2192','Next')+'</div>'}
+ FO.innerHTML='<div class="fcard">'+h+'</div>';besideCard()}
+/* desktop: the card sits level with its point, in the open space beside the iceberg, joined to it by one fine line */
+const FL2=document.createElementNS('http://www.w3.org/2000/svg','svg');FL2.id='fline';FL2.innerHTML='<path pathLength="1"/>';root.appendChild(FL2);
+function besideCard(){const c=FO.firstChild;FL2.classList.remove('on');FO.classList.remove('by','lf');FO.style.top='';if(!fKey||W<1200)return;const v=deepBase(),z=fKey[0],i=+fKey[1],wx=z==='l'?521+(i-2.5)*symGap()/v.s:z==='t'?tipX(i):(z==='c'?BASE:BOT)[i].x,wy=z==='l'?383:z==='t'?tipY():(z==='c'?BASE:BOT)[i].y;
+ const x=W/2+(wx-v.x)*v.s,y=H/2+(wy-v.y)*v.s,lf=W>=1400&&x<W/2-60;FO.classList.add('by');FO.classList.toggle('lf',lf);const h=c.offsetHeight,t=Math.max(z==='t'?150:118,Math.min(H-96-h,y-h*.34));FO.style.top=t+'px';
+ const r=c.getBoundingClientRect(),ex=lf?r.right:r.left,ey=Math.max(t+26,Math.min(t+h-26,y-(z==='f'?48:z==='t'?-30:34))),m=(x+ex)/2,up=z==='t'?34:-44;
+ FL2.firstChild.setAttribute('d',`M${x} ${y} C${x+(ex-x)*.1} ${y+up} ${x+(ex-x)*.45} ${ey} ${ex} ${ey}`);void FL2.getBoundingClientRect();if(!(z==='f'&&lf))FL2.classList.add('on')}
+addEventListener('resize',()=>{if(state==='deep')besideCard()});
+FO.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;clearTimeout(fTm);if(b.classList.contains('more')){const o=b.parentNode.classList.toggle('full');b.textContent=o?'Read less':'Read more';b.setAttribute('aria-expanded',o);besideCard();return}if(b.dataset.pan)openPanel(b.dataset.pan);else if(b.dataset.tip)goProject(+b.dataset.tip);else focusTo(b.dataset.z,+b.dataset.i)});
 const LEV=[['The tip',308,'t'],['Beneath the surface',385,'l'],['Seven core skills',506,'c'],['Four foundations',649,'f']].map(q=>{const e=document.createElement('div');e.className='lev';e.innerHTML='<button type="button" data-z="'+q[2]+'"><b>'+q[0]+'</b><small>'+SECL[q[2]]+'</small></button>';e.firstChild.onclick=v=>{v.stopPropagation();focusTo(q[2],-1)};root.appendChild(e);return{e,y:q[1]}});
 let diveLn=0;
 function gold(x0,y0,x1,y1,al,pr){if(al<.02||pr<=0)return;const m=(y1-y0)*.5,n=26,k=Math.max(1,Math.round(n*Math.min(1,pr)));g.beginPath();for(let i=0;i<=k;i++){const u=i/n,v=1-u,x=v*v*v*x0+3*v*v*u*x0+3*v*u*u*x1+u*u*u*x1,y=v*v*v*y0+3*v*v*u*(y0+m)+3*v*u*u*(y1-m)+u*u*u*y1;i?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle='rgba(178,116,92,'+al.toFixed(3)+')';g.stroke()}
 function row(P,al,pr){if(al<.02||pr<=0||P.length<2)return;const n=Math.max(1,(P.length-1)*Math.min(1,pr));g.beginPath();g.moveTo(P[0][0],P[0][1]);for(let i=0;i<Math.ceil(n);i++){const a=P[i],b=P[i+1],f=Math.min(1,n-i),mx=(a[0]+b[0])/2;for(let q=1;q<=12;q++){const u=q/12*f,v=1-u;g.lineTo(v*v*v*a[0]+3*v*v*u*mx+3*v*u*u*mx+u*u*u*b[0],v*v*v*a[1]+3*v*v*u*a[1]+3*v*u*u*b[1]+u*u*u*b[1])}}g.strokeStyle='rgba(178,116,92,'+al.toFixed(3)+')';g.stroke()}
 function links(dt,SX,SY,bob){
- const d=desk(),sf=state==='surface',dv=state==='dive',dp=state==='deep',ou=state==='out',age=t-stT;
+ const d=desk(),sf=state==='surface'||state==='dive',dv=false,dp=state==='deep',ou=state==='out',age=t-stT;
  g.lineWidth=1.3;g.lineCap='round';g.lineJoin='round';
  const pos=k=>{const i=+k[1];if(k[0]==='l'){const o=SY6[i];return[o.x,o.py]}if(dp&&k[0]==='t')return[SX(tipX(i)),SY(tipY())];const q=(k[0]==='t'?TOP:k[0]==='c'?BASE:BOT)[i];return[SX(q.x),SY(q.y+bob)]};
  diveLn=dv?Math.min(1,diveLn+(age>.5?dt/.75:0)):Math.max(0,diveLn-dt*2.5);
@@ -4058,7 +4151,7 @@ function links(dt,SX,SY,bob){
 }
 let linkA=0;
 /* underwater runs from the waterline (335) to the bottom point (715): three even bands, 335-462 lenses, 462-588 core, 588-715 foundations */
-const deepScale=()=>desk()?Math.max(.3,(W<1200?.415:.585)*H/380):Math.max(.3,Math.min(.47*H/380,W/330));
+const deepScale=()=>desk()?Math.max(.3,(W<1200?.415:.585)*H/380):Math.max(.3,Math.min(.435*H/380,W/330));
 const wlDeep=()=>desk()?Math.max(164,.225*H):Math.max(150,.198*H);
 function deepBase(){const s=deepScale();return{x:(desk()?525:520)+(W>=1200?30/s:0),y:WL+(H/2-wlDeep())/s,s}}
 const symGap=()=>desk()?Math.min(116,(W-(W<1200?300:560))/6):(W-34)/6,tipX=i=>521+(i-2)*(desk()?Math.min(146,(W-(W<1200?200:560))/5):(W-40)/5)/deepScale(),tipY=()=>WL-(desk()?26:20)/deepScale();
@@ -4072,7 +4165,7 @@ function views(){
   return{x:(x0+x1)/2,y:(y0+y1)/2+(H*.1)/s,s};
  };
  const o=overview();
- return{surface:tipView(),dive:diveView(),deep:deepView(),base:deepView(),out:(()=>{const sO=o.s*.92;return{x:o.x,y:205+(.39*H)/sO,s:sO}})()};
+ return{surface:tipView(),dive:tipView(),deep:deepView(),base:deepView(),out:(()=>{const sO=o.s*.92;return{x:o.x,y:205+(.39*H)/sO,s:sO}})()};
 }
 function resize(){
  dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cvs.width=W*dpr;cvs.height=H*dpr;layoutDepths();QUIET&&QUIET.clear();
@@ -4117,7 +4210,7 @@ let running0=false;
 function draw(dt){
  t+=dt;
  const T0=glide(dt);
- const sc=cam.s,bob=Math.sin(t*.55)*3;{const c=state==='surface'||state==='dive'?1:0;cutA+=(c-cutA)*Math.min(1,dt*3.4);diveA+=((state==='dive'?1:0)-diveA)*Math.min(1,dt*3.4)}
+ const sc=cam.s,bob=Math.sin(t*.55)*3;{const c=state==='surface'||state==='dive'?1:0;cutA+=(c-cutA)*Math.min(1,dt*3.4);diveA=0}
  const SX=x=>W/2+(x-cam.x)*sc,SY=y=>H/2+(y-cam.y)*sc;
  const yW=SY(WL);moveSyms(dt,SX,SY,T0);
  g.setTransform(dpr,0,0,dpr,0,0);
@@ -4222,7 +4315,7 @@ function draw(dt){
  // DOM points
  const deepS=state==='deep';
  const place=(el,x,y,op,click,lbl)=>{el.style.transform=`translate(${SX(x).toFixed(1)}px,${SY(y+bob).toFixed(1)}px)`;el.style.opacity=op;el.classList.toggle('click',click);el.classList.toggle('nolbl',!lbl);el.classList.toggle('r',SX(x)<W*.5)};
- const rvT=deepS?Math.max(0,Math.min(1,(t-stT-.25)/.5)):0;TOP.forEach(p=>p.el.classList.toggle('in',deepS||state==='surface'&&(!intro||!!p.lit)));TOP.forEach((p,i)=>deepS?place(p.el,tipX(i),tipY()-bob,rvT,true,true):place(p.el,p.x,p.y,state==='surface'?(intro?(p.lit?1:0):(i===sel?1:.5)):0,state==='surface'&&(!intro||p.lit),true));
+ const rvT=deepS?Math.max(0,Math.min(1,(t-stT-.25)/.5)):0;TOP.forEach(p=>p.el.classList.toggle('in',deepS||(state==='surface'||state==='dive')&&(!intro||!!p.lit)));const srf=state==='surface'||state==='dive';TOP.forEach((p,i)=>deepS?place(p.el,tipX(i),tipY()-bob,rvT,true,true):place(p.el,p.x,p.y,srf?(intro?(p.lit?1:0):(i===sel?1:.5)):0,srf&&(!intro||p.lit),true));
  const rv=deepS?Math.max(0,Math.min(1,(t-stT-.45)/.5)):0,rv2=deepS?Math.max(0,Math.min(1,(t-stT-.75)/.5)):0;
  BASE.forEach(b=>{place(b.el,b.x,b.y,rv,deepS,deepS)});
  BOT.forEach(b=>{place(b.el,b.x,b.y,rv2,deepS&&!panelOpen(),deepS)});
@@ -4330,6 +4423,7 @@ addEventListener('keydown',e=>{
  if(!isOpen)return;
  if(e.key==='Escape'){if($('#lb').classList.contains('open'))$('#lb').classList.remove('open');else if($('#gal').classList.contains('open'))$('#gal').classList.remove('open');else if($('#next').classList.contains('open'))$('#next').classList.remove('open');else if(panelOpen())$('#pan').classList.remove('open');else if(state==='surface'&&detOpen){if(!closeProj()){closeDet();introStart(0)}}else up();return}
  if(panelOpen()||overOpen())return;
+ if(state==='deep'&&fKey&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const b=FO.querySelector(e.key==='ArrowRight'?'.ar.nx':'.ar');b&&b.click();return}
  if(e.key==='ArrowDown')down();else if(e.key==='ArrowUp')up();else if(e.key==='ArrowRight')nav(1);else if(e.key==='ArrowLeft')nav(-1);
 });
 addEventListener('resize',()=>{if(isOpen)resize()});
@@ -4360,8 +4454,8 @@ addEventListener('resize',()=>{if(isOpen)resize()});
   if(window.__fromFin&&window.__fromFin===cur&&window.__sea.fin){window.__fromFin=null;stack.pop();cur='iceberg';mark(cur);document.body.classList.remove('aboutpage');window.__sea.fin();return}
   const k=stack.pop()||'iceberg';show(k)}
  window.__navCfg=()=>{const h=hist,last=h[h.length-1]||{},prev=(h[h.length-2]||{}).k;const acts=document.getElementById('acts'),bUp=document.getElementById('bUp'),gD=document.getElementById('gDeep'),gp=document.querySelector('.gend p');
-  if(acts){acts.classList.remove('swap');bUp&&bUp.classList.remove('xhide');if(last.k==='deeper'){if(last.fin==='deeper')acts.classList.add('swap');else if(prev==='gallery'&&bUp)bUp.classList.add('xhide')}}
-  if(gD){if(last.k==='gallery'&&prev==='deeper'){gD.textContent='Let\u2019s connect \u2192';gD.dataset.to='contact';if(gp)gp.textContent='Ready when you are.'}else{gD.textContent='Go deeper \u2193';gD.dataset.to='deeper';if(gp)gp.textContent="There's more beneath the surface."}}};
+  if(acts){acts.classList.remove('swap');bUp&&bUp.classList.remove('xhide');acts.classList.add('swap')}
+  if(gD){gD.textContent='Let\u2019s connect \u2192';gD.dataset.to='contact';if(gp)gp.textContent='Like what you see?'}};
  window.__nav={to,back,sync:()=>mark(cur)};
  document.getElementById('cta').addEventListener('click',e=>{if(e.isTrusted&&cur!=='iceberg'){stack.push(cur);cur='iceberg'}});
  document.getElementById('advGo').addEventListener('click',()=>{if(cur!=='iceberg'){stack.push(cur);cur='iceberg';mark(cur);document.body.classList.remove('aboutpage')}});
