@@ -2,6 +2,15 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-27: Calmer iceberg, first look, and color balance (branch claude/calmer-iceberg, draft)
+- One set of controls on the iceberg: the side list, Back, "Go beneath the surface" and "Skip the iceberg" (now a plain link). Hidden: Gallery corner button, hand-drawn down arrow, "In brief" tab, and the bottom tabs when the side list is showing. Phones keep the tabs because the side list doesn't fit.
+- First look: the whole iceberg appears with "What you see is the work. What's beneath is how I think." (Claude's wording), the five tips light up one at a time, then "Choose a tip to explore". The panel no longer opens by itself.
+- Choosing a tip slides the iceberg left with the panel beside it. Closing the panel (x or Escape) brings back the whole iceberg.
+- Colors: plain cream backgrounds, background streaks at about a third of their old strength, navy for headings and body text, flat burgundy menu bar and main buttons, rose for thin lines. Laptop, 3D icons and lens colors unchanged.
+- Fix: the "continue" arrow from the last dive no longer lingers on the core skills screen.
+- The old "Dive beneath the surface of each iceberg tip..." line is hidden, not deleted.
+- To undo everything: close the pull request, or revert this branch's merge. To undo colors only: remove the color rules in the last style block of index.html.
+
 ## 2026-12-27: Josh Cellars card cover
 - Josh Cellars card image = Hannah's growth slide (250M+, $2.3M, meme collage, sales graph).
 - Source line on the cover moved in to line up with 250M+.
@@ -16,6 +25,10 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Uber: slide 9. Shug's research: slide 5. Shug's strategy: slide 18. Belle Table: presentation page 4 (O7). SMU Style: both sticker pages, note at the bottom cropped out. Hoops and High-Fives: June 14th flyer (B1, Claude's pick).
 - New Tip 04 card "HP Men's Basketball" (tag "Graphic design", Claude's wording) with Hannah's Step Brothers-style graphic.
 - Josh Cellars image still open (waiting on the new growth slide).
+
+## 2026-12-27: Soft skills list removed (branch claude/remove-soft-skills)
+- Let's connect: removed the "Soft skills" heading and its 13 tags (Hannah's request). The seven core skills beneath the iceberg already cover them.
+- Removed list, in case you want it back: Cultural awareness, Adaptability, Communication, Active listening, Empathy, Problem solving, Confidence, Resilience, Interpersonal skills, Curiosity, Patience, Creative thinking, Group collaboration.
 
 ## 2026-12-28: Approved changes from Hannah's filled-in content (items 1-5, 7, 10)
 - Tip 03: title "AI as a Creative & Strategic Advantage"; opening line and short description "Bringing creative visions to life faster, while making more room for the thinking that matters."; This portfolio website moved to the top as the "Main example" card. Short label stays "Applied AI".
