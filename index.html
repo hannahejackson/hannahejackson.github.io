@@ -411,6 +411,8 @@ body.intro .top{opacity:0}
 .dcard.cpt b{font-size:18px}
 .dcard .slot{position:absolute;right:10px;bottom:8px;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(74,47,51,.45)}
 .dcard .dv{position:relative}
+.dcard .dv.dimg,#berg .dcard .dv.dimg{height:auto!important;background:#f6f1e8!important;display:flex;justify-content:center;overflow:hidden}
+.dcard .dv.dimg img{display:block;width:100%;max-height:300px;object-fit:contain}
 .dcard ul.hl{margin:8px 0 2px 18px;font-size:13px;line-height:1.5;opacity:.85}
 .dcard .dr{margin-top:9px}
 .dcard dt{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#762f43;display:block}
@@ -2698,8 +2700,8 @@ const TOP=[
 const NT=TOP.length,LAST=NT-1;
 const QUOTE='This project was completed as a group, giving me the opportunity to collaborate with a team, contribute to shared strategic decisions, and work together to develop a cohesive final recommendation. Our team\u2019s presentation and collaboration were recognized by our professor as the best in the class.';
 const DET=[
- {lead:'[One line: how I turn research questions into consumer insight.]',sec:[['Projects',[P('Josh Cellars','Research design'),P('Uber','Industry analysis',[],{note:'Group project of 3 · October 2025'}),P('Shug’s Bagels','Consumer research & insights')]]]},
- {lead:'[One line: how research became a consumer-led brand strategy.]',callout:['Group collaboration',QUOTE],sec:[['Project',[P('Shug’s Bagels','Consumer-led brand strategy',[],{steps:[['Research and SWOT analysis','[One line: how the Tip 1 research informed this strategy.]',0],['Consumer personas and target audience'],['Brand positioning and perceptual mapping'],['Brand architecture'],['Product concepts'],['Promotional strategy and marketing funnel'],['Strategic recommendations and final presentation']]})]]]},
+ {lead:'[One line: how I turn research questions into consumer insight.]',sec:[['Projects',[P('Josh Cellars','Research design'),P('Uber','Industry analysis',[],{note:'Group project of 3 · October 2025',img:'assets/work/uber-slide9.webp',alt:'Uber industry analysis slide: is ride-sharing a good industry to start a brand in?'}),P('Shug’s Bagels','Consumer research & insights',[],{img:'assets/work/shugs-research-slide5.webp',alt:'Shug’s Bagels consumer insights slide: secondary research from the Mintel report'})]]]},
+ {lead:'[One line: how research became a consumer-led brand strategy.]',callout:['Group collaboration',QUOTE],sec:[['Project',[P('Shug’s Bagels','Consumer-led brand strategy',[],{img:'assets/work/shugs-strategy-slide18.webp',alt:'Shug’s Bagels marketing plan slide: new markets',steps:[['Research and SWOT analysis','[One line: how the Tip 1 research informed this strategy.]',0],['Consumer personas and target audience'],['Brand positioning and perceptual mapping'],['Brand architecture'],['Product concepts'],['Promotional strategy and marketing funnel'],['Strategic recommendations and final presentation']]})]]]},
  {lead:'Bringing creative visions to life faster, while making more room for the thinking that matters.',callout:['Responsible AI & digital judgment','Shown inside every project below (prompt design, output evaluation, privacy awareness and knowing when human judgment is needed), not as a separate project.'],sec:[
   ['Main example',[Object.assign(TOOL('This portfolio website',null,'Main example'),{tag:'Build'})]],
   ['Marketing tools & content',[TOOL('Findings Desk'),TOOL('Feed planner'),TOOL('Profile mockups'),TOOL('Carousel template'),TOOL('Competitor sheets')]],
@@ -2707,10 +2709,11 @@ const DET=[
   ['Automation & development',[TOOL('AI job agent',null,'Prototype')]]]},
  {lead:'The best digital content connects what consumers care about with what makes a brand worth noticing, through thoughtful storytelling and visual identity.',sec:[['Projects',[
   P('Kappa Alpha Theta','Social & recruitment',['Social media','Recruitment','Event promotion','Brand collaborations','Philanthropy and organizational branding (where I contributed)'],{think:1}),
-  P('Hoops and High-Fives','Non-profit marketing',['Brand awareness','Social content','Sponsor recognition','Community engagement','Event promotion'],{think:1}),
+  P('Hoops and High-Fives','Non-profit marketing',['Brand awareness','Social content','Sponsor recognition','Community engagement','Event promotion'],{think:1,img:'assets/work/hoops-flyer.webp',alt:'Hoops and High Fives Inclusion Invitational flyer, Sunday June 14th'}),
+  P('HP Men’s Basketball','Graphic design',[],{think:1,img:'assets/work/hp-basketball-step-brothers.webp',alt:'HP Men’s Basketball 2026-2027 graphic styled as a movie cover'}),
   P('Runway','Social & brand',['Account growth from 0','Brand identity and style guide','Content strategy','Content calendar','Collaborations','Audience engagement'],{think:1}),
-  P('Belle Table localization','Localization · FREN 4391 · group of 3',['Market and cultural research','Localized messaging','Visual campaign','Promotional assets','Website design'],{think:1}),
-  P('SMU Style','Creative direction',['Creative direction','Merch concepts','Campus collaborations','Event promotion'],{think:1})]]]},
+  P('Belle Table localization','Localization · FREN 4391 · group of 3',['Market and cultural research','Localized messaging','Visual campaign','Promotional assets','Website design'],{think:1,img:'assets/work/belle-table.webp',alt:'Belle Table localized homepage designs'}),
+  P('SMU Style','Creative direction',['Creative direction','Merch concepts','Campus collaborations','Event promotion'],{think:1,img:'assets/work/smu-style-stickers.webp',alt:'SMU Style sticker designs, fall 2026'})]]]},
  {lead:'The strongest customer relationships are built by anticipating needs, adapting to individuals, and making every interaction count.',sec:[
   ['Experience',[
    P('Terre Ugo','International Customer Experience Intern',[],{badge:'Most relevant',note:'Real customers, in two languages, in an international setting.'}),
@@ -2788,7 +2791,7 @@ function cardH(c){
  const rows=c.rows||[['Research question / goal',c.q||PHD.q],['Method',c.m||PHD.m],['Findings / result',c.f||PHD.f],['My role',c.r||PHD.r]];
  if(c.think)rows.push(['The thinking','[Why this message, visual direction, audience or collaboration]']);
  let h='<div class="dcard'+(c.compact?' cpt':'')+(c.badge==='Most relevant'?' star':'')+'">';
- if(!c.compact)h+='<div class="dv"><span class="slot">Image slot</span></div>';
+ if(!c.compact)h+=c.img?'<div class="dv dimg"><img src="'+c.img+'" alt="'+(c.alt||c.t)+'" loading="lazy"></div>':'<div class="dv"><span class="slot">Image slot</span></div>';
  h+='<div class="dt"><i>'+c.tag+(c.badge?' <em>'+c.badge+'</em>':'')+'</i><b>'+c.t+'</b>';
  if(c.note)h+='<p class="nt">'+c.note+'</p>';
  if(c.hl&&c.hl.length)h+='<ul class="hl">'+c.hl.map(x=>'<li>'+x+'</li>').join('')+'</ul>';

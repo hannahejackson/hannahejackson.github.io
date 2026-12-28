@@ -2,6 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-27: First images on project cards (Hannah's picks)
+- Card images supported (`img` on a card). Images in assets/work/.
+- Uber: slide 9. Shug's research: slide 5. Shug's strategy: slide 18. Belle Table: presentation page 4 (O7). SMU Style: both sticker pages, note at the bottom cropped out. Hoops and High-Fives: June 14th flyer (B1, Claude's pick).
+- New Tip 04 card "HP Men's Basketball" (tag "Graphic design", Claude's wording) with Hannah's Step Brothers-style graphic.
+- Josh Cellars image still open (waiting on the new growth slide).
+
 ## 2026-12-28: Approved changes from Hannah's filled-in content (items 1-5, 7, 10)
 - Tip 03: title "AI as a Creative & Strategic Advantage"; opening line and short description "Bringing creative visions to life faster, while making more room for the thinking that matters."; This portfolio website moved to the top as the "Main example" card. Short label stays "Applied AI".
 - Tip 04 opening line: "The best digital content connects..." (Hannah added "digital").
