@@ -2,6 +2,17 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Rising water, portfolio peek, card beside the point (branch claude/round-6)
+- Home: "Consumer behavior is constantly changing. Memorable brands keep up." Before: "People change. Memorable brands keep up."
+- Iceberg: title is now "My marketing portfolio" with "Five tips, five sections. Click one to open it." Before: "See the work. Then see the thinking behind it." / "Choose a tip to explore". Pointing at a tip shows three pictures from that section.
+- Beneath the surface: the site's own water rises over the panel. Each lens shows its name and question; its description opens when you point at it. "Back up" or a click on the panel lowers the water. This replaces the separate dive screen (old code is still in place).
+- Go deeper: the card opens level with the point you choose, joined by one line, with previous and next arrows (keyboard arrows work too). Tablets and phones keep the card at the bottom.
+- "There's still more": five dots, one per tip, each with a theme and one short example. Before: five projects.
+- Last sections: Still more, Go deeper, Gallery, Let's connect. The menu follows the same order, and Let's connect is always one click away.
+- Constellation: small dots that slowly change size and color. No flashes.
+- Little me: sound 1, the chime.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: Faster little me, core skills, mini portfolio previews (branch claude/round-5)
 - Intro: little me fades in at her place almost at once (about half a second), with no spin first, then the title and button. New arrival sound: warm piano. Three others are built in; preview with ?me=chime, ?me=air or ?me=drop.
 - Core skills: Hannah's own paragraphs from the notes doc. The first sentence shows; "Read more" opens the rest. "Problem-Solving" is now "Opportunity Recognition & Problem-Solving".
