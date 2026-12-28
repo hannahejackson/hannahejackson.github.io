@@ -2,6 +2,14 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Hotel style, Runway results, Global Career Accelerator (branch claude/round-10)
+- Hotel style: square buttons with small spaced capitals, lighter large titles, square cards, and an underline instead of a pill in the menu. Before: pill buttons and rounded cards.
+- Runway (Tip 05): three numbers (0 to 369 followers Nov 3 to Nov 22; 25 sign-ups; 15.4K views from 2,400+ people) and a chart of the five most-viewed posts. Followers and sign-ups are from Hannah; views are from her Instagram Insights screenshots, December 2026. Now in past tense.
+- Runway (Tip 04): goal is "25 in one month"; pictures are in order of views, with view counts.
+- Global Career Accelerator: rewritten from Hannah's own project files, with four pictures and "What I learned". Labeled as program projects. Before: one line on keyword research and ad metrics.
+- "There's still more", Runway: "0 to 369 followers, one audience at a time". Before: "career news in students' words".
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: What I learned, invitation card (branch claude/round-9)
 - Let's connect: added "Industries are always evolving. I enjoy exploring what's next, where consumer expectations are headed, and the opportunities that come with it." under Hannah's question.
 - "There's still more", This website: "my creative vision, as a story you explore instead of read". Before: "a story you explore instead of read".
