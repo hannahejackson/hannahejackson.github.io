@@ -1300,6 +1300,47 @@ html body #berg #det .dcard.spot .sp-art img{position:relative;display:block;max
 /* with a panel open, only the chosen tip keeps its name */
 #berg.surf.dopen .pt.top:not(.sel) .lbl{opacity:0}
 @media(min-width:800px) and (max-width:1099px){#berg.surf.dopen .pt.top .lbl{opacity:0}}
+/* ==== One smooth dive: symbols under the surface, no title box, two buttons (Hannah, 2026-12-27) ==== */
+#syms{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.sy{position:absolute;left:0;top:0;width:0;height:0;opacity:0;will-change:transform}
+.sy .im{position:absolute;left:-36px;top:-36px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;transform:scale(var(--z,1))}
+.sy .im::before{content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,244,.95) 0,rgba(250,228,218,.6) 45%,rgba(250,228,218,0) 72%)}
+.sy img{position:relative;max-width:66px;max-height:66px;filter:drop-shadow(0 5px 8px rgba(110,60,66,.24))}
+.sy .nm{position:absolute;top:42px;left:0;transform:translateX(-50%);font:500 12px 'Jost',sans-serif;letter-spacing:.05em;color:#17243A;text-shadow:0 0 8px #f8ece6,0 0 8px #f8ece6,0 0 3px #f8ece6;transition:opacity .3s;white-space:nowrap}
+.sy.me .nm{opacity:0}
+.sy .tx{position:absolute;top:calc(var(--z,1)*40px + 14px);left:0;width:var(--w,280px);margin-left:calc(var(--w,280px)/-2);text-align:center;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.sy.me .tx{visibility:visible}
+#berg.dived .sy.me .tx{opacity:1;transition:opacity .8s ease var(--d,.8s)}
+.sy .tx h4{font:600 clamp(24px,2.25vw,34px)/1.05 'Cormorant Garamond',serif;color:#17243A;letter-spacing:0;text-transform:none;margin:0;min-height:2.1em;display:flex;align-items:flex-end;justify-content:center;text-wrap:balance}
+.sy .tx .qq{font:italic 500 14px/1.5 'IBM Plex Mono',ui-monospace,monospace;color:#762F43;margin:9px 0 0;text-wrap:balance}
+.sy .tx .ds{font:400 16px/1.55 'Jost',sans-serif;color:#2b3550;margin:10px 0 0;text-wrap:balance}
+#berg.dopen:not(.dived) #syms{filter:blur(3px);opacity:.45}#syms{transition:opacity .5s,filter .5s}
+#dTitle{position:absolute;z-index:5;top:66px;left:0;right:0;text-align:center;font:400 clamp(26px,2.7vw,40px)/1.1 'Cormorant Garamond',serif;color:#17243A;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;pointer-events:none}
+#dTitle em{color:#762F43;font-style:italic}
+#berg.dived #dTitle{opacity:1;transform:none;transition:opacity .8s ease .5s,transform .8s ease .5s}
+#dNav{position:absolute;z-index:7;left:0;right:0;bottom:26px;display:flex;gap:12px;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+#berg.dived #dNav{opacity:1;visibility:visible;transition:opacity .7s ease 1.3s}
+#dNav button{font:500 14px 'Jost',sans-serif;letter-spacing:.03em;padding:12px 22px;border-radius:999px;border:1.2px solid #762F43;color:#762F43;background:rgba(250,240,234,.85);transition:background .2s,color .2s}
+#dNav #dNext{background:#762F43;color:#F6F1E8}
+#dNav button:hover{background:#5E2435;color:#F6F1E8}
+@media(min-width:1100px){#dTitle,#dNav{left:215px;right:34px}}
+/* the panel lifts away in place instead of shrinking into a title box */
+html body #berg#berg #det{transition:opacity .45s ease,transform .6s cubic-bezier(.3,0,.2,1)!important}
+html body #berg#berg.dived #det{opacity:0!important;pointer-events:none!important;transform:translateY(-46px) scale(.985)!important;left:auto!important;right:max(28px,calc(50vw - 430px))!important;top:70px!important;width:min(660px,54vw)!important;height:calc(100% - 150px)!important}
+#berg.dived #det #dbody{opacity:1!important}
+@media(max-width:799px){html body #berg#berg.dived #det{left:5%!important;right:auto!important;width:90%!important;top:27%!important;height:60%!important}}
+#berg.dived #skipIce,#berg.dived #rArrow,#berg.dived #seaDepth,#berg.dived #dlens{display:none!important}
+#berg.dived.open:not(.out) #gauge{display:flex!important;bottom:230px}
+#berg.dived #gauge button[data-k="deep"],#berg.dived #gauge button[data-k="base"]{display:none}
+@media(max-width:1099px){#berg.dived.open:not(.out) #gauge{display:none!important}}
+@media(max-width:799px){
+ .sy .nm{font-size:10.5px;letter-spacing:0;top:27px}
+ .sy .tx{left:52px;top:-38px;margin-left:0;text-align:left}
+ .sy .tx h4{font-size:22px;min-height:0;justify-content:flex-start}.sy .tx .qq{font-size:11.5px;margin-top:4px;line-height:1.4}.sy .tx .ds{font-size:13px;line-height:1.4;margin-top:4px}
+ #dTitle{top:92px;font-size:25px}#dNav{bottom:14px;gap:8px}#dNav button{font-size:12.5px;padding:11px 14px}
+}
+@media(prefers-reduced-motion:reduce){#berg.dived .sy.me .tx,#berg.dived #dTitle,#berg.dived #dNav{transition-delay:0s}}
+#berg #det .diveEnd{display:none} /* the button under the panel does this job */
 </style>
 </head>
  <body class="homepage">
@@ -1401,6 +1442,9 @@ html body #berg #det .dcard.spot .sp-art img{position:relative;display:block;max
    <button id="bGo">Go beneath the surface ↓</button>
    <button id="know" hidden>Want to know more</button><button id="bSurf" hidden>↑ Back to the tip</button>
    <div id="dlens"></div>
+   <div id="syms" aria-live="polite"></div>
+   <p id="dTitle"></p>
+   <div id="dNav"><button id="dBack"></button><button id="dNext"></button></div>
    <button id="dArrow" aria-label="Beneath the surface"> 
     <svg viewBox="0 0 72 236" preserveAspectRatio="xMidYMid meet">
      <path class="sk" d="M42 8 C38 60 34 130 30 222" /><path class="sk" d="M8 190 C18 202 25 214 31 226 C40 213 50 200 60 188" />
@@ -2910,7 +2954,7 @@ let srcTry=0;src.onerror=()=>{if(srcTry++<3)setTimeout(()=>{src.src='assets/canv
 src.src='assets/canva/sea_ice.webp';
 
 /* ---- sprites for watercolor streaks ---- */
-const COLS=[[196,212,232],[182,192,212],[214,208,204],[200,214,230],[172,184,206],[222,214,208]];
+const COLS=[[196,212,232],[226,196,202],[238,212,196],[200,214,230],[188,180,208],[232,204,204]];
 const spr=COLS.map(c=>{const k=document.createElement('canvas');k.width=420;k.height=130;const x=k.getContext('2d');x.filter='blur(16px)';
  for(let i=0;i<3;i++){x.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${.35+i*.1})`;x.beginPath();x.ellipse(210+(i-1)*30,65+(i-1)*6,150-i*25,22+i*6,(i-1)*.05,0,7);x.fill()}
  return k});
@@ -3003,11 +3047,10 @@ function enterDive(){
  clearTimeout(hopTm);introStop();
  if(!detOpen){detOpen=true;root.classList.add('dopen');renderDet()}
  state='dive';lastNav=performance.now();diveT0=t;
- lensBox.innerHTML=LENS[sel].map((l,j)=>{const m=LENS_LOOK[l[0]];return m?'<div class="dlc lc" style="--d:'+(.4+j*.12)+'s;--lc:'+m[2]+'"><span class="lp">'+m[0]+'</span><img class="li" src="assets/canva/'+m[1]+'.webp" alt=""><b>'+l[0]+'</b><p>'+l[1]+'</p></div>':'<div class="dlc" style="--d:'+(.4+j*.12)+'s"><b>'+l[0]+'</b><p>'+l[1]+'</p></div>'}).join('');
- layoutLens();root.classList.add('dived');
+ lensBox.innerHTML='';fillDive();root.classList.add('dived');
  requestAnimationFrame(()=>requestAnimationFrame(()=>lensBox.classList.add('on')));
  splash(.8);sound.bubbles();syncHUD();
- clearTimeout(rArrT);if(sel===LAST)rArrT=setTimeout(()=>{if(state==='dive'&&sel===LAST)root.classList.add('rarr')},1700);
+ clearTimeout(rArrT);
 }
 let rArrT=0;
 function leaveDive(){clearTimeout(rArrT);root.classList.remove('rarr');lensBox.classList.remove('on');root.classList.remove('dived')}
@@ -3027,13 +3070,13 @@ function syncHUD(){
  $('#seaDepth').textContent=base?'The four foundations':deep?'Core skills':dive?'Beneath the surface':'Above the surface';
  root.classList.toggle('surf',surf);if(!surf)introStop();
  rail.style.display=surf?'flex':'none';[...rail.children].forEach((b,i)=>b.classList.toggle('on',!intro&&i===sel));
- $('#arrows').style.display=dive?'flex':'none';$('#aPrev').disabled=sel===0;$('#aNext').disabled=false;
+ $('#arrows').style.display='none';$('#aPrev').disabled=sel===0;$('#aNext').disabled=false;
  $('#bUp').hidden=surf;$('#bUp').textContent='View gallery';window.__navCfg&&window.__navCfg();
  const showMain=deep||base;$('#know').hidden=true;$('#bMain').hidden=!showMain;$('#bMain').textContent=base?'Let\u2019s connect':'Continue \u2193';
  $('#bMain').classList.toggle('big',showMain);
  TOP.forEach((q,i)=>q.el.classList.toggle('sel',!intro&&i===sel));
  if(!surf&&!dive&&detOpen){detOpen=false;root.classList.remove('dopen','dived')}
- root.classList.toggle('deepish',deep||base);$('#bDet').hidden=!surf||detOpen||intro;$('#bSurf').hidden=!dive;
+ root.classList.toggle('deepish',deep||base);$('#bDet').hidden=!surf||detOpen||intro;$('#bSurf').hidden=true;
  window.__noteVis&&window.__noteVis(false); // visitors already saw the note on the laptop (Hannah, 2026-12-27)
 }
 let autoDeep=0,fastEnd=0,hopSub=false;
@@ -3069,8 +3112,8 @@ function toSurface(){
 }
 function beneath(){
  conOn=false;resetOver();clearTimeout(firstDet);clearTimeout(hopTm);root.classList.remove('out');lensBox.classList.remove('on');
- state='surface';detOpen=false;root.classList.remove('dopen');syncHUD();openDet();
- setTimeout(()=>{if(state==='surface')enterDive()},350);
+ state='surface';detOpen=false;root.classList.remove('dopen');syncHUD();
+ setTimeout(()=>{if(state==='surface')enterDive()},60);
 }
 function down(){const n=performance.now();if(n-lastNav<700)return;
  if(state==='surface'||state==='dive'){if(!intro&&sel===LAST){lastNav=n;nav(1)}}
@@ -3087,12 +3130,9 @@ function goTip(d,force){
  if(!d&&!force)return;
  clearTimeout(hopTm);introStop();sel=n;state='surface';leaveDive();
  const dt=$('#det');
- if(fromDive){dt.classList.add('refill');$('#dbody').innerHTML='';$('#dtitle').textContent='';$('#dnum').textContent='';detOpen=true;
-  hopSub=true;hopEnd=t+.3;fastEnd=t+1.2;syncHUD();
-  hopTm=setTimeout(()=>{if(isOpen&&state==='surface'){dt.classList.remove('refill');renderDet();syncHUD()}},230)}
- else{detOpen=false;root.classList.remove('dopen');dt.classList.remove('refill');
-  hopSub=false;hopEnd=desk()?-1:t+.4;fastEnd=t+1.2;syncHUD();
-  hopTm=setTimeout(()=>{if(state==='surface'&&isOpen)openDet()},desk()?320:620)}
+ {detOpen=false;root.classList.remove('dopen');dt.classList.remove('refill');
+  hopSub=false;hopEnd=-1;fastEnd=t+1.2;syncHUD();
+  hopTm=setTimeout(()=>{if(state==='surface'&&isOpen)openDet()},fromDive?1050:320)}
 }
 function nav(d){if(intro){if(d>0&&state==='surface')goTip(0,true);return}goTip(d,true)}
 function openGal(){resetOver();root.classList.remove('dived');const gl=$('#gal');gl.classList.remove('burst');gl.classList.add('open');gl.scrollTop=0}
@@ -3212,16 +3252,47 @@ const sound=(()=>{
 /* ---- camera ---- */
 /* first look: whole iceberg under the line of text; with the panel open, the iceberg slides into the space on the left */
 const panW=()=>Math.min(440,.36*W);
-function introView(){const top=desk()?Math.max(200,.25*H):Math.max(236,.32*H),s=Math.max(.15,desk()?(H*1.08-top)/575:Math.min((H*1.06-top)/575,(W-64)/338)); // the bottom point stays below the screen until Go deeper (Hannah, 2026-12-27)
- return{x:desk()?508:539,y:140+(H/2-top)/s,s}}
-function tipView(){
- if(intro)return introView();
- if(desk()){const l=W>=1100?200:20,rr=W-28-panW(),fw=rr-l,s=Math.max(.15,(H*1.08-Math.max(170,.2*H))/575);return{x:508+(TOP[sel].x-539)*.3-((l+rr)/2-W/2)/s,y:140+(H/2-Math.max(170,.2*H))/s,s}}
- const p=TOP[sel],z=Math.min(W/360,H/430);
- return{x:p.x,y:p.y+.34*H/z,s:z};
-}
+const wlTips=()=>desk()?.66*H:.55*H,wlDive=()=>desk()?Math.max(128,.18*H):138;
+const tipScale=()=>Math.max(.15,desk()?Math.min((wlTips()-Math.max(200,.235*H))/195,(W-348-(W>=1100?410:60))/338):Math.min((W-64)/338,(wlTips()-215)/195));
+function introView(){const s=tipScale();return{x:539,y:WL+(H/2-wlTips())/s,s}}
+function tipView(){return introView()}
 function overview(){const s=Math.min(W/1060,H/1030);return{x:508,y:WL+.12*H/s,s}}
-function diveView(){const p=TOP[sel],s=(desk()?Math.min(W/900,H/700):Math.min(W/520,H/760))*1.7,wl=popBottom()+.035*H;return{x:p.x,y:WL+(H/2-wl)/s,s}}
+function diveView(){const s=tipScale()*1.22;return{x:539,y:WL+(H/2-wlDive())/s,s}}
+/* ---- the six lens symbols: they float just under the surface, and the four behind the chosen tip swim up to meet you in the dive (Hannah, 2026-12-27) ---- */
+const SYQ=[['Business','biz','Where are there opportunities to provide value?'],['Psychology','psych','What makes people connect to a brand?'],['Culture','culture','How does context change the conversation?'],['Creativity','bulb','What can we imagine, create, and discover?'],['Technology','tech','How can we make more possible?'],['Curiosity','perc','What details did everyone else miss?']];
+const symBox=$('#syms'),SY6=SYQ.map((q,i)=>{const e=document.createElement('div');e.className='sy';e.innerHTML='<span class="im"><img src="assets/canva/'+q[1]+'.webp" alt=""></span><b class="nm">'+q[0]+'</b><div class="tx"><h4></h4><p class="qq">'+q[2]+'</p><p class="ds"></p></div>';symBox.appendChild(e);return{e,k:q[0],x:null,y:0,z:1,a:0}});
+let thread=0,cutA=0,diveA=0,diveCol=300;
+function fillDive(){
+ LENS[sel].forEach((l,j)=>{const o=SY6.find(q=>q.k===LENS_LOOK[l[0]][0]);o.e.querySelector('h4').textContent=l[0];o.e.querySelector('.ds').textContent=l[1];o.e.style.setProperty('--d',(.75+j*.16)+'s')});
+ $('#dTitle').innerHTML='Beneath <em>'+TOP[sel].short.replace('&','&amp;')+'</em>';
+ $('#dBack').textContent='\u2191 Back to '+TOP[sel].short;$('#dNext').textContent=sel===LAST?'See the whole iceberg \u2192':'Next: '+TOP[sel+1].short+' \u2192';
+}
+$('#dBack').onclick=e=>{e.stopPropagation();surfaceFromDive()};$('#dNext').onclick=e=>{e.stopPropagation();nav(1)};
+function moveSyms(dt,SX,SY){
+ const d=desk(),dv=state==='dive',sf=state==='surface',wy=SY(WL),k=1-Math.exp(-dt*(dv?3.1:3.6)),l=d&&W>=1100?215:(d?24:0),rr=W-(d?34:0);diveCol=(rr-l)/4;
+ const ord=LENS[sel].map(q=>LENS_LOOK[q[0]][0]);
+ SY6.forEach((o,i)=>{const j=ord.indexOf(o.k),me=dv&&j>=0;let x,y,z;
+  if(me){z=d?Math.min(2.1,Math.max(1.6,H/430)):1.15;if(d){x=l+diveCol*(j+.5);y=wlDive()+Math.max(98,.165*H)}else{x=52;y=wlDive()+58+j*Math.min(146,(H-wlDive()-120)/4)}}
+  else{const gap=d?Math.min(66*tipScale(),150):(W-20)/6;z=d?1:.66;x=W/2+(i-2.5)*gap;y=wy+(d?58:40)+[0,13,3,15,1,11][i]*(d?1:.6);if(dv)y+=60}
+  const bob=Math.sin(t*1.1+i*1.4)*(me?5:3.5);
+  if(o.x===null){o.x=x;o.y=y;o.z=z}
+  // sideways glides; height follows the waterline exactly until the dive takes over
+  o.x+=(x-o.x)*k;o.y+=(y-o.y)*(dv||Math.abs(y-o.y)>1?k*1.15>1?1:k*1.15:1);o.z+=(z-o.z)*k;
+  const on=sf?(intro?(root.classList.contains('hinted')?1:.0):1):me?1:0;o.a+=(on-o.a)*Math.min(1,dt*(on?3.2:6));
+  o.e.style.transform='translate('+o.x.toFixed(1)+'px,'+(o.y+bob).toFixed(1)+'px)';o.e.style.opacity=o.a.toFixed(3);o.e.style.setProperty('--z',o.z.toFixed(3));o.e.style.setProperty('--w',(d?Math.min(diveCol-26,300):W-124).toFixed(0)+'px');o.e.classList.toggle('me',me)});
+ // rose-gold thread: drops from the chosen tip, then runs through the four symbols
+ thread=dv?Math.min(1,thread+(t-diveT0>.55?dt/1.5:0)):Math.max(0,thread-dt*4);
+ if(thread>0){const m=ord.map(q=>SY6.find(o=>o.k===q)),P=[];const tx=SX(TOP[sel].x);
+  if(d){const a=m[0],b=m[3],n=90;const ty=wlDive()-4;
+   for(let u=0;u<=n;u++){const f=u/n,x=a.x-diveCol*.42+(b.x-a.x+diveCol*.84)*f;P.push([x,a.y+Math.sin(f*Math.PI*4+t*.7)*13])}
+   const near=P.reduce((q,v)=>Math.abs(v[0]-tx)<Math.abs(q[0]-tx)?v:q);const pr=Math.min(1,thread*3);
+   g.lineCap='round';g.strokeStyle='rgba(185,128,104,.75)';g.lineWidth=1.5;g.beginPath();g.moveTo(tx,ty);g.bezierCurveTo(tx-16,ty+(near[1]-ty)*.4*pr,tx+16,ty+(near[1]-ty)*.7*pr,tx+(near[0]-tx)*pr,ty+(near[1]-ty)*pr);g.stroke();
+   const c=near[0],q=Math.max(0,(thread-.25)/.75),e=1-Math.pow(1-q,2),L=c-(c-P[0][0])*e,R=c+(P[n][0]-c)*e,vis=P.filter(v=>v[0]>=L&&v[0]<=R);
+   if(vis.length>1){const gr=g.createLinearGradient(L,0,R,0);gr.addColorStop(0,'rgba(185,128,104,0)');gr.addColorStop(.08,'#B98068');gr.addColorStop(.5,'#E3B79C');gr.addColorStop(.92,'#B98068');gr.addColorStop(1,'rgba(185,128,104,0)');g.strokeStyle=gr;g.lineWidth=1.8;g.beginPath();vis.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.stroke();
+    const v=vis[Math.floor((t*.11%1)*vis.length)];g.fillStyle='rgba(255,247,238,.95)';g.beginPath();g.arc(v[0],v[1],3.2,0,7);g.fill();g.fillStyle='rgba(233,190,160,.35)';g.beginPath();g.arc(v[0],v[1],8,0,7);g.fill()}
+  }else{const e=thread;g.strokeStyle='rgba(185,128,104,.8)';g.lineWidth=1.5;g.beginPath();const y0=wlDive(),y1=y0+(m[3].y-y0)*e;for(let y=y0;y<=y1;y+=6){const x=52+Math.sin(y*.03+t*.7)*7;y===y0?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}
+ }
+}
 function views(){
  const s0=Math.min(W/800,H/700);
  const group=(arr,mx,my)=>{
@@ -3265,7 +3336,7 @@ function draw(dt){
  tg=T0;
  const k=1-Math.exp(-dt*(state==='out'?3.8:state==='surface'?(t<fastEnd?5.2:2.6):1.9));
  cam.x+=(tg.x-cam.x)*k;cam.y+=(tg.y-cam.y)*k;cam.s=Math.exp(Math.log(cam.s)+(Math.log(tg.s)-Math.log(cam.s))*k);
- const sc=cam.s,bob=Math.sin(t*.55)*3;
+ const sc=cam.s,bob=Math.sin(t*.55)*3;{const c=state==='surface'||state==='dive'?1:0;cutA+=(c-cutA)*Math.min(1,dt*2.2);diveA+=((state==='dive'?1:0)-diveA)*Math.min(1,dt*2.4)}
  const SX=x=>W/2+(x-cam.x)*sc,SY=y=>H/2+(y-cam.y)*sc;
  const yW=SY(WL);
  g.setTransform(dpr,0,0,dpr,0,0);
@@ -3274,7 +3345,7 @@ function draw(dt){
  g.fillStyle=sk;g.fillRect(0,0,W,H);
  // water
  const wy=Math.max(yW,0);
- const wg=g.createLinearGradient(0,yW,0,SY(1300));wg.addColorStop(0,'#ECE8E2');wg.addColorStop(.18,'#E4E4E6');wg.addColorStop(.5,'#D8DCE4');wg.addColorStop(1,'#C6CDDA');
+ const wg=g.createLinearGradient(0,yW,0,SY(1300));wg.addColorStop(0,'#F0E3DC');wg.addColorStop(.12,'#EADDDF');wg.addColorStop(.34,'#DFDAE6');wg.addColorStop(1,'#C9CFE0');
  g.fillStyle=wg;g.fillRect(0,wy,W,H-wy);
  g.save();g.beginPath();g.rect(0,wy,W,H-wy);g.clip();
  // light shafts
@@ -3286,7 +3357,7 @@ function draw(dt){
  // watercolor streaks
  for(const s of streaks){
   const xx=((s.x+t*s.sp*sc)%(W+700))-350,yy=SY(s.y);if(yy<-100||yy>H+100)continue;
-  g.save();g.globalAlpha=s.a*.8;g.translate(xx,yy);g.rotate(s.r+Math.sin(t*.2+s.x)*.04);g.scale(s.sc*sc*1.4,s.sc*sc*1.4);g.drawImage(spr[s.c],-210,-65);g.restore();
+  g.save();g.globalAlpha=Math.min(1,s.a*1.7);g.translate(xx,yy);g.rotate(s.r+Math.sin(t*.2+s.x)*.04);g.scale(s.sc*sc*1.4,s.sc*sc*1.4);g.drawImage(spr[s.c],-210,-65);g.restore();
  }
  // wavy depth bands
  g.lineWidth=1;
@@ -3300,11 +3371,12 @@ function draw(dt){
  const ox=W/2-cam.x*sc,oy=H/2-cam.y*sc+bob*sc;
  if(bc){
   g.drawImage(bc,0,0,IW,WL,ox,oy,IW*sc,WL*sc);
-  const step=8;
+  const step=4;
   for(let y0=WL;y0<IH;y0+=step){
    const dy=oy+y0*sc;if(dy>H+10||dy+step*sc<-10)continue;
    const dx=Math.sin(y0*.035+t*1.3)*1.7*(1-Math.exp(-(y0-WL)/70));
-   g.drawImage(bc,0,y0,IW,Math.min(step,IH-y0),ox+dx*sc,dy,IW*sc,Math.min(step,IH-y0)*sc+.8);
+   const dp0=(y0-WL-88+diveA*40)/(74-diveA*14),al=1-cutA*Math.min(1,Math.max(0,dp0));if(al<.02)break;g.globalAlpha=al;
+   g.drawImage(bc,0,y0,IW,Math.min(step,IH-y0),ox+dx*sc,Math.round(dy),IW*sc,Math.round(dy+Math.min(step,IH-y0)*sc)-Math.round(dy));g.globalAlpha=1;
   }
   // water veil over the submerged part
   const vg=g.createLinearGradient(0,oy+WL*sc,0,oy+IH*sc);vg.addColorStop(0,'rgba(227,208,200,0)');vg.addColorStop(1,'rgba(176,180,212,.10)');
@@ -3332,7 +3404,7 @@ function draw(dt){
    g.beginPath();for(let i=0;i<=n;i++){const o=Math.sin(i*.45+seed*3+k*1.7+t*.8)*l[3]*w;i?g.lineTo(px[i]+o,py[i]):g.moveTo(px[i]+o,py[i])}g.stroke();g.setLineDash([])});
   return{px,py};
  }
- if(state==='dive'){if(t-diveT0>.25)lensProg=Math.min(1,lensProg+dt/.8)}else lensProg=Math.max(0,lensProg-dt*3);
+ lensProg=0;
  if(lensProg>0){
   const ox=W/2,oy=popBottom()-2,wl=oy+.035*H;
   g.globalAlpha=lensProg*.55;g.drawImage(spr[0],ox-W*.3,wl-.07*H,W*.6,.14*H);g.globalAlpha=1;
@@ -3371,6 +3443,7 @@ function draw(dt){
  TOP.forEach((p,i)=>place(p.el,p.x,p.y,state==='surface'?(intro?(p.lit?1:0):(i===sel?1:.5)):0,state==='surface'&&(!intro||p.lit),true));
  BASE.forEach(b=>place(b.el,b.x,b.y,deepS?1:state==='base'?.5:0,false,deepS||state==='base'));
  BOT.forEach(b=>{place(b.el,b.x,b.y,state==='base'?1:deepS?.2:0,state==='base'&&!panelOpen(),state==='base')});
+ moveSyms(dt,SX,SY);
  drawChar(dt,SX,SY,sc,bob);
 }
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -3446,7 +3519,7 @@ root.addEventListener('touchend',e=>{
  else if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2){nav(dx<0?1:-1)}
 },{passive:true});
 root.addEventListener('wheel',e=>{if(e.target.closest('#det'))return;if(panelOpen()||overOpen()||Math.abs(e.deltaY)<20)return;e.deltaY>0?down():up()},{passive:true});
-root.addEventListener('click',e=>{e.stopPropagation();if(state!=='surface'&&!panelOpen()&&!overOpen()&&!e.target.closest('button,a,.pt,#nav,#det,#fin,#lens')&&e.clientY<innerHeight*.5)up()});
+root.addEventListener('click',e=>{e.stopPropagation();if(state!=='surface'&&state!=='dive'&&!panelOpen()&&!overOpen()&&!e.target.closest('button,a,.pt,#nav,#det,#fin,#lens')&&e.clientY<innerHeight*.5)up()});
 addEventListener('keydown',e=>{
  if(!isOpen)return;
  if(e.key==='Escape'){if($('#lb').classList.contains('open'))$('#lb').classList.remove('open');else if($('#gal').classList.contains('open'))$('#gal').classList.remove('open');else if($('#next').classList.contains('open'))$('#next').classList.remove('open');else if(panelOpen())$('#pan').classList.remove('open');else if(state==='surface'&&detOpen){closeDet();introStart(0)}else up();return}

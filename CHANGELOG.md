@@ -2,9 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
-## 2026-12-27: Iceberg base stays hidden until Go deeper (branch claude/hide-iceberg-base)
-- Tip of the iceberg: the iceberg is larger and its bottom point runs off the screen. "The core" and "Foundations" are out of the side list there. Both appear with Go deeper (menu or end screen).
-- With a panel open, only the chosen tip shows its name.
+## 2026-12-27: One smooth dive, with the lens symbols under the surface (branch claude/hide-iceberg-base)
+- Tips screen: only the ice right below the waterline shows, and deeper ice fades into the water. The six lens symbols float there with their names. "The core" and "Foundations" appear only in Go deeper.
+- Beneath the surface: the panel lifts away, the water rises, and the four symbols behind that tip swim up into one row on a rose-gold thread. Each has its laptop-note question and description.
+- Removed from the dive: title box, close button, side arrows, dashed roots, Skip, "Back to the tip". Two buttons replace them: Back to (tip) and Next (tip). The side list stays.
+- Warmer water: blush and lilac instead of grey-blue.
+- "Under the surface" in the side list dives straight in. The repeated button inside the panel is hidden.
 - To undo: revert this branch's pull request.
 
 ## 2026-12-27: Quieter iceberg + spotlight project cards
