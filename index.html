@@ -1341,6 +1341,10 @@ html body #berg#berg.dived #det{opacity:0!important;pointer-events:none!importan
 }
 @media(prefers-reduced-motion:reduce){#berg.dived .sy.me .tx,#berg.dived #dTitle,#berg.dived #dNav{transition-delay:0s}}
 #berg #det .diveEnd{display:none} /* the button under the panel does this job */
+/* name line above the home headline (Hannah picked option B, 2026-12-27) */
+#home .hn{font:400 clamp(14px,1.25vw,17px)/1.4 'Jost',sans-serif;letter-spacing:.08em;color:#465066;margin:0 0 clamp(6px,1.2vh,12px)}
+#home .hn b{font-weight:500;color:#762F43}
+@media(max-width:560px){#home .hn .hd{display:none}#home .hn b,#home .hn .hr{display:block}#home .hn{letter-spacing:.05em}}
 </style>
 </head>
  <body class="homepage">
@@ -1356,6 +1360,7 @@ html body #berg#berg.dived #det{opacity:0!important;pointer-events:none!importan
    <img class="hb" src="assets/canva/home_ice.webp" alt="">
    <div id="hsp"></div>
    <div class="hx">
+    <p class="hn"><b>Hannah Jackson</b><span class="hd"> · </span><span class="hr">Consumer insights &amp; brand marketing</span></p>
     <h1 class="ht">Marketing Seen Differently</h1>
     <p class="hs">The best insights aren't in one place. They're in the gaps.<br>That's where I find them.</p>
     <button id="homeGo">Explore my portfolio
@@ -1587,7 +1592,7 @@ const AREAS=[
  {key:'culture',k:'WHO ARE WE REACHING?',name:'Global Perspective & French',line:'Different cultures, different perspectives...',blurb:'Using cultural awareness to understand different consumer expectations, communication styles and brand perceptions, and to adapt across cultural groups.',icons:['globe','pin','chat','compass','heart']},
  {key:'spark',k:'WHAT IF?',name:'Creativity & Curiosity',line:'Always asking, what if...',blurb:'Bringing together different interests, experiences and perspectives to think creatively and challenge conventional approaches.',icons:['qmark','plane','spark','drop','qmark']},
  {key:'tech',k:"WHAT'S POSSIBLE?",name:'AI & Technology',line:'Where human ideas meet emerging technology...',blurb:'Embracing emerging technology while recognizing the importance of human insight, creativity and critical thinking.',icons:['chip','code','wifi','bolt','spark']},
- {key:'perc',k:"WHAT'S BEEN MISSED?",name:'Observation & Insight',line:'Recognizing patterns, noticing details, and connecting the dots...',blurb:'"I\'m naturally attentive to what\'s happening around me. I notice details, recognize patterns, and pay attention to the little things that can reveal something bigger."',icons:['bulb','spark','compass','pin','star']},
+ {key:'perc',k:"WHAT'S BEEN MISSED?",name:'Observation & Insight',line:'Recognizing patterns, noticing details, and connecting the dots...',blurb:'Noticing details, recognizing patterns, and paying attention to the little things that can reveal something bigger.',icons:['bulb','spark','compass','pin','star']},
  {key:'prism',k:'THE FULL PICTURE',name:'Diverse Knowledge Creates a Marketing Advantage',line:'Six angles. One clearer view of the consumer.',blurb:'Each lens shows me something different. Together, they help me understand people more fully and turn those insights into stronger marketing.',icons:['pencil','spark','bulb','fold','compass']}
 ];
 const NA=AREAS.length,LAST=NA-1;
@@ -2904,15 +2909,15 @@ const DET=[
   ['Certifications',['Excel (Intro, Data Preparation, Data Analysis)','SEMrush','AI Professional Skills','Ecommerce Marketing','Social Media & Search','Intercultural Skills'].map(x=>P(x,'Certification',[],{compact:1})).concat([P('DFP B2 (Dipl\u00f4me de Fran\u00e7ais Professionnel Affaires B2)','Certification',[],{compact:1,note:'An official certification of professional French at upper-intermediate (B2) level, covering workplace communication such as meetings, emails, presentations and negotiation. Awarded by Paris \u00cele-de-France Chamber of Commerce (CCI Paris \u00cele-de-France / Le fran\u00e7ais des affaires).'})])]]}
 ];
 const LENS=[
- [['Psychology','Research methods, survey design, behavioral analysis, interpreting consumer motivations.'],['Business','Financial analysis, Excel, market evaluation, data interpretation.'],['Intuition & Observation','Asking questions, identifying patterns, recognizing gaps, uncovering insights.'],['Creativity & Curiosity','Exploring alternative explanations and looking beyond the obvious findings.']],
- [['Psychology','Consumer motivations, purchasing behavior, audience needs and perceptions.'],['Business','Competitive positioning, market opportunities, differentiation and brand value.'],['Intuition & Observation','Recognizing unmet needs, identifying positioning opportunities, connecting findings.'],['Creativity & Curiosity','Developing product concepts, exploring new directions, finding ways to differentiate the brand.']],
- [['Psychology','Human-centered design, user needs, audience understanding, usability.'],['Business','Evaluating use cases, practical applications, efficiency, value creation.'],['Creativity & Curiosity','Experimentation, ideation, creative problem-solving.'],['Intuition & Observation','Recognizing where a process could improve and spotting opportunities for new tools.']],
- [['Creativity & Curiosity','Visual storytelling, content creation, brand consistency, creative direction.'],['Psychology','Audience engagement, communication, understanding what resonates.'],['Global Perspective & French','Connecting with different communities and adapting communication to each audience.'],['Intuition & Observation','Reading audience cues, noticing trends, spotting ways to improve engagement.']],
+ [['Psychology','Research methods, survey design, behavioral analysis, interpreting consumer motivations.'],['Business','Financial analysis, Excel, market evaluation, data interpretation.'],['Observation & Insight','Asking questions, identifying patterns, recognizing gaps, uncovering insights.'],['Creativity & Curiosity','Exploring alternative explanations and looking beyond the obvious findings.']],
+ [['Psychology','Consumer motivations, purchasing behavior, audience needs and perceptions.'],['Business','Competitive positioning, market opportunities, differentiation and brand value.'],['Observation & Insight','Recognizing unmet needs, identifying positioning opportunities, connecting findings.'],['Creativity & Curiosity','Developing product concepts, exploring new directions, finding ways to differentiate the brand.']],
+ [['Psychology','Human-centered design, user needs, audience understanding, usability.'],['Business','Evaluating use cases, practical applications, efficiency, value creation.'],['Creativity & Curiosity','Experimentation, ideation, creative problem-solving.'],['Observation & Insight','Recognizing where a process could improve and spotting opportunities for new tools.']],
+ [['Creativity & Curiosity','Visual storytelling, content creation, brand consistency, creative direction.'],['Psychology','Audience engagement, communication, understanding what resonates.'],['Global Perspective & French','Connecting with different communities and adapting communication to each audience.'],['Observation & Insight','Reading audience cues, noticing trends, spotting ways to improve engagement.']],
  [['Global Perspective & French','Bilingual communication, cross-cultural customer relations, cultural awareness, adaptability.'],['AI & Technology','Digital marketing tools, AI applications, technology certifications.'],['Business','Customer experience, product launches, sales, commercial awareness.'],['Psychology','Reading customer cues, understanding needs, adapting communication and service.']]
 ];
 // dive card name -> [lens stamp from the sticky note, lens art, lens colour] so each card matches its lens (Hannah, 2026-12-25)
-const LENS_LOOK={'Business':['Business','biz','#24283D'],'Psychology':['Psychology','psych','#713B4B'],'Global Perspective & French':['Culture','culture','#b0727a'],'Creativity & Curiosity':['Creativity','bulb','#b77d6f'],'AI & Technology':['Technology','tech','#69745E'],'Intuition & Observation':['Curiosity','perc','#8a7262']};
-const FOUND_OF={'Psychology':0,'Intuition & Observation':0,'Global Perspective & French':1,'Business':2,'AI & Technology':3,'Creativity & Curiosity':3};
+const LENS_LOOK={'Business':['Business','biz','#24283D'],'Psychology':['Psychology','psych','#713B4B'],'Global Perspective & French':['Culture','culture','#b0727a'],'Creativity & Curiosity':['Creativity','bulb','#b77d6f'],'AI & Technology':['Technology','tech','#69745E'],'Observation & Insight':['Curiosity','perc','#8a7262']};
+const FOUND_OF={'Psychology':0,'Observation & Insight':0,'Global Perspective & French':1,'Business':2,'AI & Technology':3,'Creativity & Curiosity':3};
 const CL=TOP.map((p,i)=>LENS[i].map((l,j)=>({x:p.x+(j-1.5)*38,y:WL+120+(j%2)*46,f:FOUND_OF[l[0]]})));
 // lens point -> one core skill (middle) that grows from the same foundation (bottom)
 const SKILL_OF=(c,i,j)=>{const m=BASE.map((b,k)=>k).filter(k=>BASE[k].f.includes(c.f));return m[(i+j)%m.length]};
