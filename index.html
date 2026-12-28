@@ -1345,6 +1345,110 @@ html body #berg#berg.dived #det{opacity:0!important;pointer-events:none!importan
 #home .hn{font:400 clamp(14px,1.25vw,17px)/1.4 'Jost',sans-serif;letter-spacing:.08em;color:#465066;margin:0 0 clamp(6px,1.2vh,12px)}
 #home .hn b{font-weight:500;color:#762F43}
 @media(max-width:560px){#home .hn .hd{display:none}#home .hn b,#home .hn .hr{display:block}#home .hn{letter-spacing:.05em}}
+/* ==== Project pages, connected layers, softer glide (Hannah, 2026-12-28) ==== */
+#sea,#pts,#syms{transition-duration:.9s!important}
+html body #berg#berg #det{transition:opacity .7s ease,transform .9s cubic-bezier(.4,0,.2,1)!important}
+html body #berg#berg.dived #det{transform:translateY(-22px)!important}
+#berg.dived .sy.me .tx{transition:opacity 1s ease calc(var(--d,.8s) + .75s)}
+#berg.dived #dTitle{transition:opacity 1s ease 1s,transform 1s ease 1s}
+#berg.dived #dNav{transition:opacity .9s ease 2.1s}
+/* page slide inside the panel */
+#dpage{position:absolute;inset:0;z-index:6;background:#FBF6EF;overflow-y:auto;overflow-x:hidden;transform:translateX(102%);visibility:hidden;transition:transform .6s cubic-bezier(.45,0,.15,1),visibility 0s .6s;border-radius:inherit;scrollbar-width:thin;scrollbar-color:#d9b9ae transparent}
+#det.proj #dpage{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.45,0,.15,1),visibility 0s}
+#det .dhead,#det #dbody{transition:transform .6s cubic-bezier(.45,0,.15,1),opacity .5s}
+#det.proj .dhead,#det.proj #dbody,#det.proj .dcue{transform:translateX(-22%);opacity:0!important;pointer-events:none}
+.pin{padding:20px 34px 40px;color:#17243A}
+.pback{font:500 13.5px 'Jost',sans-serif;color:#762F43;padding:8px 0;margin-bottom:8px}
+.pback:focus{outline:none}.pback:focus-visible{outline:2px solid #C99498;outline-offset:4px;border-radius:4px}
+.pback:hover{text-decoration:underline;text-underline-offset:4px}
+html body #berg #dpage h3{font:500 clamp(34px,3.2vw,46px)/1.02 'Cormorant Garamond',serif!important;color:#17243A!important;margin:6px 0 0;letter-spacing:0;text-transform:none}
+html body #berg #dpage .sp-k{font:500 11.5px 'Jost',sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#762F43!important;font-style:normal}
+html body #berg #dpage .pn{font:italic 400 17.5px/1.35 'Cormorant Garamond',serif!important;color:#465066!important;margin:8px 0 0}
+html body #berg #dpage h4{font:500 13px 'Jost',sans-serif!important;letter-spacing:.04em;color:#762F43!important;margin:0 0 4px;text-transform:none}
+html body #berg #dpage .pc p,html body #berg #dpage .pmore p,html body #berg #dpage li{font:400 15.5px/1.55 'Jost',sans-serif!important;color:#17243A!important;margin:0}
+html body #berg #dpage .pc-q p{font:italic 400 23px/1.28 'Cormorant Garamond',serif!important}
+#dpage .ph{color:#6a7285!important}
+.pimg img{display:block;width:100%;height:auto;border-radius:6px!important}
+.pchips{font:400 13.5px/1.6 'Jost',sans-serif;color:#465066;margin:22px 0 0}
+.pmore{margin-top:22px}.pmore ol{margin:6px 0 0 20px}.pmore li span{display:block;font-size:14px;color:#465066}
+.plink{display:inline-block;margin-top:24px;padding:12px 22px;border-radius:999px;background:#762F43;color:#F6F1E8;font:500 14px 'Jost',sans-serif;text-decoration:none}
+.plink:hover{background:#5E2435}
+/* layout: path */
+.lay-path .ptop{display:grid;grid-template-columns:1fr 1.05fr;gap:26px;align-items:center;margin-bottom:26px}
+.lay-path .ptop:not(:has(.pimg)){grid-template-columns:1fr}
+.lay-path .pimg{background:#EED6CF;border-radius:200px 200px 12px 12px;padding:44px 16px 18px}
+.lay-path .pimg img{box-shadow:0 10px 24px rgba(90,50,50,.2)}
+.lay-path .pgrid{position:relative;padding-left:38px;display:grid;gap:22px}
+.lay-path .pgrid::before{content:"";position:absolute;left:9px;top:8px;bottom:10px;width:1.4px;background:linear-gradient(#B2745C,#E3B79C 60%,#B2745C)}
+.lay-path .pc{position:relative}
+.lay-path .pc::before{content:"";position:absolute;left:-35px;top:3px;width:11px;height:11px;border-radius:50%;background:#FBF6EF;border:1.6px solid #B2745C;box-shadow:0 0 0 5px rgba(227,183,156,.28)}
+/* layout: spread */
+.lay-spread{display:flex;flex-direction:column}
+.lay-spread .ptop{display:flex;flex-direction:column-reverse}
+.lay-spread .pimg{margin:0 -34px 0;background:#EED6CF;padding:22px 34px 24px}
+.lay-spread .pimg img{max-height:300px;width:auto;max-width:100%;margin:0 auto;box-shadow:0 12px 26px rgba(90,50,50,.2)}
+.lay-spread .ptt{padding:20px 0 0}.lay-spread .pback{align-self:flex-start}
+.lay-spread .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;margin-top:22px}
+.lay-spread .pc-q{grid-column:1/-1;padding-bottom:20px;border-bottom:1px solid rgba(178,116,92,.45)}
+.lay-spread .pc-q p{font-size:28px!important}
+.lay-spread .pc-r{grid-column:1/-1;background:#F3E1DA;border-radius:12px;padding:16px 20px}
+/* layout: notes */
+.lay-notes .ptop{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center;margin-bottom:22px}
+.lay-notes .ptop:not(:has(.pimg)){grid-template-columns:1fr}
+.lay-notes .pimg{position:relative;background:#fff;padding:9px 9px 26px;transform:rotate(1.8deg);box-shadow:0 12px 24px rgba(90,50,50,.2)}
+.lay-notes .pimg::before{content:"";position:absolute;left:50%;top:-11px;width:92px;height:23px;margin-left:-46px;background:rgba(227,183,156,.75);transform:rotate(-2.5deg)}
+.lay-notes .pimg img{border-radius:0!important}
+.lay-notes .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lay-notes .pc{padding:16px 18px 18px;background:#fff;box-shadow:0 6px 16px rgba(90,50,50,.12)}
+.lay-notes .pc:nth-child(1){grid-column:1/-1;background:#F5DEDA;transform:rotate(-.5deg)}
+.lay-notes .pc:nth-child(2){background:#E9E2EF;transform:rotate(.7deg)}.lay-notes .pc:nth-child(3){background:#F8EBD9;transform:rotate(-.8deg)}.lay-notes .pc:nth-child(4){grid-column:1/-1;background:#E3E8DC;transform:rotate(.3deg)}
+html body #berg #dpage .lay-notes h4{font:italic 500 13px 'IBM Plex Mono',monospace!important}
+html body #berg #dpage .lay-notes .pc-q p{font:italic 400 15.5px/1.5 'IBM Plex Mono',monospace!important}
+@media(max-width:620px){.pin{padding:14px 20px 34px}.lay-path .ptop,.lay-notes .ptop,.lay-spread .pgrid,.lay-notes .pgrid{grid-template-columns:1fr}.lay-spread .pimg{margin:0 -20px;padding:16px 20px 40px}}
+/* the connected underwater view */
+#berg.surf .sy .im,#berg.deepish .sy .im{pointer-events:auto}
+#berg.deepish #gauge,#berg.deepish #hud .num,#berg.deepish #hud h3,#berg.deepish #hud p,#berg.deepish #seaDepth{display:none!important}
+#berg.deepish #hud{background:none!important;padding-bottom:20px}
+#berg.deepish #dTitle{opacity:1;transform:none;left:0;right:0;transition:opacity 1s ease .6s,transform 1s ease .6s}
+.lev{position:absolute;left:34px;top:-10px;z-index:4;opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px}
+.lev span{font:italic 400 21px/1 'Cormorant Garamond',serif;color:#762F43;white-space:nowrap}
+.lev::after{content:"";width:34px;height:1px;background:#C99498}
+html body #berg#berg .pt.base .lbl{width:150px!important;left:50%!important;right:auto!important;top:34px!important;transform:translateX(-50%)!important;text-align:center!important}
+html body #berg#berg .pt.base .lbl b{font:500 15px/1.2 'Jost',sans-serif!important;letter-spacing:.01em!important;text-transform:none;text-shadow:0 0 8px #f3e9ea,0 0 8px #f3e9ea,0 0 3px #f3e9ea!important}
+html body #berg#berg .pt.base .lbl i{display:none}
+html body #berg#berg .pt.bot .lbl{width:220px!important;top:50%!important}
+html body #berg#berg .pt.bot .lbl b{font:500 21px/1.08 'Cormorant Garamond',serif!important;letter-spacing:0!important;text-transform:none}
+html body #berg#berg .pt.bot .lbl i{font:400 12.5px 'Jost',sans-serif!important;margin-top:3px}
+#berg#berg .pt.bot .lbl::after,#berg#berg .pt.base .lbl::after{display:none!important}
+#pts>.pt.bot:nth-last-child(4) .lbl,#pts>.pt.bot:nth-last-child(3) .lbl{left:auto!important;right:calc(50% + 24px)!important;transform:translateY(-50%)!important;text-align:right!important}
+#pts>.pt.bot:nth-last-child(2) .lbl,#pts>.pt.bot:nth-last-child(1) .lbl{right:auto!important;left:calc(50% + 24px)!important;transform:translateY(-50%)!important;text-align:left!important}
+#berg#berg .pt.base .dot,#berg#berg .pt.bot .dot{background:#FBF1EA;border:1.4px solid #B2745C;box-shadow:0 0 12px rgba(233,190,160,.8)}
+#berg.deepish .sy .nm{font-size:13px}
+@media(max-width:799px){html body #berg#berg .pt.base .lbl{width:104px!important;top:30px!important}html body #berg#berg .pt.base .lbl b{font-size:11.5px!important}html body #berg#berg .pt.bot .lbl{width:118px!important}html body #berg#berg .pt.bot .lbl b{font-size:14.5px!important}html body #berg#berg .pt.bot .lbl i{display:none}#berg.deepish .sy .nm{font-size:10px}#berg.deepish #dTitle{top:92px;font-size:21px;padding:0 20px}}
+@media(max-width:799px){html body #berg#berg .pt.bot .lbl{width:74px!important}html body #berg#berg .pt.bot .lbl b{font-size:13px!important}#pts>.pt.bot:nth-last-child(3) .lbl,#pts>.pt.bot:nth-last-child(1) .lbl{width:92px!important}#pts>.pt.bot:nth-last-child(4) .lbl,#pts>.pt.bot:nth-last-child(3) .lbl{right:calc(50% + 14px)!important}#pts>.pt.bot:nth-last-child(2) .lbl,#pts>.pt.bot:nth-last-child(1) .lbl{left:calc(50% + 14px)!important}#berg.deepish #dTitle{top:100px;font-size:20px;text-wrap:balance}}
+/* project page: bigger work image, result line, lens symbols, next project (Hannah, 2026-12-28) */
+@media(min-width:800px){
+ html body #berg#berg #det{transition:opacity .7s ease,transform .9s cubic-bezier(.4,0,.2,1),width .6s cubic-bezier(.45,0,.15,1),height .6s cubic-bezier(.45,0,.15,1),right .6s cubic-bezier(.45,0,.15,1)!important}
+ html body #berg#berg.inproj:not(.dived) #det{width:min(800px,62vw)!important;right:max(28px,calc(50vw - 500px))!important;height:calc(100% - 100px)!important}
+ #berg.inproj #bGo{opacity:0!important;visibility:hidden!important}
+ .pin{padding:22px 44px 40px}
+ .lay-path .ptop{grid-template-columns:.74fr 1.26fr;gap:32px;margin-bottom:34px}
+}
+.lay-path .pimg{padding:56px 20px 22px}
+html body #berg #dpage .pres{font:500 17px/1.4 'Jost',sans-serif!important;color:#17243A!important;margin:14px 0 0}
+html body #berg #dpage .pn{font-size:16.5px!important;margin-top:12px}
+html body #berg #dpage .pc-q p{font-size:27px!important;line-height:1.22!important}
+.lay-path .pgrid{gap:26px}
+.plens{margin-top:34px;padding-top:22px;border-top:1px solid rgba(178,116,92,.35)}
+.plens>div{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:12px}
+.plens span{display:flex;align-items:center;gap:12px;font:400 15.5px 'Jost',sans-serif;color:#17243A}
+.plens img{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 5px 7px rgba(110,60,66,.2))}
+.pend{margin-top:32px;padding-top:20px;border-top:1px solid rgba(178,116,92,.35);text-align:right}
+.pnext{font:500 25px/1.1 'Cormorant Garamond',serif;color:#762F43;text-align:right}
+.pnext small{display:block;font:400 13px 'Jost',sans-serif;color:#465066;margin-bottom:4px}
+.pnext:hover{color:#17243A}
+.pinin{animation:pinin .5s ease both}@keyframes pinin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pinin{animation:none}}
 
 /* ===== Mauve buttons + plum text nav (Hannah, 2026-12-28) ===== */
 html body #nav#nav{background:#FDF8F1e6!important;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #4A2C451f!important;box-shadow:0 6px 24px -18px #4A2C45aa!important}
@@ -1421,6 +1525,7 @@ body.aboutpage.advon #adv{display:block}
 #six.vis .bar2 i{animation:sixBar var(--d,4.6s) linear forwards}
 @keyframes sixBar{to{width:100%}}
 @media(max-width:820px){#six{align-items:flex-start;overflow-y:auto;padding:24px 0}#six .grid{grid-template-columns:1fr;gap:12px}#six .c{padding:14px 16px}#six .c img{width:60px;height:60px}#six .c p{font-size:19px}}
+html body #berg#berg #dpage .plink{background:#6B4F5A!important;color:#FDF8F1!important}
 </style>
 </head>
  <body class="homepage">
@@ -1559,6 +1664,7 @@ body.aboutpage.advon #adv{display:block}
      <button id="dx" aria-label="Close details">×</button>
     </div>
     <div class="dbody" id="dbody"></div>
+    <section id="dpage" aria-label="Project" aria-hidden="true"></section>
     <div class="dcue" id="dcue">
      <span>Scroll</span><i></i>
     </div>
@@ -3004,20 +3110,20 @@ const TOP=[
 const NT=TOP.length,LAST=NT-1;
 const QUOTE='This project was completed as a group, giving me the opportunity to collaborate with a team, contribute to shared strategic decisions, and work together to develop a cohesive final recommendation. Our team\u2019s presentation and collaboration were recognized by our professor as the best in the class.';
 const DET=[
- {lead:'[One line: how I turn research questions into consumer insight.]',sec:[['Projects',[P('Josh Cellars','Research proposal',[],{note:'Group project of 4 · based on “The Slang Paradox” (Journal of Marketing Research, 2025)',q:'How can brands use memes to increase engagement and brand awareness among younger audiences while the alcohol industry declines?',m:'Content analysis of Josh’s meme posts on Instagram and X → focus groups on why people engage → a 4-week A/B test of meme posts vs. standard posts.',f:'A proposal, so it wasn’t run. The case behind it: Josh sales rose 12% while wine fell 10%, with 250M+ earned impressions worth $2.3M (brand- and agency-reported).',r:'I designed the entire research proposal.',link:'assets/work/josh-cellars-research-proposal.pdf',linkText:'View the full proposal deck (PDF)',img:'assets/work/josh-cellars-cover.webp',alt:'Josh Cellars slide: 250M+ earned media impressions, $2.3M in earned media value, a collage of Josh memes, and Josh sales up 12% while the wine industry fell 10%'}),P('Uber','Industry analysis',[],{note:'Group project of 3 · October 2025',img:'assets/work/uber-slide9.webp',alt:'Uber industry analysis slide: is ride-sharing a good industry to start a brand in?'}),P('Shug’s Bagels','Consumer research & insights',[],{img:'assets/work/shugs-research-slide5.webp',alt:'Shug’s Bagels consumer insights slide: secondary research from the Mintel report'})]]]},
- {lead:'[One line: how research became a consumer-led brand strategy.]',callout:['Group collaboration',QUOTE],sec:[['Project',[P('Shug’s Bagels','Consumer-led brand strategy',[],{img:'assets/work/shugs-strategy-slide18.webp',alt:'Shug’s Bagels marketing plan slide: new markets',steps:[['Research and SWOT analysis','[One line: how the Tip 1 research informed this strategy.]',0],['Consumer personas and target audience'],['Brand positioning and perceptual mapping'],['Brand architecture'],['Product concepts'],['Promotional strategy and marketing funnel'],['Strategic recommendations and final presentation']]})]]]},
+ {lead:'[One line: how I turn research questions into consumer insight.]',sec:[['Projects',[P('Josh Cellars','Research proposal',[],{res:'A research plan for reaching younger drinkers through memes.',len:['Psychology','Business'],note:'Group project of 4 · based on “The Slang Paradox” (Journal of Marketing Research, 2025)',q:'How can brands use memes to increase engagement and brand awareness among younger audiences while the alcohol industry declines?',m:'Content analysis of Josh’s meme posts on Instagram and X → focus groups on why people engage → a 4-week A/B test of meme posts vs. standard posts.',f:'A proposal, so it wasn’t run. The case behind it: Josh sales rose 12% while wine fell 10%, with 250M+ earned impressions worth $2.3M (brand- and agency-reported).',r:'I designed the entire research proposal.',link:'assets/work/josh-cellars-research-proposal.pdf',linkText:'View the full proposal deck (PDF)',img:'assets/work/josh-cellars-cover.webp',alt:'Josh Cellars slide: 250M+ earned media impressions, $2.3M in earned media value, a collage of Josh memes, and Josh sales up 12% while the wine industry fell 10%'}),P('Uber','Industry analysis',[],{len:['Business','Curiosity'],q:'Is ride-sharing a good industry to start a brand in?',m:'Analyzed the market, Uber’s 4 P’s and its competitors.',note:'Group project of 3 · October 2025',img:'assets/work/uber-slide9.webp',alt:'Uber industry analysis slide: is ride-sharing a good industry to start a brand in?'}),P('Shug’s Bagels','Consumer research & insights',[],{res:'Quality, speed and a deli-style menu bring people in.',len:['Psychology','Business'],q:'Why do people choose Shug’s?',m:'Mintel research, customer intercepts outside the store, in-person observation and a menu capture.',f:'Quality, speed and a deli-style menu bring people in.',r:'I did the menu capture.',img:'assets/work/shugs-research-slide5.webp',alt:'Shug’s Bagels consumer insights slide: secondary research from the Mintel report'})]]]},
+ {lead:'[One line: how research became a consumer-led brand strategy.]',callout:['Group collaboration',QUOTE],sec:[['Project',[P('Shug’s Bagels','Consumer-led brand strategy',[],{len:['Psychology','Business','Creativity'],img:'assets/work/shugs-strategy-slide18.webp',alt:'Shug’s Bagels marketing plan slide: new markets',steps:[['Research and SWOT analysis','[One line: how the Tip 1 research informed this strategy.]',0],['Consumer personas and target audience'],['Brand positioning and perceptual mapping'],['Brand architecture'],['Product concepts'],['Promotional strategy and marketing funnel'],['Strategic recommendations and final presentation']]})]]]},
  {lead:'Bringing creative visions to life faster, while making more room for the thinking that matters.',callout:['Responsible AI & digital judgment','Shown inside every project below (prompt design, output evaluation, privacy awareness and knowing when human judgment is needed), not as a separate project.'],sec:[
   ['Main example',[Object.assign(TOOL('This portfolio website',null,'Main example'),{tag:'Build'})]],
   ['Marketing tools & content',[TOOL('Findings Desk'),TOOL('Feed planner'),TOOL('Profile mockups'),TOOL('Carousel template'),TOOL('Competitor sheets')]],
   ['Research & analytics',[TOOL('Josh Cellars vs US wine consumption chart'),TOOL('Competitor analysis tools')]],
   ['Automation & development',[TOOL('AI job agent',null,'Prototype')]]]},
  {lead:'The best digital content connects what consumers care about with what makes a brand worth noticing, through thoughtful storytelling and visual identity.',sec:[['Projects',[
-  P('Kappa Alpha Theta','Social & recruitment',['Social media','Recruitment','Event promotion','Brand collaborations','Philanthropy and organizational branding (where I contributed)'],{think:1}),
-  P('Hoops and High-Fives','Non-profit marketing',['Brand awareness','Social content','Sponsor recognition','Community engagement','Event promotion'],{think:1,img:'assets/work/hoops-flyer.webp',alt:'Hoops and High Fives Inclusion Invitational flyer, Sunday June 14th'}),
-  P('HP Men’s Basketball','Graphic design',[],{think:1,img:'assets/work/hp-basketball-step-brothers.webp',alt:'HP Men’s Basketball 2026-2027 graphic styled as a movie cover'}),
-  P('Runway','Social & brand',['Account growth from 0','Brand identity and style guide','Content strategy','Content calendar','Collaborations','Audience engagement'],{think:1}),
-  P('Belle Table localization','Localization · FREN 4391 · group of 3',['Market and cultural research','Localized messaging','Visual campaign','Promotional assets','Website design'],{think:1,img:'assets/work/belle-table.webp',alt:'Belle Table localized homepage designs'}),
-  P('SMU Style','Creative direction',['Creative direction','Merch concepts','Campus collaborations','Event promotion'],{think:1,img:'assets/work/smu-style-stickers.webp',alt:'SMU Style sticker designs, fall 2026'})]]]},
+  P('Kappa Alpha Theta','Social & recruitment',['Social media','Recruitment','Event promotion','Brand collaborations','Philanthropy and organizational branding (where I contributed)'],{len:['Psychology','Creativity'],think:1}),
+  P('Hoops and High-Fives','Non-profit marketing',['Brand awareness','Social content','Sponsor recognition','Community engagement','Event promotion'],{len:['Psychology','Creativity'],think:1,img:'assets/work/hoops-flyer.webp',alt:'Hoops and High Fives Inclusion Invitational flyer, Sunday June 14th'}),
+  P('HP Men’s Basketball','Graphic design',[],{len:['Creativity'],think:1,img:'assets/work/hp-basketball-step-brothers.webp',alt:'HP Men’s Basketball 2026-2027 graphic styled as a movie cover'}),
+  P('Runway','Social & brand',['Account growth from 0','Brand identity and style guide','Content strategy','Content calendar','Collaborations','Audience engagement'],{len:['Business','Psychology','Creativity'],think:1}),
+  P('Belle Table localization','Localization · FREN 4391 · group of 3',['Market and cultural research','Localized messaging','Visual campaign','Promotional assets','Website design'],{len:['Culture','Psychology'],think:1,img:'assets/work/belle-table.webp',alt:'Belle Table localized homepage designs'}),
+  P('SMU Style','Creative direction',['Creative direction','Merch concepts','Campus collaborations','Event promotion'],{len:['Creativity','Culture'],think:1,img:'assets/work/smu-style-stickers.webp',alt:'SMU Style sticker designs, fall 2026'})]]]},
  {lead:'The strongest customer relationships are built by anticipating needs, adapting to individuals, and making every interaction count.',sec:[
   ['Experience',[
    P('Terre Ugo','International Customer Experience Intern',[],{badge:'Most relevant',note:'Real customers, in two languages, in an international setting.'}),
@@ -3100,7 +3206,7 @@ const rail=$('#rail');TOP.forEach((p,i)=>{const b=document.createElement('button
 const ph=s=>s&&s[0]==='['?'<span class="ph">'+s+'</span>':s;
 const esc=s=>s;
 function cardH(c){
- const rows=c.rows||[['Research question / goal',c.q||PHD.q],['Method',c.m||PHD.m],['Findings / result',c.f||PHD.f],['My role',c.r||PHD.r]];
+ const rows=c.rows||[[sel===0?'Question':'Goal',c.q||PHD.q],['Method',c.m||PHD.m],['Findings',c.f||PHD.f],['My role',c.r||PHD.r]];
  if(c.think)rows.push(['The thinking','[Why this message, visual direction, audience or collaboration]']);
  if(!c.compact)return spotH(c,rows);
  let h='<div class="dcard'+(c.compact?' cpt':'')+(c.badge==='Most relevant'?' star':'')+'">';
@@ -3121,20 +3227,35 @@ function spotH(c,rows){
  h+='<i class="sp-k">'+c.tag+(c.badge?' \u00b7 '+c.badge:'')+'</i><b class="sp-t">'+c.t+'</b>';
  if(c.note)h+='<p class="sp-n">'+c.note+'</p>';
  if(chips.length)h+='<p class="sp-c">'+chips.join(' \u00b7 ')+'</p>';
- h+='<button class="sp-btn" type="button" onclick="this.closest(\'.dcard\').classList.toggle(\'open\');this.firstChild.textContent=this.closest(\'.dcard\').classList.contains(\'open\')?\'Close \':\'View project \'"><span>View project </span>\u2192</button></div>';
+ const id=PROJ.push({c,rows})-1;
+ h+='<button class="sp-btn" type="button" data-proj="'+id+'">View project \u2192</button></div>';
  if(c.img)h+='<div class="sp-art"><span class="sp-arch"></span><img src="'+c.img+'" alt="'+(c.alt||c.t)+'" loading="lazy"></div>';
- h+='</div><div class="sp-more">';
- if(c.made)h+='<div class="dr"><dt>What I produced</dt><ul class="hl">'+c.made.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
- if(c.steps)h+='<div class="dr"><dt>Deliverables, in the order the work happened</dt><ol class="steps">'+c.steps.map(s=>'<li>'+s[0]+(s[1]?'<span class="sub">'+ph(s[1])+'</span>':'')+(s[2]!==undefined?'<a class="jump" data-jump="'+s[2]+'">See the full research in Tip '+(s[2]+1)+' \u2197</a>':'')+'</li>').join('')+'</ol></div>';
- h+='<dl class="rows">'+rows.map(r=>'<div class="dr"><dt>'+r[0]+'</dt><dd>'+ph(r[1])+'</dd></div>').join('')+'</dl>';
- if(c.link)h+='<a class="dlink" href="'+c.link+'" target="_blank" rel="noopener noreferrer">'+(c.linkText||'Project link')+' \u2197</a>';
  return h+'</div></div>';
 }
+/* project page (Hannah, 2026-12-28): slides over the overview inside the same panel. Layouts: path (default), spread, notes. Preview another with ?layout=spread */
+const PROJ=[],LAY=(new URLSearchParams(location.search).get('layout'))||'path';
+let projFrom=null;
+function openProj(id){const {c,rows}=PROJ[id],pg=$('#dpage');projFrom=document.activeElement;
+ const nm=['q','m','f','r'],cell=(x,i)=>'<div class="pc pc-'+(rows===c.rows||!nm[i]?'x':nm[i])+'"><h4>'+x[0]+'</h4><p>'+ph(x[1])+'</p></div>';
+ let h='<div class="pin lay-'+LAY+'"><button class="pback" type="button">\u2190 All projects</button><div class="ptop"><div class="ptt"><i class="sp-k">'+c.tag+(c.badge?' \u00b7 '+c.badge:'')+'</i><h3>'+c.t+'</h3>'+(c.res?'<p class="pres">'+c.res+'</p>':'')+(c.note?'<p class="pn">'+c.note+'</p>':'')+'</div>'+(c.img?'<div class="pimg"><img src="'+c.img+'" alt="'+(c.alt||c.t)+'"></div>':'')+'</div>';
+ h+='<div class="pgrid">'+rows.map(cell).join('')+'</div>';
+ if(c.hl&&c.hl.length)h+='<p class="pchips">'+c.hl.join(' \u00b7 ')+'</p>';
+ if(c.made)h+='<div class="pmore"><h4>What I produced</h4><p>'+c.made.join(' \u00b7 ')+'</p></div>';
+ if(c.steps)h+='<div class="pmore"><h4>Deliverables, in the order the work happened</h4><ol>'+c.steps.map(x=>'<li>'+x[0]+(x[1]?'<span>'+ph(x[1])+'</span>':'')+(x[2]!==undefined?' <a class="jump" data-jump="'+x[2]+'">See the full research in Tip '+(x[2]+1)+' \u2197</a>':'')+'</li>').join('')+'</ol></div>';
+ if(c.link)h+='<a class="plink" href="'+c.link+'" target="_blank" rel="noopener noreferrer">'+(c.linkText||'Project link')+' \u2197</a>';
+ if(c.len)h+='<div class="plens"><h4>The lenses behind it</h4><div>'+c.len.map(n=>{const q=SYQ.find(z=>z[0]===n);return '<span><img src="assets/canva/'+q[1]+'.webp" alt="">'+n+'</span>'}).join('')+'</div></div>';
+ const nx=PROJ[id+1];h+='<div class="pend">'+(nx?'<button class="pnext" type="button"><small>Next project</small>'+nx.c.t+' \u2192</button>':'<button class="pnext pall" type="button">\u2190 All projects</button>')+'</div>';
+ pg.innerHTML=h+'</div>';pg.scrollTop=0;pg.setAttribute('aria-hidden','false');$('#det').classList.add('proj');root.classList.add('inproj');pg.firstChild.classList.add('pinin');
+ pg.querySelector('.pback').onclick=closeProj;pg.querySelector('.pnext').onclick=()=>nx?openProj(id+1):closeProj();pg.querySelectorAll('.jump').forEach(a=>a.onclick=()=>goTip(+a.dataset.jump-sel,true));
+ setTimeout(()=>{const b=pg.querySelector('.pback');b&&b.focus({preventScroll:true})},60);
+}
+function closeProj(){const d=$('#det');if(!d.classList.contains('proj'))return false;d.classList.remove('proj');root.classList.remove('inproj');$('#dpage').setAttribute('aria-hidden','true');if(projFrom&&projFrom.isConnected)projFrom.focus({preventScroll:true});return true}
+$('#dbody').addEventListener('click',e=>{const b=e.target.closest('[data-proj]');if(b){e.stopPropagation();openProj(+b.dataset.proj)}});
 let detOpenFlag=false;
 function renderDet(){
  const p=TOP[sel],d=DET[sel];
  $('#dnum').textContent=p.n+' / 0'+NT;$('#dtitle').textContent=p.name;
- if(!d||!d.sec)return;
+ if(!d||!d.sec)return;PROJ.length=0;$('#det').classList.remove('proj');root.classList.remove('inproj');
  $('#dbody').innerHTML='<p class="lead">'+ph(d.lead)+'</p>'+(d.callout?'<div class="callout"><i>'+d.callout[0]+'</i><p>'+d.callout[1]+'</p></div>':'')+d.sec.map(x=>'<h5>'+x[0]+'</h5>'+x[1].map(cardH).join('')).join('')+'<div class="diveEnd"><button id="bBeneath">Beneath the surface \u2193</button></div>';
  $('#bBeneath').onclick=enterDive;
  $('#dbody').querySelectorAll('.jump').forEach(a=>a.onclick=()=>goTip(+a.dataset.jump-sel,true));
@@ -3152,7 +3273,7 @@ function openDet(){
  const pw=W>=800?.54*W:.9*W,pt=W>=800?.18*H:.27*H;
  d.style.setProperty('--ox',(pw/2)+'px');d.style.setProperty('--oy',(.16*H-pt)+'px')
  detOpen=true;root.classList.remove('dived');root.classList.add('dopen');renderDet();syncHUD()}
-function closeDet(){detOpen=false;root.classList.remove('dopen','dived');syncHUD()}
+function closeDet(){root.classList.remove('inproj');detOpen=false;root.classList.remove('dopen','dived');syncHUD()}
 $('#dbody').addEventListener('scroll',()=>{$('#dcue').classList.toggle('off',$('#dbody').scrollTop>24)},{passive:true});
 $('#dx').onclick=()=>{closeDet();introStart(0)};$('#bGo').onclick=e=>{e.stopPropagation();enterDive()};$('#bDet').onclick=openDet;
 
@@ -3170,12 +3291,12 @@ function lensPos(j){
 function layoutLens(){if(!desk()){let y=$('#det').getBoundingClientRect().top+108;[...lensBox.children].forEach(c=>{c.style.top=y+'px';y+=c.offsetHeight+10});return}[...lensBox.children].forEach((c,j)=>{const q=lensPos(j);c.style.left=q.x+'px';c.style.top=(q.y+14)+'px';c.style.width=q.w+'px'})}
 function enterDive(){
  if(state!=='surface')return;
- clearTimeout(hopTm);introStop();
+ clearTimeout(hopTm);introStop();root.classList.remove('inproj');
  if(!detOpen){detOpen=true;root.classList.add('dopen');renderDet()}
  state='dive';lastNav=performance.now();diveT0=t;
  lensBox.innerHTML='';fillDive();root.classList.add('dived');
  requestAnimationFrame(()=>requestAnimationFrame(()=>lensBox.classList.add('on')));
- splash(.8);sound.bubbles();syncHUD();
+ splash(.35);sound.bubbles();syncHUD();
  clearTimeout(rArrT);
 }
 let rArrT=0;
@@ -3198,7 +3319,7 @@ function syncHUD(){
  rail.style.display=surf?'flex':'none';[...rail.children].forEach((b,i)=>b.classList.toggle('on',!intro&&i===sel));
  $('#arrows').style.display='none';$('#aPrev').disabled=sel===0;$('#aNext').disabled=false;
  $('#bUp').hidden=surf;$('#bUp').textContent='View gallery';window.__navCfg&&window.__navCfg();
- const showMain=deep||base;$('#know').hidden=true;$('#bMain').hidden=!showMain;$('#bMain').textContent=base?'Let\u2019s connect':'Continue \u2193';
+ const showMain=deep||base;$('#know').hidden=true;$('#bMain').hidden=!showMain;$('#bMain').textContent='Let\u2019s connect \u2192';if(deep||base)$('#dTitle').innerHTML='Everything above grows from these <em>four foundations</em>';
  $('#bMain').classList.toggle('big',showMain);
  TOP.forEach((q,i)=>q.el.classList.toggle('sel',!intro&&i===sel));
  if(!surf&&!dive&&detOpen){detOpen=false;root.classList.remove('dopen','dived')}
@@ -3230,7 +3351,7 @@ function closeOver(){conOn=false;const was=state==='out';clearTimeout(firstDet);
 const overOpen=()=>['#next','#gal','#lb'].some(x=>$(x).classList.contains('open'))||fin.classList.contains('on');
 function goDeeper(){
  conOn=false;resetOver();clearTimeout(firstDet);clearTimeout(hopTm);closeDet();clearTimeout(rArrT);lensBox.classList.remove('on');root.classList.remove('out','rarr');
- state='deep';lastNav=performance.now();splash(1);sound.dive(1);syncHUD();
+ state='deep';lastNav=performance.now();splash(.35);sound.dive(1);syncHUD();
 }
 function toSurface(){
  conOn=false;resetOver();clearTimeout(firstDet);clearTimeout(hopTm);lensBox.classList.remove('on');root.classList.remove('out','dived');
@@ -3243,7 +3364,7 @@ function beneath(){
 }
 function down(){const n=performance.now();if(n-lastNav<700)return;
  if(state==='surface'||state==='dive'){if(!intro&&sel===LAST){lastNav=n;nav(1)}}
- else if(state==='deep'){lastNav=n;state='base';splash(.5);sound.dive(.5);syncHUD()}}
+}
 function up(){const n=performance.now();if(n-lastNav<700)return;
  if(state==='base'){lastNav=n;state='deep';sound.rise(.5)}
  else if(state==='deep'){lastNav=n;finish();return}
@@ -3258,11 +3379,11 @@ function goTip(d,force){
  const dt=$('#det');
  {detOpen=false;root.classList.remove('dopen');dt.classList.remove('refill');
   hopSub=false;hopEnd=-1;fastEnd=t+1.2;syncHUD();
-  hopTm=setTimeout(()=>{if(state==='surface'&&isOpen)openDet()},fromDive?1050:320)}
+  hopTm=setTimeout(()=>{if(state==='surface'&&isOpen)openDet()},fromDive?1750:320)}
 }
 function nav(d){if(intro){if(d>0&&state==='surface')goTip(0,true);return}goTip(d,true)}
 function openGal(){resetOver();root.classList.remove('dived');const gl=$('#gal');gl.classList.remove('burst');gl.classList.add('open');gl.scrollTop=0}
-$('#bMain').onclick=()=>{if(state==='base')window.__nav.to('contact');else down()};
+$('#bMain').onclick=()=>window.__nav.to('contact');
 $('#bUp').onclick=()=>window.__nav.to('gallery');
 $('#aNext').onclick=()=>nav(1);$('#aPrev').onclick=()=>nav(-1);
 $('#cGal').onclick=()=>window.__nav.to('gallery');$('#cCon').onclick=()=>window.__nav.to('contact');
@@ -3383,42 +3504,74 @@ const tipScale=()=>Math.max(.15,desk()?Math.min((wlTips()-Math.max(200,.235*H))/
 function introView(){const s=tipScale();return{x:539,y:WL+(H/2-wlTips())/s,s}}
 function tipView(){return introView()}
 function overview(){const s=Math.min(W/1060,H/1030);return{x:508,y:WL+.12*H/s,s}}
-function diveView(){const s=tipScale()*1.22;return{x:539,y:WL+(H/2-wlDive())/s,s}}
+function diveView(){const s=tipScale()*1.1;return{x:539,y:WL+(H/2-wlDive())/s,s}}
 /* ---- the six lens symbols: they float just under the surface, and the four behind the chosen tip swim up to meet you in the dive (Hannah, 2026-12-27) ---- */
 const SYQ=[['Business','biz','Where are there opportunities to provide value?'],['Psychology','psych','What makes people connect to a brand?'],['Culture','culture','How does context change the conversation?'],['Creativity','bulb','What can we imagine, create, and discover?'],['Technology','tech','How can we make more possible?'],['Curiosity','perc','What details did everyone else miss?']];
 const symBox=$('#syms'),SY6=SYQ.map((q,i)=>{const e=document.createElement('div');e.className='sy';e.innerHTML='<span class="im"><img src="assets/canva/'+q[1]+'.webp" alt=""></span><b class="nm">'+q[0]+'</b><div class="tx"><h4></h4><p class="qq">'+q[2]+'</p><p class="ds"></p></div>';symBox.appendChild(e);return{e,k:q[0],x:null,y:0,z:1,a:0}});
-let thread=0,cutA=0,diveA=0,diveCol=300;
+let cutA=0,diveA=0,diveCol=300;
 function fillDive(){
  LENS[sel].forEach((l,j)=>{const o=SY6.find(q=>q.k===LENS_LOOK[l[0]][0]);o.e.querySelector('h4').textContent=l[0];o.e.querySelector('.ds').textContent=l[1];o.e.style.setProperty('--d',(.75+j*.16)+'s')});
  $('#dTitle').innerHTML='Beneath <em>'+TOP[sel].short.replace('&','&amp;')+'</em>';
  $('#dBack').textContent='\u2191 Back to '+TOP[sel].short;$('#dNext').textContent=sel===LAST?'See the whole iceberg \u2192':'Next: '+TOP[sel+1].short+' \u2192';
 }
 $('#dBack').onclick=e=>{e.stopPropagation();surfaceFromDive()};$('#dNext').onclick=e=>{e.stopPropagation();nav(1)};
-function moveSyms(dt,SX,SY){
- const d=desk(),dv=state==='dive',sf=state==='surface',wy=SY(WL),k=1-Math.exp(-dt*(dv?3.1:3.6)),l=d&&W>=1100?215:(d?24:0),rr=W-(d?34:0);diveCol=(rr-l)/4;
+function moveSyms(dt,SX,SY,T0){
+ const d=desk(),dv=state==='dive',sf=state==='surface',dp=state==='deep',ou=state==='out',wy=H/2+(WL-T0.y)*T0.s,l=d&&W>=1100?215:(d?24:0),rr=W-(d?34:0);diveCol=(rr-l)/4;
  const ord=LENS[sel].map(q=>LENS_LOOK[q[0]][0]);
  SY6.forEach((o,i)=>{const j=ord.indexOf(o.k),me=dv&&j>=0;let x,y,z;
   if(me){z=d?Math.min(2.1,Math.max(1.6,H/430)):1.15;if(d){x=l+diveCol*(j+.5);y=wlDive()+Math.max(98,.165*H)}else{x=52;y=wlDive()+58+j*Math.min(146,(H-wlDive()-120)/4)}}
-  else{const gap=d?Math.min(66*tipScale(),150):(W-20)/6;z=d?1:.66;x=W/2+(i-2.5)*gap;y=wy+(d?58:40)+[0,13,3,15,1,11][i]*(d?1:.6);if(dv)y+=60}
-  const bob=Math.sin(t*1.1+i*1.4)*(me?5:3.5);
-  if(o.x===null){o.x=x;o.y=y;o.z=z}
-  // sideways glides; height follows the waterline exactly until the dive takes over
-  o.x+=(x-o.x)*k;o.y+=(y-o.y)*(dv||Math.abs(y-o.y)>1?k*1.15>1?1:k*1.15:1);o.z+=(z-o.z)*k;
-  const on=sf?(intro?(root.classList.contains('hinted')?1:.0):1):me?1:0;o.a+=(on-o.a)*Math.min(1,dt*(on?3.2:6));
-  o.e.style.transform='translate('+o.x.toFixed(1)+'px,'+(o.y+bob).toFixed(1)+'px)';o.e.style.opacity=o.a.toFixed(3);o.e.style.setProperty('--z',o.z.toFixed(3));o.e.style.setProperty('--w',(d?Math.min(diveCol-26,300):W-124).toFixed(0)+'px');o.e.classList.toggle('me',me)});
- // rose-gold thread: drops from the chosen tip, then runs through the four symbols
- thread=dv?Math.min(1,thread+(t-diveT0>.55?dt/1.5:0)):Math.max(0,thread-dt*4);
- if(thread>0){const m=ord.map(q=>SY6.find(o=>o.k===q)),P=[];const tx=SX(TOP[sel].x);
-  if(d){const a=m[0],b=m[3],n=90;const ty=wlDive()-4;
-   for(let u=0;u<=n;u++){const f=u/n,x=a.x-diveCol*.42+(b.x-a.x+diveCol*.84)*f;P.push([x,a.y+Math.sin(f*Math.PI*4+t*.7)*13])}
-   const near=P.reduce((q,v)=>Math.abs(v[0]-tx)<Math.abs(q[0]-tx)?v:q);const pr=Math.min(1,thread*3);
-   g.lineCap='round';g.strokeStyle='rgba(185,128,104,.75)';g.lineWidth=1.5;g.beginPath();g.moveTo(tx,ty);g.bezierCurveTo(tx-16,ty+(near[1]-ty)*.4*pr,tx+16,ty+(near[1]-ty)*.7*pr,tx+(near[0]-tx)*pr,ty+(near[1]-ty)*pr);g.stroke();
-   const c=near[0],q=Math.max(0,(thread-.25)/.75),e=1-Math.pow(1-q,2),L=c-(c-P[0][0])*e,R=c+(P[n][0]-c)*e,vis=P.filter(v=>v[0]>=L&&v[0]<=R);
-   if(vis.length>1){const gr=g.createLinearGradient(L,0,R,0);gr.addColorStop(0,'rgba(185,128,104,0)');gr.addColorStop(.08,'#B98068');gr.addColorStop(.5,'#E3B79C');gr.addColorStop(.92,'#B98068');gr.addColorStop(1,'rgba(185,128,104,0)');g.strokeStyle=gr;g.lineWidth=1.8;g.beginPath();vis.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.stroke();
-    const v=vis[Math.floor((t*.11%1)*vis.length)];g.fillStyle='rgba(255,247,238,.95)';g.beginPath();g.arc(v[0],v[1],3.2,0,7);g.fill();g.fillStyle='rgba(233,190,160,.35)';g.beginPath();g.arc(v[0],v[1],8,0,7);g.fill()}
-  }else{const e=thread;g.strokeStyle='rgba(185,128,104,.8)';g.lineWidth=1.5;g.beginPath();const y0=wlDive(),y1=y0+(m[3].y-y0)*e;for(let y=y0;y<=y1;y+=6){const x=52+Math.sin(y*.03+t*.7)*7;y===y0?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}
- }
+  else if(dp||ou){const c=H/2;x=W/2+(521-T0.x)*T0.s+(i-2.5)*(d?(dp?Math.min(128,(W-420)/6):46):(dp?(W-16)/6:34));y=c+((dp?(d?383:372):375)-T0.y)*T0.s;z=dp?(d?.92:.62):.5}
+  else{const gap=d?Math.min(66*tipScale(),150):(W-20)/6;z=d?1:.66;x=W/2+(i-2.5)*gap;y=wy+(d?62:42)+(d?8:4)*Math.sin(i*1.9);if(dv)y+=70}
+  if(o.x===null){o.x=o.fx=x;o.y=o.fy=y;o.z=o.fz=z}
+  const e=tw?eNow:1;o.x=o.fx+(x-o.fx)*e;o.y=o.fy+(y-o.fy)*e;o.z=o.fz+(z-o.fz)*e;
+  const bob=Math.sin(t*1.1+i*1.4)*3;o.py=o.y+bob;
+  const on=sf?(intro?(root.classList.contains('hinted')?1:0):1):dp||ou?1:me?1:0;o.a+=(on-o.a)*Math.min(1,dt*(on?2.6:3.4));
+  o.e.style.transform='translate('+o.x.toFixed(1)+'px,'+o.py.toFixed(1)+'px)';o.e.style.opacity=o.a.toFixed(3);o.e.style.setProperty('--z',o.z.toFixed(3));o.e.style.setProperty('--w',(d?Math.min(diveCol-26,300):W-124).toFixed(0)+'px');o.e.classList.toggle('me',me)});
 }
+/* ---- one family of rose-gold lines (Hannah, 2026-12-28). Every point joins its neighbours in the row and one point in the row above, always a pair that truly belongs together.
+   Pointing at any point lights all of its real connections and quiets the rest. ---- */
+const FL={Psychology:0,Curiosity:0,Culture:1,Business:2,Technology:3,Creativity:3},EDGE=[];
+TOP.forEach((p,i)=>LENS[i].forEach(q=>EDGE.push(['t'+i,'l'+SYQ.findIndex(z=>z[0]===LENS_LOOK[q[0]][0])])));
+SYQ.forEach((q,l)=>BASE.forEach((b,k)=>{if(b.f.includes(FL[q[0]]))EDGE.push(['l'+l,'c'+k])}));
+BASE.forEach((b,k)=>b.f.forEach(f=>EDGE.push(['c'+k,'f'+f])));
+// the quiet set: the nearest true partner for every point, so nothing is left loose and nothing tangles
+const QUIET=new Set();
+function pickQuiet(){QUIET.clear();const X={};TOP.forEach((p,i)=>X['t'+i]=(p.x-539)/68);SYQ.forEach((q,i)=>X['l'+i]=i-2.5);BASE.forEach((b,k)=>X['c'+k]=(b.x-521)/((BASE[3].x-BASE[0].x)||1)*3*1.35);BOT.forEach((b,k)=>X['f'+k]=(b.x-521)/40);
+ const best=(n,side)=>{let m=null,w=1e9;EDGE.forEach((e,i)=>{if(e[side]===n&&(side?e[0][0]:e[1][0])){const v=Math.abs(X[e[0]]-X[e[1]]);if(v<w){w=v;m=i}}});if(m!==null)QUIET.add(m)};
+ SYQ.forEach((q,i)=>{best('l'+i,1);best('l'+i,0)});BASE.forEach((q,i)=>{best('c'+i,1);best('c'+i,0)});TOP.forEach((q,i)=>best('t'+i,0));BOT.forEach((q,i)=>best('f'+i,1))}
+let hot=null;
+const hov=(el,k)=>{el.addEventListener('mouseenter',()=>hot=k);el.addEventListener('mouseleave',()=>{if(hot===k)hot=null})};
+TOP.forEach((p,i)=>hov(p.el.querySelector('.hit'),'t'+i));BASE.forEach((p,i)=>hov(p.el.querySelector('.hit'),'c'+i));BOT.forEach((p,i)=>hov(p.el.querySelector('.hit'),'f'+i));SY6.forEach((o,i)=>hov(o.e.querySelector('.im'),'l'+i));
+const LEV=[['Beneath the surface',385],['The core',506],['Foundations',649]].map(q=>{const e=document.createElement('div');e.className='lev';e.innerHTML='<span>'+q[0]+'</span>';root.appendChild(e);return{e,y:q[1]}});
+let diveLn=0;
+function gold(x0,y0,x1,y1,al,pr){if(al<.02||pr<=0)return;const m=(y1-y0)*.5,n=26,k=Math.max(1,Math.round(n*Math.min(1,pr)));g.beginPath();for(let i=0;i<=k;i++){const u=i/n,v=1-u,x=v*v*v*x0+3*v*v*u*x0+3*v*u*u*x1+u*u*u*x1,y=v*v*v*y0+3*v*v*u*(y0+m)+3*v*u*u*(y1-m)+u*u*u*y1;i?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle='rgba(178,116,92,'+al.toFixed(3)+')';g.stroke()}
+function row(P,al,pr){if(al<.02||pr<=0||P.length<2)return;const n=Math.max(1,(P.length-1)*Math.min(1,pr));g.beginPath();g.moveTo(P[0][0],P[0][1]);for(let i=0;i<Math.ceil(n);i++){const a=P[i],b=P[i+1],f=Math.min(1,n-i),mx=(a[0]+b[0])/2;for(let q=1;q<=12;q++){const u=q/12*f,v=1-u;g.lineTo(v*v*v*a[0]+3*v*v*u*mx+3*v*u*u*mx+u*u*u*b[0],v*v*v*a[1]+3*v*v*u*a[1]+3*v*u*u*b[1]+u*u*u*b[1])}}g.strokeStyle='rgba(178,116,92,'+al.toFixed(3)+')';g.stroke()}
+function links(dt,SX,SY,bob){
+ const d=desk(),sf=state==='surface',dv=state==='dive',dp=state==='deep',ou=state==='out',age=t-stT;
+ g.lineWidth=1.3;g.lineCap='round';g.lineJoin='round';
+ const pos=k=>{const i=+k[1];if(k[0]==='l'){const o=SY6[i];return[o.x,o.py]}const q=(k[0]==='t'?TOP:k[0]==='c'?BASE:BOT)[i];return[SX(q.x),SY(q.y+bob)]};
+ diveLn=dv?Math.min(1,diveLn+(age>1.15?dt/1.3:0)):Math.max(0,diveLn-dt*2.5);
+ if(dv||diveLn>.01){ // chosen tip (its name at the top) -> its four lenses -> each other
+  const ord=LENS[sel].map(q=>SY6.find(o=>o.k===LENS_LOOK[q[0]][0])),P=ord.map(o=>[o.x,o.py]),u=diveLn;
+  if(d){const cx=W>=1100?(215+W-34)/2:W/2,y0=124;g.fillStyle='rgba(178,116,92,'+Math.min(1,u*4)+')';g.beginPath();g.arc(cx,y0,3.4,0,7);g.fill();
+   P.forEach(q=>gold(cx,y0,q[0],q[1]-58,.8,u*1.5));row(P,.8,(u-.4)/.6)}
+  else{const y0=wlDive()-12;gold(W/2,y0,P[0][0],P[0][1]-20,.8,u*2);row(P,.8,(u-.3)/.7)}
+  if(dv)return}
+ const ph=sf?(intro?(root.classList.contains('hinted')?1:0):detOpen?.5:1):dp||ou?1:0;linkA+=(ph-linkA)*Math.min(1,dt*1.8);if(linkA<.02)return;
+ const showBelow=dp||ou;if(dp){g.save();g.beginPath();g.rect(0,d?116:150,W,H);g.clip()}let act=null;if(hot&&(dp||(sf&&!detOpen))){act=new Set(EDGE.map((e,i)=>e[0]===hot||e[1]===hot?i:-1).filter(i=>i>=0))}
+ EDGE.forEach((e,i)=>{const up=e[0][0]==='t',lv=up?0:e[0][0]==='l'?1:2;if(!up&&!showBelow)return;if(!(act?act.has(i)||QUIET.has(i):QUIET.has(i)))return;
+  const a=pos(e[0]),b=pos(e[1]),pr=showBelow?(age-(up?.2:lv===1?1.2:1.9))/.9:1,ya=e[0][0]==='l'?a[1]+(d?46:30):a[1]+(e[0][0]==='c'?(d?34:28):8),yb=e[1][0]==='l'?b[1]-(d?30:20):b[1]-9;
+  gold(a[0],ya,b[0],yb,linkA*(act?(act.has(i)?1:.14):(ou?.4:up?.42:.55)),pr)});
+ const dim=act?.22:.6;
+ row(SY6.map(o=>[o.x,o.py]),linkA*dim,showBelow?1:1);
+ if(showBelow){row([0,4,1,5,2,6,3].filter(()=>d).map(i=>pos('c'+i)),linkA*dim*.8,(age-1.3)/1);if(!d){row([0,1].map(i=>pos('c'+i)),linkA*dim*.8,(age-1.3));row([2,3,4].map(i=>pos('c'+i)),linkA*dim*.8,(age-1.4));row([5,6].map(i=>pos('c'+i)),linkA*dim*.8,(age-1.5))}
+  const tp=[SX(519),SY(714+bob)];row([pos('f0'),pos('f1'),tp,pos('f3'),pos('f2')],linkA*dim,(age-1.9)/1)}
+ if(dp)g.restore();
+}
+let linkA=0;
+/* underwater runs from the waterline (335) to the bottom point (715): three even bands, 335-462 lenses, 462-588 core, 588-715 foundations */
+const deepScale=()=>desk()?Math.max(.3,.62*H/380):Math.max(.3,Math.min(.56*H/380,W/330));
+function deepView(){const s=deepScale();return{x:desk()?525:520,y:WL+(H/2-(desk()?.185*H:.2*H))/s,s}}
 function views(){
  const s0=Math.min(W/800,H/700);
  const group=(arr,mx,my)=>{
@@ -3427,16 +3580,18 @@ function views(){
   return{x:(x0+x1)/2,y:(y0+y1)/2+(H*.1)/s,s};
  };
  const o=overview();
- return{surface:tipView(),dive:diveView(),deep:desk()?{x:530,y:640,s:Math.min(W/1400,H/900,.9)}:{x:510,y:720,s:Math.min(W/540,H/760)},base:desk()?{x:540,y:900,s:Math.min(W/1500,H/960,.85)}:{x:510,y:1120,s:Math.min(W/560,H/800)},out:(()=>{const sO=o.s*.92;return{x:o.x,y:205+(.39*H)/sO,s:sO}})()};
+ return{surface:tipView(),dive:diveView(),deep:deepView(),base:deepView(),out:(()=>{const sO=o.s*.92;return{x:o.x,y:205+(.39*H)/sO,s:sO}})()};
 }
 function resize(){
- dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cvs.width=W*dpr;cvs.height=H*dpr;layoutDepths();
+ dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cvs.width=W*dpr;cvs.height=H*dpr;layoutDepths();QUIET&&QUIET.clear();
 }
 /* core skills (middle) + foundations (bottom): one row each on desktop, two columns on phones (Hannah, 2026-12-25) */
-function layoutDepths(){const d=W>=800;
- const SD=[[90,560],[240,640],[390,560],[540,640],[690,560],[840,640],[990,560]],SP=[[370,500],[650,500],[370,620],[650,620],[370,740],[650,740],[510,860]];
- const FD=[[90,930],[390,930],[690,930],[990,930]],FP=[[370,1000],[650,1000],[370,1150],[650,1150]];
- BASE.forEach((b,i)=>{[b.x,b.y]=(d?SD:SP)[i]});BOT.forEach((b,i)=>{[b.x,b.y]=(d?FD:FP)[i]})}
+function layoutDepths(){const d=W>=800,s=deepScale(),u=(d?Math.min(172,(W-420)/5.2):Math.min(122,W/3.15))/s;
+ // core skills: a honeycomb centred on the middle band
+ const C=d?[[-1.5,-1],[-.5,-1],[.5,-1],[1.5,-1],[-1,1],[0,1],[1,1]]:[[-.5,-2],[.5,-2],[-1,0],[0,0],[1,0],[-.5,2],[.5,2]],dy=d?21:20;
+ BASE.forEach((b,i)=>{b.x=521+C[i][0]*u;b.y=(d?500:492)+C[i][1]*dy});
+ // foundations: two on each side of the bottom point, on the edge of the ice
+ [[440,622],[479,676],[600,622],[557,676]].forEach((q,i)=>{BOT[i].x=q[0];BOT[i].y=q[1]})}
 function splash(k){for(let i=0;i<22*k;i++)bubbles.push({x:Math.random()*W,y:H+Math.random()*H*.6,r:2+Math.random()*7,v:80+Math.random()*180,ph:Math.random()*6.3,a:.25+Math.random()*.4})}
 
 /* ---- draw ---- */
@@ -3455,16 +3610,23 @@ const show=false; // replaced by the first-look line (Hannah, 2026-12-27)
  // little me only appears on the intro and beside Let's connect (Hannah, 2026-12-23)
  if(false)window.__drawMe(g2,desk?Math.max(h*.32,popL-h*.34):popL+h*.26,desk?popT+h*.52:popT-h/2+4,h,t,{m:'seq',ph:ch.ph});
 }
+let stK='',stT=0,tw=null,eNow=1;
+const ease=u=>u<=0?0:u>=1?1:(1-Math.cos(Math.PI*u))/2;
+function glide(dt){
+ const T0=views()[state],wy=v=>H/2+(WL-v.y)*v.s;
+ if(stK!==state){const first=!stK||!running0;stK=state;stT=t;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  tw=first||calm?null:{t:0,d:state==='deep'?2.6:state==='out'?2.2:2.1,x:cam.x,s:cam.s,w:wy(cam)};SY6.forEach(o=>{o.fx=o.x;o.fy=o.y;o.fz=o.z})}
+ running0=true;
+ if(tw){tw.t+=dt;const e=eNow=ease(tw.t/tw.d);cam.s=tw.s*Math.pow(T0.s/tw.s,e);cam.x=tw.x+(T0.x-tw.x)*e;const w=tw.w+(wy(T0)-tw.w)*e;cam.y=WL-(w-H/2)/cam.s;if(tw.t>=tw.d)tw=null}
+ else{eNow=1;cam.x=T0.x;cam.y=T0.y;cam.s=T0.s}
+ return T0}
+let running0=false;
 function draw(dt){
  t+=dt;
- let T0=views()[state];
- if(t<hopEnd&&state==='surface')T0=hopSub?{x:T0.x+(cam.x-T0.x)*.15,y:T0.y-.05*H/T0.s,s:T0.s*.9}:{x:T0.x+(cam.x-T0.x)*.35,y:T0.y-.3*H/T0.s,s:T0.s*.5};
- tg=T0;
- const k=1-Math.exp(-dt*(state==='out'?3.8:state==='surface'?(t<fastEnd?5.2:2.6):1.9));
- cam.x+=(tg.x-cam.x)*k;cam.y+=(tg.y-cam.y)*k;cam.s=Math.exp(Math.log(cam.s)+(Math.log(tg.s)-Math.log(cam.s))*k);
- const sc=cam.s,bob=Math.sin(t*.55)*3;{const c=state==='surface'||state==='dive'?1:0;cutA+=(c-cutA)*Math.min(1,dt*2.2);diveA+=((state==='dive'?1:0)-diveA)*Math.min(1,dt*2.4)}
+ const T0=glide(dt);
+ const sc=cam.s,bob=Math.sin(t*.55)*3;{const c=state==='surface'||state==='dive'?1:0;cutA+=(c-cutA)*Math.min(1,dt*1.8);diveA+=((state==='dive'?1:0)-diveA)*Math.min(1,dt*1.7)}
  const SX=x=>W/2+(x-cam.x)*sc,SY=y=>H/2+(y-cam.y)*sc;
- const yW=SY(WL);
+ const yW=SY(WL);moveSyms(dt,SX,SY,T0);
  g.setTransform(dpr,0,0,dpr,0,0);
  // sky
  const sk=g.createLinearGradient(0,Math.min(yW,0)-1,0,Math.max(yW,1));sk.addColorStop(0,'#F6F1E8');sk.addColorStop(1,'#F3EEE6');
@@ -3544,7 +3706,7 @@ function draw(dt){
   }
  }
  // the whole web, seen from far away or from the depths
- const webA=state==='out'?.8:state==='deep'?.6:state==='base'?.4:0;
+ const webA=0;
  if(webA>0){
   TOP.forEach((p,i)=>CL[i].forEach((c,j)=>{
    rootL(SX(p.x),SY(WL),SX(c.x),SY(c.y),1,i*4+j,webA*.7,Math.max(.25,sc*.6),10,1);
@@ -3552,6 +3714,7 @@ function draw(dt){
    g.fillStyle='rgba(246,241,232,'+(webA*.9)+')';g.beginPath();g.arc(SX(c.x),SY(c.y),Math.max(1.6,sc*2.6),0,7);g.fill()}));
   if(state==='base'||state==='deep')BASE.forEach((b,k)=>b.f.forEach(fi=>{const f=BOT[fi];rootL(SX(b.x),SY(b.y),SX(f.x),SY(f.y),state==='base'?1:.0001,k*3+fi,.9,Math.max(.4,sc*.8),12,1)}));
  }
+ if(!QUIET.size)pickQuiet();links(dt,SX,SY,bob);
  // waterline waves (drawn over iceberg)
  for(let L=0;L<3;L++){
   g.strokeStyle=`rgba(246,241,232,${[.55,.3,.18][L]})`;g.lineWidth=[1.6,1,1][L];g.beginPath();
@@ -3567,9 +3730,10 @@ function draw(dt){
  const deepS=state==='deep';
  const place=(el,x,y,op,click,lbl)=>{el.style.transform=`translate(${SX(x).toFixed(1)}px,${SY(y+bob).toFixed(1)}px)`;el.style.opacity=op;el.classList.toggle('click',click);el.classList.toggle('nolbl',!lbl);el.classList.toggle('r',SX(x)<W*.5)};
  TOP.forEach((p,i)=>place(p.el,p.x,p.y,state==='surface'?(intro?(p.lit?1:0):(i===sel?1:.5)):0,state==='surface'&&(!intro||p.lit),true));
- BASE.forEach(b=>place(b.el,b.x,b.y,deepS?1:state==='base'?.5:0,false,deepS||state==='base'));
- BOT.forEach(b=>{place(b.el,b.x,b.y,state==='base'?1:deepS?.2:0,state==='base'&&!panelOpen(),state==='base')});
- moveSyms(dt,SX,SY);
+ const rv=deepS?Math.max(0,Math.min(1,(t-stT-1.1)/.7)):0,rv2=deepS?Math.max(0,Math.min(1,(t-stT-1.7)/.7)):0;
+ BASE.forEach(b=>{place(b.el,b.x,b.y,rv,deepS,deepS)});
+ BOT.forEach(b=>{place(b.el,b.x,b.y,rv2,deepS&&!panelOpen(),deepS)});
+ LEV.forEach((q,i)=>{q.e.style.transform='translateY('+SY(q.y).toFixed(1)+'px)';q.e.style.opacity=deepS&&W>=1000?(i?(i>1?rv2:rv):Math.min(1,(t-stT)/1.2)):0});
  drawChar(dt,SX,SY,sc,bob);
 }
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -3592,7 +3756,7 @@ function spinStart(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)r
 spinV.addEventListener('ended',spinEnd);spinV.addEventListener('error',spinEnd);spinEl.addEventListener('click',e=>{e.stopPropagation();spinEnd()});
 function open(o){
  window.__nav&&window.__nav.sync&&window.__nav.sync();document.body.classList.remove('aboutpage');root.classList.remove('out');isOpen=true;window.__seaOpen=true;root.classList.add('open');resize();state='surface';sel=0;bubbles=[];clearTimeout(hopTm);hopEnd=-1;detOpen=false;lensProg=0;lensBox.classList.remove('on');root.classList.remove('dopen','dived','out');closeOver();
- clearTimeout(firstDet);introStart();Object.assign(cam,introView());if(!(o&&o.spin&&spinStart()))introStart(900);
+ clearTimeout(firstDet);introStart();Object.assign(cam,introView());stK='';tw=null;SY6.forEach(o=>o.x=null);if(!(o&&o.spin&&spinStart()))introStart(900);
  if(!running){running=true;last=performance.now();requestAnimationFrame(loop)}
 }
 function close(){if(spinOn){spinOn=false;clearTimeout(spinT);spinEl.classList.remove('on');spinEl.hidden=true;try{spinV.pause()}catch(e){}}window.__recapStop&&window.__recapStop();window.__noteVis&&window.__noteVis(false);detOpen=false;clearTimeout(hopTm);lensBox.classList.remove('on');root.classList.remove('dopen','dived','out');resetOver();closeOver();clearTimeout(autoDeep);isOpen=false;window.__seaOpen=false;root.classList.remove('open');$('#pan').classList.remove('open')}
@@ -3602,7 +3766,7 @@ const gauge=$('#gauge');
 const GSTOPS=[...TOP.map((p,i)=>({k:'t'+i,l:p.n+' '+p.short,go:()=>{if(state==='surface')goTip(i-sel,true);else{toSurface();setTimeout(()=>{if(state==='surface')goTip(i-sel,true)},700)}}})),
  {k:'dive',l:'Under the surface',go:()=>{if(state!=='dive')beneath()}},
  {k:'deep',l:'The core',go:()=>{if(state!=='deep'){goDeeper()}}},
- {k:'base',l:'Foundations',go:()=>{if(state==='base')return;if(state!=='deep')goDeeper();setTimeout(()=>{lastNav=0;down()},state==='deep'?0:750)}}];
+ {k:'base',l:'Foundations',go:()=>{if(state!=='deep')goDeeper()}}];
 gauge.innerHTML=GSTOPS.map((g,i)=>'<button data-k="'+g.k+'"><i></i><span>'+g.l+'</span></button>'+(i===NT-1?'<span class="wl" aria-hidden="true">Waterline</span>':'')).join('');
 [...gauge.querySelectorAll('button')].forEach((b,i)=>b.onclick=e=>{e.stopPropagation();GSTOPS[i].go()});
 function syncGauge(){const k=state==='surface'?(intro?'':'t'+sel):state;gauge.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
@@ -3648,7 +3812,7 @@ root.addEventListener('wheel',e=>{if(e.target.closest('#det'))return;if(panelOpe
 root.addEventListener('click',e=>{e.stopPropagation();if(state!=='surface'&&state!=='dive'&&!panelOpen()&&!overOpen()&&!e.target.closest('button,a,.pt,#nav,#det,#fin,#lens')&&e.clientY<innerHeight*.5)up()});
 addEventListener('keydown',e=>{
  if(!isOpen)return;
- if(e.key==='Escape'){if($('#lb').classList.contains('open'))$('#lb').classList.remove('open');else if($('#gal').classList.contains('open'))$('#gal').classList.remove('open');else if($('#next').classList.contains('open'))$('#next').classList.remove('open');else if(panelOpen())$('#pan').classList.remove('open');else if(state==='surface'&&detOpen){closeDet();introStart(0)}else up();return}
+ if(e.key==='Escape'){if($('#lb').classList.contains('open'))$('#lb').classList.remove('open');else if($('#gal').classList.contains('open'))$('#gal').classList.remove('open');else if($('#next').classList.contains('open'))$('#next').classList.remove('open');else if(panelOpen())$('#pan').classList.remove('open');else if(state==='surface'&&detOpen){if(!closeProj()){closeDet();introStart(0)}}else up();return}
  if(panelOpen()||overOpen())return;
  if(e.key==='ArrowDown')down();else if(e.key==='ArrowUp')up();else if(e.key==='ArrowRight')nav(1);else if(e.key==='ArrowLeft')nav(-1);
 });

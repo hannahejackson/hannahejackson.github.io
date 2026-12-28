@@ -2,6 +2,17 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Project pages, connected layers, softer glide (branch claude/project-pages-connections)
+- View project: the panel slides to a project page; "All projects" (or Escape) slides back to the overview. Three layouts are built: path (default), spread and notes. Preview the others by adding ?layout=spread or ?layout=notes to the address.
+- Project page (Hannah's pick, layout "path"): larger image, a result line under the title, labels Question/Goal, Method, Findings, My role, the 3D symbols of the lenses used, and Next project. The panel widens while a project is open.
+- Shug's research text and Uber's question and method are drafted from Hannah's files and still need her OK. Lens choices per project are Claude's drafts.
+- Connections: one style of rose-gold line everywhere. Every point joins its row and at least one true partner in the row above. Pointing at one lights all of its real connections.
+- Beneath a tip: lines run from the tip's name to its four symbols, and between the symbols.
+- Go deeper: one view with three even layers. Symbols sit right under the surface, the seven core skills in the middle, and the four foundations on the edges of the bottom tip. This replaces the two separate core and foundations screens.
+- Every camera move now starts and stops slowly, with less zoom and fewer bubbles.
+- The bracketed "[Add a one-line example]" lines under the core skills are hidden until they have real text.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: One-screen My Marketing Advantage, six cards, mauve + plum
 - Nav bar: light frosted cream with plum text, "Hannah Jackson" wordmark on the left (desktop), soft pill + blush dot for the current page, outlined Restart.
 - Main buttons (Explore my portfolio, The advantage, See my work, View project) are dusty mauve #6B4F5A pills with a blush arrow circle; text uses plum #4A2C45.
