@@ -2,6 +2,18 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: New ending page, new Let's connect, answers filled in (branch claude/connect-and-deeper)
+- "There's still more below the surface": the iceberg lights up line by line beside the innovation thread (Josh Cellars, Uber, Shug's Bagels, this website). Buttons in Hannah's order: Let's connect, Go deeper, View gallery. The typed intro and its sounds no longer play here.
+- Let's connect stays as it was on the live site (Hannah's call). The new version below is a hidden preview: add ?connect=new to the address. No target role is named anywhere.
+- (Preview) Let's connect: the six symbols' lines meet in the glass prism, continue to Hannah's figure and end at "You". New invitation, target role, city and start date, Email / LinkedIn / Résumé, and three things to ask about. The skills list and the large bulb picture are hidden (old markup kept in index.html).
+- Iceberg title: "See the work. Then see the thinking behind it." (Hannah's pick, A).
+- Tip 01 and 02 opening lines use the top picks from Hannah's own lists; she still has to confirm them.
+- Uber: finding and role filled from her answers. The card still says group of 3.
+- Tip 03: only this website, AI job agent, and Profile mockups & photo editors (her pick). Removed cards: Findings Desk, Feed planner, Carousel template, Competitor sheets, Josh Cellars vs US wine chart, Competitor analysis tools.
+- Tip 05: every job filled from the résumé on the site.
+- My Marketing Advantage, Psychology: placeholders for the Big 5 and DISC links.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: Tips lead, symbols support (branch claude/tips-bolder)
 - Tips screen: tip names are larger and bolder in plum, with bigger dots. The six symbols under the waterline are about a quarter smaller and softer; they return to full size in the dive.
 - Menu: the brain symbol replaces the dot beside "Hannah Jackson".
