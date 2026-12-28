@@ -2,6 +2,14 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Behind the Build gallery tab (branch claude/project-thread-dsdmqd)
+- Gallery: new "Behind the Build" tab, after Best work and Graphics & Social Content. Line at top: "This website, version by version. Every change was a choice."
+- Five full-width strips show each part of the site from first try to now, dated from the site's Git history: home page, My Marketing Advantage, Tip of the iceberg, Beneath the surface, Let's connect.
+- One strip per lens icon (Business, Psychology, AI & Technology, Global Perspective, Observation, Creativity), then the prism, each dated Dec 19 / 21 / 22 to now. Lens files taken from the canva-site, canva-sync-dec21, canva-sync-dec22 and canva-final-sync branches; old Creativity bulb and old prisms are screenshots, since those were drawn in code.
+- Smaller strips: In brief (laptop to six cards), the iceberg art (watercolor, five glass tests, final), Little Me. The separate globe strip is folded into the Global Perspective lens strip.
+- Tap a strip to step through its versions one at a time (arrows, "2 of 5").
+- Screenshots in assets/work/build/ (old versions captured from past branches: starter-site, new-layout, canva-site, canva-sync-dec21, canva-final-sync, home-orbit-intro).
+
 ## 2026-12-28: Rising water, portfolio peek, card beside the point (branch claude/round-6)
 - Home: "Consumer behavior is constantly changing. Memorable brands keep up." Before: "People change. Memorable brands keep up."
 - Iceberg: title is now "My marketing portfolio" with "Five tips, five sections. Click one to open it." Before: "See the work. Then see the thinking behind it." / "Choose a tip to explore". Pointing at a tip shows three pictures from that section.
