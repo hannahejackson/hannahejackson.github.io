@@ -2,6 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-27: Josh Cellars card cover
+- Josh Cellars card image = Hannah's growth slide (250M+, $2.3M, meme collage, sales graph).
+- Source line on the cover moved in to line up with 250M+.
+- Josh card copy (Hannah OK'd): tag Research proposal, group of 4 note, question, method, findings, role "I designed the entire research proposal." Link = full proposal deck PDF (original deck, without the new cover slide), assets/work/josh-cellars-research-proposal.pdf.
+- Cards can now set their own link (`link`, `linkText`).
+
 ## 2026-12-27: Fix scrolling on the iceberg tips
 - The invisible spin-doorway screen stayed on top after the spin ended (its display:flex overrode the hidden attribute), so it caught every scroll and click. It now gets display:none when hidden and ignores the pointer unless it is showing.
 
