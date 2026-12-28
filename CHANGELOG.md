@@ -2,6 +2,18 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Quicker dive, focus view, magic prism, links (branch claude/quicker-dive-and-focus)
+- Moves between the tips and beneath the surface take about half as long, with the same soft start and stop.
+- Go deeper: everything shows first with "Click any point to learn more", then the core skills come forward. A card steps from one skill to the next or to the four foundations. Each section has a one-line description. Skill and foundation lines are the drafts from Hannah's notes doc.
+- Let's connect (new page): six symbols feed the glass prism, which unfolds and keeps moving, labelled "Marketing magic". Hannah's figure and "You" are gone. Four roles, New York or Los Angeles, summer 2027.
+- Ending page: point at a project and its path lights up on the iceberg.
+- Robot: waves all the time with its network lit; clicking it links it to the other five symbols.
+- Links: both Shug's decks as PDFs. Public versions leave out customer names and the Mintel pages, and fix three typos. Images open full size; Runway links to the account. Still missing: Uber deck, Belle Table, Hoops sign-up site, Modern Job Search Guide.
+- Shug's research: wording now matches the deck (quality and convenience bring people in, wait time is the barrier). Cover image is the summary slide instead of the Mintel charts.
+- Tip 04 cards filled from Hannah's answers and résumé, with five Runway posts. "AI Job Search Guide" is now "Modern Job Search Guide". New goal line for This portfolio website.
+- Unfinished text in [brackets] never shows on project pages.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: Elegant tips, clear layers, living symbols (branch claude/elegant-tips)
 - Tips: names in the serif, and each ring opens before its name eases out from the point.
 - Project pages have an X that closes the card and shows the whole iceberg.
