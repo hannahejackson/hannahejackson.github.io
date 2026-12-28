@@ -1774,6 +1774,8 @@ html body #berg#berg .pt.base.fon .lbl b,html body #berg#berg .pt.bot.fon .lbl b
 .lz-biz .ico{animation-duration:6.2s!important}.lz-psych .ico{animation-duration:5.2s!important}.lz-culture .ico{animation-duration:6.8s!important}.lz-perc .ico{animation-duration:5.9s!important}.lz-tech .ico{animation-duration:6.5s!important}
 @keyframes sway{0%,100%{translate:-3px 3px;rotate:-2.4deg}50%{translate:3px -10px;rotate:2.4deg}}
 .lz .ico>img:first-child{position:relative;z-index:1}.ico .fx{z-index:2}.lz .ico{isolation:isolate}
+/* only the picture and its words react */
+#adv .lz{pointer-events:none}#adv .lz .ico,#adv .lz .k,#adv .lz .n,#adv .lz .l2{pointer-events:auto;cursor:pointer}#adv .lz .k,#adv .lz .n{width:fit-content;margin-left:auto;margin-right:auto}
 /* constellation */
 .cons path{stroke:#C9A08E;opacity:.7}
 .cons .st{transform-box:fill-box;transform-origin:center}.cons .st *{transform-box:fill-box;transform-origin:center}
@@ -1979,7 +1981,7 @@ html body #berg#berg.deepish .pt.top.fon .dot{background:#8A4456;box-shadow:0 0 
     <button id="fDeep">Go deeper</button><button id="fGal">View Gallery</button><button id="fCon">Let’s Connect</button>
    </div>
    <nav id="gauge" aria-label="Where you are"></nav>
-   <div id="spin" hidden aria-hidden="true"><video id="spinV" src="assets/video/iceberg_spin_v3.mp4" muted playsinline preload="auto"></video></div>
+   <div id="spin" hidden aria-hidden="true"><video id="spinV" src="assets/video/iceberg_spin.mp4?v=2" muted playsinline preload="auto"></video></div>
    <aside id="det" aria-label="Details">
     <div class="dhead">
      <span id="dnum"></span>
@@ -3279,7 +3281,11 @@ function placeAdv(){const w=innerWidth,h=innerHeight-46;if(w<=820)return;const r
 addEventListener('resize',placeAdv);
 $('#advL').addEventListener('click',e=>{e.stopPropagation();const z=e.target.closest('.lz');if(!z)return;const on=!z.classList.contains('hov');document.querySelectorAll('#advL .lz').forEach(x=>x.classList.remove('hov'));if(on)z.classList.add('hov');$('#adv').classList.toggle('pick',on)});
 if(matchMedia('(hover:hover)').matches){$('#advL').addEventListener('mouseover',e=>{const z=e.target.closest('.lz');if(!z)return;document.querySelectorAll('#advL .lz').forEach(x=>x.classList.toggle('hov',x===z));$('#adv').classList.add('pick')});$('#advL').addEventListener('mouseleave',()=>{document.querySelectorAll('#advL .lz').forEach(x=>x.classList.remove('hov'));$('#adv').classList.remove('pick')})}
-$('#adv').addEventListener('click',e=>e.stopPropagation());
+$('#adv').addEventListener('click',e=>{e.stopPropagation();if(!e.target.closest('.lz,#advGo'))advRest()});
+/* the center goes back to the main text as soon as nothing is pointed at (Hannah, 2026-12-28). Only the picture and its two lines count, not the empty space around them */
+let restT=0;function advRest(){clearTimeout(restT);restT=0;document.querySelectorAll('#advL .lz.hov').forEach(x=>x.classList.remove('hov'));$('#adv').classList.remove('pick','linked');$('#advL').dispatchEvent(new Event('mouseleave'))}
+document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||!document.body.classList.contains('advon'))return;const on=e.target.closest&&e.target.closest('#advL .lz');if(on){clearTimeout(restT);restT=0}else if(!restT&&$('#adv').matches('.pick,.linked'))restT=setTimeout(advRest,140)},true);
+document.documentElement.addEventListener('mouseleave',()=>{if($('#adv').matches('.pick,.linked'))advRest()});addEventListener('blur',()=>{if($('#adv').matches('.pick,.linked'))advRest()});
 {const box=$('#adv'),sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='advLk';box.insertBefore(sv,box.firstChild);
  const c=k=>{const r=document.querySelector('.lz-'+k+' .ico').getBoundingClientRect(),b=box.getBoundingClientRect();return[r.x-b.x+r.width/2,r.y-b.y+r.height/2+box.scrollTop]};
  const off=()=>box.classList.remove('linked');
