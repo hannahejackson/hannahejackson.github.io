@@ -2,6 +2,20 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Living icons, new iceberg, linked tips (branch claude/robot-globe-iceberg)
+- Home: headline is now "People change. Memorable brands keep up." with "I understand what makes people care and turn it into ideas they stop for." (Hannah's words). Before: "Marketing Seen Differently" / "The best insights aren't in one place. They're in the gaps. That's where I find them."
+- My Marketing Advantage: every symbol floats and sways. The robot always waves, looks round and shows its live network; pointing at it draws thin lines to the other five. The plane circles the globe, slips behind it and stays gone until you point at the globe again. Constellation stars each have their own colour and flash one after another.
+- Creativity: a paintbrush that paints its own gold line replaces the pencil bulb everywhere (assets/canva/brush.webp, brush_draw.webp). The bulb files are kept.
+- Spinning iceberg: new 3D model with a broad peak, thick base and icy texture (assets/video/iceberg_spin_v3.mp4). The old file is kept.
+- Skip the iceberg: option 4. The five tips slide onto one line, and the line becomes the timeline on the ending page. Phones and reduced motion go straight there. The old recap is still in the code (window.__sea.recap).
+- Go deeper: the five tips now sit above the water and connect to everything below. Clicking a point moves in a little; clicking empty water steps back out. Every point pulses until one is chosen. The four foundations are called mini portfolios, and their projects open the real project pages. Removed from those lists: work that is no longer on the site (Findings Desk, competitor tools, wine chart).
+- Beneath the surface: larger symbols and text, and the buttons sit higher, so there is less empty space.
+- Let's connect: the prism label is "Where the magic happens" (before: "Marketing magic").
+- Projects: Theta cover photo and Hoops event website added, Modern Job Search Guide link added, Runway result line, and "Why I made it that way" updated from Hannah's notes doc for Theta, Hoops, HP Basketball and Belle Table. Runway and SMU Style wait for her final version.
+- Not added: Uber deck. A few numbers on the slides disagree, so Hannah is checking them first.
+- Examples only, not built: beneath-the-surface ideas and "still more" ideas.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: Quicker dive, focus view, magic prism, links (branch claude/quicker-dive-and-focus)
 - Moves between the tips and beneath the surface take about half as long, with the same soft start and stop.
 - Go deeper: everything shows first with "Click any point to learn more", then the core skills come forward. A card steps from one skill to the next or to the four foundations. Each section has a one-line description. Skill and foundation lines are the drafts from Hannah's notes doc.
