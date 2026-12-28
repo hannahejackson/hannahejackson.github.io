@@ -9,6 +9,13 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Business foundation (Financial & Business Analysis pop-up): new line "Ad performance report, Global Career Accelerator (practice data)", which opens the report in the gallery.
 - Tip 02 section label "Project" is now "Projects".
 - Left out on purpose: influencer picks and outreach message (real people), Supergoop competitor analysis (other people's posts), blog post (too small to read), Shopify and Meta screenshots showing store IDs. The store address on the search-title slide is covered.
+- Ad pieces say "Designed, never run."
+- To undo: revert this branch's pull request.
+
+## 2026-12-28: Shug's award, Runway objective (branch claude/round-11)
+- Shug's Bagels (Tip 02 and "There's still more"): "Won best overall project in the class", confirmed by Hannah. Before, in "There's still more": "a long line, a protein trend, three new products".
+- Runway: "goal" is now "objective" or "assigned task", as Hannah asked. Added her insight that majors with fewer career resources needed the guidance more than finance. Removed: the line about student organization collaborations bringing in new readers.
+- Global Career Accelerator: says the ads were designed but never ran, confirmed by Hannah.
 - To undo: revert this branch's pull request.
 
 ## 2026-12-28: Hotel style, Runway results, Global Career Accelerator (branch claude/round-10)
