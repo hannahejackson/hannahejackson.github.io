@@ -2,6 +2,15 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Tips lead, symbols support (branch claude/tips-bolder)
+- Tips screen: tip names are larger and bolder in plum, with bigger dots. The six symbols under the waterline are about a quarter smaller and softer; they return to full size in the dive.
+- Menu: the brain symbol replaces the dot beside "Hannah Jackson".
+- My Marketing Advantage intro: the "Hannah Jackson" heading is gone (the name is in the menu and on the home page).
+- The "In brief: how I think" note no longer shows in the corner. The six-card page with the same title stays.
+- Fixed: the name overlapped the menu on laptops narrower than about 1420 px. The grey band at the bottom of the phone view is now blush.
+- KEEP: the glass prism (assets/video/prism_unfold.mp4, prism_loop.mp4). Since the one-screen My Marketing Advantage it isn't reached from the main path. Hannah wants it kept; its new place is to be decided.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: Project pages, connected layers, softer glide (branch claude/project-pages-connections)
 - View project: the panel slides to a project page; "All projects" (or Escape) slides back to the overview. Three layouts are built: path (default), spread and notes. Preview the others by adding ?layout=spread or ?layout=notes to the address.
 - Project page (Hannah's pick, layout "path"): larger image, a result line under the title, labels Question/Goal, Method, Findings, My role, the 3D symbols of the lenses used, and Next project. The panel widens while a project is open.
