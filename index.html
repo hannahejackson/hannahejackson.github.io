@@ -1265,6 +1265,35 @@ html body #berg .pt .lbl,html body #berg .pt.top .lbl b{font-size:12.5px;letter-
  html body #berg.surf .pt.top .lbl{width:30px;left:-15px;top:-38px;bottom:auto!important;text-align:center;font-size:0;letter-spacing:0}
  html body #berg.surf .pt.top .lbl::after{display:none}
 }
+
+/* ---- quieter iceberg + spotlight cards (Hannah, 2026-12-27) ---- */
+#sea,#pts,#seldesc,#bIntro{transition:filter .5s ease,opacity .5s ease}
+#berg.dopen:not(.dived) #sea{filter:blur(6px) saturate(.9)}
+#berg.dopen:not(.dived) #pts,#berg.dopen:not(.dived) #arrows{filter:blur(3px);opacity:.45}
+@media(min-width:800px){
+ html body #berg #rail{display:none!important}
+ html body #berg:not(.dived) #det{width:min(660px,54vw)!important;right:max(28px,calc(50vw - 430px))!important;height:calc(100% - 150px)!important}
+ html body #berg #bGo{left:calc(100vw - max(28px,calc(50vw - 430px)) - min(660px,54vw)/2)!important;right:auto!important;bottom:24px!important;transform:translateX(-50%)!important}
+}
+html body #berg #det .dcard.spot{border:0!important;border-radius:16px!important;background:linear-gradient(135deg,#fbf5ef,#f0e0da)!important;margin:0 0 18px;padding:0;overflow:hidden;box-shadow:none}
+.dcard.spot .sp-top{display:flex;align-items:stretch;min-height:220px;position:relative}
+.dcard.spot:not(.hasimg) .sp-top{min-height:0}
+.dcard.spot .sp-txt{flex:1 1 52%;padding:26px 18px 24px 26px;position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start}
+html body #berg #det .dcard.spot .sp-k{font:500 11px 'Jost',sans-serif!important;font-style:normal!important;letter-spacing:.2em;text-transform:uppercase;color:#7a5a5e!important}
+html body #berg #det .dcard.spot .sp-t{display:block;font:500 34px/1.05 'Cormorant Garamond',serif!important;margin-top:10px;color:#3a2e2e!important}
+html body #berg #det .dcard.spot .sp-n{font:italic 400 18px/1.3 'Cormorant Garamond',serif!important;margin-top:10px;color:#5a4b4b!important}
+html body #berg #det .dcard.spot .sp-c{font:400 12.5px/1.5 'Jost',sans-serif!important;margin-top:8px;color:#7a6a66!important}
+.dcard.spot .sp-btn{margin-top:auto;display:inline-flex;gap:8px;align-items:center;background:#2b2430;color:#f6efe8;font:500 13.5px 'Jost',sans-serif;padding:11px 20px;border-radius:30px;border:0;cursor:pointer;transition:background .2s}
+.dcard.spot .sp-t,.dcard.spot .sp-txt>p:last-of-type{margin-bottom:18px}
+.dcard.spot .sp-btn:hover{background:#4a2f33}
+.dcard.spot .sp-art{flex:0 0 46%;position:relative;display:flex;align-items:center;justify-content:center;padding:22px 18px 22px 0}
+.dcard.spot .sp-arch{position:absolute;right:-30px;top:18px;bottom:-10px;width:78%;border-radius:999px 999px 0 0;background:#e6c9c4}
+html body #berg #det .dcard.spot .sp-art img{position:relative;display:block;max-width:100%;max-height:250px;width:auto;height:auto;border:7px solid #fff;border-radius:2px!important;box-shadow:0 14px 26px rgba(60,40,40,.2);transform:rotate(1.5deg)}
+.dcard.spot:nth-child(even) .sp-art img{transform:rotate(-1.5deg)!important}
+.dcard.spot .sp-more{display:none;padding:4px 26px 24px;border-top:1px solid rgba(74,47,51,.12);background:rgba(255,255,255,.45)}
+.dcard.spot.open .sp-more{display:block}
+.dcard.spot .sp-more .dlink{display:inline-block;margin-top:14px}
+@media(max-width:560px){.dcard.spot .sp-top{flex-direction:column-reverse}.dcard.spot .sp-art{padding:22px 22px 0}.dcard.spot .sp-arch{right:10%;width:80%;top:12px}html body #berg #det .dcard.spot .sp-t{font-size:30px!important}.dcard.spot .sp-txt{padding:18px 22px 22px}}
 </style>
 </head>
  <body class="homepage">
@@ -2897,6 +2926,7 @@ const esc=s=>s;
 function cardH(c){
  const rows=c.rows||[['Research question / goal',c.q||PHD.q],['Method',c.m||PHD.m],['Findings / result',c.f||PHD.f],['My role',c.r||PHD.r]];
  if(c.think)rows.push(['The thinking','[Why this message, visual direction, audience or collaboration]']);
+ if(!c.compact)return spotH(c,rows);
  let h='<div class="dcard'+(c.compact?' cpt':'')+(c.badge==='Most relevant'?' star':'')+'">';
  if(!c.compact)h+=c.img?'<div class="dv dimg"><img src="'+c.img+'" alt="'+(c.alt||c.t)+'" loading="lazy"></div>':'<div class="dv"><span class="slot">Image slot</span></div>';
  h+='<div class="dt"><i>'+c.tag+(c.badge?' <em>'+c.badge+'</em>':'')+'</i><b>'+c.t+'</b>';
@@ -2905,6 +2935,23 @@ function cardH(c){
  if(c.made)h+='<div class="dr"><dt>What I produced</dt><ul class="hl">'+c.made.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
  if(c.steps)h+='<div class="dr"><dt>Deliverables, in the order the work happened</dt><ol class="steps">'+c.steps.map(s=>'<li>'+s[0]+(s[1]?'<span class="sub">'+ph(s[1])+'</span>':'')+(s[2]!==undefined?'<a class="jump" data-jump="'+s[2]+'">See the full research in Tip '+(s[2]+1)+' \u2197</a>':'')+'</li>').join('')+'</ol></div>';
  if(!c.compact)h+='<dl class="rows">'+rows.map(r=>'<div class="dr"><dt>'+r[0]+'</dt><dd>'+ph(r[1])+'</dd></div>').join('')+'</dl><a class="dlink" href="'+(c.link||'https://example.com')+'" target="_blank" rel="noopener noreferrer">'+(c.linkText||'Project link')+' \u2197</a>';
+ return h+'</div></div>';
+}
+
+/* spotlight project card (Hannah, 2026-12-27): label, title, short story, "View project" opens the details */
+function spotH(c,rows){
+ const chips=(c.hl||[]).slice(0,3);
+ let h='<div class="dcard spot'+(c.img?' hasimg':'')+(c.badge==='Most relevant'?' star':'')+'"><div class="sp-top"><div class="sp-txt">';
+ h+='<i class="sp-k">'+c.tag+(c.badge?' \u00b7 '+c.badge:'')+'</i><b class="sp-t">'+c.t+'</b>';
+ if(c.note)h+='<p class="sp-n">'+c.note+'</p>';
+ if(chips.length)h+='<p class="sp-c">'+chips.join(' \u00b7 ')+'</p>';
+ h+='<button class="sp-btn" type="button" onclick="this.closest(\'.dcard\').classList.toggle(\'open\');this.firstChild.textContent=this.closest(\'.dcard\').classList.contains(\'open\')?\'Close \':\'View project \'"><span>View project </span>\u2192</button></div>';
+ if(c.img)h+='<div class="sp-art"><span class="sp-arch"></span><img src="'+c.img+'" alt="'+(c.alt||c.t)+'" loading="lazy"></div>';
+ h+='</div><div class="sp-more">';
+ if(c.made)h+='<div class="dr"><dt>What I produced</dt><ul class="hl">'+c.made.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+ if(c.steps)h+='<div class="dr"><dt>Deliverables, in the order the work happened</dt><ol class="steps">'+c.steps.map(s=>'<li>'+s[0]+(s[1]?'<span class="sub">'+ph(s[1])+'</span>':'')+(s[2]!==undefined?'<a class="jump" data-jump="'+s[2]+'">See the full research in Tip '+(s[2]+1)+' \u2197</a>':'')+'</li>').join('')+'</ol></div>';
+ h+='<dl class="rows">'+rows.map(r=>'<div class="dr"><dt>'+r[0]+'</dt><dd>'+ph(r[1])+'</dd></div>').join('')+'</dl>';
+ if(c.link)h+='<a class="dlink" href="'+c.link+'" target="_blank" rel="noopener noreferrer">'+(c.linkText||'Project link')+' \u2197</a>';
  return h+'</div></div>';
 }
 let detOpenFlag=false;
