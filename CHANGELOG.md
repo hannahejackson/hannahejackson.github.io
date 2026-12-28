@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Social & Content opening line
+- Tip 04 details panel opening line is now Hannah's: "The best content connects what consumers care about with what makes a brand worth noticing, through thoughtful storytelling and visual identity." (was "Turning ideas and brand strategy into audience-facing work."). The tip's short description on the iceberg is unchanged.
+
 ## 2026-12-27: Canva design skill on the skills page
 - Overview of my skills, Creativity & Strategic Thinking: first placeholder replaced with "Graphic design and photo editing (advanced Canva: changing backgrounds, removing elements)" (Hannah's own description).
 
