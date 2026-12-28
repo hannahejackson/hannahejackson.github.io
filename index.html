@@ -1930,6 +1930,8 @@ html body #berg#berg.deepish #acts #bUp{background:transparent!important;border:
 #berg#berg #gal .gin h2{font-size:clamp(44px,5.4vw,78px)!important}#gal .gin{max-width:1160px}#gal .tile .tv{border-radius:14px;overflow:hidden;box-shadow:0 26px 44px -30px rgba(74,42,69,.55)}
 html body #berg#berg #gfil button{font:500 15px 'Jost',sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;border-radius:999px!important;padding:10px 20px!important;background:transparent!important;border:1px solid #C9959C!important;color:#4A2C45!important}html body #berg#berg #gfil button.on{background:#6B4F5A!important;border-color:#6B4F5A!important;color:#FDF8F1!important}
 #gal .cap i{display:none}
+/* an open card never follows you to the next page */
+html body #berg#berg:is(:has(#gal.open),:has(#next.open),:has(#fin.on)) :is(#focus,#fline,.lev,#peek){display:none!important}
 /* ending: longer examples */
 #berg#berg #finN li span{max-width:32em}
 
