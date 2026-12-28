@@ -2,6 +2,16 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Elegant tips, clear layers, living symbols (branch claude/elegant-tips)
+- Tips: names in the serif, and each ring opens before its name eases out from the point.
+- Project pages have an X that closes the card and shows the whole iceberg.
+- Links: Business, Psychology and Technology sit behind all five tips; Culture behind Brand Strategy, Applied AI, Social & Content and Experience; Applied AI links to all six. The new one-line descriptions are drafts. All true links show faintly on the tips screen and light up when you point at a tip.
+- Go deeper: core skills and foundations are two separate bands (rose circles, then plum diamonds) and appear about twice as fast.
+- My Marketing Advantage: the middle shows the text of the symbol you point at, so nothing overlaps. Symbols move on hover or tap; the constellation and the robot's network always move.
+- Tip 03: one label per project (Website, Career, Content). "AI job agent" is now "AI Job Search Guide".
+- On hold (Hannah): project groups that open to show several pieces.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: New ending page, new Let's connect, answers filled in (branch claude/connect-and-deeper)
 - "There's still more below the surface": the iceberg lights up line by line beside the innovation thread (Josh Cellars, Uber, Shug's Bagels, this website). Buttons in Hannah's order: Let's connect, Go deeper, View gallery. The typed intro and its sounds no longer play here.
 - Let's connect stays as it was on the live site (Hannah's call). The new version below is a hidden preview: add ?connect=new to the address. No target role is named anywhere.
