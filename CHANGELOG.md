@@ -2,6 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Shug's award, Runway objective (branch claude/round-11)
+- Shug's Bagels (Tip 02 and "There's still more"): "Won best overall project in the class", confirmed by Hannah. Before, in "There's still more": "a long line, a protein trend, three new products".
+- Runway: "goal" is now "objective" or "assigned task", as Hannah asked. Added her insight that majors with fewer career resources needed the guidance more than finance. Removed: the line about student organization collaborations bringing in new readers.
+- Global Career Accelerator: says the ads were designed but never ran, confirmed by Hannah.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: Hotel style, Runway results, Global Career Accelerator (branch claude/round-10)
 - Hotel style: square buttons with small spaced capitals, lighter large titles, square cards, and an underline instead of a pill in the menu. Before: pill buttons and rounded cards.
 - Runway (Tip 05): three numbers (0 to 369 followers Nov 3 to Nov 22; 25 sign-ups; 15.4K views from 2,400+ people) and a chart of the five most-viewed posts. Followers and sign-ups are from Hannah; views are from her Instagram Insights screenshots, December 2026. Now in past tense.
