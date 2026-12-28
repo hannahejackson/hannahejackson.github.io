@@ -2,6 +2,23 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Approved changes from Hannah's filled-in content (items 1-5, 7, 10)
+- Tip 03: title "AI as a Creative & Strategic Advantage"; opening line and short description "Bringing creative visions to life faster, while making more room for the thinking that matters."; This portfolio website moved to the top as the "Main example" card. Short label stays "Applied AI".
+- Tip 04 opening line: "The best digital content connects..." (Hannah added "digital").
+- Tip 05 opening line: "The strongest customer relationships are built by anticipating needs, adapting to individuals, and making every interaction count."
+- The core: 7 skills (Empathy added, linked to Human Behavior and French foundations; Adaptability renamed "Adaptability & Versatility"); "Seven skills that carry across every project."; desktop row spacing and phone two-column layout updated, phone foundations moved down to fit.
+- "Shugs" renamed "Shug's Bagels" everywhere.
+- Uber card note "Group project of 3 · October 2025"; Belle Table tag "Localization · FREN 4391 · group of 3".
+- Foundations panels: links to the Sleep & stress survey (Human Behavior), Internship video (French), AI Piano Teacher survey (AI). Results links still to add.
+
+## 2026-12-28: Social & Content opening line
+- Tip 04 details panel opening line is now Hannah's: "The best content connects what consumers care about with what makes a brand worth noticing, through thoughtful storytelling and visual identity." (was "Turning ideas and brand strategy into audience-facing work."). The tip's short description on the iceberg is unchanged.
+
+## 2026-12-27: Canva design skill on the skills page
+- Overview of my skills, Creativity & Strategic Thinking: first placeholder replaced with "Graphic design and photo editing (advanced Canva: changing backgrounds, removing elements)" (Hannah's own description).
+
+## 2026-12-26 — Spin sparkles for 1 second, then the info cards (branch claude/project-thread-50un9a)
+- The doorway clip now stops 1 second after the iceberg finishes spinning (2.4s total instead of 5.6s), then fades straight into the info cards.
 ## 2026-12-25 — Spinning iceberg doorway, softer laptop, sidebar labels (branch claude/project-thread-50un9a)
 - After the laptop page, the full glass iceberg now spins once on its own screen (assets/video/iceberg_spin.mp4, ~300 KB), then fades into the tip of the iceberg. Tap to skip. Skipped for reduced-motion users. Only on the laptop → iceberg path, not when jumping in from the nav.
 - The details panel now pops up 0.25s after the spin ends (it used to wait 1.3s after the iceberg opened).

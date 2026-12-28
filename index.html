@@ -1278,7 +1278,7 @@ html body #dlens .dlc.lc{border-left:4px solid var(--lc)!important;padding-right
     <button id="fDeep">Go deeper</button><button id="fGal">View Gallery</button><button id="fCon">Let’s Connect</button>
    </div>
    <nav id="gauge" aria-label="Where you are"></nav>
-   <div id="spin" hidden aria-hidden="true"><video id="spinV" src="assets/video/iceberg_spin.mp4" muted playsinline preload="auto"></video></div>
+   <div id="spin" hidden aria-hidden="true"><video id="spinV" src="assets/video/iceberg_spin.mp4?v=2" muted playsinline preload="auto"></video></div>
    <aside id="det" aria-label="Details">
     <div class="dhead">
      <span id="dnum"></span>
@@ -2690,27 +2690,28 @@ const P=(t,tag,hl,x)=>Object.assign({t,tag,hl:hl||[]},x||{});
 const TOOL=(t,what,badge)=>({t,tag:'Tool',tool:1,badge,rows:[['What it does',what||'[One line: what it does]'],['My role','[Keep what is true: designed the concept · wrote the prompts and workflow · built a prototype · tested outputs · refined the result]'],['Judgment','[Prompt design, output evaluation, privacy awareness, where human judgment was needed]']]});
 const TOP=[
  {n:'01',short:'Research & Insights',name:'Marketing Research, Analysis & Consumer Insights',x:370,y:281,desc:'Research that turns questions into consumer insight.'},
- {n:'02',short:'Brand Strategy',name:'Consumer-Led Brand Strategy & Development',x:463,y:216,desc:'Shugs: from research to a full brand strategy.'},
- {n:'03',short:'Applied AI',name:'Applied AI, Technology & Digital Innovation',x:537,y:140,desc:'Applying new technology to solve practical marketing problems.'},
+ {n:'02',short:'Brand Strategy',name:'Consumer-Led Brand Strategy & Development',x:463,y:216,desc:'Shug’s Bagels: from research to a full brand strategy.'},
+ {n:'03',short:'Applied AI',name:'AI as a Creative & Strategic Advantage',x:537,y:140,desc:'Bringing creative visions to life faster, while making more room for the thinking that matters.'},
  {n:'04',short:'Social & Content',name:'Social Media & Digital Content, Creative Marketing & Brand Engagement',x:630,y:231,desc:'Turning ideas and brand strategy into audience-facing work.'},
  {n:'05',short:'Experience',name:'Professional Experience & Applied Learning',x:708,y:279,desc:'The lenses applied in real jobs.'}
 ];
 const NT=TOP.length,LAST=NT-1;
 const QUOTE='This project was completed as a group, giving me the opportunity to collaborate with a team, contribute to shared strategic decisions, and work together to develop a cohesive final recommendation. Our team\u2019s presentation and collaboration were recognized by our professor as the best in the class.';
 const DET=[
- {lead:'[One line: how I turn research questions into consumer insight.]',sec:[['Projects',[P('Josh Cellars','Research design'),P('Uber','Industry analysis'),P('Shugs','Consumer research & insights')]]]},
- {lead:'[One line: how research became a consumer-led brand strategy.]',callout:['Group collaboration',QUOTE],sec:[['Project',[P('Shugs','Consumer-led brand strategy',[],{steps:[['Research and SWOT analysis','[One line: how the Tip 1 research informed this strategy.]',0],['Consumer personas and target audience'],['Brand positioning and perceptual mapping'],['Brand architecture'],['Product concepts'],['Promotional strategy and marketing funnel'],['Strategic recommendations and final presentation']]})]]]},
- {lead:'Applying new technology to solve practical marketing problems, streamline processes, enhance research, and unlock new creative possibilities.',callout:['Responsible AI & digital judgment','Shown inside every project below (prompt design, output evaluation, privacy awareness and knowing when human judgment is needed), not as a separate project.'],sec:[
+ {lead:'[One line: how I turn research questions into consumer insight.]',sec:[['Projects',[P('Josh Cellars','Research design'),P('Uber','Industry analysis',[],{note:'Group project of 3 · October 2025'}),P('Shug’s Bagels','Consumer research & insights')]]]},
+ {lead:'[One line: how research became a consumer-led brand strategy.]',callout:['Group collaboration',QUOTE],sec:[['Project',[P('Shug’s Bagels','Consumer-led brand strategy',[],{steps:[['Research and SWOT analysis','[One line: how the Tip 1 research informed this strategy.]',0],['Consumer personas and target audience'],['Brand positioning and perceptual mapping'],['Brand architecture'],['Product concepts'],['Promotional strategy and marketing funnel'],['Strategic recommendations and final presentation']]})]]]},
+ {lead:'Bringing creative visions to life faster, while making more room for the thinking that matters.',callout:['Responsible AI & digital judgment','Shown inside every project below (prompt design, output evaluation, privacy awareness and knowing when human judgment is needed), not as a separate project.'],sec:[
+  ['Main example',[Object.assign(TOOL('This portfolio website',null,'Main example'),{tag:'Build'})]],
   ['Marketing tools & content',[TOOL('Findings Desk'),TOOL('Feed planner'),TOOL('Profile mockups'),TOOL('Carousel template'),TOOL('Competitor sheets')]],
   ['Research & analytics',[TOOL('Josh Cellars vs US wine consumption chart'),TOOL('Competitor analysis tools')]],
-  ['Automation & development',[TOOL('AI job agent',null,'Prototype'),Object.assign(TOOL('This portfolio website'),{tag:'Build'})]]]},
- {lead:'Turning ideas and brand strategy into audience-facing work.',sec:[['Projects',[
+  ['Automation & development',[TOOL('AI job agent',null,'Prototype')]]]},
+ {lead:'The best digital content connects what consumers care about with what makes a brand worth noticing, through thoughtful storytelling and visual identity.',sec:[['Projects',[
   P('Kappa Alpha Theta','Social & recruitment',['Social media','Recruitment','Event promotion','Brand collaborations','Philanthropy and organizational branding (where I contributed)'],{think:1}),
   P('Hoops and High-Fives','Non-profit marketing',['Brand awareness','Social content','Sponsor recognition','Community engagement','Event promotion'],{think:1}),
   P('Runway','Social & brand',['Account growth from 0','Brand identity and style guide','Content strategy','Content calendar','Collaborations','Audience engagement'],{think:1}),
-  P('Belle Table localization','Localization',['Market and cultural research','Localized messaging','Visual campaign','Promotional assets','Website design'],{think:1}),
+  P('Belle Table localization','Localization · FREN 4391 · group of 3',['Market and cultural research','Localized messaging','Visual campaign','Promotional assets','Website design'],{think:1}),
   P('SMU Style','Creative direction',['Creative direction','Merch concepts','Campus collaborations','Event promotion'],{think:1})]]]},
- {lead:'The lenses applied in real jobs.',sec:[
+ {lead:'The strongest customer relationships are built by anticipating needs, adapting to individuals, and making every interaction count.',sec:[
   ['Experience',[
    P('Terre Ugo','International Customer Experience Intern',[],{badge:'Most relevant',note:'Real customers, in two languages, in an international setting.'}),
    P('Lele Sadoughi','Product Launch Intern'),
@@ -2733,7 +2734,7 @@ const LENS_LOOK={'Business':['Business','biz','#24283D'],'Psychology':['Psycholo
 const FOUND_OF={'Psychology':0,'Intuition & Observation':0,'Global Perspective & French':1,'Business':2,'AI & Technology':3,'Creativity & Curiosity':3};
 const CL=TOP.map((p,i)=>LENS[i].map((l,j)=>({x:p.x+(j-1.5)*38,y:WL+120+(j%2)*46,f:FOUND_OF[l[0]]})));
 // lens point -> one core skill (middle) that grows from the same foundation (bottom)
-const SKILL_OF=(c,i,j)=>{const m=[0,1,2,3,4,5].filter(k=>[[0,2],[0,1],[1,3],[1],[2,3],[0,2,3]][k].includes(c.f));return m[(i+j)%m.length]};
+const SKILL_OF=(c,i,j)=>{const m=BASE.map((b,k)=>k).filter(k=>BASE[k].f.includes(c.f));return m[(i+j)%m.length]};
 const BOT=[
  {id:'human',name:'Human Behavior & Research',x:90,y:930},
  {id:'french',name:'French & Cross-Cultural Communication',x:390,y:930},
@@ -2743,16 +2744,17 @@ const BOT=[
 const BASE=[
  {name:'Critical Thinking',x:130,y:560,f:[0,2]},
  {name:'Communication',x:290,y:640,f:[0,1]},
- {name:'Adaptability',x:450,y:560,f:[1,3]},
+ {name:'Adaptability & Versatility',x:450,y:560,f:[1,3]},
  {name:'Collaboration',x:610,y:640,f:[1]},
  {name:'Problem-Solving',x:770,y:560,f:[2,3]},
- {name:'Analytical Thinking',x:930,y:640,f:[0,2,3]}
+ {name:'Analytical Thinking',x:930,y:640,f:[0,2,3]},
+ {name:'Empathy',x:990,y:560,f:[0,1]}
 ];
 const PAN={
- human:{t:'Human Behavior & Research',s:'[One line: how understanding people shapes my marketing.]',p:[['Josh Cellars: research design','Tip 1'],['Shugs: consumer research and insights','Tip 1'],['Shugs: consumer personas and target audience','Tip 2'],['Social content and audience engagement','Tip 4']],r:['Research methods','Survey design','Behavioral analysis','Interpreting consumer motivations','Audience needs and perceptions','Human-centered design','Reading customer cues']},
- french:{t:'French & Cross-Cultural Communication',s:'[One line: how language and culture shape the way I communicate.]',p:[['Belle Table localization','Tip 4'],['Terre Ugo: International Customer Experience Intern','Tip 5'],['DFP B2 certification (professional French, B2)','Tip 5']],r:['Bilingual communication','Cross-cultural customer relations','Cultural awareness','Adaptability','Adapting communication to each audience']},
- fin:{t:'Financial & Business Analysis',s:'[One line: how numbers and market thinking sharpen my work.]',p:[['Josh Cellars: research design','Tip 1'],['Uber: industry analysis','Tip 1'],['Shugs: competitive positioning','Tip 2'],['Josh Cellars vs US wine consumption chart','Tip 3'],['Lele Sadoughi: Product Launch Intern','Tip 5']],r:['Financial analysis','Excel','Market evaluation','Data interpretation','Competitive positioning','Commercial awareness']},
- ai:{t:'AI, Digital Tools & Innovation',s:'[One line: how technology and AI shape the way I work.]',p:[['Findings Desk','Tip 3'],['AI job agent (prototype)','Tip 3'],['This portfolio website','Tip 3'],['Competitor analysis tools','Tip 3'],['Shugs: product concepts','Tip 2']],r:['Digital marketing tools','AI applications','Evaluating use cases','Experimentation and ideation','Creative problem-solving','Technology certifications']}
+ human:{t:'Human Behavior & Research',s:'[One line: how understanding people shapes my marketing.]',p:[['Josh Cellars: research design','Tip 1'],['Shug’s Bagels: consumer research and insights','Tip 1'],['Shug’s Bagels: consumer personas and target audience','Tip 2'],['Social content and audience engagement','Tip 4'],['Sleep & stress survey','Survey','https://docs.google.com/forms/d/e/1FAIpQLScVn5UJSM26Q3SoMLmUCr5vhqePFngNugUFiXtSU4N_XeW8uw/viewform?usp=header']],r:['Research methods','Survey design','Behavioral analysis','Interpreting consumer motivations','Audience needs and perceptions','Human-centered design','Reading customer cues']},
+ french:{t:'French & Cross-Cultural Communication',s:'[One line: how language and culture shape the way I communicate.]',p:[['Belle Table localization','Tip 4'],['Terre Ugo: International Customer Experience Intern','Tip 5'],['DFP B2 certification (professional French, B2)','Tip 5'],['Internship video','Video','https://www.youtube.com/shorts/7ilU18m1_Wo']],r:['Bilingual communication','Cross-cultural customer relations','Cultural awareness','Adaptability','Adapting communication to each audience']},
+ fin:{t:'Financial & Business Analysis',s:'[One line: how numbers and market thinking sharpen my work.]',p:[['Josh Cellars: research design','Tip 1'],['Uber: industry analysis','Tip 1'],['Shug’s Bagels: competitive positioning','Tip 2'],['Josh Cellars vs US wine consumption chart','Tip 3'],['Lele Sadoughi: Product Launch Intern','Tip 5']],r:['Financial analysis','Excel','Market evaluation','Data interpretation','Competitive positioning','Commercial awareness']},
+ ai:{t:'AI, Digital Tools & Innovation',s:'[One line: how technology and AI shape the way I work.]',p:[['Findings Desk','Tip 3'],['AI job agent (prototype)','Tip 3'],['This portfolio website','Tip 3'],['Competitor analysis tools','Tip 3'],['Shug’s Bagels: product concepts','Tip 2'],['AI Piano Teacher survey','Survey','https://docs.google.com/forms/d/e/1FAIpQLSdpmdCJgHiyEB0S7IXbOl71gp5tSmiIQjJlYnYOGzrggevvBg/viewform?usp=header']],r:['Digital marketing tools','AI applications','Evaluating use cases','Experimentation and ideation','Creative problem-solving','Technology certifications']}
 };
 let W=1,H=1,dpr=1,isOpen=false,running=false,t=0,last=0,state='surface',sel=0,boost=0,lastNav=0,detOpen=false;
 // the sticky recap note stays up across the whole iceberg journey and leaves only when Let's connect opens (Hannah, 2026-12-23)
@@ -2858,7 +2860,7 @@ function syncHUD(){
  if(dive&&sel===LAST)expSeen=true;else if(expSeen)noteGone=true;
  $('#selnum').textContent=surf?p.n+' / 0'+NT:'';
  $('#seltitle').textContent=base?'The four foundations':deep?'Core skills':p.name;
- $('#seldesc').textContent=base?'Everything above grows from these four foundations. Tap one for details.':deep?'Six skills that carry across every project.':p.desc;
+ $('#seldesc').textContent=base?'Everything above grows from these four foundations. Tap one for details.':deep?'Seven skills that carry across every project.':p.desc;
  $('#seaDepth').textContent=base?'The four foundations':deep?'Core skills':dive?'Beneath the surface':'Above the surface';
  rail.style.display=surf?'flex':'none';[...rail.children].forEach((b,i)=>b.classList.toggle('on',i===sel));
  $('#arrows').style.display=dive?'flex':'none';$('#aPrev').disabled=sel===0;$('#aNext').disabled=false;
@@ -2960,7 +2962,7 @@ $('#seaBack').onclick=()=>window.__nav.back();
 /* ---- panel ---- */
 function openPanel(id){
  const d=PAN[id];$('#panT').textContent=d.t;$('#panS').textContent=d.s;
- $('#panL').innerHTML=d.p.map(q=>`<li><strong>${q[0]}</strong>${q[1]}</li>`).join('');
+ $('#panL').innerHTML=d.p.map(q=>`<li><strong>${q[2]?`<a href="${q[2]}" target="_blank" rel="noopener noreferrer">${q[0]} ↗</a>`:q[0]}</strong>${q[1]}</li>`).join('');
  $('#panR').innerHTML=d.r.map(x=>`<li>${x}</li>`).join('');
  $('#pan').classList.add('open');$('#pan .card').scrollTop=0;
 }
@@ -2974,7 +2976,7 @@ const SK=[
  ['Psychology',['Placeholder skill','Placeholder skill','Placeholder skill']],
  ['Artificial Intelligence',['Placeholder skill','Placeholder skill','Placeholder skill']],
  ['Cultural Fluency & Language',['Placeholder skill','Placeholder skill','Placeholder skill']],
- ['Creativity & Strategic Thinking',['Placeholder skill','Placeholder skill','Placeholder skill']]
+ ['Creativity & Strategic Thinking',['Graphic design and photo editing (advanced Canva: changing backgrounds, removing elements)','Placeholder skill','Placeholder skill']]
 ];
 const SOFT=['Cultural awareness','Adaptability','Communication','Active listening','Empathy','Problem solving','Confidence','Resilience','Interpersonal skills','Curiosity','Patience','Creative thinking','Group collaboration'];
 $('#soft').innerHTML=SOFT.map(x=>`<span>${x}</span>`).join('');
@@ -3061,15 +3063,15 @@ function views(){
   return{x:(x0+x1)/2,y:(y0+y1)/2+(H*.1)/s,s};
  };
  const o=overview();
- return{surface:tipView(),dive:diveView(),deep:desk()?{x:530,y:640,s:Math.min(W/1400,H/900,.9)}:{x:510,y:720,s:Math.min(W/540,H/760)},base:desk()?{x:540,y:900,s:Math.min(W/1500,H/960,.85)}:{x:510,y:1060,s:Math.min(W/560,H/800)},out:(()=>{const sO=o.s*.92;return{x:o.x,y:205+(.39*H)/sO,s:sO}})()};
+ return{surface:tipView(),dive:diveView(),deep:desk()?{x:530,y:640,s:Math.min(W/1400,H/900,.9)}:{x:510,y:720,s:Math.min(W/540,H/760)},base:desk()?{x:540,y:900,s:Math.min(W/1500,H/960,.85)}:{x:510,y:1120,s:Math.min(W/560,H/800)},out:(()=>{const sO=o.s*.92;return{x:o.x,y:205+(.39*H)/sO,s:sO}})()};
 }
 function resize(){
  dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cvs.width=W*dpr;cvs.height=H*dpr;layoutDepths();
 }
 /* core skills (middle) + foundations (bottom): one row each on desktop, two columns on phones (Hannah, 2026-12-25) */
 function layoutDepths(){const d=W>=800;
- const SD=[[130,560],[290,640],[450,560],[610,640],[770,560],[930,640]],SP=[[370,520],[650,520],[370,650],[650,650],[370,780],[650,780]];
- const FD=[[90,930],[390,930],[690,930],[990,930]],FP=[[370,940],[650,940],[370,1090],[650,1090]];
+ const SD=[[90,560],[240,640],[390,560],[540,640],[690,560],[840,640],[990,560]],SP=[[370,500],[650,500],[370,620],[650,620],[370,740],[650,740],[510,860]];
+ const FD=[[90,930],[390,930],[690,930],[990,930]],FP=[[370,1000],[650,1000],[370,1150],[650,1150]];
  BASE.forEach((b,i)=>{[b.x,b.y]=(d?SD:SP)[i]});BOT.forEach((b,i)=>{[b.x,b.y]=(d?FD:FP)[i]})}
 function splash(k){for(let i=0;i<22*k;i++)bubbles.push({x:Math.random()*W,y:H+Math.random()*H*.6,r:2+Math.random()*7,v:80+Math.random()*180,ph:Math.random()*6.3,a:.25+Math.random()*.4})}
 
@@ -3218,7 +3220,7 @@ function spinEnd(){if(!spinOn)return;spinOn=false;clearTimeout(spinT);spinEl.cla
  clearTimeout(firstDet);firstDet=setTimeout(()=>{if(isOpen&&state==='surface'&&!overOpen())openDet()},250)}
 function spinStart(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return false;
  spinOn=true;spinEl.hidden=false;requestAnimationFrame(()=>spinEl.classList.add('on'));try{spinV.currentTime=0}catch(e){}
- const pr=spinV.play();if(pr&&pr.catch)pr.catch(()=>spinEnd());spinT=setTimeout(spinEnd,7500);return true}
+ const pr=spinV.play();if(pr&&pr.catch)pr.catch(()=>spinEnd());spinT=setTimeout(spinEnd,5000);return true}
 spinV.addEventListener('ended',spinEnd);spinV.addEventListener('error',spinEnd);spinEl.addEventListener('click',e=>{e.stopPropagation();spinEnd()});
 function open(o){
  window.__nav&&window.__nav.sync&&window.__nav.sync();document.body.classList.remove('aboutpage');root.classList.remove('out');isOpen=true;window.__seaOpen=true;root.classList.add('open');resize();state='surface';sel=0;bubbles=[];clearTimeout(hopTm);hopEnd=-1;detOpen=false;lensProg=0;lensBox.classList.remove('on');root.classList.remove('dopen','dived','out');closeOver();
