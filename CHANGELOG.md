@@ -9,6 +9,12 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Story: intro "I started this site on Dec 18 with one plain page. Here is how it grew, one choice at a time." Four chapters (Finding the look / Cutting the clutter / One matching set / Sweating the details), each with one line. Every version has a date and a short caption saying what changed. Closing line: "Behind every version: AI tools to build it fast, and my own eye to choose what stays."
 - Images load right away (no lazy loading), so nothing appears blank while scrolling.
 
+## 2026-12-28: Calm water, softer Go deeper opening, hover cards (branch claude/round-12)
+- Beneath the surface: the water rises once, slowly, with one fine line, a few small specks and soft light. The words fade in after the water arrives, and fade out before it falls. The project panel dims behind it. Before: words appeared before the water, with three lines, 34 bubbles and choppy waves.
+- Go deeper opening: labels fade from "everything" to one level over about 1.5 seconds. Before: they vanished at once.
+- Go deeper cards (with a mouse): hover shows the card, leaving hides it. A click keeps it open with arrows as before. A foundation card stays after 1 second of hover so "Open it" can be clicked. A click on open water or Escape closes a kept card. Phones still tap.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: Global Career Accelerator everywhere (branch claude/project-thread-mrfr00)
 - Gallery: new "Global Career Accelerator" tab (after Best work) with 20 pieces from Hannah's program files, grouped Nöz then charity: water, in the order the work happened. Line at top says these are program projects and the test and ad numbers are practice data. Tapping a piece shows the whole slide.
 - Tips 01 to 04: a Global Career Accelerator card in each, showing a different piece (01 Frances the Fashionista + keyword research, 02 the $1/month student donor program, 03 AI's draft vs. her edit, 04 the jerry can TikTok idea + Instagram posts). Tip 05 keeps its card.

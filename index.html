@@ -1992,6 +1992,22 @@ html body #berg #det .dcard.spot{border-radius:2px!important}#gal .tile .tv{bord
 .pbars .src{display:block;font:400 13px 'Jost',sans-serif;color:#5b6478;margin-top:12px}
 @media(max-width:620px){.pstats{grid-template-columns:1fr}.pstats div{padding:15px 0}.pstats div+div{border-left:0;border-top:1px solid #EBD9D1}.pstats b{font-size:50px}.pb{grid-template-columns:1fr 44px;gap:5px 10px}.pb p{grid-column:1/-1}.pb p small{display:inline;margin-left:7px}}
 
+/* ===== round 12 (Hannah, 2026-12-28): calm water, softer Go deeper opening, hover cards ===== */
+#wave .wc,#wave.up .wc{opacity:0;pointer-events:none;transition:opacity .18s ease}#wave.up.in .wc{opacity:1;pointer-events:auto;transition:opacity .5s ease}
+#wave.up .w{opacity:0;translate:0 14px;transition-delay:0s}#wave.up.in .w{opacity:1;translate:0 0;transition:opacity .6s ease,translate .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d) - .2s)}
+html body #berg#berg.wet #det{opacity:.5!important;transition:opacity 1.1s ease .3s,translate 1.35s cubic-bezier(.65,0,.35,1)!important}
+/* labels fade out instead of vanishing */
+html body #berg#berg.deepish .pt .lbl,html body #berg#berg.deepish .sy .nm{transition:opacity .4s ease,visibility .4s!important}
+html body #berg#berg.deepish.settle .pt .lbl,html body #berg#berg.deepish.settle .sy .nm{transition:opacity 1.2s cubic-bezier(.45,0,.25,1),visibility 1.2s!important}
+html body #berg#berg.deepish.settle .pt .dot,html body #berg#berg.deepish.settle .sy .im{transition:scale 1.4s cubic-bezier(.45,0,.25,1),opacity 1.4s cubic-bezier(.45,0,.25,1)!important}
+html body #berg#berg.deepish.settle .pt.top :is(.lbl,.dot){transition-delay:0s!important}html body #berg#berg.deepish.settle .sy :is(.nm,.im){transition-delay:.2s!important}html body #berg#berg.deepish.settle .pt.bot :is(.lbl,.dot){transition-delay:.4s!important}
+#berg#berg.deepish.settle .lev button b,#berg.deepish.settle .lev button small,#berg.deepish.settle .lev button::before{transition-duration:1.2s!important;transition-delay:.5s!important}
+/* hover card: the words only; arrows arrive with a click */
+.fcard.pv .nv,.fcard.pv .more,.fcard.pv:not(:has([data-pan])) .p{display:none!important}
+#berg#berg .fcard p.tap{font:400 13.5px/1.35 'Jost',sans-serif;color:#5b6478;margin:14px 0 0;transition:opacity .4s}.fcard.held p.tap{display:none}
+@keyframes cardIn{from{opacity:0;translate:0 8px}}.fcard.pv{animation:cardIn .32s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){.fcard.pv{animation:none}html body #berg#berg.deepish .lbl,html body #berg#berg.deepish .nm{transition-duration:.01s!important}}
+
 /* project page extra files + foundations coursework (2026-12-28) */
 .pfiles ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .pfiles li a{display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid #6B4F5A55;color:#4A2C45;text-decoration:none;font:500 13px 'Jost',sans-serif;background:#fffdf8}
@@ -3923,19 +3939,19 @@ addEventListener('resize',()=>{if(state==='dive')layoutLens()});
 
 /* the water: drawn from the iceberg scene itself (same colours, light and ice), with a living surface */
 const wave=(()=>{const box=document.createElement('section');box.id='wave';box.setAttribute('aria-label','Beneath the surface');box.innerHTML='<canvas></canvas><div class="wc"><p class="wt"></p><div class="wr"></div><div class="wb"><button type="button" class="b"></button><button type="button" class="n"></button></div></div>';root.appendChild(box);
- const c=box.firstChild,g=c.getContext('2d'),R=box.querySelector('.wr'),bub=Array.from({length:34},()=>({x:Math.random(),y:Math.random(),r:1.2+Math.random()*4.2,v:20+Math.random()*44,p:Math.random()*6}));
- let lv=0,want=0,T=0,L=0,on=false;const top=()=>desk()?H-Math.min(H*.6,Math.max(408,H*.535)):Math.min(168,.2*H);
- const wv=(x,a)=>(Math.sin(x*.0075+T*1.5)*8+Math.sin(x*.017-T*2.1)*4)*a+Math.sin(x*.041+T*2.8)*1.4;
- function step(n){const dt=Math.min(.05,(n-(L||n))/1000);L=n;T+=dt;const k=Math.min(1,dt*(want?3.4:4.6));lv+=(want-lv)*k;if(Math.abs(want-lv)<.002)lv=want;
-  if(!isOpen||(!want&&lv<.004)){lv=0;on=false;box.classList.remove('show');return}
+ const c=box.firstChild,g=c.getContext('2d'),R=box.querySelector('.wr'),bub=Array.from({length:14},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*1.8,v:9+Math.random()*13,p:Math.random()*6}));
+ let lv=0,want=0,T=0,L=0,on=false,a0=0,cl=0;const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;const top=()=>desk()?H-Math.min(H*.6,Math.max(408,H*.535)):Math.min(168,.2*H);
+ const wv=(x,a)=>(Math.sin(x*.0046+T*.8)*5+Math.sin(x*.0088-T*.62)*2.4)*a;
+ function step(n){const dt=Math.min(.05,(n-(L||n))/1000);L=n;T+=dt;{const D=want?1.35:1,wait=want?0:.16;cl+=dt;const u=calm()?1:Math.max(0,Math.min(1,(cl-wait)/D)),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;lv=a0+(want-a0)*e;if(want&&u>.74)box.classList.add('in')}
+  if(!isOpen||(!want&&lv<.002)){lv=0;on=false;box.classList.remove('show');return}
   const q=Math.min(1.5,dpr);if(c.width!==Math.round(W*q)||c.height!==Math.round(H*q)){c.width=Math.round(W*q);c.height=Math.round(H*q)}g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);
-  const y0=H+30-lv*(H+30-top()),am=1+1.9*Math.sin(Math.PI*Math.min(1,lv)),K=cvs.width/W,wl=Math.max(40,H/2+(WL-cam.y)*cam.s);
+  const y0=H+30-lv*(H+30-top()),am=calm()?0:1+.7*Math.sin(Math.PI*Math.min(1,lv)),K=cvs.width/W,wl=Math.max(40,H/2+(WL-cam.y)*cam.s);
   g.save();g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+8;x+=8)g.lineTo(x,y0+wv(x,am));g.lineTo(W,H);g.closePath();g.clip();g.fillStyle='#EADDDF';g.fillRect(0,0,W,H);
   if(cvs.height-wl*K>20)g.drawImage(cvs,0,(wl+4)*K,cvs.width,cvs.height-(wl+4)*K,0,y0-14,W,(H-wl)*Math.max(1.12,(H-top())/(H-wl)));
-  const d=g.createLinearGradient(0,y0,0,H);d.addColorStop(0,'rgba(250,238,232,.5)');d.addColorStop(.35,'rgba(234,224,234,.66)');d.addColorStop(1,'rgba(212,212,230,.8)');g.fillStyle=d;g.fillRect(0,0,W,H);
-  for(let i=0;i<5;i++){const a=(i*.22+.05)*W+Math.sin(T*.3+i*1.7)*40,w=g.createLinearGradient(0,y0,0,H);w.addColorStop(0,'rgba(255,253,250,.42)');w.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=w;g.beginPath();g.moveTo(a,y0-20);g.lineTo(a+50+i*9,y0-20);g.lineTo(a-30+i*12,H);g.lineTo(a-170,H);g.fill()}
-  const h=H-y0;for(const b of bub){b.y-=b.v*dt/Math.max(200,h);if(b.y<.01)b.y=1;const x=b.x*W+Math.sin(T*1.8+b.p)*6,y=y0+b.y*h,a=Math.min(1,b.y*7);g.globalAlpha=a*.7;g.strokeStyle='#fff';g.lineWidth=1;g.beginPath();g.arc(x,y,b.r,0,7);g.stroke()}g.globalAlpha=1;g.restore();
-  [[0,2.6,'rgba(255,252,248,.95)'],[7,1.1,'rgba(255,250,246,.55)'],[14,1,'rgba(178,116,122,.24)']].forEach(([o,w,k])=>{g.strokeStyle=k;g.lineWidth=w;g.beginPath();for(let x=0;x<=W+8;x+=8){const y=y0+o+wv(x+o*14,am);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()});
+  const d=g.createLinearGradient(0,y0,0,H);d.addColorStop(0,'rgba(248,238,233,.7)');d.addColorStop(.35,'rgba(236,227,235,.8)');d.addColorStop(1,'rgba(216,216,232,.88)');g.fillStyle=d;g.fillRect(0,0,W,H);
+  for(let i=0;i<3;i++){const a=(i*.34+.12)*W+Math.sin(T*.16+i*1.7)*30,w=g.createLinearGradient(0,y0,0,H);w.addColorStop(0,'rgba(255,253,250,.26)');w.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=w;g.beginPath();g.moveTo(a,y0-20);g.lineTo(a+50+i*9,y0-20);g.lineTo(a-30+i*12,H);g.lineTo(a-170,H);g.fill()}
+  const h=H-y0;for(const b of bub){b.y-=b.v*dt/Math.max(200,h);if(b.y<.01)b.y=1;const x=b.x*W+Math.sin(T*1.8+b.p)*6,y=y0+b.y*h,a=Math.min(1,b.y*7);g.globalAlpha=a*.6;g.fillStyle='#fff';g.beginPath();g.arc(x,y,b.r,0,7);g.fill()}g.globalAlpha=1;g.restore();
+  [[0,1.6,'rgba(255,253,250,.95)'],[1.6,1,'rgba(178,116,122,.28)']].forEach(([o,w,k])=>{g.strokeStyle=k;g.lineWidth=w;g.beginPath();for(let x=0;x<=W+8;x+=8){const y=y0+o+wv(x+o*14,am);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()});
   requestAnimationFrame(step)}
  const hot=i=>{[...R.children].forEach((e,k)=>e.classList.toggle('on',k===i));R.classList.toggle('pk',i>=0)};
  R.addEventListener('mouseover',e=>{const w=e.target.closest('.w');if(w&&matchMedia('(hover:hover)').matches)hot([...R.children].indexOf(w))});R.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover)').matches)hot(-1)});
@@ -3944,7 +3960,7 @@ const wave=(()=>{const box=document.createElement('section');box.id='wave';box.s
  return{fill(){hot(-1);box.querySelector('.wt').innerHTML='Beneath <em>'+TOP[sel].short.replace('&','&amp;')+'</em>';R.style.setProperty('--c',LENS[sel].length);
    R.innerHTML=LENS[sel].map((l,j)=>{const k=LENS_LOOK[l[0]],q=SYQ.find(z=>z[0]===k[0]);return'<div class="w" tabindex="0" style="--d:'+(.22+j*.06).toFixed(2)+'s"><img src="assets/canva/'+k[1]+'.webp" alt=""><h4>'+l[0].replace('&','&amp;')+'</h4><p class="q">'+q[2]+'</p><p class="s">'+l[1]+'</p></div>'}).join('');
    box.querySelector('.b').textContent='\u2191 Back up';box.querySelector('.n').textContent=sel===LAST?'See the whole iceberg \u2192':'Next: '+TOP[sel+1].short+' \u2192'},
-  go(v){want=v;box.classList.toggle('up',!!v);box.style.setProperty('--top',(top()+(desk()?26:20))+'px');if(v)box.classList.add('show');if(!on&&(v||lv>0)){on=true;L=0;requestAnimationFrame(step)}},top}})();
+  go(v){if(on&&v===want&&v){box.style.setProperty('--top',(top()+(desk()?36:24))+'px');return}want=v;box.classList.toggle('up',!!v);box.style.setProperty('--top',(top()+(desk()?36:24))+'px');a0=lv;cl=0;if(!v)box.classList.remove('in');if(v)box.classList.add('show');if(!on&&(v||lv>0)){on=true;L=0;requestAnimationFrame(step)}},top}})();
 addEventListener('resize',()=>{if(state==='dive')wave.go(1)});
 $('#det').addEventListener('click',e=>{if(state==='dive'){e.stopPropagation();e.preventDefault();surfaceFromDive()}},true);
 
@@ -3966,7 +3982,7 @@ function syncHUD(){
  $('#bMain').classList.toggle('big',showMain);
  TOP.forEach((q,i)=>q.el.classList.toggle('sel',!intro&&i===sel));
  if(!surf&&!dive&&detOpen){detOpen=false;root.classList.remove('dopen','dived')}
- if(deep&&!root.classList.contains('deepish')){clearTimeout(fTm);root.classList.add('allon');clearTimeout(window.__allT);setTimeout(()=>{if(state!=='deep')return;focusTo('c',-1)},0);window.__allT=setTimeout(()=>root.classList.remove('allon'),matchMedia('(prefers-reduced-motion: reduce)').matches?1500:2900)}if(!deep){clearTimeout(window.__allT);root.classList.remove('allon');clearTimeout(fTm);fKey=null;FL2.classList.remove('on');root.classList.remove('near')}
+ if(deep&&!root.classList.contains('deepish')){clearTimeout(fTm);root.classList.add('allon');clearTimeout(window.__allT);setTimeout(()=>{if(state!=='deep')return;focusTo('c',-1)},0);window.__allT=setTimeout(()=>unAll(false),matchMedia('(prefers-reduced-motion: reduce)').matches?1500:2900)}if(!deep){clearTimeout(window.__allT);clearTimeout(hvIn);clearTimeout(hvOut);clearTimeout(hvHold);pin=held=false;root.classList.remove('allon','settle');clearTimeout(fTm);fKey=null;FL2.classList.remove('on');root.classList.remove('near')}
  root.classList.toggle('deepish',deep||base);$('#bDet').hidden=!surf||detOpen||intro;$('#bSurf').hidden=true;
  window.__noteVis&&window.__noteVis(false); // visitors already saw the note on the laptop (Hannah, 2026-12-27)
 }
@@ -4304,8 +4320,16 @@ const COREL=[ // [first sentence, the rest], in Hannah's words (notes doc, "The 
  ['I believe understanding people is the foundation of effective marketing.','My background in psychology, combined with hands-on customer service and consumer research, taught me to look beyond surface-level preferences and consider the motivations, emotions and expectations behind people’s decisions. I use that understanding to approach marketing from the consumer’s perspective and create experiences that resonate.']];
 /* Go deeper, one thing at a time (Hannah, 2026-12-28): everything shows first, then the core skills come forward, then step through */
 const FO=document.createElement('section');FO.id='focus';FO.setAttribute('aria-live','polite');root.appendChild(FO);
-let fKey=null,fTm=0;
-function focusTo(z,i){clearTimeout(fTm);if(z&&i>=0)root.classList.remove('allon');if(state!=='deep')return;fKey=z&&i>=0?z+i:null;root.dataset.f=z||'';
+let fKey=null,fTm=0,pin=false,held=false,lvl='c',hvIn=0,hvOut=0,hvHold=0,setT=0;
+/* everything fades to one level: slow on its own, quick when the visitor is already pointing at something */
+function unAll(fast){if(!root.classList.contains('allon'))return;clearTimeout(window.__allT);clearTimeout(setT);root.classList.toggle('settle',!fast);root.classList.remove('allon');if(!fast)setT=setTimeout(()=>root.classList.remove('settle'),2300)}
+/* point at something and its card appears; leave and it goes. A click keeps it. A foundation keeps itself after one second (Hannah, 2026-12-28) */
+const hvOK=e=>e.pointerType==='mouse'&&state==='deep'&&!$('#pan').classList.contains('open');
+function hvClose(){clearTimeout(hvIn);clearTimeout(hvHold);if(pin||held)return;clearTimeout(hvOut);hvOut=setTimeout(()=>{if(state==='deep'&&fKey&&!pin&&!held)focusTo(lvl,-1)},180)}
+function hvWire(el,z,i){el.addEventListener('pointerenter',e=>{if(!hvOK(e))return;clearTimeout(hvOut);const k=z+i;if(fKey===k){if(z==='f'&&!pin&&!held)holdSoon(k);return}clearTimeout(hvIn);hvIn=setTimeout(()=>{if(state!=='deep')return;focusTo(z,i,true);if(z==='f')holdSoon(k)},pin||held?380:80)});el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hvClose()})}
+function holdSoon(k){clearTimeout(hvHold);hvHold=setTimeout(()=>{if(fKey===k&&!pin){held=true;const c=FO.querySelector('.fcard');c&&c.classList.add('held')}},920)}
+
+function focusTo(z,i,hv){clearTimeout(fTm);clearTimeout(hvIn);clearTimeout(hvOut);clearTimeout(hvHold);if(z&&i>=0)unAll(true);if(state!=='deep')return;held=false;pin=z&&i>=0?!hv:false;if(!hv)lvl=z||'c';fKey=z&&i>=0?z+i:null;root.dataset.f=z||'';
  [...TOP.map((o,k)=>[o.el,'t'+k]),...SY6.map((o,k)=>[o.e,'l'+k]),...BASE.map((b,k)=>[b.el,'c'+k]),...BOT.map((b,k)=>[b.el,'f'+k])].forEach(([e,k])=>e.classList.toggle('fon',k===fKey));
  {const lk=new Set();if(fKey)EDGE.forEach(e=>{if(e[0]===fKey)lk.add(e[1]);if(e[1]===fKey)lk.add(e[0])});[...TOP.map((o,k)=>[o.el,'t'+k]),...SY6.map((o,k)=>[o.e,'l'+k]),...BASE.map((b,k)=>[b.el,'c'+k]),...BOT.map((b,k)=>[b.el,'f'+k])].forEach(([e,k])=>{e.classList.toggle('lkd',lk.has(k));e.classList.toggle('act',k[0]===(z||'c'))});LEV.forEach(q=>q.e.classList.toggle('on',q.z===(z||'c')))}
  root.classList.toggle('near',!!fKey);const list={t:TOP,l:SYQ,c:BASE,f:BOT}[z]||[],N=list.length,nm=(z,k)=>z==='t'?TOP[k].short:z==='l'?SYQ[k][0]:(z==='c'?BASE:BOT)[k].name,go=(t,z,i,c)=>'<button type="button" class="'+(c||'')+'" data-z="'+z+'" data-i="'+i+'">'+t+'</button>';let h;
@@ -4314,7 +4338,12 @@ function focusTo(z,i){clearTimeout(fTm);if(z&&i>=0)root.classList.remove('allon'
  else{const tx=z==='t'?TOP[i].desc:z==='l'?SYQ[i][2]:z==='c'?COREL[i][0]+'</p><p class="rest">'+COREL[i][1]+'</p><button type="button" class="more" aria-expanded="false">Read more</button><p hidden>':PAN[BOT[i].id].s,n=i+1;
   const ORD=['t','l','c','f'],NN={t:5,l:6,c:7,f:4},step=v=>{let k=ORD.indexOf(z),j=i+v;if(j<0){k=(k+3)%4;j=NN[ORD[k]]-1}else if(j>=N){k=(k+1)%4;j=0}return[ORD[k],j]},ar=(v,t,l)=>{const[a,b]=step(v);return'<button type="button" class="ar'+(v>0?' nx':'')+'" data-z="'+a+'" data-i="'+b+'" aria-label="'+l+'">'+t+'</button>'};
   h='<small>'+({t:'Tip',l:'Lens',c:'Core skill',f:'Mini portfolio'})[z]+'</small><h3>'+nm(z,i)+'</h3><p>'+tx+'</p>'+(z==='f'?'<button type="button" class="p" data-pan="'+BOT[i].id+'">Open it \u2192</button>':z==='t'?'<button type="button" class="p" data-tip="'+i+'">See the projects \u2192</button>':'')+'<div class="nv">'+ar(-1,'\u2190','Previous')+'<i>'+n+' of '+N+'</i>'+ar(1,'\u2192','Next')+'</div>'}
- FO.innerHTML='<div class="fcard'+(i<0?' lvl':'')+'">'+h+'</div>';besideCard()}
+ FO.innerHTML='<div class="fcard'+(i<0?' lvl':'')+(hv?' pv':'')+'">'+h+(hv?'<p class="tap">'+(z==='f'?'Stay a second to keep this open':'Click the point to keep this open')+'</p>':'')+'</div>';besideCard()}
+TOP.forEach((p,i)=>hvWire(p.el,'t',i));BASE.forEach((p,i)=>hvWire(p.el,'c',i));BOT.forEach((p,i)=>hvWire(p.el,'f',i));SY6.forEach((o,i)=>hvWire(o.e,'l',i));
+FO.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){clearTimeout(hvOut);clearTimeout(hvIn)}});FO.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hvClose()});
+/* a click on open water, or Escape, lets a kept card go */
+root.addEventListener('click',e=>{if(state!=='deep'||!fKey||!(pin||held)||e.target.closest('.pt,.sy,#focus,.lev,button,a,#pan'))return;e.stopPropagation();focusTo(lvl,-1)},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&state==='deep'&&fKey&&!$('#pan').classList.contains('open')&&!root.classList.contains('dopen')){e.stopImmediatePropagation();e.preventDefault();focusTo(lvl,-1)}},true);
 /* desktop: the card sits level with its point, in the open space beside the iceberg, joined to it by one fine line */
 const FL2=document.createElementNS('http://www.w3.org/2000/svg','svg');FL2.id='fline';FL2.innerHTML='<path pathLength="1"/>';root.appendChild(FL2);
 function besideCard(){const c=FO.firstChild;FL2.classList.remove('on');FO.classList.remove('by','lf');FO.style.top='';if(!fKey||W<1200)return;const v=deepBase(),z=fKey[0],i=+fKey[1],wx=z==='l'?521+(i-2.5)*symGap()/v.s:z==='t'?tipX(i):(z==='c'?BASE:BOT)[i].x,wy=z==='l'?383:z==='t'?tipY():(z==='c'?BASE:BOT)[i].y;
@@ -4323,7 +4352,7 @@ function besideCard(){const c=FO.firstChild;FL2.classList.remove('on');FO.classL
  FL2.firstChild.setAttribute('d',`M${x} ${y} C${x+(ex-x)*.1} ${y+up} ${x+(ex-x)*.45} ${ey} ${ex} ${ey}`);void FL2.getBoundingClientRect();if(!(z==='f'&&lf))FL2.classList.add('on')}
 addEventListener('resize',()=>{if(state==='deep')besideCard()});
 FO.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;clearTimeout(fTm);if(b.classList.contains('more')){const o=b.parentNode.classList.toggle('full');b.textContent=o?'Read less':'Read more';b.setAttribute('aria-expanded',o);besideCard();return}if(b.dataset.pan)openPanel(b.dataset.pan);else if(b.dataset.tip)goProject(+b.dataset.tip);else focusTo(b.dataset.z,+b.dataset.i)});
-const LEV=[['The tip',308,'t'],['Beneath the surface',385,'l'],['Seven core skills',506,'c'],['Four foundations',649,'f']].map(q=>{const e=document.createElement('div');e.className='lev';e.innerHTML='<button type="button" data-z="'+q[2]+'"><b>'+q[0]+'</b><small>'+SECL[q[2]]+'</small></button>';e.firstChild.onclick=v=>{v.stopPropagation();root.classList.remove('allon');focusTo(q[2],-1)};root.appendChild(e);return{e,y:q[1],z:q[2]}});
+const LEV=[['The tip',308,'t'],['Beneath the surface',385,'l'],['Seven core skills',506,'c'],['Four foundations',649,'f']].map(q=>{const e=document.createElement('div');e.className='lev';e.innerHTML='<button type="button" data-z="'+q[2]+'"><b>'+q[0]+'</b><small>'+SECL[q[2]]+'</small></button>';e.firstChild.onclick=v=>{v.stopPropagation();unAll(true);focusTo(q[2],-1)};root.appendChild(e);return{e,y:q[1],z:q[2]}});
 let diveLn=0;
 function gold(x0,y0,x1,y1,al,pr){if(al<.02||pr<=0)return;const m=(y1-y0)*.5,n=26,k=Math.max(1,Math.round(n*Math.min(1,pr)));g.beginPath();for(let i=0;i<=k;i++){const u=i/n,v=1-u,x=v*v*v*x0+3*v*v*u*x0+3*v*u*u*x1+u*u*u*x1,y=v*v*v*y0+3*v*v*u*(y0+m)+3*v*u*u*(y1-m)+u*u*u*y1;i?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle='rgba(178,116,92,'+al.toFixed(3)+')';g.stroke()}
 function row(P,al,pr){if(al<.02||pr<=0||P.length<2)return;const n=Math.max(1,(P.length-1)*Math.min(1,pr));g.beginPath();g.moveTo(P[0][0],P[0][1]);for(let i=0;i<Math.ceil(n);i++){const a=P[i],b=P[i+1],f=Math.min(1,n-i),mx=(a[0]+b[0])/2;for(let q=1;q<=12;q++){const u=q/12*f,v=1-u;g.lineTo(v*v*v*a[0]+3*v*v*u*mx+3*v*u*u*mx+u*u*u*b[0],v*v*v*a[1]+3*v*v*u*a[1]+3*v*u*u*b[1]+u*u*u*b[1])}}g.strokeStyle='rgba(178,116,92,'+al.toFixed(3)+')';g.stroke()}
@@ -4357,7 +4386,7 @@ const wlDeep=()=>desk()?Math.max(166,.23*H):Math.max(150,.198*H);
 function deepBase(){const s=deepScale();return{x:(desk()?525:520)+(W>=1200?30/s:0),y:WL+(H/2-wlDeep())/s,s}}
 const symGap=()=>desk()?Math.min(132,(W-(W<1200?300:560))/6):(W-34)/6,tipX=i=>521+(i-2)*(desk()?Math.min(166,(W-(W<1200?200:560))/5):(W-40)/5)/deepScale(),tipY=()=>WL-(desk()?26:20)/deepScale();
 /* the point you choose stays where it is while everything around it grows a little */
-function deepView(){const v=deepBase();if(!fKey)return v;const z=fKey[0],i=+fKey[1],s=v.s*(W>=1200?1.06:1.05);const wx=z==='l'?521+(i-2.5)*symGap()/v.s:z==='t'?tipX(i):(z==='c'?BASE:BOT)[i].x,wy=z==='l'?(desk()?383:372):z==='t'?tipY():(z==='c'?BASE:BOT)[i].y,k=1-v.s/s;if(W<1200)return{x:v.x,y:WL+(H/2-wlDeep())/s,s};return{x:v.x+(wx-v.x)*k,y:v.y+(wy-v.y)*k,s}}
+function deepView(){const v=deepBase();if(!fKey||!pin)return v;const z=fKey[0],i=+fKey[1],s=v.s*(W>=1200?1.06:1.05);const wx=z==='l'?521+(i-2.5)*symGap()/v.s:z==='t'?tipX(i):(z==='c'?BASE:BOT)[i].x,wy=z==='l'?(desk()?383:372):z==='t'?tipY():(z==='c'?BASE:BOT)[i].y,k=1-v.s/s;if(W<1200)return{x:v.x,y:WL+(H/2-wlDeep())/s,s};return{x:v.x+(wx-v.x)*k,y:v.y+(wy-v.y)*k,s}}
 function views(){
  const s0=Math.min(W/800,H/700);
  const group=(arr,mx,my)=>{
@@ -4400,7 +4429,7 @@ let stK='',stZ='',stT=0,tw=null,eNow=1;
 const ease=u=>u<=0?0:u>=1?1:(1-Math.cos(Math.PI*u))/2;
 function glide(dt){
  const T0=views()[state],wy=v=>H/2+(WL-v.y)*v.s;
- const zk=state+(state==='deep'&&fKey?fKey:'');if(stZ!==zk&&stK===state&&running0){stZ=zk;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;tw=calm?null:{t:0,d:.85,x:cam.x,s:cam.s,w:wy(cam)};SY6.forEach(o=>{o.fx=o.x;o.fy=o.y;o.fz=o.z})}
+ const zk=state+(state==='deep'&&fKey&&pin?fKey:'');if(stZ!==zk&&stK===state&&running0){stZ=zk;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;tw=calm?null:{t:0,d:.85,x:cam.x,s:cam.s,w:wy(cam)};SY6.forEach(o=>{o.fx=o.x;o.fy=o.y;o.fz=o.z})}
  if(stK!==state){stZ=zk;const first=!stK||!running0;stK=state;stT=t;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   tw=first||calm?null:{t:0,d:state==='deep'||state==='out'?1.5:state==='surface'?.8:1.15,x:cam.x,s:cam.s,w:wy(cam)};SY6.forEach(o=>{o.fx=o.x;o.fy=o.y;o.fz=o.z})}
  running0=true;
