@@ -3,7 +3,7 @@
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
 ## 2026-12-29: Little Me's real origin (branch claude/little-me-origin)
-- Behind the Build, Little Me strip: adds the real photo (cropped to Hannah only) and the AI-made picture in the white blouse, labeled "Not a real photo: made with AI from the one before". Line: "The final Little Me is drawn from a picture of me that isn't real. That picture was made from a real photo."
+- Behind the Build, Little Me strip: chibi, Canva version, final Little Me, then it "unwraps": the inspiration picture ("Not a real photo. A ChatGPT base, refined in True to Me, the photo editor I built with Claude.") and the real photo it came from (cropped to Hannah only) slide out from behind the final version when the strip scrolls into view. Reduced-motion users see them without the slide.
 - Little Me and the iceberg art now span the full width with taller pictures.
 - Fix: the one-line descriptions under each Behind the Build title were hidden by an older gallery rule (#gal .cap i{display:none}). They now show.
 
