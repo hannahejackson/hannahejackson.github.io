@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-29: True to Me card in the AI tip (branch claude/project-thread-v14qrc)
+- Tip 03 (AI as a Creative & Strategic Advantage) has a new second card, True to Me, right after This portfolio website. Copy comes from Hannah's own summary: the problem (skin tone, flat light, too-smooth fabric), what she made, her role (concept, creative direction, testing; built with Claude). Added line "Why it matters" ties it to marketing; cut it if she prefers.
+- No image yet (waiting on a screenshot from Hannah). To undo: delete the TOOL('True to Me') line in index.html.
+
 ## 2026-12-29: Little Me's real origin (branch claude/little-me-origin)
 - Behind the Build, Little Me strip: chibi, Canva version, final Little Me, then it "unwraps": the inspiration picture ("Not a real photo. A ChatGPT base, refined in True to Me, the photo editor I built with Claude.") and the real photo it came from (cropped to Hannah only) slide out from behind the final version when the strip scrolls into view. Reduced-motion users see them without the slide.
 - Little Me and the iceberg art now span the full width with taller pictures.
