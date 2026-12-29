@@ -4,6 +4,7 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 
 ## 2026-12-28: Objective everywhere, tip cards stay (branch claude/round-13)
 - Every project now says "Objective". Before: "Goal", except Runway.
+- Let's connect small text: "I’m curious about the audiences brands aren’t reaching, the opportunities they’re overlooking, and what they could do next." (Hannah chose A). Before: "Industries are always evolving. I enjoy exploring what’s next, where consumer expectations are headed, and the opportunities that come with it."
 - Go deeper: tip cards also stay after 1 second of hover, so "See the projects" can be clicked. Before: only foundations stayed.
 - To undo: revert this branch's pull request.
 
