@@ -3504,8 +3504,8 @@ const ANI=(()=>{const calm=matchMedia('(prefers-reduced-motion: reduce)').matche
   hover(k){if(calm)return;if(k==='culture'&&pT<0)pT=0;if(k==='spark'&&bT<0)bT=0}}})();
 function openAdv(){
  const L=AREAS.filter(a=>ADVIMG[a.key]),ang=[-150,-90,-30,30,90,150],box=$('#adv');box.classList.remove('pick');
- // order around the ring: top-left, top, top-right, bottom-right, bottom, bottom-left
- const ord=['biz','psych','culture','spark','tech','perc'].map(k=>L.find(a=>a.key===k)).filter(Boolean);
+ // order around the ring: top-left, top, top-right, bottom-right, bottom, bottom-left (Hannah, 2026-12-29: Business, Technology, Psychology across the top)
+ const ord=['biz','tech','psych','culture','spark','perc'].map(k=>L.find(a=>a.key===k)).filter(Boolean);
  const sc=k=>k.charAt(0)+k.slice(1).toLowerCase();
  $('#advL').innerHTML=ord.map((a,i)=>`<div class="lz lz-${a.key}" data-i="${i}" style="--a:${ang[i]};animation-delay:${.6+i*.22}s"><span class="ico" style="animation-delay:${i*.5}s"><img src="assets/canva/${a.key==='tech'?'tech_body':ADVIMG[a.key]}.webp" alt="">${ICOFX[a.key]||''}</span><div class="k">${sc(a.k)}</div><div class="n">${a.name}</div><div class="l2">${a.blurb}${a.key==='psych'?'<div class="pl"><span>Big 5 (soon)</span><span>DISC (soon)</span></div>':''}</div></div>`).join('');
  placeAdv();
@@ -3526,9 +3526,9 @@ document.documentElement.addEventListener('mouseleave',()=>{if($('#adv').matches
 {const box=$('#adv'),sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='advLk';box.insertBefore(sv,box.firstChild);
  const c=k=>{const r=document.querySelector('.lz-'+k+' .ico').getBoundingClientRect(),b=box.getBoundingClientRect();return[r.x-b.x+r.width/2,r.y-b.y+r.height/2+box.scrollTop]};
  const off=()=>box.classList.remove('linked');
- const link=()=>{if(box.classList.contains('linked'))return;const a=c('tech');sv.innerHTML=['perc','spark','biz','culture','psych'].map((k,i)=>{const b=c(k),w=box.clientWidth,sd=b[0]<a[0]?-1:1,e=[b[0]-sd*58,b[1]];
+ const link=()=>{if(box.classList.contains('linked'))return;const a=c('tech');sv.innerHTML=['biz','psych','culture','perc','spark'].map((k,i)=>{const b=c(k),w=box.clientWidth,sd=b[0]<a[0]?-1:1,e=[b[0]-sd*58,b[1]];
    // the lines reach each symbol from the inside, so they never run through a name
-   const d=innerWidth<=820?`M${a} C${a[0]} ${(a[1]+b[1])/2} ${b[0]} ${(a[1]+b[1])/2} ${b}`:k==='psych'?`M${a[0]+40} ${a[1]} C${a[0]+Math.min(430,w*.31)} ${a[1]-30} ${b[0]+Math.min(430,w*.31)} ${b[1]+30} ${b[0]+62} ${b[1]}`:`M${a[0]+sd*46} ${a[1]} C${a[0]+sd*w*(k==='biz'||k==='culture'?.19:.12)} ${a[1]-10} ${a[0]+sd*w*(k==='biz'||k==='culture'?.2:.2)} ${b[1]+6} ${e}`;return`<path class="g" pathLength="1" d="${d}" style="animation-delay:${(i*.1).toFixed(2)}s,${(1.8+i*.1).toFixed(2)}s"/>`}).join('');
+   const d=innerWidth<=820?`M${a} C${a[0]} ${(a[1]+b[1])/2} ${b[0]} ${(a[1]+b[1])/2} ${b}`:k==='spark'?`M${a[0]+40} ${a[1]} C${a[0]+Math.min(430,w*.31)} ${a[1]+30} ${b[0]+Math.min(430,w*.31)} ${b[1]-30} ${b[0]+62} ${b[1]}`:`M${a[0]+sd*46} ${a[1]} C${a[0]+sd*w*(k==='perc'||k==='culture'?.19:.12)} ${a[1]-10} ${a[0]+sd*w*(k==='biz'||k==='culture'?.2:.2)} ${b[1]+6} ${e}`;return`<path class="g" pathLength="1" d="${d}" style="animation-delay:${(i*.1).toFixed(2)}s,${(1.8+i*.1).toFixed(2)}s"/>`}).join('');
   document.querySelectorAll('#advL .lz').forEach(x=>x.classList.toggle('hov',x.classList.contains('lz-tech')));box.classList.add('pick','linked')};
  const fine=matchMedia('(hover:hover)').matches;
  $('#advL').addEventListener('click',e=>{const z=e.target.closest('.lz');if(z&&z.classList.contains('lz-culture'))ANI.hover('culture');if(z&&z.classList.contains('lz-spark'))ANI.hover('spark');if(!z||!z.classList.contains('lz-tech')){off();return}e.stopImmediatePropagation();e.stopPropagation();if(box.classList.contains('linked')&&!fine){off();document.querySelectorAll('#advL .lz').forEach(x=>x.classList.remove('hov'));box.classList.remove('pick');return}link()},true);
