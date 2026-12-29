@@ -2,6 +2,13 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-29: Behind the Build first, fully visible, told as a story (branch claude/behind-the-build-story)
+- Gallery opens on Behind the Build (first tab). Then Best work, Global Career Accelerator, Graphics & Social Content.
+- Fix: the iceberg strip's "five glass looks" step was invisible (its class name, .w, clashed with an existing style that hides elements). Renamed to .stw.
+- Fix: on phones the page strips scrolled sideways and hid versions. Every version now shows: page screenshots stack on phones, 2 or 3 per row on laptops.
+- Story: intro "I started this site on Dec 18 with one plain page. Here is how it grew, one choice at a time." Four chapters (Finding the look / Cutting the clutter / One matching set / Sweating the details), each with one line. Every version has a date and a short caption saying what changed. Closing line: "Behind every version: AI tools to build it fast, and my own eye to choose what stays."
+- Images load right away (no lazy loading), so nothing appears blank while scrolling.
+
 ## 2026-12-28: Global Career Accelerator everywhere (branch claude/project-thread-mrfr00)
 - Gallery: new "Global Career Accelerator" tab (after Best work) with 20 pieces from Hannah's program files, grouped Nöz then charity: water, in the order the work happened. Line at top says these are program projects and the test and ad numbers are practice data. Tapping a piece shows the whole slide.
 - Tips 01 to 04: a Global Career Accelerator card in each, showing a different piece (01 Frances the Fashionista + keyword research, 02 the $1/month student donor program, 03 AI's draft vs. her edit, 04 the jerry can TikTok idea + Instagram posts). Tip 05 keeps its card.
