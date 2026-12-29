@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-29: True to Me card in the AI tip (branch claude/project-thread-v14qrc)
+- Tip 03 (AI as a Creative & Strategic Advantage) has a new second card, True to Me, right after This portfolio website. Copy comes from Hannah's own summary: the problem (skin tone, flat light, too-smooth fabric), what she made, her role (concept, creative direction, testing; built with Claude). Added line "Why it matters" ties it to marketing; cut it if she prefers.
+- No image yet (waiting on a screenshot from Hannah). To undo: delete the TOOL('True to Me') line in index.html.
+
 ## 2026-12-28: New fonts across the site (branch claude/project-thread-2hmlfy)
 - Headlines and large text: Cormorant SC, the capitals version of Cormorant Garamond (the 03 Edem look). Before: Cormorant Garamond.
 - Small text (labels, buttons, captions, body copy, the six-card questions): Crimson Pro (the 04 Rosewood small-text look). Before: Jost, plus IBM Plex Mono for the typed questions.
