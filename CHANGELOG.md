@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-29: Little Me's real origin (branch claude/little-me-origin)
+- Behind the Build, Little Me strip: chibi, Canva version, final Little Me, then it "unwraps": the inspiration picture ("Not a real photo. A ChatGPT base, refined in True to Me, the photo editor I built with Claude.") and the real photo it came from (cropped to Hannah only) slide out from behind the final version when the strip scrolls into view. Reduced-motion users see them without the slide.
+- Little Me and the iceberg art now span the full width with taller pictures.
+- Fix: the one-line descriptions under each Behind the Build title were hidden by an older gallery rule (#gal .cap i{display:none}). They now show.
+
 ## 2026-12-28: New fonts across the site (branch claude/project-thread-2hmlfy)
 - Headlines and large text: Cormorant SC, the capitals version of Cormorant Garamond (the 03 Edem look). Before: Cormorant Garamond.
 - Small text (labels, buttons, captions, body copy, the six-card questions): Crimson Pro (the 04 Rosewood small-text look). Before: Jost, plus IBM Plex Mono for the typed questions.
