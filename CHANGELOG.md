@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-29: Little Me's real origin (branch claude/little-me-origin)
+- Behind the Build, Little Me strip: adds the real photo (cropped to Hannah only) and the AI-made picture in the white blouse, labeled "Not a real photo: made with AI from the one before". Line: "The final Little Me is drawn from a picture of me that isn't real. That picture was made from a real photo."
+- Little Me and the iceberg art now span the full width with taller pictures.
+- Fix: the one-line descriptions under each Behind the Build title were hidden by an older gallery rule (#gal .cap i{display:none}). They now show.
+
 ## 2026-12-29: Behind the Build first, fully visible, told as a story (branch claude/behind-the-build-story)
 - Gallery opens on Behind the Build (first tab). Then Best work, Global Career Accelerator, Graphics & Social Content.
 - Fix: the iceberg strip's "five glass looks" step was invisible (its class name, .w, clashed with an existing style that hides elements). Renamed to .stw.
