@@ -3343,7 +3343,8 @@ $('#skip').addEventListener('click',e=>{e.stopPropagation();skipIntro()});
 
 /* ---- desk: typing the six questions, tearing off the note ---- */
 // laptop note (Hannah, 2026-12-23): each question is typed, then stamped with its subject
-const LENSQ=[['Business','Where are there opportunities to provide value?','#24283D'],['Psychology','What makes people connect to a brand?','#713B4B'],['Culture','How does context change the conversation?','#b0727a'],['Creativity','What can we imagine, create, and discover?','#b77d6f'],['Technology','How can we make more possible?','#69745E'],['Curiosity','What details did everyone else miss?','#8a7262']];
+// same order as the orbit (Hannah, 2026-12-29)
+const LENSQ=[['Business','Where are there opportunities to provide value?','#24283D'],['Technology','How can we make more possible?','#69745E'],['Psychology','What makes people connect to a brand?','#713B4B'],['Culture','How does context change the conversation?','#b0727a'],['Creativity','What can we imagine, create, and discover?','#b77d6f'],['Curiosity','What details did everyone else miss?','#8a7262']];
 let deskOn=false,deskAbort=false,noteStuck=false,skipType=false;
 const noteEl=$('#note'),deskEl=$('#desk');
 const TORN='polygon(0 5px,5% 1px,10% 6px,16% 2px,23% 7px,30% 1px,37% 5px,44% 0,51% 6px,58% 2px,66% 7px,73% 1px,80% 5px,88% 1px,94% 6px,100% 2px,100% 100%,0 100%)';
@@ -4273,7 +4274,8 @@ function tipView(){return introView()}
 function overview(){const s=Math.min(W/1060,H/1030);return{x:508,y:WL+.12*H/s,s}}
 function diveView(){const s=tipScale()*1.1;return{x:539,y:WL+(H/2-wlDive())/s,s}}
 /* ---- the six lens symbols: they float just under the surface, and the four behind the chosen tip swim up to meet you in the dive (Hannah, 2026-12-27) ---- */
-const SYQ=[['Business','biz','Where are there opportunities to provide value?'],['Psychology','psych','What makes people connect to a brand?'],['Culture','culture','How does context change the conversation?'],['Creativity','brush','What can we imagine, create, and discover?'],['Technology','tech','How can we make more possible?'],['Curiosity','perc','What details did everyone else miss?']];
+// same order as the orbit (Hannah, 2026-12-29)
+const SYQ=[['Business','biz','Where are there opportunities to provide value?'],['Technology','tech','How can we make more possible?'],['Psychology','psych','What makes people connect to a brand?'],['Culture','culture','How does context change the conversation?'],['Creativity','brush','What can we imagine, create, and discover?'],['Curiosity','perc','What details did everyone else miss?']];
 const symBox=$('#syms'),SY6=SYQ.map((q,i)=>{const e=document.createElement('div');e.className='sy';e.innerHTML='<span class="im"><img src="assets/canva/'+q[1]+'.webp" alt=""></span><b class="nm">'+q[0]+'</b><div class="tx"><h4></h4><p class="qq">'+q[2]+'</p><p class="ds"></p></div>';symBox.appendChild(e);return{e,k:q[0],x:null,y:0,z:1,a:0}});
 let cutA=0,diveA=0,diveCol=300;
 function fillDive(){
@@ -4600,6 +4602,8 @@ const GSTOPS=[...TOP.map((p,i)=>({k:'t'+i,l:p.n+' '+p.short,go:()=>{if(state==='
 gauge.innerHTML=GSTOPS.map((g,i)=>'<button data-k="'+g.k+'"><i></i><span>'+g.l+'</span></button>'+(i===NT-1?'<span class="wl" aria-hidden="true">Waterline</span>':'')).join('');
 [...gauge.querySelectorAll('button')].forEach((b,i)=>b.onclick=e=>{e.stopPropagation();GSTOPS[i].go()});
 function syncGauge(){const k=state==='surface'?(intro?'':'t'+sel):state;gauge.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ // "Under the surface" stays hidden on tips 01-04, like the Go beneath the surface button (Hannah, 2026-12-29)
+ {const dv=gauge.querySelector('[data-k=dive]');if(dv){const h=state==='surface'&&sel!==LAST;dv.style.visibility=h?'hidden':'';dv.style.pointerEvents=h?'none':''}}
  const bs=gauge.querySelectorAll('button'),wl=gauge.querySelector('.wl');if(wl&&bs[NT]){const a=bs[NT-1].offsetTop,b=bs[NT].offsetTop;wl.style.top=((a+b)/2+5)+'px'}}
 setInterval(()=>{if(isOpen)syncGauge()},250);
 /* ---- skip the iceberg: brief recap, then the "there's still more" screen ---- */
