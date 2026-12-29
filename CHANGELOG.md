@@ -2,6 +2,15 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: New fonts across the site (branch claude/project-thread-2hmlfy)
+- Headlines and large text: Cormorant SC, the capitals version of Cormorant Garamond (the 03 Edem look). Before: Cormorant Garamond.
+- Small text (labels, buttons, captions, body copy, the six-card questions): Crimson Pro (the 04 Rosewood small-text look). Before: Jost, plus IBM Plex Mono for the typed questions.
+- Nav bar links: Nunito Sans (the 03 Edem look). Her name in the nav uses Cormorant SC.
+- Fonts are now stored in the site (assets/fonts/), not loaded from Google. The unused Instrument Serif link was removed.
+- Safety net: the old names Cormorant Garamond, Jost and IBM Plex Mono now point to the new fonts, so code from an older branch (like PR 91) shows the new look too.
+- The old starter pages (about.html, work.html, etc.) aren't linked from the site and were left unchanged.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: Calm water, softer Go deeper opening, hover cards (branch claude/round-12)
 - Beneath the surface: the water rises once, slowly, with one fine line, a few small specks and soft light. The words fade in after the water arrives, and fade out before it falls. The project panel dims behind it. Before: words appeared before the water, with three lines, 34 bubbles and choppy waves.
 - Go deeper opening: labels fade from "everything" to one level over about 1.5 seconds. Before: they vanished at once.
