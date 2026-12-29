@@ -9,6 +9,13 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Fonts are now stored in the site (assets/fonts/), not loaded from Google. The unused Instrument Serif link was removed.
 - Safety net: the old names Cormorant Garamond, Jost and IBM Plex Mono now point to the new fonts, so code from an older branch (like PR 91) shows the new look too.
 - The old starter pages (about.html, work.html, etc.) aren't linked from the site and were left unchanged.
+## 2026-12-29: Behind the Build first, fully visible, told as a story (branch claude/behind-the-build-story)
+- Gallery opens on Behind the Build (first tab). Then Best work, Global Career Accelerator, Graphics & Social Content.
+- Fix: the iceberg strip's "five glass looks" step was invisible (its class name, .w, clashed with an existing style that hides elements). Renamed to .stw.
+- Fix: on phones the page strips scrolled sideways and hid versions. Every version now shows: page screenshots stack on phones, 2 or 3 per row on laptops.
+- Story: intro "I started this site on Dec 18 with one plain page. Here is how it grew, one choice at a time." Four chapters (Finding the look / Cutting the clutter / One matching set / Sweating the details), each with one line. Every version has a date and a short caption saying what changed. Closing line: "Behind every version: AI tools to build it fast, and my own eye to choose what stays."
+- Images load right away (no lazy loading), so nothing appears blank while scrolling.
+
 ## 2026-12-28: Objective everywhere, tip cards stay (branch claude/round-13)
 - Every project now says "Objective". Before: "Goal", except Runway.
 - Let's connect small text: "I’m curious about the audiences brands aren’t reaching, the opportunities they’re overlooking, and what they could do next." (Hannah chose A). Before: "Industries are always evolving. I enjoy exploring what’s next, where consumer expectations are headed, and the opportunities that come with it."
