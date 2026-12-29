@@ -4274,7 +4274,8 @@ function tipView(){return introView()}
 function overview(){const s=Math.min(W/1060,H/1030);return{x:508,y:WL+.12*H/s,s}}
 function diveView(){const s=tipScale()*1.1;return{x:539,y:WL+(H/2-wlDive())/s,s}}
 /* ---- the six lens symbols: they float just under the surface, and the four behind the chosen tip swim up to meet you in the dive (Hannah, 2026-12-27) ---- */
-const SYQ=[['Business','biz','Where are there opportunities to provide value?'],['Psychology','psych','What makes people connect to a brand?'],['Culture','culture','How does context change the conversation?'],['Creativity','brush','What can we imagine, create, and discover?'],['Technology','tech','How can we make more possible?'],['Curiosity','perc','What details did everyone else miss?']];
+// same order as the orbit (Hannah, 2026-12-29)
+const SYQ=[['Business','biz','Where are there opportunities to provide value?'],['Technology','tech','How can we make more possible?'],['Psychology','psych','What makes people connect to a brand?'],['Culture','culture','How does context change the conversation?'],['Creativity','brush','What can we imagine, create, and discover?'],['Curiosity','perc','What details did everyone else miss?']];
 const symBox=$('#syms'),SY6=SYQ.map((q,i)=>{const e=document.createElement('div');e.className='sy';e.innerHTML='<span class="im"><img src="assets/canva/'+q[1]+'.webp" alt=""></span><b class="nm">'+q[0]+'</b><div class="tx"><h4></h4><p class="qq">'+q[2]+'</p><p class="ds"></p></div>';symBox.appendChild(e);return{e,k:q[0],x:null,y:0,z:1,a:0}});
 let cutA=0,diveA=0,diveCol=300;
 function fillDive(){

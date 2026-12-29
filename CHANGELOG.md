@@ -5,7 +5,7 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 ## 2026-12-29: "In brief" matches the orbit; "Under the surface" link only on tip 05 (branch claude/project-thread-ws86oq)
 - The "In brief" six cards and sticky note now go Business, Technology, Psychology, Culture, Creativity, Curiosity, the same order as the orbit. Labels unchanged. Before: Business, Psychology, Culture, Creativity, Technology, Curiosity.
 - The "Under the surface" stop in the left-hand depth list is hidden on tips 01-04 and shows on tip 05, like the "Go beneath the surface" button. It keeps its space, so the list doesn't jump. It shows again once you're under the surface. The nav bar route is unchanged.
-- Not changed: the six lens symbols under the iceberg still go Business, Psychology, Culture, Creativity, Technology, Curiosity.
+- The six lens symbols under the iceberg (and on the Go deeper map) follow the same order too. Before: Business, Psychology, Culture, Creativity, Technology, Curiosity.
 - To undo: revert this branch's pull request.
 
 ## 2026-12-29: New orbit order on My Marketing Advantage (branch claude/project-thread-ws86oq)
