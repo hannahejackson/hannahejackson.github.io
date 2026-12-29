@@ -2,6 +2,9 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-29: "Go beneath the surface" only on tip 05
+- The "Go beneath the surface" button now shows only at the end of tip 05 (Experience), not on tips 01-04. The nav bar and the "Under the surface" side link are unchanged.
+
 ## 2026-12-29: True to Me card in the AI tip (branch claude/project-thread-v14qrc)
 - Tip 03 (AI as a Creative & Strategic Advantage) has a new second card, True to Me, right after This portfolio website. Copy comes from Hannah's own summary: the problem (skin tone, flat light, too-smooth fabric), what she made, her role (concept, creative direction, testing; built with Claude). Added line "Why it matters" ties it to marketing; cut it if she prefers.
 - Image: Hannah's screenshot of the editor (assets/work/ai-true-to-me.webp), on the card and in the project's gallery. The portrait in it is AI-made, so the alt text says so. To undo: delete the TOOL('True to Me') line in index.html and the image file.

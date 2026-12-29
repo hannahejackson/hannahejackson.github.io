@@ -874,6 +874,8 @@ body.dark .dots button.on{background:#4a2f33}
 #berg #nBack{color:var(--ink)!important}
 #berg .nin .ctas button{color:var(--cream)!important}
 #berg .nin .ctas button.pri{color:var(--ink)!important}
+/* "Go beneath the surface" only at the end of tip 05, not on tips 01-04 (Hannah, 2026-12-29) */
+html body #berg#berg:not(.lasttip) #bGo{display:none!important}
 </style>
   <!-- (Instrument Serif link removed 2026-12-28: not used) -->
   
@@ -3988,6 +3990,7 @@ function syncHUD(){
  if(deep&&!root.classList.contains('deepish')){clearTimeout(fTm);root.classList.add('allon');clearTimeout(window.__allT);setTimeout(()=>{if(state!=='deep')return;focusTo('c',-1)},0);window.__allT=setTimeout(()=>unAll(false),matchMedia('(prefers-reduced-motion: reduce)').matches?1500:2900)}if(!deep){clearTimeout(window.__allT);clearTimeout(hvIn);clearTimeout(hvOut);clearTimeout(hvHold);pin=held=false;root.classList.remove('allon','settle');clearTimeout(fTm);fKey=null;FL2.classList.remove('on');root.classList.remove('near')}
  root.classList.toggle('deepish',deep||base);$('#bDet').hidden=!surf||detOpen||intro;$('#bSurf').hidden=true;
  window.__noteVis&&window.__noteVis(false); // visitors already saw the note on the laptop (Hannah, 2026-12-27)
+ root.classList.toggle('lasttip',sel===LAST); // "Go beneath the surface" shows only on tip 05 (Hannah, 2026-12-29)
 }
 let autoDeep=0,fastEnd=0,hopSub=false;
 $('#dArrow').onclick=e=>{e.stopPropagation();if(state!=='surface')return;const b=$('#dbody'),max=b.scrollHeight-b.clientHeight,bt=b.getBoundingClientRect().top;
