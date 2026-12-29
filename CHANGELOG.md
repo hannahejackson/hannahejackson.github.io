@@ -2,6 +2,16 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Global Career Accelerator everywhere (branch claude/project-thread-mrfr00)
+- Gallery: new "Global Career Accelerator" tab (after Best work) with 20 pieces from Hannah's program files, grouped Nöz then charity: water, in the order the work happened. Line at top says these are program projects and the test and ad numbers are practice data. Tapping a piece shows the whole slide.
+- Tips 01 to 04: a Global Career Accelerator card in each, showing a different piece (01 Frances the Fashionista + keyword research, 02 the $1/month student donor program, 03 AI's draft vs. her edit, 04 the jerry can TikTok idea + Instagram posts). Tip 05 keeps its card.
+- Every one of those cards has "See all my Global Career Accelerator work", which opens the gallery tab (and the matching piece).
+- Business foundation (Financial & Business Analysis pop-up): new line "Ad performance report, Global Career Accelerator (practice data)", which opens the report in the gallery.
+- Tip 02 section label "Project" is now "Projects".
+- Left out on purpose: influencer picks and outreach message (real people), Supergoop competitor analysis (other people's posts), blog post (too small to read), Shopify and Meta screenshots showing store IDs. The store address on the search-title slide is covered.
+- Ad pieces say "Designed, never run."
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: Shug's award, Runway objective (branch claude/round-11)
 - Shug's Bagels (Tip 02 and "There's still more"): "Won best overall project in the class", confirmed by Hannah. Before, in "There's still more": "a long line, a protein trend, three new products".
 - Runway: "goal" is now "objective" or "assigned task", as Hannah asked. Added her insight that majors with fewer career resources needed the guidance more than finance. Removed: the line about student organization collaborations bringing in new readers.
