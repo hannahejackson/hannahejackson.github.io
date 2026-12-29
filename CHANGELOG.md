@@ -9,6 +9,10 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Fonts are now stored in the site (assets/fonts/), not loaded from Google. The unused Instrument Serif link was removed.
 - Safety net: the old names Cormorant Garamond, Jost and IBM Plex Mono now point to the new fonts, so code from an older branch (like PR 91) shows the new look too.
 - The old starter pages (about.html, work.html, etc.) aren't linked from the site and were left unchanged.
+## 2026-12-28: Objective everywhere, tip cards stay (branch claude/round-13)
+- Every project now says "Objective". Before: "Goal", except Runway.
+- Let's connect small text: "I’m curious about the audiences brands aren’t reaching, the opportunities they’re overlooking, and what they could do next." (Hannah chose A). Before: "Industries are always evolving. I enjoy exploring what’s next, where consumer expectations are headed, and the opportunities that come with it."
+- Go deeper: tip cards also stay after 1 second of hover, so "See the projects" can be clicked. Before: only foundations stayed.
 - To undo: revert this branch's pull request.
 
 ## 2026-12-28: Calm water, softer Go deeper opening, hover cards (branch claude/round-12)
