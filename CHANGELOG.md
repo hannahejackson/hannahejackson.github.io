@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-29: Global Career Accelerator out of the AI tip (branch claude/project-thread-mrfr00)
+- Tip 03 (AI): removed the Global Career Accelerator card (AI's draft vs. her edit), as Hannah asked. Tips 01, 02, 04 and 05, the gallery tab and the Business foundation line are unchanged. The piece stays in the gallery.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-29: True to Me card in the AI tip (branch claude/project-thread-v14qrc)
 - Tip 03 (AI as a Creative & Strategic Advantage) has a new second card, True to Me, right after This portfolio website. Copy comes from Hannah's own summary: the problem (skin tone, flat light, too-smooth fabric), what she made, her role (concept, creative direction, testing; built with Claude). Added line "Why it matters" ties it to marketing; cut it if she prefers.
 - Image: Hannah's screenshot of the editor (assets/work/ai-true-to-me.webp), on the card and in the project's gallery. The portrait in it is AI-made, so the alt text says so. To undo: delete the TOOL('True to Me') line in index.html and the image file.
