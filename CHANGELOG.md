@@ -2,6 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-28: Objective everywhere, tip cards stay (branch claude/round-13)
+- Every project now says "Objective". Before: "Goal", except Runway.
+- Let's connect small text: "I’m curious about the audiences brands aren’t reaching, the opportunities they’re overlooking, and what they could do next." (Hannah chose A). Before: "Industries are always evolving. I enjoy exploring what’s next, where consumer expectations are headed, and the opportunities that come with it."
+- Go deeper: tip cards also stay after 1 second of hover, so "See the projects" can be clicked. Before: only foundations stayed.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-28: Calm water, softer Go deeper opening, hover cards (branch claude/round-12)
 - Beneath the surface: the water rises once, slowly, with one fine line, a few small specks and soft light. The words fade in after the water arrives, and fade out before it falls. The project panel dims behind it. Before: words appeared before the water, with three lines, 34 bubbles and choppy waves.
 - Go deeper opening: labels fade from "everything" to one level over about 1.5 seconds. Before: they vanished at once.
