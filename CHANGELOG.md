@@ -6,6 +6,13 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Tip of the iceberg page: faint rose-gold roots trail down from each of the six beneath-the-surface points and fade out before reaching anything (a hint there's more below). Shorter on phones.
 - Page after tip 05: subtitle is now Hannah's line, "The knowledge beneath my work."
 
+## 2026-12-30: My Marketing Advantage: Business moves next to AI, elements appear faster (branch claude/project-thread-ws86oq)
+- Orbit: AI & Technology stays at top center. Business moves right after it (top right), and the rest shift over one place: Psychology, Culture, Creativity, then Curiosity at top left. Before: Business top left, Technology, Psychology, Culture, Creativity, Curiosity.
+- "In brief" cards, sticky note, lens symbols under the iceberg and the Go deeper map follow the same order, starting from AI: Technology, Business, Psychology, Culture, Creativity, Curiosity.
+- Faster: all six lenses are in by about 1.25 seconds instead of about 2.4. The ring and center text also come in sooner.
+- Technology's connecting lines were re-routed for the new spots.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-30: Square tip cards, Next tip button, smoother Go deeper, every point joins every tip
 - Tip panel and its cards: square corners, thin gold inner frame (luxury hotel look).
 - Bottom button under an open tip: "Next: <tip> →" on tips 01-04, "Go beneath the surface ↓" on tip 05. × still closes the tip.
