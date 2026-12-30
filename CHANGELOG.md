@@ -6,6 +6,18 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - The page beneath tip 05 now covers all five tips: tabs 01-05 at the top, tap one to see that tip's lens cards. Each card shows that tip's own text (from LENS) instead of the repeated lens question.
 - Subtitle "What shaped each tip. Pick one." is a placeholder for Hannah's own line (hidden on phones).
 
+## 2026-12-30: Real tool screenshots, Lele Sadoughi launches, podcast name (branch claude/project-thread-wliqgk)
+- Tip 03: the color corrector and French oral practice pictures are now Hannah's own screenshots of the tools in Claude (assets/work/ai-color-corrector.webp, ai-french-oral-practice.webp), replacing the versions rebuilt from code. The feed mockup picture is unchanged until she picks the right mockup.
+- Lele Sadoughi (tip 05): new row "Launches I helped with" (Panhellenic and Après Ski collections, per Hannah), with screenshots of both collections from the brand's website (taken 2026-12-30; prices shown are the store's that day).
+- Hoops and High-Fives: the podcast is named, the Bubble Lounge Podcast. No link yet.
+
+## 2026-12-30: Gallery opens on Best work, Behind the Build second; Best work = Claude's seven picks (branch claude/project-thread-5iibmg)
+- Gallery tab order: Best work (opens first), Behind the Build, then Global Career Accelerator and Graphics & Social Content. Before: Behind the Build opened first.
+- Best work, in this order (Hannah said "your picks for now"; she'll choose again later from the full list): Josh Cellars, Shug's Bagels, Runway: Y'all Street, Belle Table, charity: water jerry can TikTok idea, Nöz online store and landing page, This website.
+- The charity: water and Nöz pieces reuse their Global Career Accelerator image and text, and stay in that tab too. "This website" shows the current home page and opens the Behind the Build tab when tapped (new `totab` field on gallery items).
+- Kappa Alpha Theta x Poppi moved from Best work to Graphics & Social Content; its hidden "View the profile" button goes with it.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-30: Instagram phones for Runway and Hoops and High-Fives (branch claude/project-thread-yb5y29)
 - "View the profile" opens a phone that works like Instagram: scroll the profile, tap a post for the feed, swipe carousels, double-tap to like, reels play muted (tap for sound), Follow toggles. On a real phone it fills the screen. Buttons: Runway: Y'all Street (Best work) and the Hoops and High-Fives flyer (Graphics & Social Content).
 - Runway: only the 9 posts from Hannah's screenshot, every slide (cropped from her phone screenshots, assets/work/runway/), the reel as video, captions as far as they show, posts 2 and 5 marked club collabs. Post 8 has 5 of its 6 slides.
