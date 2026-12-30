@@ -2,6 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: Square tip cards, Next tip button, smoother Go deeper, every point joins every tip
+- Tip panel and its cards: square corners, thin gold inner frame (luxury hotel look).
+- Bottom button under an open tip: "Next: <tip> →" on tips 01-04, "Go beneath the surface ↓" on tip 05. × still closes the tip.
+- Go deeper: icons and labels fade slower and smoother (about 2s, gentle easing; hover changes .8s).
+- Every beneath-the-surface lens point now connects to all five tips. In Go deeper, pointing at a core skill or foundation also lights lines to all five tips.
+
 ## 2026-12-30: Theta feed mockup and profile planner replace the old feed mockup picture (branch claude/project-thread-wliqgk)
 - Tip 03, Profile mockups & photo editors: Hannah's screenshots of her thetasmu Feed Mockup and Theta Profile Planner (assets/work/ai-theta-feed-mockup.webp, ai-theta-profile-planner.webp) replace the old Runway feed mockup picture on the card, project page and peek. Hannah confirmed Theta is OK with its posts and members on her site (2026-12-30).
 - "What I made" row: "A feed mockup for comparing first slides, ..." is now "A feed mockup, ...", since the new picture isn't the first-slide picker.

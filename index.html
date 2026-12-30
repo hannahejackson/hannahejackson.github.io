@@ -891,7 +891,6 @@ body.dark .dots button.on{background:#4a2f33}
 #berg .nin .ctas button{color:var(--cream)!important}
 #berg .nin .ctas button.pri{color:var(--ink)!important}
 /* "Go beneath the surface" only at the end of tip 05, not on tips 01-04 (Hannah, 2026-12-29) */
-html body #berg#berg:not(.lasttip) #bGo{display:none!important}
 /* one combined beneath-the-surface page after tip 05: tabs for all five tips; each card shows that tip's own text, not the repeated lens question (Hannah, 2026-12-30) */
 #berg#berg #wave .w .q{display:none!important}
 #berg#berg #wave .w .s{opacity:1!important;transform:none!important;display:block!important;margin-top:4px!important}
@@ -3942,7 +3941,7 @@ function openDet(){
  detOpen=true;root.classList.remove('dived');root.classList.add('dopen');renderDet();syncHUD()}
 function closeDet(){root.classList.remove('inproj');detOpen=false;root.classList.remove('dopen','dived');syncHUD()}
 $('#dbody').addEventListener('scroll',()=>{$('#dcue').classList.toggle('off',$('#dbody').scrollTop>24)},{passive:true});
-$('#dx').onclick=()=>{closeDet();introStart(0)};$('#bGo').onclick=e=>{e.stopPropagation();enterDive()};$('#bDet').onclick=openDet;
+$('#dx').onclick=()=>{closeDet();introStart(0)};$('#bGo').onclick=e=>{e.stopPropagation();if(sel===LAST)enterDive();else goTip(1)};$('#bDet').onclick=openDet;
 
 /* ---- beneath the surface: one dive per tip, four lens cards ---- */
 const lensBox=$('#dlens');let lensProg=0,diveT0=0;
@@ -4020,7 +4019,7 @@ function syncHUD(){
  if(deep&&!root.classList.contains('deepish')){clearTimeout(fTm);root.classList.add('allon');clearTimeout(window.__allT);setTimeout(()=>{if(state!=='deep')return;focusTo('c',-1)},0);window.__allT=setTimeout(()=>unAll(false),matchMedia('(prefers-reduced-motion: reduce)').matches?1500:2900)}if(!deep){clearTimeout(window.__allT);clearTimeout(hvIn);clearTimeout(hvOut);clearTimeout(hvHold);pin=held=false;root.classList.remove('allon','settle');clearTimeout(fTm);fKey=null;FL2.classList.remove('on');root.classList.remove('near')}
  root.classList.toggle('deepish',deep||base);$('#bDet').hidden=!surf||detOpen||intro;$('#bSurf').hidden=true;
  window.__noteVis&&window.__noteVis(false); // visitors already saw the note on the laptop (Hannah, 2026-12-27)
- root.classList.toggle('lasttip',sel===LAST); // "Go beneath the surface" shows only on tip 05 (Hannah, 2026-12-29)
+ root.classList.toggle('lasttip',sel===LAST);$('#bGo').textContent=sel===LAST?'Go beneath the surface \u2193':'Next: '+TOP[Math.min(sel+1,LAST)].short+' \u2192'; // tips 01-04: next tip; tip 05: go beneath (Hannah, 2026-12-30)
 }
 let autoDeep=0,fastEnd=0,hopSub=false;
 $('#dArrow').onclick=e=>{e.stopPropagation();if(state!=='surface')return;const b=$('#dbody'),max=b.scrollHeight-b.clientHeight,bt=b.getBoundingClientRect().top;
@@ -4233,7 +4232,22 @@ const WASH=[['#762f43','#c99498'],['#87917b','#c99498'],['#1f3a72','#87917b'],['
 function vis(g,i){return g.img?`background-image:url('${g.img}');background-size:cover;background-position:center`:`background:radial-gradient(120% 90% at 20% 15%,${WASH[i%6][1]}cc,transparent 60%),radial-gradient(100% 90% at 85% 90%,${WASH[i%6][0]},transparent 70%),#f6f1e8`}
 /* Behind the Build: a strip of versions, first try to now */
 /* Little Me unwrap: steps marked unw slide out from behind the final version when the strip scrolls into view */
-document.head.insertAdjacentHTML('beforeend',`<style id="btb-unwrap">.bs .st.isnow em{color:var(--burg,#713B4B);font-weight:600}.bs .st.unw:last-child em{color:rgba(63,42,39,.6);font-weight:400}.bs .st.unw .si{position:relative;outline:1px dashed rgba(113,59,75,.35);outline-offset:-1px}.bs .st.unw em::before{content:'\\21B3  '}.bs .st.unw{opacity:0;transform:translateX(-60%) scale(.92);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc((var(--d) - 3) * .45s + .3s)}.bs.open .st.unw{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){.bs .st.unw{opacity:1;transform:none;transition:none}}</style>`);
+document.head.insertAdjacentHTML('beforeend',`<style id="btb-unwrap">.bs .st.isnow em{color:var(--burg,#713B4B);font-weight:600}.bs .st.unw:last-child em{color:rgba(63,42,39,.6);font-weight:400}.bs .st.unw .si{position:relative;outline:1px dashed rgba(113,59,75,.35);outline-offset:-1px}.bs .st.unw em::before{content:'\\21B3  '}.bs .st.unw{opacity:0;transform:translateX(-60%) scale(.92);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc((var(--d) - 3) * .45s + .3s)}.bs.open .st.unw{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){.bs .st.unw{opacity:1;transform:none;transition:none}}
+/* ===== 2026-12-30 (Hannah): tip panel cards square and sharp, luxury hotel look ===== */
+html body #berg#berg#berg #det{border-radius:0!important;box-shadow:0 0 0 1px rgba(74,47,51,.22),0 28px 60px rgba(40,24,22,.16)!important;background:#FBF8F2!important}
+html body #berg#berg#berg #det::after{content:"";position:absolute;inset:7px;border:1px solid rgba(166,128,84,.38);pointer-events:none;z-index:3}
+html body #berg#berg#berg #det .dcard,html body #berg#berg#berg #det .dcard *,html body #berg#berg#berg #det .dcard::before,html body #berg#berg#berg #det .dcard::after{border-radius:0!important}
+html body #berg#berg#berg #det .dcard{border:1px solid rgba(74,47,51,.2)!important;box-shadow:inset 0 0 0 5px #FBF8F2,inset 0 0 0 6px rgba(166,128,84,.32)!important;background:#F7F1E8!important}
+html body #berg#berg#berg #det .dcard img{box-shadow:0 10px 22px rgba(40,24,22,.14)!important}
+html body #berg#berg#berg #det .dcard .sp-btn{border-radius:0!important}
+/* Go deeper: icons fade slower and smoother (Hannah, 2026-12-30) */
+html body #berg#berg.deepish .pt .dot{transition:scale .8s cubic-bezier(.4,0,.2,1),opacity .8s cubic-bezier(.4,0,.2,1),background .5s!important}
+html body #berg#berg.deepish .sy .im{transition:scale .8s cubic-bezier(.4,0,.2,1),opacity .8s cubic-bezier(.4,0,.2,1)!important}
+html body #berg#berg.deepish .pt .lbl,html body #berg#berg.deepish .sy .nm{transition:opacity .7s cubic-bezier(.4,0,.2,1),visibility .7s!important}
+html body #berg#berg.deepish.settle .pt .lbl,html body #berg#berg.deepish.settle .sy .nm{transition:opacity 2s cubic-bezier(.4,0,.2,1),visibility 2s!important}
+html body #berg#berg.deepish.settle .pt .dot,html body #berg#berg.deepish.settle .sy .im{transition:scale 2.2s cubic-bezier(.4,0,.2,1),opacity 2.2s cubic-bezier(.4,0,.2,1)!important}
+html body #berg#berg.deepish.settle .pt.top :is(.lbl,.dot){transition-delay:0s!important}html body #berg#berg.deepish.settle .sy :is(.nm,.im){transition-delay:.12s!important}html body #berg#berg.deepish.settle .pt.bot :is(.lbl,.dot){transition-delay:.24s!important}
+</style>`);
 const btbIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('open');btbIO.unobserve(e.target)}}),{threshold:.45}):null;
 function btbWatch(){document.querySelectorAll('#ggrid .bs').forEach(b=>{if(!b.querySelector('.unw'))return;if(btbIO)btbIO.observe(b);else b.classList.add('open')})}
 function btbTile(g,i){return `<button class="tile bt${g.kind==='page'?' wide':''} n${g.steps.length}"${g.full?' style="grid-column:1/-1"':''} data-i="${i}" aria-label="${g.title}: see each version"><span class="cap"><b>${g.title}</b>${g.desc?`<span class="bd" style="display:block;font-family:'Jost',sans-serif;font-size:15px;line-height:1.45;color:rgba(63,42,39,.8);max-width:720px">${g.desc}</span>`:''}</span><span class="bs">${g.steps.map((st,k)=>`<span class="st${st[3]?' stw':''}${st[4]?' unw':''}${st[5]?' isnow':''}"${st[4]?` style="--d:${k}"`:''}><span class="si"${g.full?' style="height:240px"':''}><img src="${st[1]}" alt="${g.title}, ${st[0]}: ${st[2]}"></span><em>${st[0]}</em><small>${st[2]}</small></span>`).join('')}</span></button>`}
@@ -4334,9 +4348,11 @@ function moveSyms(dt,SX,SY,T0){
 /* ---- one family of rose-gold lines (Hannah, 2026-12-28). Every point joins its neighbours in the row and one point in the row above, always a pair that truly belongs together.
    Pointing at any point lights all of its real connections and quiets the rest. ---- */
 const FL={Psychology:0,Curiosity:0,Culture:1,Business:2,Technology:3,Creativity:3},EDGE=[];
-TOP.forEach((p,i)=>LENS[i].forEach(q=>EDGE.push(['t'+i,'l'+SYQ.findIndex(z=>z[0]===LENS_LOOK[q[0]][0])])));
+TOP.forEach((p,i)=>SYQ.forEach((q,l)=>EDGE.push(['t'+i,'l'+l]))); // every beneath-the-surface point connects to every tip (Hannah, 2026-12-30)
 SYQ.forEach((q,l)=>BASE.forEach((b,k)=>{if(b.f.includes(FL[q[0]]))EDGE.push(['l'+l,'c'+k])}));
 BASE.forEach((b,k)=>b.f.forEach(f=>EDGE.push(['c'+k,'f'+f])));
+// core skills and foundations also join all five tips (drawn only when pointed at, in Go deeper) (Hannah, 2026-12-30)
+BASE.forEach((b,k)=>TOP.forEach((p,i)=>EDGE.push(['c'+k,'t'+i])));BOT.forEach((b,k)=>TOP.forEach((p,i)=>EDGE.push(['f'+k,'t'+i])));
 // the quiet set: the nearest true partner for every point, so nothing is left loose and nothing tangles
 const QUIET=new Set();
 function pickQuiet(){QUIET.clear();const X={};TOP.forEach((p,i)=>X['t'+i]=(p.x-539)/68);SYQ.forEach((q,i)=>X['l'+i]=i-2.5);BASE.forEach((b,k)=>X['c'+k]=(b.x-521)/((BASE[3].x-BASE[0].x)||1)*3*1.35);BOT.forEach((b,k)=>X['f'+k]=(b.x-521)/40);
@@ -4368,7 +4384,7 @@ const COREL=[ // [first sentence, the rest], in Hannah's words (notes doc, "The 
 const FO=document.createElement('section');FO.id='focus';FO.setAttribute('aria-live','polite');root.appendChild(FO);
 let fKey=null,fTm=0,pin=false,held=false,lvl='c',hvIn=0,hvOut=0,hvHold=0,setT=0;
 /* everything fades to one level: slow on its own, quick when the visitor is already pointing at something */
-function unAll(fast){if(!root.classList.contains('allon'))return;clearTimeout(window.__allT);clearTimeout(setT);root.classList.toggle('settle',!fast);root.classList.remove('allon');if(!fast)setT=setTimeout(()=>root.classList.remove('settle'),2300)}
+function unAll(fast){if(!root.classList.contains('allon'))return;clearTimeout(window.__allT);clearTimeout(setT);root.classList.toggle('settle',!fast);root.classList.remove('allon');if(!fast)setT=setTimeout(()=>root.classList.remove('settle'),2800)}
 /* point at something and its card appears; leave and it goes. A click keeps it. A foundation keeps itself after one second (Hannah, 2026-12-28) */
 const hvOK=e=>e.pointerType==='mouse'&&state==='deep'&&!$('#pan').classList.contains('open');
 function hvClose(){clearTimeout(hvIn);clearTimeout(hvHold);if(pin||held)return;clearTimeout(hvOut);hvOut=setTimeout(()=>{if(state==='deep'&&fKey&&!pin&&!held)focusTo(lvl,-1)},180)}
