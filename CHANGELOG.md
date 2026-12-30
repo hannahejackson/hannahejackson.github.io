@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: Theta feed mockup and profile planner replace the old feed mockup picture (branch claude/project-thread-wliqgk)
+- Tip 03, Profile mockups & photo editors: Hannah's screenshots of her thetasmu Feed Mockup and Theta Profile Planner (assets/work/ai-theta-feed-mockup.webp, ai-theta-profile-planner.webp) replace the old Runway feed mockup picture on the card, project page and peek. Hannah confirmed Theta is OK with its posts and members on her site (2026-12-30).
+- "What I made" row: "A feed mockup for comparing first slides, ..." is now "A feed mockup, ...", since the new picture isn't the first-slide picker.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-30: Link preview (branch claude/project-thread-whvhwe)
 - When the site link is texted or posted (iMessage, LinkedIn, etc.), it now shows a picture, title and line. Picture = option D "Evening" (plum, brain, name, her line), Hannah's pick. File: assets/og-preview.jpg; tags at the top of index.html. Source design: project files portfolio-site/link-preview-2026-12-30/.
 - Apps cache previews, so a link already shared may show the old (blank) preview for a while.
