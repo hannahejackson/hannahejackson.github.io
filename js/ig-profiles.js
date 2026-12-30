@@ -8,6 +8,7 @@
    kind 'reel' shows a play icon, pin:1 pinned, collab = the other account's name, mine:1 = Hannah made it.
    Put new images in assets/work/<account>/ (webp, about 1080px wide).
    ready:1 turns a profile on. Theta and Hoops stay off until their real posts are in (coordinator's call, 2026-12-30; easy to turn back on). */
+const S=(base,n)=>Array.from({length:n},(_,k)=>`assets/work/${base}-${k+1}.webp`);
 const IG_PROFILES={
  theta:{
   handle:'thetasmu',      // from the profile link Hannah sent
@@ -24,40 +25,47 @@ const IG_PROFILES={
   ],
   reels:['','','','','','']
  },
- /* Runway: only the 9 posts in Hannah's screenshot (2026-12-30). Name, bio, link, counts and highlights are copied from that screenshot.
-    Covers for posts 1, 2, 3 and 9 are small crops from the screenshot until she sends the originals; the other covers are the files already on the site.
-    Posts 2 (Sport Management) and 5 (Retrofête) are club collabs (Hannah). Inside slides after the cover: still to come. */
+ /* Runway: only the 9 posts in Hannah's screenshot. Profile details from that screenshot (Dec 30, 2026).
+    Slides are cropped from her phone screenshots of each post (zip, 2026-12-30). Captions are the visible start of each one, ending in "more" like the app.
+    Post 8 shows 5 of its 6 slides (the 6th wasn't in the zip). Posts 2 and 5 are club collabs (Hannah). alias = the older picture of that post used elsewhere on the site. */
  runway:{
-  ready:1,               // ready:1 shows its "View the profile" button and turns its posts on the site into Instagram posts
+  ready:1,
   handle:'runwaysmu',name:'Runway SMU',
   bio:['📌 Jobs & Internships for SMU students. Sign up 👇','Not directly affiliated with SMU'],link:'smu.joinrunway.io',
   stats:{posts:16,followers:373,following:'1,258'},statsNote:'as of Dec 30, 2026',
   avatar:'assets/work/runway/avatar.webp',
   stories:[],
-  highlights:[{name:'🤝',cover:'assets/work/runway/hl-1.webp',stories:['']},{name:'tips',cover:'assets/work/runway/hl-2.webp',stories:['']}],
+  highlights:[{name:'🤝',cover:'assets/work/runway/hl-1.webp',stories:[]},{name:'tips',cover:'assets/work/runway/hl-2.webp',stories:[]}],
   posts:[
-   {imgs:['assets/work/runway/post-1-cover.webp',''],pin:1,alt:'The SMU Career Edit: Don’t wait until spring. Most companies recruit months in advance.'},
-   {imgs:['assets/work/runway/post-2-cover.webp',''],collab:'[club]',alt:'The SMU Career Edit: Sport Management majors, your dream sports career starts here. NBC Sports.'},
-   {imgs:['assets/work/runway/post-3-cover.webp'],kind:'reel',alt:'pov: you landed your dream internship, sports edition'},
-   {imgs:['assets/work/runway-hillstone.webp',''],alt:'The SMU Career Edit: Hillstone, Honor Bar and R+D Kitchen are all owned by the same company'},
-   {imgs:['assets/work/runway-retrofete.webp',''],collab:'[club]',alt:'The SMU Career Edit: Want to intern for Retrofête in NYC this summer?'},
-   {imgs:['assets/work/runway-yall-street.webp',''],alt:'The SMU Career Edit: SMU, meet Y’all Street. The future of finance.'},
-   {imgs:['assets/work/runway-pov.webp',''],alt:'pov: you can’t stop looking at runway'},
-   {imgs:['assets/work/runway-luxury-cafes.webp',''],alt:'The SMU Career Edit: Why is every luxury brand opening a café?'},
-   {imgs:['assets/work/runway/post-9-cover.webp',''],alt:'The SMU Career Edit: Finance internships that just dropped. Morgan Stanley, Fidelity, PNC, State Street.'}
+   {imgs:S('runway/p1',5),pin:1,date:'November 3',caption:'Your Summer 2027 internship search starts now. ⏳',more:1,alt:'The SMU Career Edit: Don’t wait until spring.'},
+   {imgs:S('runway/p2',2),collab:true,date:'November 19',caption:'Sport Management majors, imagine spending next summer at NBC Sports headquarters, getting an inside look at the business behind the',more:1,alt:'The SMU Career Edit: Sport Management majors, your dream sports career starts here.'},
+   {imgs:['assets/work/runway/p3-cover.webp'],video:'assets/work/runway/p3-reel.mp4',kind:'reel',alt:'pov: you landed your dream internship, sports edition'},
+   {imgs:S('runway/p4',3),date:'November 18',caption:'Juniors, summer in Aspen or the Hamptons? 🏔️🌊',more:1,alias:'runway-hillstone.webp',alt:'The SMU Career Edit: Hillstone, Honor Bar and R+D Kitchen are all owned by the same company.'},
+   {imgs:S('runway/p5',2),collab:true,date:'November 16',caption:'The dream NYC fashion internship exists, and it’s open right now. ✨',more:1,alias:'runway-retrofete.webp',alt:'The SMU Career Edit: Want to intern for Retrofête in NYC this summer?'},
+   {imgs:S('runway/p6',7),date:'November 13',caption:'Everything’s bigger in Texas, even Wall Street. 🤠',more:1,alias:'runway-yall-street.webp',alt:'The SMU Career Edit: SMU, meet Y’all Street.'},
+   {imgs:S('runway/p7',8),caption:'pov: it’s not doomscrolling if it’s your career\n\npilates barre, class, matcha at sadelle’s, at the',more:1,alias:'runway-pov.webp',alt:'pov: you can’t stop looking at runway'},
+   {imgs:S('runway/p8',5),date:'November 9',caption:'That latte logo is a marketing decision. Swipe to see who makes it. ☕ ✨',more:1,alias:'runway-luxury-cafes.webp',alt:'The SMU Career Edit: Why is every luxury brand opening a café?'},
+   {imgs:S('runway/p9',5),caption:'Finance recruiting doesn’t wait for spring 📉\n\nSix firms just opened Summer 2027 finance',more:1,alt:'The SMU Career Edit: Finance internships that just dropped.'}
   ],
-  reels:['assets/work/runway/post-3-cover.webp']
+  reels:[{cover:'assets/work/runway/p3-cover.webp',post:2}]
  },
+ /* Hoops and High-Fives: profile details from Hannah's screenshot (Dec 30, 2026); she confirmed permission to show the people in these posts (2026-12-30).
+    The account has 8 posts; these are the 6 in her zip, newest first. Captions copied from her screenshots. */
  hoops:{
-  handle:'hoopsandhigh5s',  // from the profile link Hannah sent
-  name:'Hoops and High-Fives',
-  bio:[],link:'',
-  stats:{posts:null,followers:null,following:null},
-  avatar:'',avatarText:'H&H',
-  stories:[],
-  highlights:[{name:'',cover:'',stories:['']},{name:'',cover:'',stories:['']},{name:'',cover:'',stories:['']}],
-  posts:[{imgs:['']},{imgs:['']},{imgs:['','']},{imgs:['']},{imgs:['']},{imgs:['']}],
-  reels:['','','']
+  ready:1,
+  handle:'hoopsandhigh5s',name:'Hoops and High-Fives',
+  bio:['Dedicated to making every individual feel welcomed, empowered, and celebrated through basketball, connection, and community support. 🏀'],link:'www.hoopsandhigh5s.com',
+  stats:{posts:8,followers:207,following:215},statsNote:'as of Dec 30, 2026',
+  avatar:'assets/work/hoops/avatar.webp',
+  stories:[],highlights:[],
+  posts:[
+   {imgs:['assets/work/hoops/event-day.webp'],kind:'reel',date:'June 15',caption:'Cheers and excitement filled Highland Park High School as our athletes arrived yesterday, ready to hit the court and be celebrated!',alt:'A Hoops and High-Fives athlete arriving at Highland Park High School, shaking hands'},
+   {imgs:['assets/work/hoops/founders.webp'],date:'June 7',caption:'Our big event is only one week away!\n\nToday we are highlighting our founders. Zach and Graham became friends in middle school and now play basketball together on the Highland Park varsity team. They created Hoops and High 5s to support the special needs community, and are excited to kick off a new tradition next weekend! 💙🏀',alt:'The founders of Hoops and High-Fives at an event'},
+   {imgs:['assets/work/hoops/sponsors.webp'],caption:'Hoops & High Fives would not be possible without our incredible sponsors! 💙\n\nWe are so grateful to have sponsors who share our vision and invest in creating a community where every participant feels valued and included.',more:1,alt:'Special thanks to our 2026 sponsors: Johnson, Meridian, ImageArb, Shooters HQ, La Boca, Balloons Everyday, Game On'},
+   {imgs:['assets/work/hoops/patrick.webp'],caption:'Patrick is the ultimate HP Basketball fan, always bringing energy, encouragement, and joy to every game. His love for basketball has inspired @grahamgoodwin_ and @zachsjackson to create Hoops & High Fives. 🏀💙 They want to support Patrick the same way he supports them, so they created an event centered around inclusion, community, and the game he loves so much.\n\nHoops & High Fives brings together student athletes and the special needs community for a day of basketball, teamwork, social connection, and meaningful friendships. #HoopsAndHighFives #InclusionThroughSports #HPBasketball',alt:'Patrick in a Scots number 21 jersey holding a basketball in the Highland Park gym'},
+   {imgs:['assets/work/hoops/logo-post.webp'],date:'May 18',caption:'The inaugural Hoops & High Fives event is happening June 14 at Highland Park High School! Follow us and visit the website link in our bio to learn more, get involved, and stay updated.\n\nHoops & High Fives is dedicated to creating opportunities for the special needs community to participate in and enjoy sports in a supportive, uplifting environment! 💙💛',alt:'Hoops and High Fives Inclusion Invitational logo'}
+  ],
+  reels:[{cover:'assets/work/hoops/event-day.webp',post:0}]
  }
 };
 
@@ -121,7 +129,7 @@ const css=`
 #igp .empty b{display:block;color:#000;font-size:22px;margin:10px 0 6px;font-weight:800}
 #igp .nav{flex:none;height:62px;display:flex;justify-content:space-around;align-items:flex-start;padding-top:12px;border-top:.5px solid #dbdbdb;background:#fff}
 #igp .nav span{display:flex}
-#igp .nav .me{width:26px;height:26px;border-radius:50%;border:2px solid #000;background:#f3ece4;font:600 9px/22px Georgia,serif;color:#713B4B;text-align:center}
+#igp .nav .me{width:26px;height:26px;border-radius:50%;border:2px solid #000;background:#f3ece4 center/cover;font:600 9px/22px Georgia,serif;color:#713B4B;text-align:center}
 #igp .post{padding-bottom:14px}
 #igp .pt{display:flex;align-items:center;gap:10px;padding:8px 12px;font-weight:600;font-size:14px}
 #igp .pt .a{width:32px;height:32px;border-radius:50%;background:#f3ece4 center/cover;font:600 10px/32px Georgia,serif;color:#713B4B;text-align:center;flex:none}
@@ -135,6 +143,12 @@ const css=`
 #igp .ca.l{left:8px}#igp .ca.r{right:8px}
 #igp .ca[hidden]{display:none}
 #igp .rl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;opacity:.92;pointer-events:none;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+#igp .vd{position:relative;flex:0 0 100%;background:#000}
+#igp .vd video{width:100%;height:100%;object-fit:cover;display:block}
+#igp .mu{position:absolute;right:10px;bottom:10px;width:26px;height:26px;border-radius:50%;background:rgba(18,18,18,.7);color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#igp .vd.on .mu{opacity:.35}
+#igp .mo{color:#737373}
+#igp .dt{padding:4px 12px 0;color:#737373;font-size:12px}
 #igp .hb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);color:#fff;opacity:0;pointer-events:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
 #igp .hb.go{animation:igHeart .9s ease forwards}
 @keyframes igHeart{15%{transform:translate(-50%,-50%) scale(1.15);opacity:1}30%{transform:translate(-50%,-50%) scale(.95)}45%,70%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-80%) scale(.6);opacity:0}}
@@ -189,7 +203,8 @@ const I={
  chevR:P('<path d="M9 6l6 6-6 6"/>',14,'stroke-width="2.6"'),
  down:P('<path d="M6 9l6 6 6-6"/>',16),
  addP:P('<circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0114 0M19 8v6M16 11h6"/>',18)
- ,pin:P('<path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/>',18),
+ ,mute:P('<path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6"/>',14),
+ pin:P('<path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/>',18),
  reelS:P('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/>',18),
  play:P('<path d="M8 5v14l11-7z" fill="currentColor"/>',44)
 };
@@ -199,17 +214,20 @@ const num=v=>v==null?'—':v;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const H=D=>esc(D.handle||'[@handle]');
 const avS=D=>D.avatar?bg(D.avatar):'',avT=D=>D.avatar?'':esc(D.avatarText||'');
-const collabH=(D,p)=>p.collab?`<span style="font-weight:600">${H(D)}</span> <span style="font-weight:400">and</span> <span style="font-weight:600">${esc(p.collab)}</span>`:`<b>${H(D)}</b>`;
+const collabH=(D,p)=>typeof p.collab==='string'?`<span style="font-weight:600">${H(D)}</span> <span style="font-weight:400">and</span> <span style="font-weight:600">${esc(p.collab)}</span>`:`<b>${H(D)}</b>`;
 
 /* one post, as it looks in the feed (used in the phone and standalone) */
 function postHTML(D,p,i){const n=p.imgs.length;
  return `<article class="post" data-i="${i}"><div class="pt"><span class="a" ${avS(D)}>${avT(D)}</span><span style="flex:1;line-height:1.2">${collabH(D,p)}${p.collab?'<br><small style="color:#737373;font-weight:400;font-size:12px">Club collab</small>':''}</span>${I.more}</div>
- <div class="car"><div class="cs">${p.imgs.map((s,k)=>s?`<div ${bg(s)} role="img" aria-label="${esc(p.alt||'Post '+(i+1))}${n>1?', slide '+(k+1)+' of '+n:''}"></div>`:`<div class="phd"><span>Post ${i+1}${n>1?', slide '+(k+1):''}</span><span>image coming</span></div>`).join('')}</div>
- ${n>1?`<span class="cn">1/${n}</span><button class="ca l" aria-label="Previous slide" hidden>${I.chevL}</button><button class="ca r" aria-label="Next slide">${I.chevR}</button>`:''}${p.kind==='reel'?`<span class="rl">${I.play}</span>`:''}<span class="hb">${I.heartF}</span></div>
- <div class="acts"><button class="ib lk" aria-label="Like">${I.heart}</button><span class="ib">${I.cmt}</span><span class="ib">${I.share}</span>${n>1?`<span class="dots">${p.imgs.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}<span class="ib sv">${I.save}</span></div>
- <div class="cap"><b>${H(D)}</b>${p.caption?esc(p.caption):'<span class="ph0">[Caption from the post]</span>'}</div></article>`}
+ <div class="car"><div class="cs">${p.video?`<div class="vd"><video src="${p.video}" poster="${p.imgs[0]}" muted loop playsinline preload="metadata" aria-label="${esc(p.alt||'Reel')}"></video><span class="mu">${I.mute}</span></div>`:p.imgs.map((s,k)=>s?`<div ${bg(s)} role="img" aria-label="${esc(p.alt||'Post '+(i+1))}${n>1?', slide '+(k+1)+' of '+n:''}"></div>`:`<div class="phd"><span>Post ${i+1}${n>1?', slide '+(k+1):''}</span><span>image coming</span></div>`).join('')}</div>
+ ${n>1&&!p.video?`<span class="cn">1/${n}</span><button class="ca l" aria-label="Previous slide" hidden>${I.chevL}</button><button class="ca r" aria-label="Next slide">${I.chevR}</button>`:''}${p.kind==='reel'&&!p.video?`<span class="rl">${I.play}</span>`:''}<span class="hb">${I.heartF}</span></div>
+ <div class="acts"><button class="ib lk" aria-label="Like">${I.heart}</button><span class="ib">${I.cmt}</span><span class="ib">${I.share}</span>${n>1&&!p.video?`<span class="dots">${p.imgs.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}<span class="ib sv">${I.save}</span></div>
+ ${p.caption?`<div class="cap"><b>${H(D)}</b>${esc(p.caption).replace(/\n/g,'<br>')}${p.more?'… <span class="mo">more</span>':''}</div>`:''}${p.date?`<div class="dt">${esc(p.date)}</div>`:''}</article>`}
 /* carousel, like and double-tap behaviour, for any box holding posts */
-function wirePosts(box){
+/* reels play muted while on screen, like the app; a tap turns the sound on or off */
+const vIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&e.intersectionRatio>.5){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}else v.pause()}),{threshold:[0,.5,1]}):null;
+function wireVideos(box){box.querySelectorAll('.vd video').forEach(v=>{if(vIO)vIO.observe(v);v.parentNode.addEventListener('click',e=>{e.stopPropagation();v.muted=!v.muted;v.parentNode.classList.toggle('on',!v.muted);if(v.paused)v.play().catch(()=>{})})})}
+function wirePosts(box){wireVideos(box);
  box.querySelectorAll('.cs').forEach(cs=>cs.addEventListener('scroll',()=>{const n=cs.children.length;if(n<2)return;const k=Math.round(cs.scrollLeft/cs.clientWidth),car=cs.parentNode,ar=car.closest('.post');
   car.querySelector('.cn').textContent=(k+1)+'/'+n;car.querySelector('.ca.l').hidden=k===0;car.querySelector('.ca.r').hidden=k===n-1;ar.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===k))},{passive:true}));
  let lastTap=0;
@@ -249,17 +267,17 @@ function renderProfile(){const h=H(D);
  q('.igBack').addEventListener('click',close);
  q('.fo').addEventListener('click',e=>{const b=e.currentTarget;b.classList.toggle('ing');b.textContent=b.classList.contains('ing')?'Following':'Follow'});
  q('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
- q('.pb').addEventListener('click',e=>{const t=e.target.closest('.grid button');if(t&&q('.tabs .on').dataset.t==='p')openFeed(+t.dataset.p)});
+ q('.pb').addEventListener('click',e=>{const t=e.target.closest('.grid button');if(t&&(q('.tabs .on').dataset.t==='p'||t.dataset.r))openFeed(+t.dataset.p)});
  q('.av').addEventListener('click',e=>{if(D.stories.length)sOpen(D.stories,'Story',e.currentTarget)});
  q('.hls').addEventListener('click',e=>{const b=e.target.closest('.hl');if(!b)return;const x=D.highlights[+b.dataset.h];sOpen(x.stories,x.name||'Highlight '+(+b.dataset.h+1))});
  tab('p')}
 const tile=(src,i,p,kind)=>`<button data-p="${i}" class="${src?'':'phd'}${p&&p.mine?' mine':''}" ${bg(src)} aria-label="${kind} ${i+1}">${src?'':`<span>${kind} ${i+1}</span><span>image coming</span>`}${p&&p.pin?`<span class="ml">${I.pin}</span>`:p&&p.kind==='reel'?`<span class="ml">${I.reelS}</span>`:p&&p.imgs.length>1?`<span class="ml">${I.multi}</span>`:''}</button>`;
 function tab(t){qa('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const tb=q('.tb');
  if(t==='p')tb.innerHTML=`<div class="grid">${D.posts.map((p,i)=>tile(p.imgs[0],i,p,'Post')).join('')}</div>`;
- else if(t==='r')tb.innerHTML=D.reels.length?`<div class="grid rl">${D.reels.map((r,i)=>tile(r,i,null,'Reel')).join('')}</div>`:'<div class="empty"><b>No reels yet</b></div>';
+ else if(t==='r')tb.innerHTML=D.reels.length?`<div class="grid rl">${D.reels.map((r,i)=>typeof r==='string'?tile(r,i,null,'Reel'):`<button data-p="${r.post}" data-r="1" ${bg(r.cover)} aria-label="Reel ${i+1}"></button>`).join('')}</div>`:'<div class="empty"><b>No reels yet</b></div>';
  else tb.innerHTML=`<div class="empty">${P('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19a6 6 0 0111 0"/>',60,'stroke-width="1.2"')}<b>Photos of you</b>When people tag you in photos, they'll appear here.</div>`}
 function openFeed(i){const fb=q('.fb');fb.innerHTML=D.posts.map((p,k)=>postHTML(D,p,k)).join('');q('.feed').classList.add('on');
- requestAnimationFrame(()=>{const a=fb.querySelector(`[data-i="${i}"]`);fb.scrollTop=a.offsetTop-fb.offsetTop});wireCs(fb)}
+ requestAnimationFrame(()=>{const a=fb.querySelector(`[data-i="${i}"]`);fb.scrollTop=a.offsetTop-fb.offsetTop});wireCs(fb);wireVideos(fb)}
 function wireCs(box){box.querySelectorAll('.cs').forEach(cs=>cs.addEventListener('scroll',()=>{const n=cs.children.length;if(n<2)return;const k=Math.round(cs.scrollLeft/cs.clientWidth),car=cs.parentNode,ar=car.closest('.post');
   car.querySelector('.cn').textContent=(k+1)+'/'+n;car.querySelector('.ca.l').hidden=k===0;car.querySelector('.ca.r').hidden=k===n-1;ar.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===k))},{passive:true}))}
 q('.fBack').addEventListener('click',()=>q('.feed').classList.remove('on'));
@@ -288,7 +306,7 @@ q('.sh button').addEventListener('click',sClose);
 let lastFocus=null;
 function open(key){D=IG_PROFILES[key]||IG_PROFILES.theta;lastFocus=document.activeElement;renderProfile();q('.feed').classList.remove('on');sClose();q('.pb').scrollTop=0;
  const d=new Date();q('.clk').textContent=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0');el.classList.add('open');setTimeout(()=>q('.igBack').focus({preventScroll:true}),50)}
-function close(){sClose();el.classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function close(){sClose();qa('video').forEach(v=>v.pause());el.classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 window.openIgProfile=open;window.openThetaProfile=()=>open('theta');
 q('.igX').addEventListener('click',close);
 el.addEventListener('click',e=>{if(e.target===el)close()});
@@ -308,7 +326,7 @@ function mount(h,key,i,mini){const Dp=IG_PROFILES[key];const s=h.attachShadow({m
  h.addEventListener('click',e=>e.stopPropagation());return true}
 window.igMountPost=(box,key,i)=>{const Dp=IG_PROFILES[key];if(!Dp||!Dp.posts[i])return false;box.innerHTML='';box.removeAttribute('style');const h=document.createElement('div');h.style.cssText='display:block;height:100%;min-height:360px';box.appendChild(h);return mount(h,key,i,false)};
 /* every picture of a ready profile's post inside a project page becomes that Instagram post (Hannah: "all instagram posts should function and look like a post/carousel in instagram, even when standing alone") */
-const IMGMAP={};Object.entries(IG_PROFILES).forEach(([k,Dp])=>{if(Dp.ready)Dp.posts.forEach((p,i)=>{const f=(p.imgs[0]||'').split('/').pop();if(f)IMGMAP[f]=[k,i]})});
+const IMGMAP={};Object.entries(IG_PROFILES).forEach(([k,Dp])=>{if(Dp.ready)Dp.posts.forEach((p,i)=>{[p.imgs[0],p.alias].forEach(x=>{const f=(x||'').split('/').pop();if(f)IMGMAP[f]=[k,i]})})});
 function scan(){document.querySelectorAll('.pgal figure img, .pimg img').forEach(im=>{if(im.dataset.ig)return;im.dataset.ig=1;const hit=IMGMAP[(im.getAttribute('src')||'').split('/').pop()];if(!hit)return;
  const h=document.createElement('div');h.className='igmini';h.style.cssText='display:block;width:100%;min-width:0;contain:inline-size';if(im.parentNode.tagName==='FIGURE')im.parentNode.style.minWidth='0';im.replaceWith(h);mount(h,hit[0],hit[1],true)})}
 let scanQ=0;new MutationObserver(()=>{if(!scanQ){scanQ=1;requestAnimationFrame(()=>{scanQ=0;scan()})}}).observe(document.body,{childList:true,subtree:true});scan();
