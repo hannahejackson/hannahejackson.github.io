@@ -2,6 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: Square tip cards, Next tip button, smoother Go deeper, every point joins every tip
+- Tip panel and its cards: square corners, thin gold inner frame (luxury hotel look).
+- Bottom button under an open tip: "Next: <tip> →" on tips 01-04, "Go beneath the surface ↓" on tip 05. × still closes the tip.
+- Go deeper: icons and labels fade slower and smoother (about 2s, gentle easing; hover changes .8s).
+- Every beneath-the-surface lens point now connects to all five tips. In Go deeper, pointing at a core skill or foundation also lights lines to all five tips.
+
 ## 2026-12-30: One "beneath the surface" page after tip 05
 - The page beneath tip 05 now covers all five tips: tabs 01-05 at the top, tap one to see that tip's lens cards. Each card shows that tip's own text (from LENS) instead of the repeated lens question.
 - Subtitle "What shaped each tip. Pick one." is a placeholder for Hannah's own line (hidden on phones).
