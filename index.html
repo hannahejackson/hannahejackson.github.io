@@ -1500,14 +1500,14 @@ html body #berg #det .dcard.spot .sp-btn{background:#6B4F5A!important;box-shadow
 /* ===== One-screen advantage ===== */
 #adv{position:fixed;left:0;right:0;top:46px;bottom:0;z-index:60;background:#F6F1E8;display:none;font-family:'Crimson Pro',serif}
 body.aboutpage.advon #adv{display:block}
-#adv .ring{position:absolute;left:50%;top:47%;width:min(1120px,78vw);height:min(500px,calc((100vh - 46px)*.54));border:1px solid #C9959C66;border-radius:50%;transform:translate(-50%,-50%);opacity:0;animation:advFade 1s ease .1s forwards}
+#adv .ring{position:absolute;left:50%;top:47%;width:min(1120px,78vw);height:min(500px,calc((100vh - 46px)*.54));border:1px solid #C9959C66;border-radius:50%;transform:translate(-50%,-50%);opacity:0;animation:advFade .6s ease forwards}
 #adv .ctr{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);text-align:center;width:420px;max-width:80vw}
-#adv .ctr>*{opacity:0;animation:advUp .8s ease forwards}
-#adv .ctr>*:nth-child(2){animation-delay:.25s}#adv .ctr>*:nth-child(3){animation-delay:.5s}
+#adv .ctr>*{opacity:0;animation:advUp .6s ease forwards}
+#adv .ctr>*:nth-child(2){animation-delay:.12s}#adv .ctr>*:nth-child(3){animation-delay:.24s}
 #adv .eb2{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8a6a6e}
 #adv h2{font-family:'Cormorant SC',serif;font-weight:400;font-size:clamp(34px,3.3vw,48px);line-height:1.05;color:#4A2C45;margin:12px 0 22px}
 #advGo span{width:40px;height:40px;border-radius:50%;background:#E9CFCB;color:#4A2C45;display:grid;place-items:center;font-size:18px}
-.lz{position:absolute;width:220px;text-align:center;transform:translate(-50%,-50%);opacity:0;animation:advPop .7s cubic-bezier(.2,.9,.3,1.3) forwards;cursor:pointer;transition:opacity .35s}
+.lz{position:absolute;width:220px;text-align:center;transform:translate(-50%,-50%);opacity:0;animation:advPop .5s cubic-bezier(.2,.9,.3,1.3) forwards;cursor:pointer;transition:opacity .35s}
 .lz img{width:min(150px,17vh);height:min(150px,17vh);object-fit:contain;display:block;margin:0 auto 4px;filter:drop-shadow(0 16px 18px rgba(89,50,50,.24));animation:advFlt 4s ease-in-out infinite;transition:transform .35s}
 .lz .k{font-family:'Cormorant SC',serif;font-size:24px;color:#4A2C45;line-height:1.1}
 .lz .n{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8a6a6e;margin-top:6px}
@@ -3371,8 +3371,8 @@ $('#skip').addEventListener('click',e=>{e.stopPropagation();skipIntro()});
 
 /* ---- desk: typing the six questions, tearing off the note ---- */
 // laptop note (Hannah, 2026-12-23): each question is typed, then stamped with its subject
-// same order as the orbit (Hannah, 2026-12-29)
-const LENSQ=[['Business','Where are there opportunities to provide value?','#24283D'],['Technology','How can we make more possible?','#69745E'],['Psychology','What makes people connect to a brand?','#713B4B'],['Culture','How does context change the conversation?','#b0727a'],['Creativity','What can we imagine, create, and discover?','#b77d6f'],['Curiosity','What details did everyone else miss?','#8a7262']];
+// same order as the orbit, starting from AI (Hannah, 2026-12-30)
+const LENSQ=[['Technology','How can we make more possible?','#69745E'],['Business','Where are there opportunities to provide value?','#24283D'],['Psychology','What makes people connect to a brand?','#713B4B'],['Culture','How does context change the conversation?','#b0727a'],['Creativity','What can we imagine, create, and discover?','#b77d6f'],['Curiosity','What details did everyone else miss?','#8a7262']];
 let deskOn=false,deskAbort=false,noteStuck=false,skipType=false;
 const noteEl=$('#note'),deskEl=$('#desk');
 const TORN='polygon(0 5px,5% 1px,10% 6px,16% 2px,23% 7px,30% 1px,37% 5px,44% 0,51% 6px,58% 2px,66% 7px,73% 1px,80% 5px,88% 1px,94% 6px,100% 2px,100% 100%,0 100%)';
@@ -3533,10 +3533,10 @@ const ANI=(()=>{const calm=matchMedia('(prefers-reduced-motion: reduce)').matche
   hover(k){if(calm)return;if(k==='culture'&&pT<0)pT=0;if(k==='spark'&&bT<0)bT=0}}})();
 function openAdv(){
  const L=AREAS.filter(a=>ADVIMG[a.key]),ang=[-150,-90,-30,30,90,150],box=$('#adv');box.classList.remove('pick');
- // order around the ring: top-left, top, top-right, bottom-right, bottom, bottom-left (Hannah, 2026-12-29: Business, Technology, Psychology across the top)
- const ord=['biz','tech','psych','culture','spark','perc'].map(k=>L.find(a=>a.key===k)).filter(Boolean);
+ // order around the ring: top-left, top, top-right, bottom-right, bottom, bottom-left (Hannah, 2026-12-30: AI stays top center, Business moves right after it)
+ const ord=['perc','tech','biz','psych','culture','spark'].map(k=>L.find(a=>a.key===k)).filter(Boolean);
  const sc=k=>k.charAt(0)+k.slice(1).toLowerCase();
- $('#advL').innerHTML=ord.map((a,i)=>`<div class="lz lz-${a.key}" data-i="${i}" style="--a:${ang[i]};animation-delay:${.6+i*.22}s"><span class="ico" style="animation-delay:${i*.5}s"><img src="assets/canva/${a.key==='tech'?'tech_body':ADVIMG[a.key]}.webp" alt="">${ICOFX[a.key]||''}</span><div class="k">${sc(a.k)}</div><div class="n">${a.name}</div><div class="l2">${a.blurb}${a.key==='psych'?'<div class="pl"><span>Big 5 (soon)</span><span>DISC (soon)</span></div>':''}</div></div>`).join('');
+ $('#advL').innerHTML=ord.map((a,i)=>`<div class="lz lz-${a.key}" data-i="${i}" style="--a:${ang[i]};animation-delay:${.25+i*.1}s"><span class="ico" style="animation-delay:${i*.5}s"><img src="assets/canva/${a.key==='tech'?'tech_body':ADVIMG[a.key]}.webp" alt="">${ICOFX[a.key]||''}</span><div class="k">${sc(a.k)}</div><div class="n">${a.name}</div><div class="l2">${a.blurb}${a.key==='psych'?'<div class="pl"><span>Big 5 (soon)</span><span>DISC (soon)</span></div>':''}</div></div>`).join('');
  placeAdv();
  // restart the CSS animations each time the screen opens
  box.style.display='none';void box.offsetWidth;box.style.display='';
@@ -3555,9 +3555,9 @@ document.documentElement.addEventListener('mouseleave',()=>{if($('#adv').matches
 {const box=$('#adv'),sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='advLk';box.insertBefore(sv,box.firstChild);
  const c=k=>{const r=document.querySelector('.lz-'+k+' .ico').getBoundingClientRect(),b=box.getBoundingClientRect();return[r.x-b.x+r.width/2,r.y-b.y+r.height/2+box.scrollTop]};
  const off=()=>box.classList.remove('linked');
- const link=()=>{if(box.classList.contains('linked'))return;const a=c('tech');sv.innerHTML=['biz','psych','culture','perc','spark'].map((k,i)=>{const b=c(k),w=box.clientWidth,sd=b[0]<a[0]?-1:1,e=[b[0]-sd*58,b[1]];
+ const link=()=>{if(box.classList.contains('linked'))return;const a=c('tech');sv.innerHTML=['biz','perc','psych','spark','culture'].map((k,i)=>{const b=c(k),w=box.clientWidth,sd=b[0]<a[0]?-1:1,e=[b[0]-sd*58,b[1]];
    // the lines reach each symbol from the inside, so they never run through a name
-   const d=innerWidth<=820?`M${a} C${a[0]} ${(a[1]+b[1])/2} ${b[0]} ${(a[1]+b[1])/2} ${b}`:k==='spark'?`M${a[0]+40} ${a[1]} C${a[0]+Math.min(430,w*.31)} ${a[1]+30} ${b[0]+Math.min(430,w*.31)} ${b[1]-30} ${b[0]+62} ${b[1]}`:`M${a[0]+sd*46} ${a[1]} C${a[0]+sd*w*(k==='perc'||k==='culture'?.19:.12)} ${a[1]-10} ${a[0]+sd*w*(k==='biz'||k==='culture'?.2:.2)} ${b[1]+6} ${e}`;return`<path class="g" pathLength="1" d="${d}" style="animation-delay:${(i*.1).toFixed(2)}s,${(1.8+i*.1).toFixed(2)}s"/>`}).join('');
+   const d=innerWidth<=820?`M${a} C${a[0]} ${(a[1]+b[1])/2} ${b[0]} ${(a[1]+b[1])/2} ${b}`:k==='culture'?`M${a[0]+40} ${a[1]} C${a[0]+Math.min(430,w*.31)} ${a[1]+30} ${b[0]+Math.min(430,w*.31)} ${b[1]-30} ${b[0]+62} ${b[1]}`:`M${a[0]+sd*46} ${a[1]} C${a[0]+sd*w*(k==='psych'||k==='spark'?.19:.12)} ${a[1]-10} ${a[0]+sd*w*(k==='biz'||k==='culture'?.2:.2)} ${b[1]+6} ${e}`;return`<path class="g" pathLength="1" d="${d}" style="animation-delay:${(i*.1).toFixed(2)}s,${(1.8+i*.1).toFixed(2)}s"/>`}).join('');
   document.querySelectorAll('#advL .lz').forEach(x=>x.classList.toggle('hov',x.classList.contains('lz-tech')));box.classList.add('pick','linked')};
  const fine=matchMedia('(hover:hover)').matches;
  $('#advL').addEventListener('click',e=>{const z=e.target.closest('.lz');if(z&&z.classList.contains('lz-culture'))ANI.hover('culture');if(z&&z.classList.contains('lz-spark'))ANI.hover('spark');if(!z||!z.classList.contains('lz-tech')){off();return}e.stopImmediatePropagation();e.stopPropagation();if(box.classList.contains('linked')&&!fine){off();document.querySelectorAll('#advL .lz').forEach(x=>x.classList.remove('hov'));box.classList.remove('pick');return}link()},true);
@@ -4322,8 +4322,8 @@ function tipView(){return introView()}
 function overview(){const s=Math.min(W/1060,H/1030);return{x:508,y:WL+.12*H/s,s}}
 function diveView(){const s=tipScale()*1.1;return{x:539,y:WL+(H/2-wlDive())/s,s}}
 /* ---- the six lens symbols: they float just under the surface, and the four behind the chosen tip swim up to meet you in the dive (Hannah, 2026-12-27) ---- */
-// same order as the orbit (Hannah, 2026-12-29)
-const SYQ=[['Business','biz','Where are there opportunities to provide value?'],['Technology','tech','How can we make more possible?'],['Psychology','psych','What makes people connect to a brand?'],['Culture','culture','How does context change the conversation?'],['Creativity','brush','What can we imagine, create, and discover?'],['Curiosity','perc','What details did everyone else miss?']];
+// same order as the orbit, starting from AI (Hannah, 2026-12-30)
+const SYQ=[['Technology','tech','How can we make more possible?'],['Business','biz','Where are there opportunities to provide value?'],['Psychology','psych','What makes people connect to a brand?'],['Culture','culture','How does context change the conversation?'],['Creativity','brush','What can we imagine, create, and discover?'],['Curiosity','perc','What details did everyone else miss?']];
 const symBox=$('#syms'),SY6=SYQ.map((q,i)=>{const e=document.createElement('div');e.className='sy';e.innerHTML='<span class="im"><img src="assets/canva/'+q[1]+'.webp" alt=""></span><b class="nm">'+q[0]+'</b><div class="tx"><h4></h4><p class="qq">'+q[2]+'</p><p class="ds"></p></div>';symBox.appendChild(e);return{e,k:q[0],x:null,y:0,z:1,a:0}});
 let cutA=0,diveA=0,diveCol=300;
 function fillDive(){
