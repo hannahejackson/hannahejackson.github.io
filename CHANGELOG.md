@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: One "beneath the surface" page after tip 05
+- The page beneath tip 05 now covers all five tips: tabs 01-05 at the top, tap one to see that tip's lens cards. Each card shows that tip's own text (from LENS) instead of the repeated lens question.
+- Subtitle "What shaped each tip. Pick one." is a placeholder for Hannah's own line (hidden on phones).
+
 ## 2026-12-30: Real tool screenshots, Lele Sadoughi launches, podcast name (branch claude/project-thread-wliqgk)
 - Tip 03: the color corrector and French oral practice pictures are now Hannah's own screenshots of the tools in Claude (assets/work/ai-color-corrector.webp, ai-french-oral-practice.webp), replacing the versions rebuilt from code. The feed mockup picture is unchanged until she picks the right mockup.
 - Lele Sadoughi (tip 05): new row "Launches I helped with" (Panhellenic and Après Ski collections, per Hannah), with screenshots of both collections from the brand's website (taken 2026-12-30; prices shown are the store's that day).

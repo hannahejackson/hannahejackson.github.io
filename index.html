@@ -879,6 +879,15 @@ body.dark .dots button.on{background:#4a2f33}
 #berg .nin .ctas button.pri{color:var(--ink)!important}
 /* "Go beneath the surface" only at the end of tip 05, not on tips 01-04 (Hannah, 2026-12-29) */
 html body #berg#berg:not(.lasttip) #bGo{display:none!important}
+/* one combined beneath-the-surface page after tip 05: tabs for all five tips; each card shows that tip's own text, not the repeated lens question (Hannah, 2026-12-30) */
+#berg#berg #wave .w .q{display:none!important}
+#berg#berg #wave .w .s{opacity:1!important;transform:none!important;display:block!important;margin-top:4px!important}
+#wave .wt .wsub{display:block;font:italic 400 15px 'Crimson Pro',serif;letter-spacing:0;text-transform:none;color:#713B4B;margin-top:6px}
+#wave .wt .wtabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+#wave .wt .wtabs button{font:500 12px 'Crimson Pro',serif;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;background:rgba(246,241,232,.75);color:#4a2f33;border:1px solid rgba(113,59,75,.35);cursor:pointer}
+#wave .wt .wtabs button b{font-weight:600;margin-right:7px;color:#713B4B}
+#wave .wt .wtabs button.on{background:#713B4B;color:#F6F1E8;border-color:#713B4B}#wave .wt .wtabs button.on b{color:#F6F1E8}
+@media(max-width:799px){#berg#berg #wave .wt{font-size:28px!important}#wave .wt .wsub{display:none!important}#berg#berg #wave .w h4{font-size:17px!important}#berg#berg #wave .w .s{font-size:14px!important;line-height:1.35!important;margin-top:1px!important}#berg#berg #wave .w img{height:38px!important}#berg#berg #wave .wr{overflow-y:auto;min-height:0;align-content:start;gap:12px!important;padding:10px 0}#wave .wt .wtabs{gap:5px;margin-top:8px}#wave .wt .wtabs button{padding:6px 8px;font-size:10px;letter-spacing:.06em}}
 </style>
   <!-- (Instrument Serif link removed 2026-12-28: not used) -->
   
@@ -3969,8 +3978,8 @@ const wave=(()=>{const box=document.createElement('section');box.id='wave';box.s
  R.addEventListener('mouseover',e=>{const w=e.target.closest('.w');if(w&&matchMedia('(hover:hover)').matches)hot([...R.children].indexOf(w))});R.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover)').matches)hot(-1)});
  R.addEventListener('click',e=>{const w=e.target.closest('.w');if(w&&!matchMedia('(hover:hover)').matches)hot(w.classList.contains('on')?-1:[...R.children].indexOf(w))});R.addEventListener('focusin',e=>{const w=e.target.closest('.w');if(w&&w.matches(':focus-visible'))hot([...R.children].indexOf(w))});
  box.addEventListener('click',e=>e.stopPropagation());box.querySelector('.b').onclick=()=>surfaceFromDive();box.querySelector('.n').onclick=()=>nav(1);
- return{fill(){hot(-1);box.querySelector('.wt').innerHTML='Beneath <em>'+TOP[sel].short.replace('&','&amp;')+'</em>';R.style.setProperty('--c',LENS[sel].length);
-   R.innerHTML=LENS[sel].map((l,j)=>{const k=LENS_LOOK[l[0]],q=SYQ.find(z=>z[0]===k[0]);return'<div class="w" tabindex="0" style="--d:'+(.22+j*.06).toFixed(2)+'s"><img src="assets/canva/'+k[1]+'.webp" alt=""><h4>'+l[0].replace('&','&amp;')+'</h4><p class="q">'+q[2]+'</p><p class="s">'+l[1]+'</p></div>'}).join('');
+ return{fill(cur){hot(-1);if(cur==null)cur=sel;box.querySelector('.wt').innerHTML='Beneath <em>the surface</em><span class="wsub">What shaped each tip. Pick one.</span><span class="wtabs">'+TOP.map((q,i)=>'<button type="button" data-i="'+i+'" class="'+(i===cur?'on':'')+'"><b>0'+(i+1)+'</b>'+q.short.replace('&','&amp;')+'</button>').join('')+'</span>';box.querySelectorAll('.wtabs button').forEach(x=>x.onclick=e=>{e.stopPropagation();this.fill(+x.dataset.i)});R.style.setProperty('--c',LENS[cur].length);
+   R.innerHTML=LENS[cur].map((l,j)=>{const k=LENS_LOOK[l[0]],q=SYQ.find(z=>z[0]===k[0]);return'<div class="w" tabindex="0" style="--d:'+(.22+j*.06).toFixed(2)+'s"><img src="assets/canva/'+k[1]+'.webp" alt=""><h4>'+l[0].replace('&','&amp;')+'</h4><p class="q">'+q[2]+'</p><p class="s">'+l[1]+'</p></div>'}).join('');
    box.querySelector('.b').textContent='\u2191 Back up';box.querySelector('.n').textContent=sel===LAST?'See the whole iceberg \u2192':'Next: '+TOP[sel+1].short+' \u2192'},
   go(v){if(on&&v===want&&v){box.style.setProperty('--top',(top()+(desk()?36:24))+'px');return}want=v;box.classList.toggle('up',!!v);box.style.setProperty('--top',(top()+(desk()?36:24))+'px');a0=lv;cl=0;if(!v)box.classList.remove('in');if(v)box.classList.add('show');if(!on&&(v||lv>0)){on=true;L=0;requestAnimationFrame(step)}},top}})();
 addEventListener('resize',()=>{if(state==='dive')wave.go(1)});
