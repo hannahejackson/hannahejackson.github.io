@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: Teaser roots under the iceberg; beneath-page subtitle
+- Tip of the iceberg page: faint rose-gold roots trail down from each of the six beneath-the-surface points and fade out before reaching anything (a hint there's more below). Shorter on phones.
+- Page after tip 05: subtitle is now Hannah's line, "The knowledge beneath my work."
+
 ## 2026-12-30: Square tip cards, Next tip button, smoother Go deeper, every point joins every tip
 - Tip panel and its cards: square corners, thin gold inner frame (luxury hotel look).
 - Bottom button under an open tip: "Next: <tip> →" on tips 01-04, "Go beneath the surface ↓" on tip 05. × still closes the tip.
