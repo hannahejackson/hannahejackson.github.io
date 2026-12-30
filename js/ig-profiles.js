@@ -1,42 +1,65 @@
-/* ---- Theta "View the profile": a phone that opens over the gallery and works like the chapter's Instagram profile ----
-   (Hannah, 2026-12-30.) This is a recreation built from our own images, not a live Instagram embed.
+/* ---- Instagram phones: "View the profile" on Theta, Runway and Hoops and High-Fives, plus standalone posts that look and swipe like Instagram ----
+   (Hannah, 2026-12-30.) Recreations built from our own images, not live Instagram embeds.
 
    FILL IN HERE. Anything left '' or null shows as a soft placeholder, so nothing is made up.
-   - handle, name, bio: copy them from the real profile.
-   - stats: real numbers from the profile on the day you copy them (or leave null to show a dash).
-   - avatar: an image path, or '' to show the Greek letters.
-   - stories: the profile picture's ring. Each story is an image path ('' = placeholder).
-   - highlights: the circles under the bio. name, cover image, and the stories inside.
-   - posts: newest first. imgs = one or more image paths (more than one = swipe carousel). caption = the real caption. mine:1 = a post Hannah made.
-   - reels: cover images for the Reels tab.
-   Put new images in assets/work/theta/ (webp, about 1080px wide). */
-const THETA_IG={
- handle:'',            // [@handle: from the real profile]
- name:'Kappa Alpha Theta',
- category:'',          // e.g. the line under the name, if the profile has one
- bio:[],               // each line of the bio, e.g. ['line 1','line 2']
- link:'',              // the link in the bio, as it shows
- stats:{posts:null,followers:null,following:null},
- avatar:'',
- stories:['',''],
- highlights:[
-  {name:'',cover:'',stories:['','']},
-  {name:'',cover:'',stories:['']},
-  {name:'',cover:'',stories:['']},
-  {name:'',cover:'',stories:['']},
-  {name:'',cover:'',stories:['']}
- ],
- posts:[
-  {imgs:['assets/work/theta-poppi.webp',''],caption:'',mine:0,alt:'Kappa Alpha Theta table on campus with rows of Poppi cans, Theta stickers and white Greek letters'},
-  {imgs:[''],caption:''},{imgs:['',''],caption:''},{imgs:[''],caption:''},
-  {imgs:[''],caption:''},{imgs:[''],caption:''},{imgs:['','',''],caption:''},
-  {imgs:[''],caption:''},{imgs:[''],caption:''}
- ],
- reels:['','','','','','']
+   Each profile: handle, name, bio lines, link, stats (real numbers, with the date you copied them),
+   avatar, stories (images), highlights ({name, cover, stories}), posts (newest first), reels.
+   A post: imgs = every slide in order (more than one = swipe carousel), caption = the real caption,
+   kind 'reel' shows a play icon, pin:1 pinned, collab = the other account's name, mine:1 = Hannah made it.
+   Put new images in assets/work/<account>/ (webp, about 1080px wide). */
+const IG_PROFILES={
+ theta:{
+  handle:'thetasmu',      // from the profile link Hannah sent
+  name:'Kappa Alpha Theta',
+  bio:[],link:'',
+  stats:{posts:null,followers:null,following:null},
+  avatar:'',avatarText:'ΚΑΘ',
+  stories:['',''],
+  highlights:[{name:'',cover:'',stories:['','']},{name:'',cover:'',stories:['']},{name:'',cover:'',stories:['']},{name:'',cover:'',stories:['']},{name:'',cover:'',stories:['']}],
+  posts:[
+   /* the Poppi table photo is on the site already; confirm it was posted */
+   {imgs:['assets/work/theta-poppi.webp',''],caption:'',alt:'Kappa Alpha Theta table on campus with rows of Poppi cans, Theta stickers and white Greek letters'},
+   {imgs:['']},{imgs:['','']},{imgs:['']},{imgs:['']},{imgs:['']},{imgs:['','','']},{imgs:['']},{imgs:['']}
+  ],
+  reels:['','','','','','']
+ },
+ /* Runway: only the 9 posts in Hannah's screenshot (2026-12-30). Name, bio, link, counts and highlights are copied from that screenshot.
+    Covers for posts 1, 2, 3 and 9 are small crops from the screenshot until she sends the originals; the other covers are the files already on the site.
+    Posts 2 (Sport Management) and 5 (Retrofête) are club collabs (Hannah). Inside slides after the cover: still to come. */
+ runway:{
+  handle:'runwaysmu',name:'Runway SMU',
+  bio:['📌 Jobs & Internships for SMU students. Sign up 👇','Not directly affiliated with SMU'],link:'smu.joinrunway.io',
+  stats:{posts:16,followers:373,following:'1,258'},statsNote:'as of Dec 30, 2026',
+  avatar:'assets/work/runway/avatar.webp',
+  stories:[],
+  highlights:[{name:'🤝',cover:'assets/work/runway/hl-1.webp',stories:['']},{name:'tips',cover:'assets/work/runway/hl-2.webp',stories:['']}],
+  posts:[
+   {imgs:['assets/work/runway/post-1-cover.webp',''],pin:1,alt:'The SMU Career Edit: Don’t wait until spring. Most companies recruit months in advance.'},
+   {imgs:['assets/work/runway/post-2-cover.webp',''],collab:'[club]',alt:'The SMU Career Edit: Sport Management majors, your dream sports career starts here. NBC Sports.'},
+   {imgs:['assets/work/runway/post-3-cover.webp'],kind:'reel',alt:'pov: you landed your dream internship, sports edition'},
+   {imgs:['assets/work/runway-hillstone.webp',''],alt:'The SMU Career Edit: Hillstone, Honor Bar and R+D Kitchen are all owned by the same company'},
+   {imgs:['assets/work/runway-retrofete.webp',''],collab:'[club]',alt:'The SMU Career Edit: Want to intern for Retrofête in NYC this summer?'},
+   {imgs:['assets/work/runway-yall-street.webp',''],alt:'The SMU Career Edit: SMU, meet Y’all Street. The future of finance.'},
+   {imgs:['assets/work/runway-pov.webp',''],alt:'pov: you can’t stop looking at runway'},
+   {imgs:['assets/work/runway-luxury-cafes.webp',''],alt:'The SMU Career Edit: Why is every luxury brand opening a café?'},
+   {imgs:['assets/work/runway/post-9-cover.webp',''],alt:'The SMU Career Edit: Finance internships that just dropped. Morgan Stanley, Fidelity, PNC, State Street.'}
+  ],
+  reels:['assets/work/runway/post-3-cover.webp']
+ },
+ hoops:{
+  handle:'hoopsandhigh5s',  // from the profile link Hannah sent
+  name:'Hoops and High-Fives',
+  bio:[],link:'',
+  stats:{posts:null,followers:null,following:null},
+  avatar:'',avatarText:'H&H',
+  stories:[],
+  highlights:[{name:'',cover:'',stories:['']},{name:'',cover:'',stories:['']},{name:'',cover:'',stories:['']}],
+  posts:[{imgs:['']},{imgs:['']},{imgs:['','']},{imgs:['']},{imgs:['']},{imgs:['']}],
+  reels:['','','']
+ }
 };
 
 (()=>{
-const D=THETA_IG,handle=D.handle||'[@handle]';
 const css=`
 #igp *{box-sizing:border-box;margin:0}
 #igp button{font-family:inherit}
@@ -64,7 +87,7 @@ const css=`
 #igp .av{flex:none;width:86px;height:86px;border-radius:50%;padding:3px;background:#dbdbdb;cursor:pointer;border:0}
 #igp .av.ring{background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
 #igp .av.seen{background:#dbdbdb}
-#igp .av span,#igp .hl span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:#f3ece4 center/cover;color:#713B4B;font:600 21px/1 Georgia,serif;letter-spacing:1px}
+#igp .av span,#igp .hl em span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:#f3ece4 center/cover;color:#713B4B;font:600 21px/1 Georgia,serif;letter-spacing:1px}
 #igp .st{flex:1;display:flex;justify-content:space-around;text-align:center}
 #igp .st b{display:block;font-size:17px;font-weight:700}
 #igp .st small{font-size:13px}
@@ -82,7 +105,7 @@ const css=`
 #igp .hls::-webkit-scrollbar{display:none}
 #igp .hl{flex:none;width:66px;text-align:center;background:none;border:0;padding:0;cursor:pointer;font-size:12px;line-height:1.3;font-family:inherit;color:#000}
 #igp .hl em{display:block;width:66px;height:66px;border-radius:50%;padding:2px;background:#dbdbdb;margin-bottom:5px}
-#igp .hl span{border-width:2px;font-size:11px;color:#a8a8a8;font-family:inherit;font-weight:400;letter-spacing:0}
+#igp .hl em span{border-width:2px;font-size:11px;color:#a8a8a8;font-family:inherit;font-weight:400;letter-spacing:0}
 #igp .tabs{display:flex;border-top:.5px solid #dbdbdb;position:sticky;top:0;background:#fff;z-index:2}
 #igp .tabs button{flex:1;height:44px;background:none;border:0;border-bottom:1px solid transparent;color:#a8a8a8;cursor:pointer;display:flex;align-items:center;justify-content:center}
 #igp .tabs button.on{color:#000;border-bottom-color:#000}
@@ -109,6 +132,7 @@ const css=`
 #igp .ca{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.85);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 #igp .ca.l{left:8px}#igp .ca.r{right:8px}
 #igp .ca[hidden]{display:none}
+#igp .rl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;opacity:.92;pointer-events:none;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
 #igp .hb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);color:#fff;opacity:0;pointer-events:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
 #igp .hb.go{animation:igHeart .9s ease forwards}
 @keyframes igHeart{15%{transform:translate(-50%,-50%) scale(1.15);opacity:1}30%{transform:translate(-50%,-50%) scale(.95)}45%,70%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-80%) scale(.6);opacity:0}}
@@ -140,8 +164,6 @@ const css=`
 @media(prefers-reduced-motion:reduce){#igp .view,#igp .ph{transition:none}#igp .hb.go{animation:none}}
 `;
 /* the phone lives in its own shadow root, so the site's styles can't leak into it */
-const host=document.createElement('div');host.id='igp-host';host.style.cssText='all:initial';document.body.appendChild(host);const SR=host.attachShadow({mode:'open'});
-
 /* line icons (drawn here, not Instagram's own files) */
 const P=(d,s=24,extra='')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 const I={
@@ -165,82 +187,96 @@ const I={
  chevR:P('<path d="M9 6l6 6-6 6"/>',14,'stroke-width="2.6"'),
  down:P('<path d="M6 9l6 6 6-6"/>',16),
  addP:P('<circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0114 0M19 8v6M16 11h6"/>',18)
+ ,pin:P('<path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/>',18),
+ reelS:P('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/>',18),
+ play:P('<path d="M8 5v14l11-7z" fill="currentColor"/>',44)
 };
-const AV=D.avatar?`style="background-image:url('${D.avatar}')"`:'';
-const AVT=D.avatar?'':'ΚΑΘ';
-const num=v=>v==null?'—':v;
+const host=document.createElement('div');host.id='igp-host';host.style.cssText='all:initial';document.body.appendChild(host);const SR=host.attachShadow({mode:'open'});
 const bg=s=>s?`style="background-image:url('${s}')"`:'';
-const phd=(t)=>`<span class="ph0" style="font-style:normal">${t}</span>`;
+const num=v=>v==null?'—':v;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const H=D=>esc(D.handle||'[@handle]');
+const avS=D=>D.avatar?bg(D.avatar):'',avT=D=>D.avatar?'':esc(D.avatarText||'');
+const collabH=(D,p)=>p.collab?`<span style="font-weight:600">${H(D)}</span> <span style="font-weight:400">and</span> <span style="font-weight:600">${esc(p.collab)}</span>`:`<b>${H(D)}</b>`;
 
-const el=document.createElement('div');el.id='igp';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Kappa Alpha Theta profile, shown on a phone');
+/* one post, as it looks in the feed (used in the phone and standalone) */
+function postHTML(D,p,i){const n=p.imgs.length;
+ return `<article class="post" data-i="${i}"><div class="pt"><span class="a" ${avS(D)}>${avT(D)}</span><span style="flex:1;line-height:1.2">${collabH(D,p)}${p.collab?'<br><small style="color:#737373;font-weight:400;font-size:12px">Club collab</small>':''}</span>${I.more}</div>
+ <div class="car"><div class="cs">${p.imgs.map((s,k)=>s?`<div ${bg(s)} role="img" aria-label="${esc(p.alt||'Post '+(i+1))}${n>1?', slide '+(k+1)+' of '+n:''}"></div>`:`<div class="phd"><span>Post ${i+1}${n>1?', slide '+(k+1):''}</span><span>image coming</span></div>`).join('')}</div>
+ ${n>1?`<span class="cn">1/${n}</span><button class="ca l" aria-label="Previous slide" hidden>${I.chevL}</button><button class="ca r" aria-label="Next slide">${I.chevR}</button>`:''}${p.kind==='reel'?`<span class="rl">${I.play}</span>`:''}<span class="hb">${I.heartF}</span></div>
+ <div class="acts"><button class="ib lk" aria-label="Like">${I.heart}</button><span class="ib">${I.cmt}</span><span class="ib">${I.share}</span>${n>1?`<span class="dots">${p.imgs.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}<span class="ib sv">${I.save}</span></div>
+ <div class="cap"><b>${H(D)}</b>${p.caption?esc(p.caption):'<span class="ph0">[Caption from the post]</span>'}</div></article>`}
+/* carousel, like and double-tap behaviour, for any box holding posts */
+function wirePosts(box){
+ box.querySelectorAll('.cs').forEach(cs=>cs.addEventListener('scroll',()=>{const n=cs.children.length;if(n<2)return;const k=Math.round(cs.scrollLeft/cs.clientWidth),car=cs.parentNode,ar=car.closest('.post');
+  car.querySelector('.cn').textContent=(k+1)+'/'+n;car.querySelector('.ca.l').hidden=k===0;car.querySelector('.ca.r').hidden=k===n-1;ar.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===k))},{passive:true}));
+ let lastTap=0;
+ box.addEventListener('click',e=>{const ar=e.target.closest('.post');if(!ar)return;
+  const ca=e.target.closest('.ca');if(ca){const cs=ar.querySelector('.cs');cs.scrollBy({left:(ca.classList.contains('r')?1:-1)*cs.clientWidth,behavior:'smooth'});return}
+  if(e.target.closest('.lk')){like(ar);return}
+  if(e.target.closest('.cs')){const now=Date.now();if(now-lastTap<320){like(ar,true);const h=ar.querySelector('.hb');h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}lastTap=now}})}
+function like(ar,force){const b=ar.querySelector('.lk'),on=force||!b.classList.contains('liked');b.classList.toggle('liked',on);b.innerHTML=on?I.heart.replace('fill="none"','fill="#ff3040"'):I.heart}
+
+const el=document.createElement('div');el.id='igp';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
 el.innerHTML=`<button class="igX" aria-label="Close the profile">×</button>
 <div class="ph"><div class="scr"><div class="isl"></div>
  <div class="sb"><span class="clk">9:41</span><i><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#000"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#000"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#000"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#000"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#000"/><rect x="23" y="4" width="1.6" height="4" rx=".8" fill="#000" opacity=".4"/></svg></i></div>
- <div class="view prof">
-  <div class="top"><button class="ib igBack" aria-label="Close the profile">${I.back}</button><b>${handle}</b><button class="ib" aria-label="Notifications" tabindex="-1">${I.bell}</button><button class="ib" aria-label="More" tabindex="-1">${I.more}</button></div>
-  <div class="body pb">
-   <div class="hd"><button class="av${D.stories.length?' ring':''}" aria-label="Open the stories"><span ${AV}>${AVT}</span></button>
-    <div class="st"><div><b>${num(D.stats.posts)}</b><small>posts</small></div><div><b>${num(D.stats.followers)}</b><small>followers</small></div><div><b>${num(D.stats.following)}</b><small>following</small></div></div></div>
-   <div class="bio"><div class="nm">${D.name}</div>${D.category?`<div class="ct">${D.category}</div>`:''}${D.bio.length?D.bio.map(l=>`<div>${l}</div>`).join(''):'<div class="ph0">[Bio from the real profile]</div>'}${D.link?`<div class="lk">${D.link}</div>`:''}</div>
-   <div class="btns"><button class="fo">Follow</button><button>Message</button><button class="sq" aria-label="Suggested accounts">${I.addP}</button></div>
-   <div class="hls">${D.highlights.map((h,i)=>`<button class="hl" data-h="${i}"><em><span ${bg(h.cover)}>${h.cover?'':'Cover'}</span></em>${h.name||'<span class="ph0" style="display:inline;border:0;background:none;width:auto;height:auto">[Name]</span>'}</button>`).join('')}</div>
-   <div class="tabs"><button class="on" data-t="p" aria-label="Posts">${I.grid}</button><button data-t="r" aria-label="Reels">${I.reel}</button><button data-t="g" aria-label="Tagged">${I.tag}</button></div>
-   <div class="tb"></div>
-  </div>
-  <div class="nav"><span>${I.home}</span><span>${I.search}</span><span>${I.plus}</span><span>${I.reelN}</span><span class="me" ${AV}>${AVT?'ΚΑΘ':''}</span></div>
- </div>
- <div class="view feed">
-  <div class="top"><button class="ib fBack" aria-label="Back to the profile">${I.back}</button><b><small>${handle}</small>Posts</b><span style="width:32px"></span></div>
-  <div class="body fb"></div>
- </div>
- <div class="sty" aria-label="Story"><div class="si"></div><div class="bars"></div><div class="sh"><span class="a" ${AV}>${AVT}</span><span class="sn"></span><button aria-label="Close the story">×</button></div><div class="rp"><span>Send message</span>${I.heart}${I.share}</div></div>
+ <div class="view prof"></div>
+ <div class="view feed"><div class="top"><button class="ib fBack" aria-label="Back to the profile">${I.back}</button><b><small class="fh"></small>Posts</b><span style="width:32px"></span></div><div class="body fb"></div></div>
+ <div class="sty" aria-label="Story"><div class="si"></div><div class="bars"></div><div class="sh"><span class="a"></span><span class="sn"></span><button aria-label="Close the story">×</button></div><div class="rp"><span>Send message</span>${I.heart}${I.share}</div></div>
 </div></div>
 <p class="igHint">Scroll the profile · tap a post or story · swipe through photos</p>`;
 SR.innerHTML='<style>'+css+'</style>';SR.appendChild(el);
 const q=s=>el.querySelector(s),qa=s=>[...el.querySelectorAll(s)];
+let D=IG_PROFILES.theta;
 
-/* tabs */
-const tile=(src,i,n,mine,kind)=>`<button data-p="${i}" class="${src?'':'phd'}${mine?' mine':''}" ${bg(src)} aria-label="${kind} ${i+1}">${src?'':`<span>${kind} ${i+1}</span><span>photo goes here</span>`}${n>1?`<span class="ml">${I.multi}</span>`:''}</button>`;
+function renderProfile(){const h=H(D);
+ q('.prof').innerHTML=`<div class="top"><button class="ib igBack" aria-label="Close the profile">${I.back}</button><b>${h}</b><button class="ib" aria-label="Notifications" tabindex="-1">${I.bell}</button><button class="ib" aria-label="More" tabindex="-1">${I.more}</button></div>
+  <div class="body pb">
+   <div class="hd"><button class="av${D.stories.length?' ring':''}" aria-label="${D.stories.length?'Open the stories':'Profile picture'}"><span ${avS(D)}>${avT(D)}</span></button>
+    <div class="st"><div><b>${num(D.stats.posts)}</b><small>posts</small></div><div><b>${num(D.stats.followers)}</b><small>followers</small></div><div><b>${num(D.stats.following)}</b><small>following</small></div></div></div>
+   <div class="bio"><div class="nm">${esc(D.name)}</div>${D.bio.length?D.bio.map(l=>`<div>${esc(l)}</div>`).join(''):'<div class="ph0">[Bio from the real profile]</div>'}${D.link?`<div class="lk">${esc(D.link)}</div>`:''}</div>
+   <div class="btns"><button class="fo">Follow</button><button>Message</button><button class="sq" aria-label="Suggested accounts">${I.addP}</button></div>
+   <div class="hls">${D.highlights.map((x,i)=>`<button class="hl" data-h="${i}"><em><span ${bg(x.cover)}>${x.cover?'':'Cover'}</span></em>${x.name?esc(x.name):'<span class="ph0">[Name]</span>'}</button>`).join('')}</div>
+   <div class="tabs"><button class="on" data-t="p" aria-label="Posts">${I.grid}</button><button data-t="r" aria-label="Reels">${I.reel}</button><button data-t="g" aria-label="Tagged">${I.tag}</button></div>
+   <div class="tb"></div>
+  </div>
+  <div class="nav"><span>${I.home}</span><span>${I.search}</span><span>${I.plus}</span><span>${I.reelN}</span><span class="me" ${avS(D)}>${D.avatar?'':esc((D.avatarText||'').slice(0,3))}</span></div>`;
+ q('.fh').innerHTML=h;q('.sty .sh .a').outerHTML=`<span class="a" ${avS(D)}>${avT(D)}</span>`;
+ el.setAttribute('aria-label',D.name+' Instagram profile, shown on a phone');
+ q('.igBack').addEventListener('click',close);
+ q('.fo').addEventListener('click',e=>{const b=e.currentTarget;b.classList.toggle('ing');b.textContent=b.classList.contains('ing')?'Following':'Follow'});
+ q('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
+ q('.pb').addEventListener('click',e=>{const t=e.target.closest('.grid button');if(t&&q('.tabs .on').dataset.t==='p')openFeed(+t.dataset.p)});
+ q('.av').addEventListener('click',e=>{if(D.stories.length)sOpen(D.stories,'Story',e.currentTarget)});
+ q('.hls').addEventListener('click',e=>{const b=e.target.closest('.hl');if(!b)return;const x=D.highlights[+b.dataset.h];sOpen(x.stories,x.name||'Highlight '+(+b.dataset.h+1))});
+ tab('p')}
+const tile=(src,i,p,kind)=>`<button data-p="${i}" class="${src?'':'phd'}${p&&p.mine?' mine':''}" ${bg(src)} aria-label="${kind} ${i+1}">${src?'':`<span>${kind} ${i+1}</span><span>image coming</span>`}${p&&p.pin?`<span class="ml">${I.pin}</span>`:p&&p.kind==='reel'?`<span class="ml">${I.reelS}</span>`:p&&p.imgs.length>1?`<span class="ml">${I.multi}</span>`:''}</button>`;
 function tab(t){qa('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const tb=q('.tb');
- if(t==='p')tb.innerHTML=`<div class="grid">${D.posts.map((p,i)=>tile(p.imgs[0],i,p.imgs.length,p.mine,'Post')).join('')}</div>`;
- else if(t==='r')tb.innerHTML=`<div class="grid rl">${D.reels.map((r,i)=>tile(r,i,1,0,'Reel')).join('')}</div>`;
+ if(t==='p')tb.innerHTML=`<div class="grid">${D.posts.map((p,i)=>tile(p.imgs[0],i,p,'Post')).join('')}</div>`;
+ else if(t==='r')tb.innerHTML=D.reels.length?`<div class="grid rl">${D.reels.map((r,i)=>tile(r,i,null,'Reel')).join('')}</div>`:'<div class="empty"><b>No reels yet</b></div>';
  else tb.innerHTML=`<div class="empty">${P('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19a6 6 0 0111 0"/>',60,'stroke-width="1.2"')}<b>Photos of you</b>When people tag you in photos, they'll appear here.</div>`}
-q('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
-q('.fo').addEventListener('click',e=>{const b=e.currentTarget;b.classList.toggle('ing');b.textContent=b.classList.contains('ing')?'Following':'Follow'});
-
-/* feed: every post, opened at the one tapped */
-function post(p,i){const n=p.imgs.length;
- return `<article class="post" data-i="${i}"><div class="pt"><span class="a" ${AV}>${AVT}</span><b>${handle}</b>${I.more}</div>
- <div class="car"><div class="cs">${p.imgs.map((s,k)=>s?`<div ${bg(s)} role="img" aria-label="${p.alt||'Post '+(i+1)}"></div>`:`<div class="phd"><span>Post ${i+1}${n>1?', photo '+(k+1):''}</span><span>photo goes here</span></div>`).join('')}</div>
- ${n>1?`<span class="cn">1/${n}</span><button class="ca l" aria-label="Previous photo" hidden>${I.chevL}</button><button class="ca r" aria-label="Next photo">${I.chevR}</button>`:''}<span class="hb">${I.heartF}</span></div>
- <div class="acts"><button class="ib lk" aria-label="Like">${I.heart}</button><span class="ib">${I.cmt}</span><span class="ib">${I.share}</span>${n>1?`<span class="dots">${p.imgs.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}<span class="ib sv">${I.save}</span></div>
- <div class="cap"><b>${handle}</b>${p.caption||'<span class="ph0">[Caption from the post]</span>'}</div></article>`}
-function openFeed(i){const fb=q('.fb');fb.innerHTML=D.posts.map(post).join('');q('.feed').classList.add('on');
- requestAnimationFrame(()=>{const a=fb.querySelector(`[data-i="${i}"]`);fb.scrollTop=a.offsetTop-fb.offsetTop});
- fb.querySelectorAll('.cs').forEach(cs=>cs.addEventListener('scroll',()=>{const k=Math.round(cs.scrollLeft/cs.clientWidth),car=cs.parentNode,ar=car.closest('.post'),n=cs.children.length;if(n<2)return;
+function openFeed(i){const fb=q('.fb');fb.innerHTML=D.posts.map((p,k)=>postHTML(D,p,k)).join('');q('.feed').classList.add('on');
+ requestAnimationFrame(()=>{const a=fb.querySelector(`[data-i="${i}"]`);fb.scrollTop=a.offsetTop-fb.offsetTop});wireCs(fb)}
+function wireCs(box){box.querySelectorAll('.cs').forEach(cs=>cs.addEventListener('scroll',()=>{const n=cs.children.length;if(n<2)return;const k=Math.round(cs.scrollLeft/cs.clientWidth),car=cs.parentNode,ar=car.closest('.post');
   car.querySelector('.cn').textContent=(k+1)+'/'+n;car.querySelector('.ca.l').hidden=k===0;car.querySelector('.ca.r').hidden=k===n-1;ar.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===k))},{passive:true}))}
-q('.pb').addEventListener('click',e=>{const t=e.target.closest('.grid button');if(t&&q('.tabs .on').dataset.t==='p')openFeed(+t.dataset.p)});
 q('.fBack').addEventListener('click',()=>q('.feed').classList.remove('on'));
-const like=(ar,force)=>{const b=ar.querySelector('.lk'),on=force||!b.classList.contains('liked');b.classList.toggle('liked',on);b.innerHTML=on?I.heart.replace('fill="none"','fill="#ff3040"'):I.heart};
-let lastTap=0;
-q('.fb').addEventListener('click',e=>{const ar=e.target.closest('.post');if(!ar)return;
+{let lastTap=0;q('.fb').addEventListener('click',e=>{const ar=e.target.closest('.post');if(!ar)return;
  const ca=e.target.closest('.ca');if(ca){const cs=ar.querySelector('.cs');cs.scrollBy({left:(ca.classList.contains('r')?1:-1)*cs.clientWidth,behavior:'smooth'});return}
  if(e.target.closest('.lk')){like(ar);return}
- if(e.target.closest('.cs')){const now=Date.now();if(now-lastTap<320){like(ar,true);const h=ar.querySelector('.hb');h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}lastTap=now}});
+ if(e.target.closest('.cs')){const now=Date.now();if(now-lastTap<320){like(ar,true);const h=ar.querySelector('.hb');h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}lastTap=now}})}
 
 /* stories: progress bars, tap right/left, hold to pause, swipe down to close */
 let SQ=[],SK=0,ST=0,sT=null,paused=false,sLast=0;const DUR=5000;
-function sShow(){const s=SQ[SK],si=q('.si');si.className='si'+(s.src?'':' phd');si.style.backgroundImage=s.src?`url('${s.src}')`:'';si.innerHTML=s.src?'':`<div style="display:flex;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:6px"><span>${s.label}</span><span style="opacity:.7">story image goes here</span></div>`;
- q('.sn').innerHTML=`${handle} <small>${s.group}</small>`;qa('.bars i b').forEach((b,j)=>b.style.width=j<SK?'100%':'0');ST=0;sLast=performance.now();
+function sShow(){const s=SQ[SK],si=q('.si');si.className='si'+(s.src?'':' phd');si.style.backgroundImage=s.src?`url('${s.src}')`:'';si.innerHTML=s.src?'':`<div style="display:flex;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:6px"><span>${esc(s.label)}</span><span style="opacity:.7">story image coming</span></div>`;
+ q('.sn').innerHTML=`${H(D)} <small>${esc(s.group)}</small>`;qa('.bars i b').forEach((b,j)=>b.style.width=j<SK?'100%':'0');ST=0;sLast=performance.now();
  if(s.mark&&s.mark.classList)s.mark.classList.add('seen')}
 function sTick(t){if(!q('.sty').classList.contains('on'))return;if(!paused){ST+=t-sLast;const b=qa('.bars i b')[SK];if(b)b.style.width=Math.min(100,ST/DUR*100)+'%';if(ST>=DUR)return sStep(1)}sLast=t;sT=requestAnimationFrame(sTick)}
 function sStep(d){cancelAnimationFrame(sT);SK+=d;if(SK<0)SK=0;if(SK>=SQ.length)return sClose();sShow();sT=requestAnimationFrame(sTick)}
-function sOpen(list,group,mark){SQ=list.map((src,k)=>({src,group,label:group+(list.length>1?', story '+(k+1):''),mark}));SK=0;q('.bars').innerHTML=SQ.map(()=>'<i><b></b></i>').join('');q('.sty').classList.add('on');paused=false;sShow();cancelAnimationFrame(sT);sT=requestAnimationFrame(sTick)}
+function sOpen(list,group,mark){if(!list.length)return;SQ=list.map((src,k)=>({src,group,label:group+(list.length>1?', story '+(k+1):''),mark}));SK=0;q('.bars').innerHTML=SQ.map(()=>'<i><b></b></i>').join('');q('.sty').classList.add('on');paused=false;sShow();cancelAnimationFrame(sT);sT=requestAnimationFrame(sTick)}
 function sClose(){cancelAnimationFrame(sT);q('.sty').classList.remove('on')}
-q('.av').addEventListener('click',e=>sOpen(D.stories,'Story',e.currentTarget));
-q('.hls').addEventListener('click',e=>{const b=e.target.closest('.hl');if(!b)return;const h=D.highlights[+b.dataset.h];sOpen(h.stories,h.name||'Highlight '+(+b.dataset.h+1))});
-const sty=q('.sty');let pd=0,py=0,px=0;
-sty.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;pd=performance.now();py=e.clientY;px=e.clientX;paused=true});
+const sty=q('.sty');let pd=0,py=0;
+sty.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;pd=performance.now();py=e.clientY;paused=true});
 sty.addEventListener('pointerup',e=>{if(e.target.closest('button')||!pd)return;paused=false;sLast=performance.now();const held=performance.now()-pd,dy=e.clientY-py;pd=0;
  if(dy>80)return sClose();if(held>350)return;const r=sty.getBoundingClientRect();sStep(e.clientX-r.left<r.width*.33?-1:1)});
 sty.addEventListener('pointerleave',()=>{if(pd){pd=0;paused=false;sLast=performance.now()}});
@@ -248,10 +284,11 @@ q('.sh button').addEventListener('click',sClose);
 
 /* open / close */
 let lastFocus=null;
-function open(){lastFocus=document.activeElement;tab('p');q('.feed').classList.remove('on');sClose();q('.pb').scrollTop=0;const d=new Date();q('.clk').textContent=d.getHours()%12||12;q('.clk').textContent+=':'+String(d.getMinutes()).padStart(2,'0');el.classList.add('open');setTimeout(()=>q('.igBack').focus({preventScroll:true}),50)}
+function open(key){D=IG_PROFILES[key]||IG_PROFILES.theta;lastFocus=document.activeElement;renderProfile();q('.feed').classList.remove('on');sClose();q('.pb').scrollTop=0;
+ const d=new Date();q('.clk').textContent=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0');el.classList.add('open');setTimeout(()=>q('.igBack').focus({preventScroll:true}),50)}
 function close(){sClose();el.classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-window.openThetaProfile=open;
-q('.igX').addEventListener('click',close);q('.igBack').addEventListener('click',close);
+window.openIgProfile=open;window.openThetaProfile=()=>open('theta');
+q('.igX').addEventListener('click',close);
 el.addEventListener('click',e=>{if(e.target===el)close()});
 /* keys stay inside the phone while it is open (the site uses arrows and Escape elsewhere) */
 addEventListener('keydown',e=>{if(!el.classList.contains('open'))return;
@@ -260,6 +297,11 @@ addEventListener('keydown',e=>{if(!el.classList.contains('open'))return;
  if(e.key.startsWith('Arrow'))e.stopImmediatePropagation()},true);
 ['wheel','touchstart','touchmove'].forEach(t=>host.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
 
+/* a standalone post anywhere on the site: igMountPost(box, 'runway', 5) puts one Instagram-style post (swipe, like) in box */
+const soloCss=css.split('\n').filter(l=>!/^#igp(\{|\.open)/.test(l)).join('\n').split('#igp ').join('.igs ')+'.igs{background:#fff;color:#000;font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;height:100%;overflow:auto;scrollbar-width:none}.igs .post{padding-bottom:10px}.igs .vp{display:block;margin:2px 12px 0;padding:0;border:0;background:none;color:#00376b;font-weight:600;font-size:13px;line-height:1.4;font-family:inherit;cursor:pointer}';
+window.igMountPost=(box,key,i)=>{const Dp=IG_PROFILES[key];if(!Dp||!Dp.posts[i])return false;box.innerHTML='';box.removeAttribute('style');const h=document.createElement('div');h.style.cssText='display:block;height:100%;min-height:360px';box.appendChild(h);const s=h.attachShadow({mode:'open'});
+ s.innerHTML=`<style>${soloCss}</style><div class="igs">${postHTML(Dp,Dp.posts[i],i)}<button class="vp">View ${H(Dp)}'s profile</button></div>`;const w=s.querySelector('.igs');wirePosts(w);s.querySelector('.vp').addEventListener('click',()=>open(key));return true};
+
 /* the button in the gallery pop-up */
-{const b=document.getElementById('lbIg');if(b)b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open()})}
+{const b=document.getElementById('lbIg');if(b)b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b.dataset.ig||'theta')})}
 })();

@@ -2,10 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
-## 2026-12-30: Theta "View the profile" phone (branch claude/project-thread-yb5y29)
-- Gallery, Best work, Kappa Alpha Theta: a new "View the profile" button opens a phone over the page that works like the chapter's Instagram profile: scroll the profile, tap the profile picture or a highlight for stories (tap to skip, hold to pause, swipe down to close), tap a post to open the feed, swipe through carousel photos, double-tap to like, Follow toggles. On a real phone it fills the screen.
-- It is a recreation from our own images, not a live Instagram embed. Everything lives in js/theta-profile.js; fill in THETA_IG at the top (handle, bio, real counts, stories, highlights, posts, captions). Blank slots show as soft placeholders, so nothing is made up. Only real image so far: theta-poppi.webp (post 1).
-- To undo: delete js/theta-profile.js, its script tag, the #lbIg button + CSS, and ig:1 on the Theta gallery item, or revert this branch's pull request.
+## 2026-12-30: Instagram phones for Theta, Runway and Hoops and High-Fives (branch claude/project-thread-yb5y29)
+- "View the profile" opens a phone that works like Instagram: scroll the profile, tap the profile picture or a highlight for stories (tap to skip, hold to pause, swipe down to close), tap a post for the feed, swipe carousels, double-tap to like, Follow toggles. On a real phone it fills the screen. Buttons: Theta and Runway: Y'all Street (Best work), Hoops and High-Fives flyer (Graphics & Social Content).
+- Runway shows only the 9 posts from Hannah's screenshot; name, bio, link, counts and highlights come from that screenshot (Dec 30). Posts 2 and 5 are marked club collabs. Covers for posts 1, 2, 3 and 9 are small crops from the screenshot (assets/work/runway/) until she sends the originals.
+- Standalone posts look and swipe like Instagram: the Runway: Y'all Street gallery piece now opens as an Instagram post (window.igMountPost(box, profile, post) does this anywhere).
+- Instagram needs a login, so nothing could be pulled from the profile links. Every other slide, caption, story and the Theta and Hoops details are soft placeholders until Hannah sends them. Fill in IG_PROFILES at the top of js/ig-profiles.js.
+- To undo: revert this branch's pull request.
 
 ## 2026-12-29: "In brief" matches the orbit; "Under the surface" link only on tip 05 (branch claude/project-thread-ws86oq)
 - The "In brief" six cards and sticky note now go Business, Technology, Psychology, Culture, Creativity, Curiosity, the same order as the orbit. Labels unchanged. Before: Business, Psychology, Culture, Creativity, Technology, Curiosity.
