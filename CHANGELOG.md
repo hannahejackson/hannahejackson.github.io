@@ -2,6 +2,12 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: Real tool screenshots, Lele Sadoughi launches, podcast name (branch claude/project-thread-wliqgk)
+- Tip 03: the color corrector and French oral practice pictures are now Hannah's own screenshots of the tools in Claude (assets/work/ai-color-corrector.webp, ai-french-oral-practice.webp), replacing the versions rebuilt from code. The feed mockup picture is unchanged until she picks the right mockup.
+- Lele Sadoughi (tip 05): new row "Launches I helped with" (Panhellenic and Après Ski collections, per Hannah), with screenshots of both collections from the brand's website (taken 2026-12-30; prices shown are the store's that day).
+- Hoops and High-Fives: the podcast is named, the Bubble Lounge Podcast. No link yet.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-30: Instagram phones for Runway and Hoops and High-Fives (branch claude/project-thread-yb5y29)
 - "View the profile" opens a phone that works like Instagram: scroll the profile, tap a post for the feed, swipe carousels, double-tap to like, reels play muted (tap for sound), Follow toggles. On a real phone it fills the screen. Buttons: Runway: Y'all Street (Best work) and the Hoops and High-Fives flyer (Graphics & Social Content).
 - Runway: only the 9 posts from Hannah's screenshot, every slide (cropped from her phone screenshots, assets/work/runway/), the reel as video, captions as far as they show, posts 2 and 5 marked club collabs. Post 8 has 5 of its 6 slides.
