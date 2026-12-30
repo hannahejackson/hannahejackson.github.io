@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: Real tool screenshots, Lele Sadoughi launches, podcast name (branch claude/project-thread-wliqgk)
+- Tip 03: the color corrector and French oral practice pictures are now Hannah's own screenshots of the tools in Claude (assets/work/ai-color-corrector.webp, ai-french-oral-practice.webp), replacing the versions rebuilt from code. The feed mockup picture is unchanged until she picks the right mockup.
+- Lele Sadoughi (tip 05): new row "Launches I helped with" (Panhellenic and Après Ski collections, per Hannah), with screenshots of both collections from the brand's website (taken 2026-12-30; prices shown are the store's that day).
+- Hoops and High-Fives: the podcast is named, the Bubble Lounge Podcast. No link yet.
+
 ## 2026-12-30: Gallery opens on Best work, Behind the Build second; Best work = Claude's seven picks (branch claude/project-thread-5iibmg)
 - Gallery tab order: Best work (opens first), Behind the Build, then Global Career Accelerator and Graphics & Social Content. Before: Behind the Build opened first.
 - Best work, in this order (Hannah said "your picks for now"; she'll choose again later from the full list): Josh Cellars, Shug's Bagels, Runway: Y'all Street, Belle Table, charity: water jerry can TikTok idea, Nöz online store and landing page, This website.
