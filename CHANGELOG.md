@@ -2,6 +2,14 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: Shug's product concepts, Terre Ugo photo, SMU Style stickers moved, Runway feed planner screenshots (branch claude/project-thread-wliqgk)
+- Shug's Bagels (tip 02): the three product concept pages (mini bagels, Shug's truck, protein bagels) from the marketing plan deck, pages 8, 10 and 12, now show on the project page and in the card's photo stack. Files: assets/work/shugs/concept-*.webp.
+- Terre Ugo (tip 05): Hannah's photo of the lavender field at sunset (assets/work/terre-ugo-lavender.webp) is on the card and project page, beside the telephone guide.
+- SMU Style stickers: moved from the gallery's Best work tab to Graphics & Social Content (Hannah: the stickers are all she has and they belong in graphic design). The tip 04 and 05 cards are unchanged.
+- Profile mockups & photo editors (tip 03): two real screenshots of Hannah's Runway feed planner in Claude: three covers for one NBCUniversal job drop, and the same cover in four lighting moods. The older feed mockup, color corrector and French practice pictures are still the ones rebuilt from the tools' code.
+- Slide pages and planner screenshots show whole on project pages instead of being cropped.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-29: "In brief" matches the orbit; "Under the surface" link only on tip 05 (branch claude/project-thread-ws86oq)
 - The "In brief" six cards and sticky note now go Business, Technology, Psychology, Culture, Creativity, Curiosity, the same order as the orbit. Labels unchanged. Before: Business, Psychology, Culture, Creativity, Technology, Curiosity.
 - The "Under the surface" stop in the left-hand depth list is hidden on tips 01-04 and shows on tip 05, like the "Go beneath the surface" button. It keeps its space, so the list doesn't jump. It shows again once you're under the surface. The nav bar route is unchanged.
