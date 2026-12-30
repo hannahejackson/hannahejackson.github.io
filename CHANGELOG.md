@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: Theta feed mockup and profile planner replace the old feed mockup picture (branch claude/project-thread-wliqgk)
+- Tip 03, Profile mockups & photo editors: Hannah's screenshots of her thetasmu Feed Mockup and Theta Profile Planner (assets/work/ai-theta-feed-mockup.webp, ai-theta-profile-planner.webp) replace the old Runway feed mockup picture on the card, project page and peek. Hannah confirmed Theta is OK with its posts and members on her site (2026-12-30).
+- "What I made" row: "A feed mockup for comparing first slides, ..." is now "A feed mockup, ...", since the new picture isn't the first-slide picker.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-30: One "beneath the surface" page after tip 05
 - The page beneath tip 05 now covers all five tips: tabs 01-05 at the top, tap one to see that tip's lens cards. Each card shows that tip's own text (from LENS) instead of the repeated lens question.
 - Subtitle "What shaped each tip. Pick one." is a placeholder for Hannah's own line (hidden on phones).
