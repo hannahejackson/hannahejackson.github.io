@@ -6,7 +6,8 @@
    avatar, stories (images), highlights ({name, cover, stories}), posts (newest first), reels.
    A post: imgs = every slide in order (more than one = swipe carousel), caption = the real caption,
    kind 'reel' shows a play icon, pin:1 pinned, collab = the other account's name, mine:1 = Hannah made it.
-   Put new images in assets/work/<account>/ (webp, about 1080px wide). */
+   Put new images in assets/work/<account>/ (webp, about 1080px wide).
+   ready:1 turns a profile on. Theta and Hoops stay off until their real posts are in (coordinator's call, 2026-12-30; easy to turn back on). */
 const IG_PROFILES={
  theta:{
   handle:'thetasmu',      // from the profile link Hannah sent
@@ -27,6 +28,7 @@ const IG_PROFILES={
     Covers for posts 1, 2, 3 and 9 are small crops from the screenshot until she sends the originals; the other covers are the files already on the site.
     Posts 2 (Sport Management) and 5 (Retrofête) are club collabs (Hannah). Inside slides after the cover: still to come. */
  runway:{
+  ready:1,               // ready:1 shows its "View the profile" button and turns its posts on the site into Instagram posts
   handle:'runwaysmu',name:'Runway SMU',
   bio:['📌 Jobs & Internships for SMU students. Sign up 👇','Not directly affiliated with SMU'],link:'smu.joinrunway.io',
   stats:{posts:16,followers:373,following:'1,258'},statsNote:'as of Dec 30, 2026',
@@ -299,9 +301,19 @@ addEventListener('keydown',e=>{if(!el.classList.contains('open'))return;
 
 /* a standalone post anywhere on the site: igMountPost(box, 'runway', 5) puts one Instagram-style post (swipe, like) in box */
 const soloCss=css.split('\n').filter(l=>!/^#igp(\{|\.open)/.test(l)).join('\n').split('#igp ').join('.igs ')+'.igs{background:#fff;color:#000;font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;height:100%;overflow:auto;scrollbar-width:none}.igs .post{padding-bottom:10px}.igs .vp{display:block;margin:2px 12px 0;padding:0;border:0;background:none;color:#00376b;font-weight:600;font-size:13px;line-height:1.4;font-family:inherit;cursor:pointer}';
-window.igMountPost=(box,key,i)=>{const Dp=IG_PROFILES[key];if(!Dp||!Dp.posts[i])return false;box.innerHTML='';box.removeAttribute('style');const h=document.createElement('div');h.style.cssText='display:block;height:100%;min-height:360px';box.appendChild(h);const s=h.attachShadow({mode:'open'});
- s.innerHTML=`<style>${soloCss}</style><div class="igs">${postHTML(Dp,Dp.posts[i],i)}<button class="vp">View ${H(Dp)}'s profile</button></div>`;const w=s.querySelector('.igs');wirePosts(w);s.querySelector('.vp').addEventListener('click',()=>open(key));return true};
+function mount(h,key,i,mini){const Dp=IG_PROFILES[key];const s=h.attachShadow({mode:'open'});
+ s.innerHTML=`<style>${soloCss}${mini?'.igs{height:auto;overflow:visible;border-radius:10px;box-shadow:0 10px 18px -12px rgba(74,42,69,.5)}':''}</style><div class="igs">${postHTML(Dp,Dp.posts[i],i)}${Dp.ready?`<button class="vp">View ${H(Dp)}'s profile</button>`:''}</div>`;const w=s.querySelector('.igs');wirePosts(w);const vp=s.querySelector('.vp');if(vp)vp.addEventListener('click',e=>{e.stopPropagation();open(key)});
+ /* small spots show the same post, scaled down as a whole, like a phone screenshot */
+ if(mini){const fit=()=>{const k=h.clientWidth/375;w.style.width='375px';w.style.zoom=k>0?Math.min(1,k):1};fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(h)}
+ h.addEventListener('click',e=>e.stopPropagation());return true}
+window.igMountPost=(box,key,i)=>{const Dp=IG_PROFILES[key];if(!Dp||!Dp.posts[i])return false;box.innerHTML='';box.removeAttribute('style');const h=document.createElement('div');h.style.cssText='display:block;height:100%;min-height:360px';box.appendChild(h);return mount(h,key,i,false)};
+/* every picture of a ready profile's post inside a project page becomes that Instagram post (Hannah: "all instagram posts should function and look like a post/carousel in instagram, even when standing alone") */
+const IMGMAP={};Object.entries(IG_PROFILES).forEach(([k,Dp])=>{if(Dp.ready)Dp.posts.forEach((p,i)=>{const f=(p.imgs[0]||'').split('/').pop();if(f)IMGMAP[f]=[k,i]})});
+function scan(){document.querySelectorAll('.pgal figure img, .pimg img').forEach(im=>{if(im.dataset.ig)return;im.dataset.ig=1;const hit=IMGMAP[(im.getAttribute('src')||'').split('/').pop()];if(!hit)return;
+ const h=document.createElement('div');h.className='igmini';h.style.cssText='display:block;width:100%;min-width:0;contain:inline-size';if(im.parentNode.tagName==='FIGURE')im.parentNode.style.minWidth='0';im.replaceWith(h);mount(h,hit[0],hit[1],true)})}
+let scanQ=0;new MutationObserver(()=>{if(!scanQ){scanQ=1;requestAnimationFrame(()=>{scanQ=0;scan()})}}).observe(document.body,{childList:true,subtree:true});scan();
 
 /* the button in the gallery pop-up */
 {const b=document.getElementById('lbIg');if(b)b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b.dataset.ig||'theta')})}
+window.igReady=k=>!!(IG_PROFILES[k]&&IG_PROFILES[k].ready);
 })();

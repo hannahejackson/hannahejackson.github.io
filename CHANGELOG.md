@@ -5,7 +5,8 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 ## 2026-12-30: Instagram phones for Theta, Runway and Hoops and High-Fives (branch claude/project-thread-yb5y29)
 - "View the profile" opens a phone that works like Instagram: scroll the profile, tap the profile picture or a highlight for stories (tap to skip, hold to pause, swipe down to close), tap a post for the feed, swipe carousels, double-tap to like, Follow toggles. On a real phone it fills the screen. Buttons: Theta and Runway: Y'all Street (Best work), Hoops and High-Fives flyer (Graphics & Social Content).
 - Runway shows only the 9 posts from Hannah's screenshot; name, bio, link, counts and highlights come from that screenshot (Dec 30). Posts 2 and 5 are marked club collabs. Covers for posts 1, 2, 3 and 9 are small crops from the screenshot (assets/work/runway/) until she sends the originals.
-- Standalone posts look and swipe like Instagram: the Runway: Y'all Street gallery piece now opens as an Instagram post (window.igMountPost(box, profile, post) does this anywhere).
+- Standalone posts look and swipe like Instagram: the Runway: Y'all Street gallery piece opens as an Instagram post, and on the Runway project pages the hero picture and the photo row are now small Instagram posts (any .pimg or .pgal picture of a ready profile's post). Card thumbnails and photo stacks stay pictures; they open the project page.
+- Theta and Hoops are switched off (ready flag in IG_PROFILES) so visitors don't meet placeholders; set ready:1 once their real posts are in. Coordinator's call, 2026-12-30.
 - Instagram needs a login, so nothing could be pulled from the profile links. Every other slide, caption, story and the Theta and Hoops details are soft placeholders until Hannah sends them. Fill in IG_PROFILES at the top of js/ig-profiles.js.
 - To undo: revert this branch's pull request.
 
