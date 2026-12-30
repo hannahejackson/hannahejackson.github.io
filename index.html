@@ -4176,11 +4176,15 @@ const GALLERY=[
  {title:'HP Men’s Basketball raffle',tag:'Graphics & Social Content',desc:'Raffle flyer for HP Men’s Basketball.',img:'assets/work/gallery/hp-basketball-raffle-flyer.webp',link:'assets/work/gallery/hp-basketball-raffle-flyer.webp',ratio:1.29},
  {title:'Sponsor thank-you',tag:'Graphics & Social Content',desc:'Thank-you graphic for HP Men’s Basketball’s 2026–27 sponsors.',img:'assets/work/gallery/hp-basketball-sponsors.webp',link:'assets/work/gallery/hp-basketball-sponsors.webp',ratio:1.25},
  {title:'SMU Style stickers',tag:'Graphics & Social Content',desc:'Two sticker designs rooted in campus culture.',img:'assets/work/smu-style-stickers.webp',link:'assets/work/smu-style-stickers.webp',ratio:0.58},
+ {title:'Kappa Alpha Theta',tag:'Graphics & Social Content',desc:'A Poppi collaboration, set up on campus.',img:'assets/work/theta-poppi.webp',link:'assets/work/theta-poppi.webp',ratio:1.137,ig:'theta'},
+ /* Best work tab (Hannah, 2026-12-30: Claude's seven picks for now, strongest first; she'll choose again later from the full list). charity: water, Nöz and this website also live in their own tabs; totab opens that tab instead of a pop-up. */
  {title:'Josh Cellars',tag:'Best work',desc:'Research proposal: how memes help a wine brand reach a new generation.',img:'assets/work/josh-cellars-cover.webp',link:'assets/work/josh-cellars-research-proposal.pdf',ratio:0.75},
- {title:'Kappa Alpha Theta',tag:'Best work',desc:'A Poppi collaboration, set up on campus.',img:'assets/work/theta-poppi.webp',link:'assets/work/theta-poppi.webp',ratio:1.137,ig:'theta'},
- {title:'Runway: Y’all Street',tag:'Best work',desc:'A post for The SMU Career Edit, written from the audience’s side.',img:'assets/work/runway-yall-street.webp',link:'assets/work/runway-yall-street.webp',ratio:1.25,ig:'runway',igpost:['runway',5]},
  {title:'Shug’s Bagels',tag:'Best work',desc:'Consumer-led brand strategy, from market gaps to product ideas.',img:'assets/work/shugs-strategy-slide18.webp',link:'assets/work/shugs-marketing-plan.pdf',ratio:0.5625},
+ {title:'Runway: Y’all Street',tag:'Best work',desc:'A post for The SMU Career Edit, written from the audience’s side.',img:'assets/work/runway-yall-street.webp',link:'assets/work/runway-yall-street.webp',ratio:1.25,ig:'runway',igpost:['runway',5]},
  {title:'Belle Table',tag:'Best work',desc:'A website and holiday campaign localized for French speakers.',img:'assets/work/belle-table.webp',link:'assets/work/belle-table-presentation.pdf',ratio:0.5625},
+ {title:'charity: water: jerry can TikTok idea',tag:'Best work',sub:'Global Career Accelerator',desc:'A student carries a full jerry can all day, so viewers feel the weight, then learn how $1 a month helps.',img:'assets/work/gca-cw-jerrycan.webp',link:'assets/work/gca-cw-jerrycan.webp',ratio:0.5629},
+ {title:'Nöz: online store and landing page',tag:'Best work',sub:'Global Career Accelerator',desc:'A new hero image: the red button stands out against white space, and the model looks toward it. Trust badges say what the brand stands for.',img:'assets/work/gca-noz-landing.webp',link:'assets/work/gca-noz-landing.webp',ratio:0.5629},
+ {title:'This website',tag:'Best work',sub:'Behind the Build',desc:'',img:'assets/work/build/home-5.webp',link:'',ratio:0.625,totab:'Behind the Build'},
 
  /* Behind the Build tab: this website, first try to now. Dates come from the site's Git history.
     steps: [label, image, wide?]. wide:1 tiles span the full row. */
@@ -4215,10 +4219,10 @@ function btbTileOld(g,i){return `<button class="tile bt${g.wide?' wide':''}" dat
 let lbSteps=null,lbK=0;
 function lbShow(){const g=lbSteps,k=lbK;$('#lbv').innerHTML=`<div class="bsv"><img src="${g.steps[k][1]}" alt="${g.title}, ${g.steps[k][0]}"><div class="bsn"><button class="bp" aria-label="Previous version"${k?'':' disabled'}>←</button><span><b>${g.steps[k][0]}</b> · ${g.steps[k][2]||''} · ${k+1} of ${g.steps.length}</span><button class="bn" aria-label="Next version"${k<g.steps.length-1?'':' disabled'}>→</button></div></div>`}
 $('#lbv').addEventListener('click',e=>{if(!lbSteps)return;if(e.target.closest('.bp')&&lbK>0){lbK--;lbShow()}else if(e.target.closest('.bn')&&lbK<lbSteps.steps.length-1){lbK++;lbShow()}});
-let galTag='Behind the Build';
+let galTag='Best work';
 const GINTRO={'Behind the Build':'It started as my first draft in Canva. Here is how it grew, one choice at a time.','Global Career Accelerator':'Digital Marketing Intern. One product and one cause, from the first customer insight to the final ad report. Program projects: test and ad numbers are practice data.'};
 function renderGal(){
- const tags=[...new Set(['Behind the Build','Best work',...GALLERY.map(g=>g.tag)])];
+ const tags=[...new Set(['Best work','Behind the Build',...GALLERY.map(g=>g.tag)])];
  $('#gfil').innerHTML=tags.map(t=>`<button class="${t===galTag?'on':''}" data-t="${t}">${t}</button>`).join('');
  $('#ggrid').classList.toggle('btb',galTag==='Behind the Build');$('#ggrid').classList.toggle('gca',galTag==='Global Career Accelerator');let gsb='';{const gi=GINTRO[galTag];$('#gintro').hidden=!gi;$('#gintro').textContent=gi||''}
  $('#ggrid').innerHTML=GALLERY.map((g,i)=>({g,i})).filter(o=>o.g.tag===galTag).map(o=>{let hd='';if(o.g.slide){const base=o.g.sub.split(' · ')[0];if(base!==gsb){gsb=base;hd=`<h3 class="gsub">${base}</h3>`}}if(o.g.chap)hd=`<div class="bch"><span>Chapter ${o.g.chap}</span><h3>${o.g.chapT}</h3><p>${o.g.chapL}</p></div>`;return hd+(o.g.steps?btbTile(o.g,o.i):`<button class="tile" data-i="${o.i}" aria-label="${o.g.title}"><span class="tv" style="${vis(o.g,o.i)}"><span class="ratio" style="padding-top:${o.g.ratio*100}%"></span></span><span class="cap"><b>${o.g.title}</b><i>${o.g.sub||o.g.tag}</i></span></button>`)}).join('');
@@ -4227,6 +4231,7 @@ function renderGal(){
 $('#gfil').addEventListener('click',e=>{const t=e.target.dataset&&e.target.dataset.t;if(t){galTag=t;renderGal()}});
 $('#ggrid').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;openTile(+b.dataset.i)});
 function openTile(i){const g=GALLERY[i];
+ if(g.totab){galTag=g.totab;renderGal();const gs=$('#gfil');if(gs&&gs.scrollIntoView)gs.scrollIntoView({behavior:'smooth',block:'start'});return}
  const lbc=$('#lb .lbc');lbc.classList.toggle('steps',!!g.steps||!!g.slide);if(g.slide){lbSteps=null;$('#lbv').setAttribute('style','');$('#lbv').innerHTML='<div class="bsv"><img src="'+g.img+'" alt="'+g.title+'"></div>';$('#lba').style.display=''}else if(g.steps){lbSteps=g;lbK=0;$('#lbv').setAttribute('style','');lbShow();$('#lba').style.display='none'}else{lbSteps=null;$('#lbv').innerHTML='';$('#lba').style.display='';$('#lbv').setAttribute('style',vis(g,i))}$('#lbk').textContent=g.sub?g.tag+' · '+g.sub:g.tag;$('#lbh').textContent=g.title;$('#lbp').textContent=g.desc;$('#lba').href=g.link;$('#lba').textContent=g.slide?'Open full size ↗':'View project ↗';{const ok=!!(g.ig&&window.igReady&&window.igReady(g.ig));$('#lbIg').hidden=!ok;if(ok)$('#lbIg').dataset.ig=g.ig}if(g.igpost&&window.igReady&&window.igReady(g.igpost[0]))window.igMountPost($('#lbv'),g.igpost[0],g.igpost[1]);$('#lb').classList.add('open')}
 renderGal();
 /* any "See all my Global Career Accelerator work" link: open that gallery tab, and the named piece if there is one */
