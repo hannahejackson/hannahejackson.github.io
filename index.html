@@ -189,6 +189,9 @@ body.dark .dots button{border-color:#f6f1e8}
 .lbt p{font-size:14px;line-height:1.6}
 .lbt a{display:inline-block;margin-top:18px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#4a2f33;border-bottom:1px solid #4a2f33;padding:4px 0;text-decoration:none}
 .lbt a:hover{color:#762f43;border-color:#762f43}
+#lbIg{display:inline-block;margin:18px 0 0 18px;font-family:'Crimson Pro',serif;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#f6f1e8;background:#6B4F5A;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
+#lbIg:hover{background:#4A2C45}
+#lbIg[hidden]{display:none}
 #lbX{position:absolute;right:6px;top:2px;z-index:2;font-size:30px;padding:8px 12px;color:#4a2f33;background:rgba(246,241,232,.7)}
 @media(max-width:640px){.lbc{grid-template-columns:1fr}.lbv{min-height:240px}}
 
@@ -2291,6 +2294,7 @@ html body #nav#nav button:not(#navMenu){font-family:'Nunito Sans',sans-serif!imp
       <h3 id="lbh"></h3>
       <p id="lbp"></p>
       <a id="lba" target="_blank" rel="noopener noreferrer">View project ↗</a>
+      <button id="lbIg" type="button" hidden>View the profile</button>
      </div>
     </div>
    </div>
@@ -4170,7 +4174,7 @@ const GALLERY=[
  {title:'HP Men’s Basketball raffle',tag:'Graphics & Social Content',desc:'Raffle flyer for HP Men’s Basketball.',img:'assets/work/gallery/hp-basketball-raffle-flyer.webp',link:'assets/work/gallery/hp-basketball-raffle-flyer.webp',ratio:1.29},
  {title:'Sponsor thank-you',tag:'Graphics & Social Content',desc:'Thank-you graphic for HP Men’s Basketball’s 2026–27 sponsors.',img:'assets/work/gallery/hp-basketball-sponsors.webp',link:'assets/work/gallery/hp-basketball-sponsors.webp',ratio:1.25},
  {title:'Josh Cellars',tag:'Best work',desc:'Research proposal: how memes help a wine brand reach a new generation.',img:'assets/work/josh-cellars-cover.webp',link:'assets/work/josh-cellars-research-proposal.pdf',ratio:0.75},
- {title:'Kappa Alpha Theta',tag:'Best work',desc:'A Poppi collaboration, set up on campus.',img:'assets/work/theta-poppi.webp',link:'assets/work/theta-poppi.webp',ratio:1.137},
+ {title:'Kappa Alpha Theta',tag:'Best work',desc:'A Poppi collaboration, set up on campus.',img:'assets/work/theta-poppi.webp',link:'assets/work/theta-poppi.webp',ratio:1.137,ig:1},
  {title:'Runway: Y’all Street',tag:'Best work',desc:'A post for The SMU Career Edit, written from the audience’s side.',img:'assets/work/runway-yall-street.webp',link:'assets/work/runway-yall-street.webp',ratio:1.25},
  {title:'Shug’s Bagels',tag:'Best work',desc:'Consumer-led brand strategy, from market gaps to product ideas.',img:'assets/work/shugs-strategy-slide18.webp',link:'assets/work/shugs-marketing-plan.pdf',ratio:0.5625},
  {title:'SMU Style stickers',tag:'Best work',desc:'Two sticker designs rooted in campus culture.',img:'assets/work/smu-style-stickers.webp',link:'assets/work/smu-style-stickers.webp',ratio:0.58},
@@ -4221,7 +4225,7 @@ function renderGal(){
 $('#gfil').addEventListener('click',e=>{const t=e.target.dataset&&e.target.dataset.t;if(t){galTag=t;renderGal()}});
 $('#ggrid').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;openTile(+b.dataset.i)});
 function openTile(i){const g=GALLERY[i];
- const lbc=$('#lb .lbc');lbc.classList.toggle('steps',!!g.steps||!!g.slide);if(g.slide){lbSteps=null;$('#lbv').setAttribute('style','');$('#lbv').innerHTML='<div class="bsv"><img src="'+g.img+'" alt="'+g.title+'"></div>';$('#lba').style.display=''}else if(g.steps){lbSteps=g;lbK=0;$('#lbv').setAttribute('style','');lbShow();$('#lba').style.display='none'}else{lbSteps=null;$('#lbv').innerHTML='';$('#lba').style.display='';$('#lbv').setAttribute('style',vis(g,i))}$('#lbk').textContent=g.sub?g.tag+' · '+g.sub:g.tag;$('#lbh').textContent=g.title;$('#lbp').textContent=g.desc;$('#lba').href=g.link;$('#lba').textContent=g.slide?'Open full size ↗':'View project ↗';$('#lb').classList.add('open')}
+ const lbc=$('#lb .lbc');lbc.classList.toggle('steps',!!g.steps||!!g.slide);if(g.slide){lbSteps=null;$('#lbv').setAttribute('style','');$('#lbv').innerHTML='<div class="bsv"><img src="'+g.img+'" alt="'+g.title+'"></div>';$('#lba').style.display=''}else if(g.steps){lbSteps=g;lbK=0;$('#lbv').setAttribute('style','');lbShow();$('#lba').style.display='none'}else{lbSteps=null;$('#lbv').innerHTML='';$('#lba').style.display='';$('#lbv').setAttribute('style',vis(g,i))}$('#lbk').textContent=g.sub?g.tag+' · '+g.sub:g.tag;$('#lbh').textContent=g.title;$('#lbp').textContent=g.desc;$('#lba').href=g.link;$('#lba').textContent=g.slide?'Open full size ↗':'View project ↗';$('#lbIg').hidden=!g.ig;$('#lb').classList.add('open')}
 renderGal();
 /* any "See all my Global Career Accelerator work" link: open that gallery tab, and the named piece if there is one */
 document.addEventListener('click',e=>{const b=e.target.closest('.togca');if(!b)return;e.preventDefault();e.stopPropagation();const pc=b.dataset.piece;galTag='Global Career Accelerator';renderGal();window.__nav.to('gallery');if(pc){const i=GALLERY.findIndex(g=>g.tag===galTag&&g.title===pc);if(i>=0)setTimeout(()=>openTile(i),450)}},true);
@@ -4730,5 +4734,6 @@ addEventListener('resize',()=>{if(isOpen)resize()});
  window.__connectMusic=()=>{if(window.__aboutAudio&&window.__aboutAudio.muted())return;try{a.pause();a.currentTime=0;a.volume=VOL;a.muted=false;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
 })();
 </script>
+<script src="js/theta-profile.js"></script>
 </body>
 </html>

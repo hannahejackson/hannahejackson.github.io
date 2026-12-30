@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: Theta "View the profile" phone (branch claude/project-thread-yb5y29)
+- Gallery, Best work, Kappa Alpha Theta: a new "View the profile" button opens a phone over the page that works like the chapter's Instagram profile: scroll the profile, tap the profile picture or a highlight for stories (tap to skip, hold to pause, swipe down to close), tap a post to open the feed, swipe through carousel photos, double-tap to like, Follow toggles. On a real phone it fills the screen.
+- It is a recreation from our own images, not a live Instagram embed. Everything lives in js/theta-profile.js; fill in THETA_IG at the top (handle, bio, real counts, stories, highlights, posts, captions). Blank slots show as soft placeholders, so nothing is made up. Only real image so far: theta-poppi.webp (post 1).
+- To undo: delete js/theta-profile.js, its script tag, the #lbIg button + CSS, and ig:1 on the Theta gallery item, or revert this branch's pull request.
+
 ## 2026-12-29: "In brief" matches the orbit; "Under the surface" link only on tip 05 (branch claude/project-thread-ws86oq)
 - The "In brief" six cards and sticky note now go Business, Technology, Psychology, Culture, Creativity, Curiosity, the same order as the orbit. Labels unchanged. Before: Business, Psychology, Culture, Creativity, Technology, Curiosity.
 - The "Under the surface" stop in the left-hand depth list is hidden on tips 01-04 and shows on tip 05, like the "Go beneath the surface" button. It keeps its space, so the list doesn't jump. It shows again once you're under the surface. The nav bar route is unchanged.
