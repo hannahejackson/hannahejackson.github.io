@@ -11,6 +11,11 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Slide pages and planner screenshots show whole on project pages instead of being cropped.
 - To undo: revert this branch's pull request.
 
+## 2026-12-30: Behind the Build starts with Hannah's first Canva draft (branch claude/canva-first-draft)
+- Her Canva "Version 01 (original)" draft is now the first step of the home page, My Marketing Advantage, Tip of the iceberg, Beneath the surface and Let's connect strips, labeled "First draft".
+- Removed Claude's Dec 18 starter page and early About page from the home and My Marketing Advantage strips (home-1.webp, adv-1.webp deleted).
+- Intro line: "It started as my first draft in Canva. Here is how it grew, one choice at a time." Before: "I started this site on Dec 18 with one plain page..." Home strip line: "Five versions, from my first draft to now."
+
 ## 2026-12-29: "In brief" matches the orbit; "Under the surface" link only on tip 05 (branch claude/project-thread-ws86oq)
 - The "In brief" six cards and sticky note now go Business, Technology, Psychology, Culture, Creativity, Curiosity, the same order as the orbit. Labels unchanged. Before: Business, Psychology, Culture, Creativity, Technology, Curiosity.
 - The "Under the surface" stop in the left-hand depth list is hidden on tips 01-04 and shows on tip 05, like the "Go beneath the surface" button. It keeps its space, so the list doesn't jump. It shows again once you're under the surface. The nav bar route is unchanged.
