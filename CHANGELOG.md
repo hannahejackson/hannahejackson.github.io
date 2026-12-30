@@ -2,6 +2,11 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: Link preview (branch claude/project-thread-whvhwe)
+- When the site link is texted or posted (iMessage, LinkedIn, etc.), it now shows a picture, title and line. Picture = option D "Evening" (plum, brain, name, her line), Hannah's pick. File: assets/og-preview.jpg; tags at the top of index.html. Source design: project files portfolio-site/link-preview-2026-12-30/.
+- Apps cache previews, so a link already shared may show the old (blank) preview for a while.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-30: One "beneath the surface" page after tip 05
 - The page beneath tip 05 now covers all five tips: tabs 01-05 at the top, tap one to see that tip's lens cards. Each card shows that tip's own text (from LENS) instead of the repeated lens question.
 - Subtitle "What shaped each tip. Pick one." is a placeholder for Hannah's own line (hidden on phones).
