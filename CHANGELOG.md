@@ -7,6 +7,7 @@ Every meaningful change, newest first. Each entry: date, what changed, why.
 - Terre Ugo (tip 05): Hannah's photo of the lavender field at sunset (assets/work/terre-ugo-lavender.webp) is on the card and project page, beside the telephone guide.
 - SMU Style stickers: moved from the gallery's Best work tab to Graphics & Social Content (Hannah: the stickers are all she has and they belong in graphic design). The tip 04 and 05 cards are unchanged.
 - Profile mockups & photo editors (tip 03): two real screenshots of Hannah's Runway feed planner in Claude: three covers for one NBCUniversal job drop, and the same cover in four lighting moods. The older feed mockup, color corrector and French practice pictures are still the ones rebuilt from the tools' code.
+- Hoops and High-Fives (tips 04 and 05): adds that Hannah organized a local podcast to interview people and film the event (her words, 2026-12-30). Podcast name, link and date not given yet.
 - Slide pages and planner screenshots show whole on project pages instead of being cropped.
 - To undo: revert this branch's pull request.
 
