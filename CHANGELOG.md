@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: One "beneath the surface" page after tip 05
+- The page beneath tip 05 now covers all five tips: tabs 01-05 at the top, tap one to see that tip's lens cards. Each card shows that tip's own text (from LENS) instead of the repeated lens question.
+- Subtitle "What shaped each tip. Pick one." is a placeholder for Hannah's own line (hidden on phones).
+
 ## 2026-12-30: Instagram phones for Runway and Hoops and High-Fives (branch claude/project-thread-yb5y29)
 - "View the profile" opens a phone that works like Instagram: scroll the profile, tap a post for the feed, swipe carousels, double-tap to like, reels play muted (tap for sound), Follow toggles. On a real phone it fills the screen. Buttons: Runway: Y'all Street (Best work) and the Hoops and High-Fives flyer (Graphics & Social Content).
 - Runway: only the 9 posts from Hannah's screenshot, every slide (cropped from her phone screenshots, assets/work/runway/), the reel as video, captions as far as they show, posts 2 and 5 marked club collabs. Post 8 has 5 of its 6 slides.
