@@ -2,6 +2,35 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: Luxury hotel look, Hannah's picks 1, 2, 4 and 8 (branch claude/project-thread-oygyg6)
+- 1 Plain cream background: the brush/paper texture behind the home and intro screens is gone (bgCanvas=null in the background setup).
+- 2 Fewer text styles: the lines under headlines (home, gallery, Behind the Build chapters, tip project cards, advantage intro "Interconnected") are plain sentence case instead of italic small caps. Headlines keep small caps.
+- 4 One accent colour: text, buttons and highlights are plum #4A2C45; thin gold hairline #B8976A under the nav, under the home headline and on buttons/tabs. The pink circle on the main buttons is gone (arrow only). Pink block behind tip card pictures is now soft cream with a gold edge.
+- 8 Framed gallery: every gallery piece sits in the same square frame (4:3 on phones) with a cream mat and gold hairline, whole image shown, no cropping. Tabs are underlined text. Behind the Build strips get the gold hairline frame too.
+- All of it is one block, <style id="lux"> in index.html. To undo: revert this branch's pull request.
+- Behind the Build "Now" home screenshot still shows the old texture; retake it after merge if wanted.
+
+## 2026-12-30: Luxury hotel sounds (Hannah's picks)
+- Little Me arrives: Lobby piano (three rising felt-piano notes). Before: two quick glass notes.
+- "The advantage" button: Lounge piano (one rolled chord). Before: falling whoosh + three notes.
+- Diving into a tip: Silk drape (soft fabric whoosh). Before: bubble trail.
+- Rising back up (from a dive, the final zoom-out, foundations back to core skills): Soft breeze. Before: rising whoosh.
+- Go deeper / beneath the surface: Underwater lounge (warm low chord, a few slow bubbles). Before: dive whoosh + hum + bubbles.
+- Let's connect: Jazz lounge (soft electric piano chords). Before: pulsing strings mp3 (file kept in assets/sounds, no longer played).
+- All new sounds are original and generated live (window.__hotel near the top of the body); volumes matched to the old ones. Options page: https://claude.ai/artifact/KENjgGxxT8PAXhpmwHTPzH
+- To undo: revert this branch's pull request.
+
+## 2026-12-30: Teaser roots under the iceberg; beneath-page subtitle
+- Tip of the iceberg page: faint rose-gold roots trail down from each of the six beneath-the-surface points and fade out before reaching anything (a hint there's more below). Shorter on phones.
+- Page after tip 05: subtitle is now Hannah's line, "The knowledge beneath my work."
+
+## 2026-12-30: My Marketing Advantage: Business moves next to AI, elements appear faster (branch claude/project-thread-ws86oq)
+- Orbit: AI & Technology stays at top center. Business moves right after it (top right), and the rest shift over one place: Psychology, Culture, Creativity, then Curiosity at top left. Before: Business top left, Technology, Psychology, Culture, Creativity, Curiosity.
+- "In brief" cards, sticky note, lens symbols under the iceberg and the Go deeper map follow the same order, starting from AI: Technology, Business, Psychology, Culture, Creativity, Curiosity.
+- Faster: all six lenses are in by about 1.25 seconds instead of about 2.4. The ring and center text also come in sooner.
+- Technology's connecting lines were re-routed for the new spots.
+- To undo: revert this branch's pull request.
+
 ## 2026-12-30: Square tip cards, Next tip button, smoother Go deeper, every point joins every tip
 - Tip panel and its cards: square corners, thin gold inner frame (luxury hotel look).
 - Bottom button under an open tip: "Next: <tip> →" on tips 01-04, "Go beneath the surface ↓" on tip 05. × still closes the tip.
