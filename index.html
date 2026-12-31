@@ -2338,6 +2338,48 @@ html body #nav#nav button:not(#navMenu){font-family:'Nunito Sans',sans-serif!imp
    </div>
   </div>
   <script>
+/* ---- luxury hotel sound kit (Hannah's picks, 2026-12-30). All original, generated live.
+   me = Lobby piano, adv = Lounge piano, dive = Silk drape, rise = Soft breeze, deep = Underwater lounge, connect = Jazz lounge.
+   Listening page with every option: https://claude.ai/artifact/KENjgGxxT8PAXhpmwHTPzH ---- */
+window.__hotel=(()=>{
+ let AC=null,dry,rev,NB;
+ const off=()=>!!(window.__aboutAudio&&window.__aboutAudio.muted());
+ function ir(sec){const sr=AC.sampleRate,n=sr*sec,b=AC.createBuffer(2,n,sr);for(let c=0;c<2;c++){const d=b.getChannelData(c);let lp=0;for(let i=0;i<n;i++){const t=i/sr;lp=lp*.55+(Math.random()*2-1)*.45;d[i]=lp*Math.pow(1-i/n,2.2)*Math.exp(-t*1.3)*(t<.012?t/.012:1)}}return b}
+ function init(){
+  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return false}
+   const m=AC.createGain();m.gain.value=.9;const comp=AC.createDynamicsCompressor();m.connect(comp);comp.connect(AC.destination);
+   dry=AC.createGain();dry.connect(m);rev=AC.createConvolver();rev.buffer=ir(3.4);const rw=AC.createGain();rw.gain.value=.9;rev.connect(rw);rw.connect(m);
+   NB=AC.createBuffer(1,AC.sampleRate*4,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  if(AC.state==='suspended')AC.resume();return true}
+ // unlock on the first tap so sounds started from timers also play (Safari)
+ const un=()=>{init();removeEventListener('pointerdown',un,true);removeEventListener('keydown',un,true)};addEventListener('pointerdown',un,true);addEventListener('keydown',un,true);
+ function bus(w,g){const b=AC.createGain();b.gain.value=g;const a=AC.createGain(),r=AC.createGain();r.gain.value=w;b.connect(a);a.connect(dry);b.connect(r);r.connect(rev);return b}
+ function env(g,t,p,att,dur){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur)}
+ function osc(o,type,f,t,dur,p,att=.01,f2,lpf){const s=AC.createOscillator();s.type=type;s.frequency.setValueAtTime(f,t);if(f2)s.frequency.exponentialRampToValueAtTime(f2,t+dur);const g=AC.createGain();env(g,t,p,att,dur);if(lpf){const l=AC.createBiquadFilter();l.type='lowpass';l.frequency.value=lpf;s.connect(l);l.connect(g)}else s.connect(g);g.connect(o);s.start(t);s.stop(t+dur+.05)}
+ function noise(o,t,dur,f0,f1,p,q=1,at=.6,type='bandpass',p0=0,p1=0){const s=AC.createBufferSource();s.buffer=NB;const f=AC.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+dur*at);g.gain.exponentialRampToValueAtTime(.0001,t+dur);let last=g;if(AC.createStereoPanner&&(p0||p1)){const pn=AC.createStereoPanner();pn.pan.setValueAtTime(p0,t);pn.pan.linearRampToValueAtTime(p1,t+dur);g.connect(pn);last=pn}s.connect(f);f.connect(g);last.connect(o);s.start(t,Math.random()*2);s.stop(t+dur+.05)}
+ const N=x=>440*Math.pow(2,(x-69)/12);
+ const piano=(o,t,f,dur,g)=>{for(let n=1;n<=6;n++)osc(o,n%2?'sine':'triangle',f*n*(1+n*n*.0004),t,dur/(.6+n*.45),g/Math.pow(n,1.35),.006,null,2400);noise(o,t,.05,900,600,g*.25,1.2,.2,'lowpass')};
+ const strings=(o,t,f,dur,g,att=.6,rel=1)=>{const a=AC.createGain();a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(g,t+att);a.gain.setValueAtTime(g,t+Math.max(att,dur-rel));a.gain.linearRampToValueAtTime(.0001,t+dur);const l=AC.createBiquadFilter();l.type='lowpass';l.frequency.setValueAtTime(700,t);l.frequency.linearRampToValueAtTime(2200,t+att);l.Q.value=.4;l.connect(a);a.connect(o);const lfo=AC.createOscillator();lfo.frequency.value=5;const lg=AC.createGain();lg.gain.value=5;lfo.connect(lg);[-9,0,8].forEach(dt=>{const s=AC.createOscillator();s.type='sawtooth';s.frequency.value=f;s.detune.value=dt;lg.connect(s.detune);const sg=AC.createGain();sg.gain.value=.33;s.connect(sg);sg.connect(l);s.start(t);s.stop(t+dur+.1)});lfo.start(t);lfo.stop(t+dur+.1)};
+ const rhodes=(o,t,f,dur,g)=>{const c=AC.createOscillator(),m=AC.createOscillator(),mg=AC.createGain(),a=AC.createGain();c.frequency.value=f;m.frequency.value=f;mg.gain.setValueAtTime(f*1.6,t);mg.gain.exponentialRampToValueAtTime(f*.08,t+dur*.5);m.connect(mg);mg.connect(c.frequency);env(a,t,g,.006,dur);c.connect(a);a.connect(o);c.start(t);m.start(t);c.stop(t+dur+.05);m.stop(t+dur+.05);osc(o,'sine',f*14,t,.06,g*.04,.001)};
+ const go=fn=>{if(off()||!init())return;fn(AC.currentTime+.03)};
+ return{
+  init,
+  // Little Me arrives: three rising notes on a soft felt piano
+  me:()=>go(t=>{const o=bus(.5,.55);[60,67,76].forEach((m,i)=>piano(o,t+i*.13,N(m),2.6,.07))}),
+  // "The advantage": one rolled piano chord
+  adv:()=>go(t=>{const o=bus(.55,.45);[48,55,64,67,71,76].forEach((m,i)=>piano(o,t+i*.06,N(m),3.2,.05))}),
+  // diving into a tip: soft silk whoosh falling
+  dive:()=>go(t=>{const o=bus(.45,2.6);noise(o,t,.9,4200,900,.06,.9,.4,'bandpass',.3,-.3);noise(o,t+.05,.7,7000,3000,.02,2,.4,'bandpass')}),
+  // rising back up: airy breeze with a soft tail (k = how strong, as before)
+  rise:(k=1)=>go(t=>{const o=bus(.6,2.4*k);noise(o,t,1.2,350,2600,.07,.7,.6,'bandpass',-.3,.3);noise(o,t+.15,1,2500,6500,.015,1.5,.6)}),
+  // going beneath the surface: warm low chord sinking, a few lazy bubbles
+  deep:()=>go(t=>{const o=bus(.6,1.8);[45,52,57,64].forEach(m=>strings(o,t,N(m),3,.016,.7,1.6));[.8,1.4,2].forEach((d,i)=>osc(o,'sine',380+i*60,t+d,.18,.018,.01,(380+i*60)*1.6))}),
+  // Let's connect: soft electric piano chords
+  connect:()=>go(t=>{const o=bus(.5,.58);[[0,[50,57,60,65]],[1.6,[55,59,62,65]],[3.2,[48,55,59,64]],[4.8,[48,55,59,64,69]]].forEach(([d,ms])=>ms.forEach((m,i)=>rhodes(o,t+d+i*.02,N(m),2.2,.03)))})
+ };
+})();
+</script>
+<script>
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s);
@@ -2445,7 +2487,7 @@ const ME_SND={
  drop(ac,d,T){[[0,620,1180,.075],[.14,820,1500,.04]].forEach(([w,a,b,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(a,T+w);o.frequency.exponentialRampToValueAtTime(b,T+w+.09);g.gain.setValueAtTime(.0001,T+w);g.gain.exponentialRampToValueAtTime(v,T+w+.012);g.gain.exponentialRampToValueAtTime(.0001,T+w+.32);o.connect(g);g.connect(d);o.start(T+w);o.stop(T+w+.36)})}};
 function meTone(ac,d,T,f,len,v,ty,att,lp){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+att);g.gain.exponentialRampToValueAtTime(.0001,T+len);if(lp){const l=ac.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;o.connect(l);l.connect(g)}else o.connect(g);g.connect(d);o.start(T);o.stop(T+len+.05)}
 window.__meSnd=ME_SND;
-function meSound(){if(!AC||muted)return;const k=new URLSearchParams(location.search).get('me');(ME_SND[k]||ME_SND.chime)(AC,master,AC.currentTime+.03)}
+function meSound(){if(muted)return;const k=new URLSearchParams(location.search).get('me');if(k&&AC&&ME_SND[k]){ME_SND[k](AC,master,AC.currentTime+.03);return}window.__hotel&&window.__hotel.me()} // Lobby piano (Hannah, 2026-12-30); ?me=chime etc. still plays the old ones
 function introSound(){
  const q=.5;ig=AC.createGain();ig.connect(master);dest=ig;
  whoosh(0,3.3*q,160,4200,.055,.9);   // 10% of the old level (Hannah, 2026-12-23)
@@ -3567,7 +3609,7 @@ $('#advGo').addEventListener('click',e=>{e.stopPropagation();audioInit();if(AC&&
 
 $('#lensBtn').addEventListener('click',e=>{e.stopPropagation();if(lensGo||mode!=='intro')return;audioInit();if(AC&&AC.state==='suspended')AC.resume();clearTimeout(lensTm);
  $('#lens').classList.remove('show');$('#lensBtn').classList.remove('show');openAdv();
- whoosh(0,1.1,4800,260,.34,.8);[784,1046.5,1318.5].forEach((f,i)=>tone(.05+i*.07,f,.9,.03,'triangle'))});
+ if(!muted&&window.__hotel)window.__hotel.adv()});  // Lounge piano (Hannah, 2026-12-30)
 $('#skip2').addEventListener('click',e=>{e.stopPropagation();audioInit();$('#start').classList.add('gone');setTimeout(()=>$('#start').style.display='none',800);try{localStorage.setItem('aboutIntroSeen','1')}catch(e){}mode='main';sprites.forEach((s,i)=>{s.x=cx;s.y=cy;s.s=i?.06:1;s.a=i?0:1});boost=.6;syncUI();showLabel();$('#hint').style.opacity=1});
 $('#replay').addEventListener('click',e=>{e.stopPropagation();audioInit();if(AC&&AC.state==='suspended')AC.resume();initIntro()});
 function snLabel(){$('#sound').textContent=muted?'Sound off':'Sound: '+SNDS.find(x=>x[0]===snd)[1]}
@@ -3962,12 +4004,12 @@ function enterDive(){
  state='dive';lastNav=performance.now();diveT0=t;
  lensBox.innerHTML='';fillDive();root.classList.add('wet');wave.fill();wave.go(1);
  requestAnimationFrame(()=>requestAnimationFrame(()=>lensBox.classList.add('on')));
- splash(.35);sound.bubbles();syncHUD();
+ splash(.35);window.__hotel.dive();syncHUD();
  clearTimeout(rArrT);
 }
 let rArrT=0;
 function leaveDive(){clearTimeout(rArrT);root.classList.remove('rarr');lensBox.classList.remove('on');root.classList.remove('dived','wet');wave.go(0)}
-function surfaceFromDive(){if(state!=='dive')return;state='surface';leaveDive();sound.rise(.8);syncHUD()}
+function surfaceFromDive(){if(state!=='dive')return;state='surface';leaveDive();window.__hotel.rise(.8);syncHUD()}
 $('#bSurf').onclick=surfaceFromDive;
 addEventListener('resize',()=>{if(state==='dive')layoutLens()});
 
@@ -4034,7 +4076,7 @@ function resetOver(){try{clearInterval(ftTm);clearTimeout(ftDl);(window.__ftT||[
 /* final zoom-out with the three-button overlay */
 function finish(){
  if(state==='out')return;conOn=false;closeDet();resetOver();clearTimeout(rArrT);root.classList.remove('rarr');lensBox.classList.remove('on');state='out';root.classList.add('out');syncHUD();
- sound.rise(1);finT=setTimeout(()=>{if(state==='out'){fin.classList.add('on');writeFin()}},750);
+ window.__hotel.rise(1);finT=setTimeout(()=>{if(state==='out'){fin.classList.add('on');writeFin()}},750);
 }
 /* contact page: iceberg zooms out behind it */
 function more(){
@@ -4046,7 +4088,7 @@ function closeOver(){conOn=false;const was=state==='out';clearTimeout(firstDet);
 const overOpen=()=>['#next','#gal','#lb'].some(x=>$(x).classList.contains('open'))||fin.classList.contains('on');
 function goDeeper(){
  conOn=false;resetOver();clearTimeout(firstDet);clearTimeout(hopTm);closeDet();clearTimeout(rArrT);lensBox.classList.remove('on');root.classList.remove('out','rarr');
- state='deep';lastNav=performance.now();splash(.35);sound.dive(1);syncHUD();
+ state='deep';lastNav=performance.now();splash(.35);window.__hotel.deep();syncHUD();
 }
 function toSurface(){
  conOn=false;resetOver();clearTimeout(firstDet);clearTimeout(hopTm);lensBox.classList.remove('on');root.classList.remove('out','dived');
@@ -4061,7 +4103,7 @@ function down(){const n=performance.now();if(n-lastNav<700)return;
  if(state==='surface'||state==='dive'){if(!intro&&sel===LAST){lastNav=n;nav(1)}}
 }
 function up(){const n=performance.now();if(n-lastNav<700)return;
- if(state==='base'){lastNav=n;state='deep';sound.rise(.5)}
+ if(state==='base'){lastNav=n;state='deep';window.__hotel.rise(.5)}
  else if(state==='deep'){lastNav=n;if(fKey){focusTo(fKey[0],-1);return}finish();return}
  else if(state==='dive'){lastNav=n;surfaceFromDive();return}
  syncHUD()}
@@ -4779,7 +4821,7 @@ addEventListener('resize',()=>{if(isOpen)resize()});
 (()=>{const a=new Audio('assets/sounds/connect-pulsing-strings.mp3');a.preload='auto';const VOL=.06;let ok=false;
  const unlock=()=>{if(ok)return;ok=true;a.muted=true;const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})};
  ['pointerdown','touchend','keydown','click'].forEach(e=>addEventListener(e,unlock,{once:true,capture:true}));
- window.__connectMusic=()=>{if(window.__aboutAudio&&window.__aboutAudio.muted())return;try{a.pause();a.currentTime=0;a.volume=VOL;a.muted=false;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+ window.__connectMusic=()=>{if(window.__aboutAudio&&window.__aboutAudio.muted())return;window.__hotel&&window.__hotel.connect()}; // Jazz lounge (Hannah, 2026-12-30); pulsing strings mp3 no longer plays
 })();
 </script>
 <script src="js/ig-profiles.js"></script>

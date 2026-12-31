@@ -2,6 +2,16 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: Luxury hotel sounds (Hannah's picks)
+- Little Me arrives: Lobby piano (three rising felt-piano notes). Before: two quick glass notes.
+- "The advantage" button: Lounge piano (one rolled chord). Before: falling whoosh + three notes.
+- Diving into a tip: Silk drape (soft fabric whoosh). Before: bubble trail.
+- Rising back up (from a dive, the final zoom-out, foundations back to core skills): Soft breeze. Before: rising whoosh.
+- Go deeper / beneath the surface: Underwater lounge (warm low chord, a few slow bubbles). Before: dive whoosh + hum + bubbles.
+- Let's connect: Jazz lounge (soft electric piano chords). Before: pulsing strings mp3 (file kept in assets/sounds, no longer played).
+- All new sounds are original and generated live (window.__hotel near the top of the body); volumes matched to the old ones. Options page: https://claude.ai/artifact/KENjgGxxT8PAXhpmwHTPzH
+- To undo: revert this branch's pull request.
+
 ## 2026-12-30: Teaser roots under the iceberg; beneath-page subtitle
 - Tip of the iceberg page: faint rose-gold roots trail down from each of the six beneath-the-surface points and fade out before reaching anything (a hint there's more below). Shorter on phones.
 - Page after tip 05: subtitle is now Hannah's line, "The knowledge beneath my work."
