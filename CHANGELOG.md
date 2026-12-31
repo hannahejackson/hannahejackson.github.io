@@ -2,6 +2,14 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-30: Luxury hotel look, Hannah's picks 1, 2, 4 and 8 (branch claude/project-thread-oygyg6)
+- 1 Plain cream background: the brush/paper texture behind the home and intro screens is gone (bgCanvas=null in the background setup).
+- 2 Fewer text styles: the lines under headlines (home, gallery, Behind the Build chapters, tip project cards, advantage intro "Interconnected") are plain sentence case instead of italic small caps. Headlines keep small caps.
+- 4 One accent colour: text, buttons and highlights are plum #4A2C45; thin gold hairline #B8976A under the nav, under the home headline and on buttons/tabs. The pink circle on the main buttons is gone (arrow only). Pink block behind tip card pictures is now soft cream with a gold edge.
+- 8 Framed gallery: every gallery piece sits in the same square frame (4:3 on phones) with a cream mat and gold hairline, whole image shown, no cropping. Tabs are underlined text. Behind the Build strips get the gold hairline frame too.
+- All of it is one block, <style id="lux"> in index.html. To undo: revert this branch's pull request.
+- Behind the Build "Now" home screenshot still shows the old texture; retake it after merge if wanted.
+
 ## 2026-12-30: Luxury hotel sounds (Hannah's picks)
 - Little Me arrives: Lobby piano (three rising felt-piano notes). Before: two quick glass notes.
 - "The advantage" button: Lounge piano (one rolled chord). Before: falling whoosh + three notes.
