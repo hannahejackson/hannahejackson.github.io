@@ -2,6 +2,10 @@
 
 Every meaningful change, newest first. Each entry: date, what changed, why.
 
+## 2026-12-31: Home headline
+- Home: "People are constantly changing. Memorable brands are the ones who keep up." (Hannah's words). Before: "Consumer behavior is constantly changing. Memorable brands keep up."
+- To undo: revert this branch's pull request.
+
 ## 2026-12-30: Luxury hotel look, Hannah's picks 1, 2, 4 and 8 (branch claude/project-thread-oygyg6)
 - 1 Plain cream background: the brush/paper texture behind the home and intro screens is gone (bgCanvas=null in the background setup).
 - 2 Fewer text styles: the lines under headlines (home, gallery, Behind the Build chapters, tip project cards, advantage intro "Interconnected") are plain sentence case instead of italic small caps. Headlines keep small caps.
